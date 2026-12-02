@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Контрактное производство и B2B-серии | ARTVIKA — металлокаркасы, подстолья и стойки</title>
+  <meta name="description" content="Серийное производство сварных металлокаркасов (лазерная сварка), подстольев для HoReCa и стоек под кофемашины в Москве и МО. Партии 10–100+ шт за 5–7 дней.">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Artvika B2B (ИП Панов П.В.)",
+    "url": "https://artvika.ru/",
+    "logo": "https://artvika.ru/userfls/site/theme/logo1.jpg",
+    "taxID": "753611601587",
+    "telephone": "+7-989-300-67-39",
+    "email": "info@artvika.ru",
+    "areaServed": "Москва и Московская область",
+    "makesOffer": [
+      {
+        "@type": "Offer",
+        "name": "Серийные стойки под кофемашины (металлокаркас + ЛДСП/МДФ + упаковка)",
+        "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 10, "maxValue": 200},
+        "deliveryLeadTime": {"@type": "QuantitativeValue", "minValue": 5, "maxValue": 10, "unitCode": "DAY"}
+      },
+      {
+        "@type": "Offer",
+        "name": "Металлические подстолья для HoReCa с лазерной сваркой и порошковой покраской",
+        "eligibleQuantity": {"@type": "QuantitativeValue", "minValue": 10, "maxValue": 300},
+        "deliveryLeadTime": {"@type": "QuantitativeValue", "minValue": 5, "maxValue": 7, "unitCode": "DAY"}
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f7f7f7;
+      --surface-alt: #ebebeb;
+      --border: #dfdfdf;
+      --border-strong: #c8c7c7;
+      --text: #333333;
+      --muted: #595959;
+      --warm-muted: #837272;
+      --accent: #c53c12;
+      --accent-hover: #a22802;
+      --accent-soft: #fdf2ee;
+      --green: #2e9e0b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 20px; }
+    .top-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      padding: 8px 0;
+    }
+    .top-strip .container { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .top-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .top-links a { color: var(--muted); text-decoration: none; }
+    .top-links a:hover { color: var(--accent); }
+    header {
+      background: #ffffff;
+      border-bottom: 2px solid var(--accent);
+      padding: 14px 0;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 14px; text-decoration: none; color: var(--text); }
+    .brand img { height: 54px; width: auto; display: block; }
+    .brand-tag {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid #f2cfc4;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+    .nav-contacts { display: flex; gap: 20px; align-items: center; font-size: 14px; color: var(--muted); flex-wrap: wrap; }
+    .nav-contacts a.phone { color: var(--text); text-decoration: none; font-weight: 700; font-size: 16px; }
+    .nav-contacts a.phone:hover { color: var(--accent); }
+    .btn {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      border: 0;
+      border-radius: 4px;
+      padding: 11px 22px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--accent-hover); }
+    .btn-outline {
+      background: #ffffff;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+    }
+    .btn-outline:hover { background: var(--accent-soft); }
+    .hero { padding: 48px 0 44px; background: linear-gradient(180deg, #ffffff 0%, #f9f9f9 100%); border-bottom: 1px solid var(--border); }
+    .breadcrumbs { font-size: 13px; color: var(--warm-muted); margin-bottom: 14px; }
+    .breadcrumbs a { color: var(--warm-muted); text-decoration: none; }
+    .breadcrumbs a:hover { color: var(--accent); }
+    h1 {
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: clamp(26px, 3.6vw, 38px);
+      line-height: 1.2;
+      color: #222222;
+      margin-bottom: 14px;
+      max-width: 820px;
+    }
+    .hero p { font-size: 16px; color: var(--muted); max-width: 720px; margin-bottom: 24px; }
+    .hero-grid { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; margin-bottom: 30px; }
+    @media (max-width: 860px) { .hero-grid { grid-template-columns: 1fr; } }
+    .hero-media img { width: 100%; height: 320px; object-fit: cover; border-radius: 6px; border: 1px solid var(--border); display: block; }
+    .card-img { width: 100%; height: 190px; object-fit: cover; border-radius: 4px; margin-bottom: 6px; border: 1px solid var(--border); }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .stat { background: #ffffff; border: 1px solid var(--border); border-radius: 6px; padding: 16px 18px; }
+    .stat strong { display: block; font-size: 20px; color: var(--accent); margin-bottom: 4px; }
+    .stat span { font-size: 13px; color: var(--muted); }
+    section { padding: 46px 0; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-family: "Trebuchet MS", Verdana, sans-serif;
+      font-size: 24px;
+      color: #222222;
+      margin-bottom: 8px;
+    }
+    .sub { color: var(--warm-muted); margin-bottom: 26px; font-size: 15px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px; }
+    .card {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 6px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .card h3 { font-size: 17px; color: #222222; }
+    .card p { font-size: 14px; color: var(--muted); }
+    .card ul { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 13.5px; color: var(--text); margin-top: 4px; }
+    .card ul li::before { content: "• "; color: var(--accent); font-weight: 700; }
+    .price-tag { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--border); font-size: 13.5px; font-weight: 700; color: var(--green); }
+    .pipeline { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px; }
+    .step { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 18px; }
+    .step-num { font-size: 12px; font-weight: 700; color: var(--accent); margin-bottom: 6px; }
+    .calc-box {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    @media (max-width: 820px) { .calc-box { grid-template-columns: 1fr; } }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 6px; margin-top: 14px; }
+    label:first-child { margin-top: 0; }
+    select, input[type="text"], input[type="number"], textarea {
+      width: 100%;
+      background: #ffffff;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+    }
+    select:focus, input:focus, textarea:focus { border-color: var(--accent); }
+    .calc-result {
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .calc-num { font-size: 28px; font-weight: 700; color: var(--accent); }
+    footer {
+      background: var(--surface-alt);
+      padding: 28px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; }
+  </style>
+</head>
+<body>
+  <div class="top-strip">
+    <div class="container">
+      <div class="top-links">
+        <a href="https://artvika.ru/">← Вернуться на основной сайт ARTVIKA.RU</a>
+        <a href="https://artvika.ru/shop/stoly-razdvizhnye/">Столы из керамогранита</a>
+        <a href="https://artvika.ru/dostavka-i-oplata/">Доставка и оплата</a>
+      </div>
+      <div>пос. Подсобное хозяйство санатория имени Артёма · info@artvika.ru</div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a href="https://artvika.ru/" class="brand">
+        <img src="./assets/logo1.jpg" alt="ARTVIKA — стиль комфорт уют">
+        <span class="brand-tag">B2B и контрактные серии</span>
+      </a>
+      <div class="nav-contacts">
+        <a href="tel:+79893006739" class="phone">+7 989 300-67-39</a>
+        <a href="#calc" class="btn">Рассчитать партию</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+      <div class="hero-grid">
+        <div>
+          <div class="breadcrumbs"><a href="https://artvika.ru/">Главная</a> / Контрактное производство и B2B-серии</div>
+          <h1>Серийные металлокаркасы, подстолья и стойки под ключ в Москве и МО</h1>
+          <p>Собственное контрактное производство под Зеленоградом. Берём в работу партии от 10 до 100+ штук с циклом 5–7 дней: раскрой, аккуратная лазерная сварка, порошковая покраска RAL, комплектация ЛДСП / керамогранитом и упаковка в коробки.</p>
+          <div class="hero-actions">
+            <a href="#calc" class="btn">Отправить чертёж на расчёт</a>
+            <a href="#niches" class="btn btn-outline">Направления производства</a>
+          </div>
+        </div>
+        <div class="hero-media">
+          <img src="./assets/hero_laser_welding.jpg" alt="Лазерная сварка металлокаркасов в цеху ARTVIKA">
+        </div>
+      </div>
+        <div class="stats">
+          <div class="stat"><strong>10 – 100+ шт/мес</strong><span>оптимальная серия без наценки за переналадку завода</span></div>
+          <div class="stat"><strong>5 – 7 дней</strong><span>срок выпуска типовой партии под ключ</span></div>
+          <div class="stat"><strong>Лазерная сварка</strong><span>чистый тонкий шов для видовой мебели и кофеен</span></div>
+          <div class="stat"><strong>Москва и МО</strong><span>сборка рядом со столицей без дорогой доставки</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="niches">
+      <div class="container">
+        <h2>Основные B2B-направления</h2>
+        <p class="sub">Производим серийные каркасы и готовые укомплектованные изделия по вашим чертежам или ТЗ.</p>
+        <div class="grid-3">
+          <div class="card">
+            <img src="./assets/card_coffee_stand.jpg" alt="Стойка под кофемашину самообслуживания" class="card-img">
+            <h3>1. Стойки и тумбы под кофемашины</h3>
+            <p>Для сетей кофеен самообслуживания, вендинговых операторов и офисных кофе-поинтов.</p>
+            <ul>
+              <li>Сварной металлокаркас из профильной трубы</li>
+              <li>Корпус ЛДСП / МДФ с технологическими вырезами</li>
+              <li>Упаковка и маркировка под отправку на точку</li>
+            </ul>
+            <div class="price-tag">Серия: 10–100+ шт/мес · Срок: 5–10 дней</div>
+          </div>
+          <div class="card">
+            <img src="./assets/card_horeca_frames.jpg" alt="Серийные металлические подстолья для HoReCa" class="card-img">
+            <h3>2. Подстолья и каркасы для HoReCa</h3>
+            <p>Для кафе, ресторанов, фуд-кортов и комплектаторов коммерческих интерьеров.</p>
+            <ul>
+              <li>Усиленная профильная или овальная труба</li>
+              <li>Чистый шов лазерной сварки без грубой зачистки</li>
+              <li>Износостойкая порошковая покраска</li>
+            </ul>
+            <div class="price-tag">Серия: 10–200 шт · Срок: 5–7 дней</div>
+          </div>
+          <div class="card">
+            <img src="./assets/card_oem_assembly.jpg" alt="Сборка и упаковка серийных изделий по чертежам" class="card-img">
+            <h3>3. Изделия по чертежам (OEM)</h3>
+            <p>Столы, стеллажи, верстаки и каркасы для ПВЗ, дарксторов и мебельных студий.</p>
+            <ul>
+              <li>Принимаем DXF, STEP, PDF или фото с размерами</li>
+              <li>Обработка металла, ЛДСП, керамогранита и пластика по ТЗ</li>
+              <li>Контрольная сборка партии перед упаковкой</li>
+            </ul>
+            <div class="price-tag">Расчёт сметы по чертежу: до 24 часов</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Производственный цикл под ключ</h2>
+        <p class="sub">Вы получаете готовое, проверенное и упакованное изделие с понятной логистикой.</p>
+        <div class="pipeline">
+          <div class="step"><div class="step-num">01 / РАСКРОЙ</div><div>Приём DXF/эскиза и точная лазерная резка металла.</div></div>
+          <div class="step"><div class="step-num">02 / СВАРКА</div><div>Лазерная сварка каркасов в нашем цеху под Зеленоградом.</div></div>
+          <div class="step"><div class="step-num">03 / ПОКРАСКА</div><div>Порошковая покраска в нужный цвет по каталогу RAL.</div></div>
+          <div class="step"><div class="step-num">04 / СБОРКА</div><div>Комплектация столешницей/ЛДСП/фурнитурой и упаковка.</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="calc">
+      <div class="container">
+        <h2>Предварительный расчёт партии и заявка</h2>
+        <p class="sub">Оцените ориентировочный срок и отправьте ТЗ без капчи — ответим с точной ценой в течение 1 рабочего дня.</p>
+        <div class="calc-box">
+          <form onsubmit="event.preventDefault(); document.getElementById('sentMsg').style.display='block';">
+            <label>Тип изделия</label>
+            <select id="prodType" onchange="recalc()">
+              <option value="1">Стойка / тумба под кофемашину (каркас + корпус)</option>
+              <option value="2">Металлическое подстолье для HoReCa</option>
+              <option value="3">Стол / каркас / стеллаж по индивидуальному чертежу</option>
+            </select>
+            <label>Размер партии (шт.)</label>
+            <input type="number" id="qty" value="30" min="1" max="500" oninput="recalc()">
+            <label>Телефон или Telegram для расчёта</label>
+            <input type="text" placeholder="+7 (999) 000-00-00 или @username" required>
+            <label>Комментарий / ссылка на чертёж (DXF, PDF, эскиз)</label>
+            <textarea rows="3" placeholder="Размеры, цвет по RAL, нужный срок..."></textarea>
+            <div style="margin-top: 18px;">
+              <button type="submit" class="btn">Получить точную смету за 24 часа</button>
+            </div>
+            <div id="sentMsg" style="display:none; margin-top:12px; color: var(--green); font-size:14px; font-weight:600;">
+              Заявка сформирована (демо-макет). В рабочей версии уходит напрямую на info@artvika.ru и в Telegram.
+            </div>
+          </form>
+
+          <div class="calc-result">
+            <div>
+              <div style="font-size:13px; color: var(--warm-muted); margin-bottom:6px;">Ориентир по сроку производства</div>
+              <div class="calc-num" id="leadOut">5–7 дней</div>
+            </div>
+            <div style="font-size:14px; color: var(--muted);" id="tipOut">
+              Оптимальная серия: минимальная цена за единицу без наценки за переналадку линии.
+            </div>
+            <div style="font-size:13px; color: var(--muted); border-top:1px solid var(--border); padding-top:14px;">
+              Прямой контакт производства:<br>
+              <strong style="color: var(--text);">+7 989 300-67-39</strong> · info@artvika.ru<br>
+              ИП Панов П.В. · ИНН 753611601587
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div>© 2026 ARTVIKA.RU · ИП Панов П.В. · ИНН 753611601587</div>
+      <div>Московская область, пос. Подсобное хозяйство санатория имени Артёма</div>
+    </div>
+  </footer>
+
+  <script>
+    function recalc() {
+      const q = parseInt(document.getElementById('qty').value || '10', 10);
+      const t = document.getElementById('prodType').value;
+      let days = '5–7 дней';
+      if (q > 60 || t === '1') days = q > 80 ? '10–14 дней' : '7–10 дней';
+      document.getElementById('leadOut').textContent = days;
+      document.getElementById('tipOut').textContent = q < 10
+        ? 'Малая партия (< 10 шт): стоимость подготовки и настройки оснастки рассчитывается индивидуально.'
+        : 'Оптимальная серия: минимальная цена за единицу без наценки за переналадку линии.';
+    }
+    recalc();
+  </script>
+</body>
+</html>

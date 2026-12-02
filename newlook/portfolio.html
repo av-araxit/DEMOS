@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио — DECOR NEW LOOK | Москва</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
+    .f-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; cursor: pointer;
+    }
+    .f-btn.active, .f-btn:hover { background: var(--ruby); color: #fff; border-color: var(--ruby); }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="logo">Decor New Look <span>Москва</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Главная</a>
+        <a href="./portfolio.html" class="active">Портфолио</a>
+        <a href="./arenda.html">Аренда декора</a>
+        <a href="./ai-studio.html">Примерка на фото</a>
+        <a href="./b2b.html">Ресторанам и B2B</a>
+        <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; color:#fff;">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="kicker">Реализованные проекты</div>
+        <h1>Портфолио студии</h1>
+        <p class="lead" style="margin-bottom:24px;">Живые проекты 2023–2024 годов и ключевые направления работы. Нажмите на любое фото для просмотра в полном размере.</p>
+
+        <div class="filters">
+          <button class="f-btn active" onclick="filterWorks('all', this)">Все проекты</button>
+          <button class="f-btn" onclick="filterWorks('wedding', this)">Свадьбы и усадьбы</button>
+          <button class="f-btn" onclick="filterWorks('retail', this)">Рестораны и витрины</button>
+          <button class="f-btn" onclick="filterWorks('rental', this)">Аренда и кенди-бары</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="card work" data-cat="wedding" onclick="openBox('./assets/real_port_2.jpg')">
+            <img src="./assets/real_port_2.jpg" alt="Подвесная флористика">
+            <div class="card-body">
+              <div class="card-cat">Свадьбы и усадьбы</div>
+              <div class="card-title">Подвесные сады и живая сервировка</div>
+              <div class="card-desc">Световые кольца с зеленью, цитрусовые акценты, высокие свечи и авторский текстиль.</div>
+            </div>
+          </div>
+
+          <div class="card work" data-cat="retail" onclick="openBox('./assets/real_port_1.jpg')">
+            <img src="./assets/real_port_1.jpg" alt="Chekhoff Cafe&Bar">
+            <div class="card-body">
+              <div class="card-cat">Рестораны и витрины</div>
+              <div class="card-title">Осенний фасад Chekhoff Cafe&amp;Bar</div>
+              <div class="card-desc">Сезонное оформление входной группы и веранды в центре Москвы: клён, колосья и флористика.</div>
+            </div>
+          </div>
+
+          <div class="card work" data-cat="wedding" onclick="openBox('./assets/real_port_4.jpg')">
+            <img src="./assets/real_port_4.jpg" alt="Soulmate Checkmate">
+            <div class="card-body">
+              <div class="card-cat">Свадьбы и усадьбы</div>
+              <div class="card-title">Лаунж у воды · Soulmate Checkmate</div>
+              <div class="card-desc">Архитектурная сетка, неон и выразительные композиции из бордовых антуриумов и роз.</div>
+            </div>
+          </div>
+
+          <div class="card work" data-cat="wedding" onclick="openBox('./assets/real_port_3.jpg')">
+            <img src="./assets/real_port_3.jpg" alt="Усадьба Бутово">
+            <div class="card-body">
+              <div class="card-cat">Свадьбы и усадьбы</div>
+              <div class="card-title">Усадьба Бутово · Белая классика</div>
+              <div class="card-desc">Вертикальные скульптурные инсталляции из белых роз и живой зелени.</div>
+            </div>
+          </div>
+
+          <div class="card work" data-cat="rental" onclick="openBox('./assets/real_rent_1.jpg')">
+            <img src="./assets/real_rent_1.jpg" alt="Кенди-бар">
+            <div class="card-body">
+              <div class="card-cat">Аренда и кенди-бары</div>
+              <div class="card-title">Кенди-бар и презентационные стойки</div>
+              <div class="card-desc">Готовые комплекты мебели, посуды и подставок из собственного склада студии.</div>
+            </div>
+          </div>
+
+          <div class="card work" data-cat="retail" onclick="openBox('./assets/retail_decor.jpg')">
+            <img src="./assets/retail_decor.jpg" alt="Витрина бутика">
+            <div class="card-body">
+              <div class="card-cat">Рестораны и витрины</div>
+              <div class="card-title">Оформление витрин и шоурумов</div>
+              <div class="card-desc">Зеркальные подиумы, травертин, направленный свет и скульптурная ботаника.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 DECOR NEW LOOK · Москва</div>
+      <div><a href="tel:+79687563504">+7 (968) 756-35-04</a> · <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a></div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lb" onclick="this.classList.remove('open')">
+    <button class="lightbox-close">&times;</button>
+    <img id="lbImg" src="" alt="">
+  </div>
+
+  <script>
+    function filterWorks(cat, btn) {
+      document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll('.work').forEach(el => {
+        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'flex' : 'none';
+      });
+    }
+    function openBox(src) {
+      document.getElementById('lbImg').src = src;
+      document.getElementById('lb').classList.add('open');
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DECOR NEW LOOK — Декор событий, витрин и аренда реквизита | Москва</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+  <style>
+    .hero-wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
+    @media (max-width: 880px) { .hero-wrap { grid-template-columns: 1fr; } }
+    .collage { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; }
+    .collage img { width: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .collage .tall { height: 420px; }
+    .collage .stack { display: flex; flex-direction: column; gap: 12px; }
+    .collage .sm { height: 204px; }
+    .metrics { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .metrics strong { display: block; font-family: 'Lora', serif; font-size: 20px; color: var(--ruby); }
+    .metrics span { font-size: 12.5px; color: var(--muted); }
+    .feature-band { background: var(--dark); color: #faf8f5; }
+    .feature-band h2 { color: #fff; }
+    .feature-band .lead { color: #d6d3d1; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="logo">Decor New Look <span>Москва</span></a>
+      <nav class="nav-links">
+        <a href="./index.html" class="active">Главная</a>
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html">Аренда декора</a>
+        <a href="./ai-studio.html">Примерка на фото</a>
+        <a href="./b2b.html">Ресторанам и B2B</a>
+        <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; color:#fff;">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container hero-wrap">
+        <div>
+          <div class="kicker">10+ лет реализуем проекты со смыслом</div>
+          <h1>Необычный взгляд на <em>обычные вещи</em></h1>
+          <p class="lead" style="margin-bottom:26px;">Архитектурный подход к декору свадеб в Москве и за границей, сезонных фасадов и витрин, корпоративных показов и собственной коллекции авторского реквизита.</p>
+          <div style="display:flex; gap:12px; flex-wrap:wrap;">
+            <a href="./ai-studio.html" class="btn btn-ruby">Примерить декор на ваше фото</a>
+            <a href="./portfolio.html" class="btn btn-ghost">Смотреть портфолио</a>
+          </div>
+          <div class="metrics">
+            <div class="metric"><strong>10+ лет</strong><span>проектов в Москве и Европе</span></div>
+            <div class="metric"><strong>Свой склад</strong><span>реквизит и конструкции в аренду</span></div>
+            <div class="metric"><strong>4 сезона</strong><span>декор ресторанов и бутиков</span></div>
+          </div>
+        </div>
+        <div class="collage">
+          <img src="./assets/real_port_2.jpg" alt="Подвесная флористика и банкет New Look" class="tall">
+          <div class="stack">
+            <img src="./assets/real_port_1.jpg" alt="Оформление фасада Chekhoff Cafe&Bar" class="sm">
+            <img src="./assets/real_port_4.jpg" alt="Лаунж у воды и неон New Look" class="sm">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div style="display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:16px; margin-bottom:28px;">
+          <div>
+            <h2>Четыре ключевых направления</h2>
+            <p class="lead">От камерных торжеств до сезонного оформления коммерческих пространств.</p>
+          </div>
+        </div>
+        <div class="grid-2">
+          <a href="./portfolio.html" class="card" style="text-decoration:none;">
+            <img src="./assets/real_port_3.jpg" alt="Свадьбы и частные события">
+            <div class="card-body">
+              <div class="card-cat">Частные события</div>
+              <div class="card-title">Свадьбы и усадьбы под ключ</div>
+              <div class="card-desc">Архитектурные инсталляции, авторская флористика, работа в Москве и за границей.</div>
+            </div>
+          </a>
+          <a href="./b2b.html" class="card" style="text-decoration:none;">
+            <img src="./assets/real_port_1.jpg" alt="Рестораны, витрины и показы">
+            <div class="card-body">
+              <div class="card-cat">Для бизнеса (B2B)</div>
+              <div class="card-title">Витрины, рестораны и новогодний декор</div>
+              <div class="card-desc">Оформление фасадов, террас, торговых галерей и деловых презентаций (4 сезона в год).</div>
+            </div>
+          </a>
+          <a href="./arenda.html" class="card" style="text-decoration:none;">
+            <img src="./assets/real_rent_1.jpg" alt="Аренда декора">
+            <div class="card-body">
+              <div class="card-cat">Склад реквизита</div>
+              <div class="card-title">Аренда авторского декора и посуды</div>
+              <div class="card-desc">Зеркальные подиумы, сетки, неон, вазы, канделябры и кенди-бары с онлайн-подборкой.</div>
+            </div>
+          </a>
+          <a href="./ai-studio.html" class="card" style="text-decoration:none;">
+            <img src="./assets/hero_decor.jpg" alt="Примерка декора на ваше пространство">
+            <div class="card-body">
+              <div class="card-cat">Эксклюзивный сервис</div>
+              <div class="card-title">Примерка реального декора на ваше фото</div>
+              <div class="card-desc">Загрузите фото пустого зала или витрины, выберите позиции со склада — и получите концепт.</div>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-band">
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <div class="kicker" style="background:rgba(255,255,255,0.1); color:#fca5a5; border-color:rgba(255,255,255,0.2);">Новогодний и сезонный декор</div>
+          <h2>Готовите ресторан, бутик или праздник к новому сезону?</h2>
+          <p class="lead" style="margin:12px 0 24px;">Подберём концепцию из реальных конструкций нашего склада и подготовим расчёт под вашу площадку за 1 день.</p>
+          <a href="./b2b.html" class="btn btn-ruby">Условия для бизнеса</a>
+        </div>
+        <div class="panel" style="background:#241f1e; border-color:#3a3230; color:#faf8f5;">
+          <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#fca5a5; margin-bottom:10px;">Прямые контакты студии</div>
+          <p style="margin-bottom:8px;">Основатель: <strong>Ольга Мащенко</strong> (TOP100AWARDS)</p>
+          <p style="margin-bottom:8px;">Телефон / WhatsApp: <a href="tel:+79687563504" style="color:#fff;">+7 (968) 756-35-04</a></p>
+          <p style="margin-bottom:18px;">Email: <a href="mailto:look_new_ru@mail.ru" style="color:#fff;">look_new_ru@mail.ru</a></p>
+          <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="width:100%;">Написать в WhatsApp</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 DECOR NEW LOOK · Москва · Проекты со смыслом</div>
+      <div style="display:flex; gap:18px; flex-wrap:wrap;">
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html">Аренда</a>
+        <a href="./ai-studio.html">Примерка на фото</a>
+        <a href="./b2b.html">Для бизнеса</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
