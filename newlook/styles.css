@@ -116,8 +116,9 @@ input:focus, select:focus, textarea:focus { border-color: var(--ruby); }
 .lightbox-close { position: absolute; top: 18px; right: 28px; color: #fff; font-size: 32px; cursor: pointer; background: none; border: 0; }
 
 footer {
-  background: var(--dark); color: #a8a29e; padding: 38px 0; font-size: 13px;
+  background: #e8dfd3; color: #4a433d; padding: 38px 0; font-size: 13px;
+  border-top: 1px solid #d9cebf;
 }
 .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-footer a { color: #faf8f5; text-decoration: none; }
-footer a:hover { color: #fca5a5; }
+footer a { color: #1c1917; text-decoration: none; font-weight: 500; }
+footer a:hover { color: var(--ruby); }

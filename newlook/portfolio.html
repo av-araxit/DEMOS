@@ -3,17 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Портфолио — DECOR NEW LOOK | Москва</title>
+  <title>Портфолио — NEW LOOK | Креативное декор агентство</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <style>
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
     .f-btn {
       background: var(--surface); border: 1px solid var(--border); color: var(--muted);
-      padding: 8px 18px; border-radius: 999px; font-size: 13px; cursor: pointer;
+      padding: 8px 18px; border-radius: 999px; font-size: 13px; cursor: pointer; transition: all .15s;
     }
     .f-btn.active, .f-btn:hover { background: var(--ruby); color: #fff; border-color: var(--ruby); }
+
+    .work { cursor: pointer; }
+    .work-media { position: relative; overflow: hidden; }
+    .work-media > img { width: 100%; height: 245px; object-fit: cover; display: block; transition: transform .35s ease; }
+    .work:hover .work-media > img { transform: scale(1.03); }
+    .work-badge {
+      position: absolute; top: 12px; right: 12px;
+      background: rgba(250,248,245,0.92); color: var(--text);
+      font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px;
+      border: 1px solid rgba(28,25,23,0.1); backdrop-filter: blur(6px);
+    }
+    .work-thumbs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+      background: var(--bg); padding-top: 3px;
+    }
+    .work-thumbs img { width: 100%; height: 64px; object-fit: cover; display: block; opacity: 0.9; transition: opacity .15s; }
+    .work:hover .work-thumbs img { opacity: 1; }
+
+    /* Story Modal (непрерывная лента презентации + всплывающие подсказки + объяснения) */
+    .story-modal {
+      display: none; position: fixed; inset: 0; z-index: 60;
+      background: rgba(245, 240, 233, 0.97); overflow-y: auto;
+    }
+    .story-modal.open { display: block; }
+    .story-bar {
+      position: sticky; top: 0; z-index: 10;
+      background: rgba(250, 248, 245, 0.94); backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border); padding: 14px 24px;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .story-bar-title { font-family: 'Lora', serif; font-size: 20px; color: var(--text); }
+    .story-bar-sub { font-size: 12.5px; color: var(--muted); }
+    .story-close {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 500; cursor: pointer;
+    }
+    .story-close:hover { border-color: var(--ruby); color: var(--ruby); }
+
+    .story-wrap { max-width: 980px; margin: 0 auto; padding: 34px 20px 64px; }
+    .story-intro { margin-bottom: 28px; }
+    .story-intro p { font-size: 16px; color: var(--muted); max-width: 700px; margin-top: 8px; }
+
+    .story-feed { display: flex; flex-direction: column; gap: 18px; }
+    .story-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 720px) { .story-row-2 { grid-template-columns: 1fr; } }
+
+    .story-shot {
+      position: relative; border-radius: 10px; overflow: hidden;
+      background: #e9e2d8; border: 1px solid var(--border); cursor: zoom-in;
+    }
+    .story-shot img { width: 100%; display: block; object-fit: cover; max-height: 620px; }
+    .story-row-2 .story-shot img { height: 390px; }
+    .story-tip {
+      position: absolute; left: 14px; right: 14px; bottom: 14px;
+      background: rgba(250, 248, 245, 0.92); backdrop-filter: blur(8px);
+      color: var(--text); padding: 10px 14px; border-radius: 8px;
+      font-size: 13px; border: 1px solid rgba(28,25,23,0.08);
+      opacity: 0; transform: translateY(6px); transition: all .22s ease;
+    }
+    .story-shot:hover .story-tip { opacity: 1; transform: translateY(0); }
+    @media (hover: none) { .story-tip { opacity: 1; transform: none; } }
+
+    .story-note {
+      background: var(--surface); border: 1px solid var(--border);
+      border-left: 3px solid var(--ruby); border-radius: 10px;
+      padding: 20px 24px; margin: 4px 0;
+    }
+    .story-note-kicker {
+      font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em;
+      color: var(--ruby); font-weight: 600; margin-bottom: 6px;
+    }
+    .story-note h3 { font-family: 'Lora', serif; font-size: 19px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+    .story-note p { font-size: 14.5px; color: var(--muted); line-height: 1.6; }
+
+    .story-cta {
+      margin-top: 34px; background: #efe7dc; border: 1px solid #dfd5c7;
+      border-radius: 12px; padding: 28px; display: flex; justify-content: space-between;
+      align-items: center; gap: 20px; flex-wrap: wrap;
+    }
+
+    /* Карусель поверх отдельного фото */
+    .carousel-box {
+      display: none; position: fixed; inset: 0; z-index: 80;
+      background: rgba(24, 21, 20, 0.94); align-items: center; justify-content: center; padding: 24px;
+    }
+    .carousel-box.open { display: flex; }
+    .carousel-box img { max-width: 88vw; max-height: 82vh; border-radius: 8px; }
+    .c-btn {
+      position: absolute; top: 50%; transform: translateY(-50%);
+      background: rgba(255,255,255,0.14); color: #fff; border: 0; width: 46px; height: 46px;
+      border-radius: 50%; font-size: 22px; cursor: pointer;
+    }
+    .c-btn:hover { background: var(--ruby); }
+    .c-prev { left: 20px; }
+    .c-next { right: 20px; }
+    .c-cap {
+      position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%);
+      background: rgba(24,21,20,0.85); color: #faf8f5; padding: 8px 18px;
+      border-radius: 999px; font-size: 13px; text-align: center; max-width: 86vw;
+    }
   </style>
 </head>
 <body>
@@ -35,68 +135,116 @@
     <section>
       <div class="container">
         <div class="kicker">Реализованные проекты</div>
-        <h1>Портфолио студии</h1>
-        <p class="lead" style="margin-bottom:24px;">Живые проекты 2023–2024 годов и ключевые направления работы. Нажмите на любое фото для просмотра в полном размере.</p>
+        <h1>Портфолио и разбор композиций</h1>
+        <p class="lead" style="margin-bottom:24px;">Нажмите на любой проект, чтобы открыть непрерывную презентацию со всеми кадрами, всплывающими деталями и объяснением, почему именно так собрана сцена.</p>
 
         <div class="filters">
           <button class="f-btn active" onclick="filterWorks('all', this)">Все проекты</button>
           <button class="f-btn" onclick="filterWorks('wedding', this)">Свадьбы и усадьбы</button>
-          <button class="f-btn" onclick="filterWorks('retail', this)">Рестораны и витрины</button>
+          <button class="f-btn" onclick="filterWorks('retail', this)">Рестораны и веранды</button>
           <button class="f-btn" onclick="filterWorks('rental', this)">Аренда и кенди-бары</button>
         </div>
 
-        <div class="grid-3">
-          <div class="card work" data-cat="wedding" onclick="openBox('./assets/real_port_2.jpg')">
-            <img src="./assets/real_port_2.jpg" alt="Подвесная флористика">
+        <div class="grid-3" id="projectsGrid">
+          <div class="card work" data-cat="wedding" onclick="openStory('chajka')">
+            <div class="work-media">
+              <img src="./assets/projects/chajka_1.jpg" alt="Свадьба в ресторане Чайка">
+              <span class="work-badge">8 фото · разбор</span>
+              <div class="work-thumbs">
+                <img src="./assets/projects/chajka_2.jpg" alt="">
+                <img src="./assets/projects/chajka_3.jpg" alt="">
+                <img src="./assets/projects/chajka_5.jpg" alt="">
+              </div>
+            </div>
             <div class="card-body">
-              <div class="card-cat">Свадьбы и усадьбы</div>
-              <div class="card-title">Подвесные сады и живая сервировка</div>
-              <div class="card-desc">Световые кольца с зеленью, цитрусовые акценты, высокие свечи и авторский текстиль.</div>
+              <div class="card-cat">Свадьбы у воды</div>
+              <div class="card-title">Свадьба в ресторане «Чайка»</div>
+              <div class="card-desc">Палубный банкет, фотозона со свечами, живая перспектива воды и тёплая вечерняя архитектура света.</div>
             </div>
           </div>
 
-          <div class="card work" data-cat="retail" onclick="openBox('./assets/real_port_1.jpg')">
-            <img src="./assets/real_port_1.jpg" alt="Chekhoff Cafe&Bar">
+          <div class="card work" data-cat="wedding" onclick="openStory('zhan_remi')">
+            <div class="work-media">
+              <img src="./assets/projects/zhan_remi_1.jpg" alt="Свадьба в итальянском стиле Жан Реми">
+              <span class="work-badge">6 фото · разбор</span>
+              <div class="work-thumbs">
+                <img src="./assets/projects/zhan_remi_2.jpg" alt="">
+                <img src="./assets/projects/zhan_remi_3.jpg" alt="">
+                <img src="./assets/projects/zhan_remi_4.jpg" alt="">
+              </div>
+            </div>
             <div class="card-body">
-              <div class="card-cat">Рестораны и витрины</div>
-              <div class="card-title">Осенний фасад Chekhoff Cafe&amp;Bar</div>
-              <div class="card-desc">Сезонное оформление входной группы и веранды в центре Москвы: клён, колосья и флористика.</div>
+              <div class="card-cat">Итальянская классика</div>
+              <div class="card-title">Свадьба в ресторане «Жан Реми»</div>
+              <div class="card-desc">Цитрусы, фактурный текстиль, живая сервировка длинных столов и дух тосканского ужина.</div>
             </div>
           </div>
 
-          <div class="card work" data-cat="wedding" onclick="openBox('./assets/real_port_4.jpg')">
-            <img src="./assets/real_port_4.jpg" alt="Soulmate Checkmate">
+          <div class="card work" data-cat="retail" onclick="openStory('chekhoff')">
+            <div class="work-media">
+              <img src="./assets/projects/chekhoff_1.jpg" alt="Осенняя веранда Chekhoff">
+              <span class="work-badge">6 фото · разбор</span>
+              <div class="work-thumbs">
+                <img src="./assets/projects/chekhoff_2.jpg" alt="">
+                <img src="./assets/projects/chekhoff_3.jpg" alt="">
+                <img src="./assets/projects/chekhoff_5.jpg" alt="">
+              </div>
+            </div>
             <div class="card-body">
-              <div class="card-cat">Свадьбы и усадьбы</div>
-              <div class="card-title">Лаунж у воды · Soulmate Checkmate</div>
-              <div class="card-desc">Архитектурная сетка, неон и выразительные композиции из бордовых антуриумов и роз.</div>
+              <div class="card-cat">Рестораны и веранды</div>
+              <div class="card-title">Осеннее оформление веранды Chekhoff</div>
+              <div class="card-desc">Сезонная входная группа в центре Москвы: клён, колосья и магнит для трафика с улицы.</div>
             </div>
           </div>
 
-          <div class="card work" data-cat="wedding" onclick="openBox('./assets/real_port_3.jpg')">
-            <img src="./assets/real_port_3.jpg" alt="Усадьба Бутово">
+          <div class="card work" data-cat="wedding" onclick="openStory('suxanovo')">
+            <div class="work-media">
+              <img src="./assets/projects/suxanovo_1.jpg" alt="Свадьба в усадьбе Суханово">
+              <span class="work-badge">6 фото · разбор</span>
+              <div class="work-thumbs">
+                <img src="./assets/projects/suxanovo_2.jpg" alt="">
+                <img src="./assets/projects/suxanovo_3.jpg" alt="">
+                <img src="./assets/projects/suxanovo_4.jpg" alt="">
+              </div>
+            </div>
             <div class="card-body">
-              <div class="card-cat">Свадьбы и усадьбы</div>
-              <div class="card-title">Усадьба Бутово · Белая классика</div>
-              <div class="card-desc">Вертикальные скульптурные инсталляции из белых роз и живой зелени.</div>
+              <div class="card-cat">Усадебная архитектура</div>
+              <div class="card-title">Свадьба в усадьбе «Суханово»</div>
+              <div class="card-desc">Декор, который уважает историческую колоннаду и раскрывает масштаб парка без перегруза.</div>
             </div>
           </div>
 
-          <div class="card work" data-cat="rental" onclick="openBox('./assets/real_rent_1.jpg')">
-            <img src="./assets/real_rent_1.jpg" alt="Кенди-бар">
+          <div class="card work" data-cat="wedding" onclick="openStory('sad')">
+            <div class="work-media">
+              <img src="./assets/projects/sad_1.jpg" alt="Свадьба Цветущий сад">
+              <span class="work-badge">6 фото · разбор</span>
+              <div class="work-thumbs">
+                <img src="./assets/projects/sad_2.jpg" alt="">
+                <img src="./assets/projects/sad_3.jpg" alt="">
+                <img src="./assets/projects/sad_5.jpg" alt="">
+              </div>
+            </div>
             <div class="card-body">
-              <div class="card-cat">Аренда и кенди-бары</div>
-              <div class="card-title">Кенди-бар и презентационные стойки</div>
-              <div class="card-desc">Готовые комплекты мебели, посуды и подставок из собственного склада студии.</div>
+              <div class="card-cat">Ботаническая скульптура</div>
+              <div class="card-title">Свадебный проект «Цветущий сад»</div>
+              <div class="card-desc">Многослойная посадка цветов, воздушная геометрия зала и сценарий перехода из дня в вечер.</div>
             </div>
           </div>
 
-          <div class="card work" data-cat="retail" onclick="openBox('./assets/retail_decor.jpg')">
-            <img src="./assets/retail_decor.jpg" alt="Витрина бутика">
+          <div class="card work" data-cat="rental" onclick="openStory('arenda_mix')">
+            <div class="work-media">
+              <img src="./assets/real_rent_1.jpg" alt="Аренда и кенди-бары">
+              <span class="work-badge">4 фото · склад</span>
+              <div class="work-thumbs">
+                <img src="./assets/real_port_4.jpg" alt="">
+                <img src="./assets/retail_decor.jpg" alt="">
+                <img src="./assets/rental_decor.jpg" alt="">
+              </div>
+            </div>
             <div class="card-body">
-              <div class="card-cat">Рестораны и витрины</div>
-              <div class="card-title">Оформление витрин и шоурумов</div>
-              <div class="card-desc">Зеркальные подиумы, травертин, направленный свет и скульптурная ботаника.</div>
+              <div class="card-cat">Склад и B2B-инсталляции</div>
+              <div class="card-title">Кенди-бары, подиумы и шоурумы</div>
+              <div class="card-desc">Готовые конструкции со склада студии: зеркальные подиумы, сетки, неон и презентационные стойки.</div>
             </div>
           </div>
         </div>
@@ -106,28 +254,276 @@
 
   <footer>
     <div class="container foot-row">
-      <div>© 2026 DECOR NEW LOOK · Москва</div>
+      <div>© 2026 NEW LOOK · Креативное декор агентство · Москва</div>
       <div><a href="tel:+79687563504">+7 (968) 756-35-04</a> · <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a></div>
     </div>
   </footer>
 
-  <div class="lightbox" id="lb" onclick="this.classList.remove('open')">
-    <button class="lightbox-close">&times;</button>
-    <img id="lbImg" src="" alt="">
+  <!-- Непрерывная лента презентации проекта -->
+  <div class="story-modal" id="storyModal">
+    <div class="story-bar">
+      <div>
+        <div class="story-bar-title" id="storyTitle"></div>
+        <div class="story-bar-sub" id="storySub"></div>
+      </div>
+      <div style="display:flex; gap:10px; align-items:center;">
+        <a id="storyWaBtn" href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; font-size:12.5px;">Обсудить похожий проект</a>
+        <button class="story-close" onclick="closeStory()">Закрыть &times;</button>
+      </div>
+    </div>
+    <div class="story-wrap">
+      <div class="story-intro">
+        <div class="kicker" id="storyKicker"></div>
+        <h2 id="storyH2"></h2>
+        <p id="storyLead"></p>
+      </div>
+      <div class="story-feed" id="storyFeed"></div>
+      <div class="story-cta">
+        <div>
+          <h3 style="font-family:'Lora',serif; font-size:22px; font-weight:500; margin-bottom:6px;">Понравилась логика и атмосфера этого проекта?</h3>
+          <p style="font-size:14.5px; color:var(--muted); max-width:560px;">Мы адаптируем архитектуру декора под вашу площадку и бюджет, или сначала покажем примерку прямо на фото вашего зала.</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="./ai-studio.html" class="btn btn-ghost" style="background:#fff;">Примерить на своё фото</a>
+          <a id="storyWaBtnBottom" href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby">Запросить расчёт в WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Карусель для просмотра отдельных кадров -->
+  <div class="carousel-box" id="carouselBox" onclick="if(event.target===this) closeCarousel()">
+    <button class="lightbox-close" onclick="closeCarousel()">&times;</button>
+    <button class="c-btn c-prev" onclick="stepCarousel(-1)">&#8592;</button>
+    <img id="cImg" src="" alt="">
+    <button class="c-btn c-next" onclick="stepCarousel(1)">&#8594;</button>
+    <div class="c-cap" id="cCap"></div>
   </div>
 
   <script>
+    const STORIES = {
+      chajka: {
+        kicker: 'Свадьбы у воды · Ресторан «Чайка»',
+        title: 'Свадьба в ресторане «Чайка»',
+        sub: '8 кадров · Непрерывная презентация с разбором композиции',
+        lead: 'Задача в палубном ресторане на воде — не перегородить горизонт тяжёлыми конструкциями, а собрать мягкий, статусный ритм света и флористики, который работает от дневного фуршета до глубокого вечера.',
+        blocks: [
+          { type: 'single', src: './assets/projects/chajka_1.jpg', tip: 'Свадьба в ресторане «Чайка» · Общая панорама зала и линии столов' },
+          { type: 'note', kicker: 'Почему выбрана низкая посадка', title: 'Открытая линия взгляда сохраняет ощущение простора', text: 'Когда гости видят воду и сцену без визуальных барьеров, зал ощущается вдвое шире. Низкие композиции и прозрачное стекло создают торжественность, не мешая живому общению за столом.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/chajka_2.jpg', tip: 'Свадьба в ресторане «Чайка» · Фотозона со свечами' },
+            { src: './assets/projects/chajka_3.jpg', tip: 'Свадьба в ресторане «Чайка» · Детали сервировки и хрусталь' }
+          ]},
+          { type: 'note', kicker: 'Психология света и геометрии', title: 'Свечи задают камерное спокойствие с первой минуты', text: 'Многоуровневые колбы со свечами работают как мягкий тёплый фильтр: они убирают официоз банкетного зала, сглаживают тени на лицах и делают каждый вечерний кадр кинематографичным.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/chajka_4.jpg', tip: 'Свадьба в ресторане «Чайка» · Цветочный ритм стола' },
+            { src: './assets/projects/chajka_5.jpg', tip: 'Свадьба в ресторане «Чайка» · Свадебная арка и зона церемонии' }
+          ]},
+          { type: 'single', src: './assets/projects/chajka_6.jpg', tip: 'Свадьба в ресторане «Чайка» · Текстиль и фактура стола' },
+          { type: 'note', kicker: 'Точный расчёт контрастов', title: 'Сдержанная палитра, которая не устареет на фото через 10 лет', text: 'Мы намеренно соединили спокойный кремовый текстиль, живую зелень и тёплое свечение воска без кричащего глянца — такой декор подчёркивает статус события и не спорит с образами пары и гостей.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/chajka_7.jpg', tip: 'Свадьба в ресторане «Чайка» · Вечерняя подсветка зала' },
+            { src: './assets/projects/chajka_8.jpg', tip: 'Свадьба в ресторане «Чайка» · Атмосфера приёма' }
+          ]}
+        ]
+      },
+      zhan_remi: {
+        kicker: 'Итальянская классика · «Жан Реми»',
+        title: 'Свадьба в итальянском стиле в «Жан Реми»',
+        sub: '6 кадров · Тёплый средиземноморский ужин',
+        lead: 'Вместо стерильной белой классики мы построили живой итальянский сад прямо за столом: цитрусовые акценты, фактурная зелень и ощущение семейного ужина на вилле.',
+        blocks: [
+          { type: 'single', src: './assets/projects/zhan_remi_1.jpg', tip: 'Свадьба в «Жан Реми» · Главный вид зала и сервировки' },
+          { type: 'note', kicker: 'Приём гостеприимства', title: 'Цитрусы и живая фактура снимают скованность с первых минут', text: 'Натуральные лимоны, оливы и тёплое дерево вызывают у гостей ассоциацию с беззаботным отдыхом на юге — люди быстрее расслабляются и включаются в живой праздник.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/zhan_remi_2.jpg', tip: 'Свадьба в «Жан Реми» · Цитрусовые композиции' },
+            { src: './assets/projects/zhan_remi_3.jpg', tip: 'Свадьба в «Жан Реми» · Флористика и бокалы' }
+          ]},
+          { type: 'note', kicker: 'Ритм длинного стола', title: 'Чередование высоты и пауз держит внимание взгляда', text: 'Взгляд не упирается в монотонную стену цветов: высокие свечи задают вертикальный ритм, а между ними остаются «окна» для живого общения и подачи блюд.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/zhan_remi_4.jpg', tip: 'Свадьба в «Жан Реми» · Зона церемонии и арка' },
+            { src: './assets/projects/zhan_remi_5.jpg', tip: 'Свадьба в «Жан Реми» · Детали сервировки' }
+          ]},
+          { type: 'single', src: './assets/projects/zhan_remi_6.jpg', tip: 'Свадьба в «Жан Реми» · Вечерний свет и атмосфера' }
+        ]
+      },
+      chekhoff: {
+        kicker: 'Коммерческий декор · Ресторан Chekhoff',
+        title: 'Осеннее оформление веранды Chekhoff',
+        sub: '6 кадров · Фасад, который приводит гостей с улицы',
+        lead: 'Для городского ресторана декор входной группы — это не украшение, а прямой инструмент привлечения гостей и бесплатных фото-отметок в соцсетях.',
+        blocks: [
+          { type: 'single', src: './assets/projects/chekhoff_1.jpg', tip: 'Chekhoff Cafe&Bar · Оформление фасада и входной группы' },
+          { type: 'note', kicker: 'Коммерческая архитектура входа', title: 'Портал из клёна и колосьев останавливает взгляд за 30 метров', text: 'Тёплый осенний объём на фоне строгого московского фасада работает как естественный маяк: прохожие замедляются, фотографируются на фоне входа и чаще заходят на кофе или ужин.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/chekhoff_2.jpg', tip: 'Chekhoff Cafe&Bar · Деталь веранды и флористики' },
+            { src: './assets/projects/chekhoff_3.jpg', tip: 'Chekhoff Cafe&Bar · Сезонные композиции у входа' }
+          ]},
+          { type: 'note', kicker: 'Стойкость к московской погоде', title: 'Продуманный подбор материалов сохраняет вид весь сезон', text: 'Конструкции выдерживают ветер, дождь и перепады температур: ресторан получает стабильный ухоженный фасад на 2–3 месяца без ежедневной замены живых цветов.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/chekhoff_4.jpg', tip: 'Chekhoff Cafe&Bar · Палитра осенних оттенков' },
+            { src: './assets/projects/chekhoff_5.jpg', tip: 'Chekhoff Cafe&Bar · Боковая перспектива веранды' }
+          ]},
+          { type: 'single', src: './assets/projects/chekhoff_6.jpg', tip: 'Chekhoff Cafe&Bar · Общий ритм фасада' }
+        ]
+      },
+      suxanovo: {
+        kicker: 'Усадебная архитектура · «Суханово»',
+        title: 'Свадьба в усадьбе «Суханово»',
+        sub: '6 кадров · Диалог с историческим пространством',
+        lead: 'Работа в исторической усадьбе требует такта: декор должен звучать в унисон с колоннами и парком, а не перекрывать их.',
+        blocks: [
+          { type: 'single', src: './assets/projects/suxanovo_1.jpg', tip: 'Усадьба «Суханово» · Церемония на фоне классической архитектуры' },
+          { type: 'note', kicker: 'Принцип уважения к месту', title: 'Флористика продолжает линии колоннады, а не спорит с ней', text: 'Вместо громоздких фонов мы вписали скульптурные цветочные формы в существующую ось усадьбы. За счёт этого масштаб площадки работает на событие.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/suxanovo_2.jpg', tip: 'Усадьба «Суханово» · Свадебный стол и текстиль' },
+            { src: './assets/projects/suxanovo_3.jpg', tip: 'Усадьба «Суханово» · Детали цветочных инсталляций' }
+          ]},
+          { type: 'note', kicker: 'Баланс торжественности', title: 'Чистая палитра подчёркивает благородство старого камня', text: 'Спокойные оттенки белого, сливочного и приглушённой зелени усиливают глубину исторических стен — зал выглядит собранным и дорогим.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/suxanovo_4.jpg', tip: 'Усадьба «Суханово» · Сервировка гостей' },
+            { src: './assets/projects/suxanovo_5.jpg', tip: 'Усадьба «Суханово» · Флористические акценты' }
+          ]},
+          { type: 'single', src: './assets/projects/suxanovo_6.jpg', tip: 'Усадьба «Суханово» · Финал дневной программы' }
+        ]
+      },
+      sad: {
+        kicker: 'Ботаническая скульптура · «Цветущий сад»',
+        title: 'Свадебный проект «Цветущий сад»',
+        sub: '6 кадров · Многослойная флористика',
+        lead: 'Эффект живого цветущего сада внутри зала достигается не количеством бутонов, а разницей высот и правильным воздухом между ветвями.',
+        blocks: [
+          { type: 'single', src: './assets/projects/sad_1.jpg', tip: 'Проект «Цветущий сад» · Главная цветочная композиция' },
+          { type: 'note', kicker: 'Живая динамика', title: 'Асимметрия веток создаёт ощущение настоящего сада, а не плотного шара', text: 'Каждая ветвь поставлена так, чтобы между цветами оставался свет. За счёт этого зал дышит, а на фотографиях видна глубина каждого лепестка.' },
+          { type: 'pair', items: [
+            { src: './assets/projects/sad_2.jpg', tip: 'Проект «Цветущий сад» · Перспектива банкетных столов' },
+            { src: './assets/projects/sad_3.jpg', tip: 'Проект «Цветущий сад» · Крупный план флористики' }
+          ]},
+          { type: 'pair', items: [
+            { src: './assets/projects/sad_4.jpg', tip: 'Проект «Цветущий сад» · Зона церемонии' },
+            { src: './assets/projects/sad_5.jpg', tip: 'Проект «Цветущий сад» · Детали сервировки и свечи' }
+          ]},
+          { type: 'single', src: './assets/projects/sad_6.jpg', tip: 'Проект «Цветущий сад» · Вечерний облик зала' }
+        ]
+      },
+      arenda_mix: {
+        kicker: 'Собственный склад и B2B',
+        title: 'Кенди-бары, подиумы и шоурумы',
+        sub: '4 кадра · Конструкции из собственного склада студии',
+        lead: 'Собственный склад реквизита позволяет собирать выразительные фотозоны, кенди-бары и витрины быстрее и без лишней наценки на подрядчиков.',
+        blocks: [
+          { type: 'pair', items: [
+            { src: './assets/real_rent_1.jpg', tip: 'Собственный склад · Кенди-бар и презентационные стойки' },
+            { src: './assets/real_port_4.jpg', tip: 'Собственный склад · Архитектурная сетка и неон у воды' }
+          ]},
+          { type: 'note', kicker: 'Скорость и экономия бюджета', title: 'Готовая база реквизита адаптируется под стиль мероприятия за 1–2 дня', text: 'Зеркальные подиумы, сетки, неон, стойки и посуда уже находятся на складе в Москве — вы платите за дизайн и результат, а не за разовое производство с нуля.' },
+          { type: 'pair', items: [
+            { src: './assets/retail_decor.jpg', tip: 'Витрина и шоурум · Травертин, зеркала и свет' },
+            { src: './assets/rental_decor.jpg', tip: 'Склад NEW LOOK · Свечи, вазы и авторская сервировка' }
+          ]}
+        ]
+      }
+    };
+
+    let currentShots = [];
+    let currentIdx = 0;
+
     function filterWorks(cat, btn) {
       document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      document.querySelectorAll('.work').forEach(el => {
-        el.style.display = (cat === 'all' || el.dataset.cat === cat) ? 'flex' : 'none';
+      document.querySelectorAll('.work').forEach(w => {
+        w.style.display = (cat === 'all' || w.dataset.cat === cat) ? 'flex' : 'none';
       });
     }
-    function openBox(src) {
-      document.getElementById('lbImg').src = src;
-      document.getElementById('lb').classList.add('open');
+
+    function openStory(key) {
+      const s = STORIES[key];
+      if (!s) return;
+      document.getElementById('storyTitle').textContent = s.title;
+      document.getElementById('storySub').textContent = s.sub;
+      document.getElementById('storyKicker').textContent = s.kicker;
+      document.getElementById('storyH2').textContent = s.title;
+      document.getElementById('storyLead').textContent = s.lead;
+
+      const waUrl = 'https://wa.me/79687563504?text=' + encodeURIComponent('Здравствуйте, Ольга! Понравился проект «' + s.title + '». Хочу обсудить оформление нашей площадки.');
+      document.getElementById('storyWaBtn').href = waUrl;
+      document.getElementById('storyWaBtnBottom').href = waUrl;
+
+      currentShots = [];
+      const feed = document.getElementById('storyFeed');
+      feed.innerHTML = '';
+
+      const makeShot = (src, tip) => {
+        const idx = currentShots.length;
+        currentShots.push({ src, tip });
+        const div = document.createElement('div');
+        div.className = 'story-shot';
+        div.onclick = () => openCarousel(idx);
+        div.innerHTML = `<img src="${src}" alt="${tip}"><div class="story-tip">${tip}</div>`;
+        return div;
+      };
+
+      s.blocks.forEach(b => {
+        if (b.type === 'single') {
+          feed.appendChild(makeShot(b.src, b.tip));
+        } else if (b.type === 'pair') {
+          const row = document.createElement('div');
+          row.className = 'story-row-2';
+          b.items.forEach(it => row.appendChild(makeShot(it.src, it.tip)));
+          feed.appendChild(row);
+        } else if (b.type === 'note') {
+          const note = document.createElement('div');
+          note.className = 'story-note';
+          note.innerHTML = `<div class="story-note-kicker">${b.kicker}</div><h3>${b.title}</h3><p>${b.text}</p>`;
+          feed.appendChild(note);
+        }
+      });
+
+      const modal = document.getElementById('storyModal');
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      document.body.style.overflow = 'hidden';
     }
+
+    function closeStory() {
+      document.getElementById('storyModal').classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    function openCarousel(idx) {
+      currentIdx = idx;
+      renderCarousel();
+      document.getElementById('carouselBox').classList.add('open');
+    }
+
+    function closeCarousel() {
+      document.getElementById('carouselBox').classList.remove('open');
+    }
+
+    function stepCarousel(delta) {
+      if (!currentShots.length) return;
+      currentIdx = (currentIdx + delta + currentShots.length) % currentShots.length;
+      renderCarousel();
+    }
+
+    function renderCarousel() {
+      const item = currentShots[currentIdx];
+      document.getElementById('cImg').src = item.src;
+      document.getElementById('cCap').textContent = `${currentIdx + 1} / ${currentShots.length} · ${item.tip}`;
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const cOpen = document.getElementById('carouselBox').classList.contains('open');
+      const sOpen = document.getElementById('storyModal').classList.contains('open');
+      if (e.key === 'Escape') {
+        if (cOpen) closeCarousel();
+        else if (sOpen) closeStory();
+      } else if (cOpen && e.key === 'ArrowRight') {
+        stepCarousel(1);
+      } else if (cOpen && e.key === 'ArrowLeft') {
+        stepCarousel(-1);
+      }
+    });
   </script>
 </body>
 </html>

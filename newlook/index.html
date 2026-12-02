@@ -8,19 +8,48 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css">
   <style>
-    .hero-wrap { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 40px; align-items: center; }
-    @media (max-width: 880px) { .hero-wrap { grid-template-columns: 1fr; } }
-    .collage { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 12px; }
-    .collage img { width: 100%; object-fit: cover; border-radius: 10px; border: 1px solid var(--border); display: block; }
-    .collage .tall { height: 420px; }
-    .collage .stack { display: flex; flex-direction: column; gap: 12px; }
-    .collage .sm { height: 204px; }
-    .metrics { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--border); }
+    .hero-full {
+      position: relative;
+      width: 100%;
+      min-height: 76vh;
+      display: flex;
+      align-items: center;
+      padding: 64px 0;
+      overflow: hidden;
+      background: #efe8de;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 0;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(90deg, rgba(250,248,245,0.95) 0%, rgba(250,248,245,0.84) 38%, rgba(250,248,245,0.22) 66%, rgba(250,248,245,0.03) 100%);
+    }
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 580px;
+    }
+    .metrics { display: flex; gap: 28px; flex-wrap: wrap; margin-top: 28px; padding-top: 20px; border-top: 1px solid rgba(28,25,23,0.14); }
     .metrics strong { display: block; font-family: 'Lora', serif; font-size: 20px; color: var(--ruby); }
     .metrics span { font-size: 12.5px; color: var(--muted); }
-    .feature-band { background: var(--dark); color: #faf8f5; }
-    .feature-band h2 { color: #fff; }
-    .feature-band .lead { color: #d6d3d1; }
+    @media (max-width: 880px) {
+      .hero-full { min-height: auto; padding: 0; flex-direction: column; background: var(--bg); }
+      .hero-bg { position: relative; height: 340px; }
+      .hero-scrim { display: none; }
+      .hero-content { padding: 34px 24px 44px; max-width: 100%; }
+    }
+    .feature-band { background: #f1eae0; color: var(--text); }
+    .feature-band h2 { color: var(--text); }
+    .feature-band .lead { color: var(--muted); }
   </style>
 </head>
 <body>
@@ -39,27 +68,22 @@
   </header>
 
   <main>
-    <section>
-      <div class="container hero-wrap">
-        <div>
+    <section class="hero-full">
+      <img src="./assets/real_port_2.jpg" alt="Декор торжества NEW LOOK" class="hero-bg">
+      <div class="hero-scrim"></div>
+      <div class="container">
+        <div class="hero-content">
           <div class="kicker">10+ лет реализуем проекты со смыслом</div>
           <h1>Необычный взгляд на <em>обычные вещи</em></h1>
           <p class="lead" style="margin-bottom:26px;">Архитектурный подход к декору свадеб в Москве и за границей, сезонных фасадов и витрин, корпоративных показов и собственной коллекции авторского реквизита.</p>
           <div style="display:flex; gap:12px; flex-wrap:wrap;">
             <a href="./ai-studio.html" class="btn btn-ruby">Примерить декор на ваше фото</a>
-            <a href="./portfolio.html" class="btn btn-ghost">Смотреть портфолио</a>
+            <a href="./portfolio.html" class="btn btn-ghost" style="background:rgba(255,255,255,0.75);">Смотреть портфолио</a>
           </div>
           <div class="metrics">
             <div class="metric"><strong>10+ лет</strong><span>проектов в Москве и Европе</span></div>
             <div class="metric"><strong>Свой склад</strong><span>реквизит и конструкции в аренду</span></div>
             <div class="metric"><strong>4 сезона</strong><span>декор ресторанов и бутиков</span></div>
-          </div>
-        </div>
-        <div class="collage">
-          <img src="./assets/real_port_2.jpg" alt="Подвесная флористика и банкет New Look" class="tall">
-          <div class="stack">
-            <img src="./assets/real_port_1.jpg" alt="Оформление фасада Chekhoff Cafe&Bar" class="sm">
-            <img src="./assets/real_port_4.jpg" alt="Лаунж у воды и неон New Look" class="sm">
           </div>
         </div>
       </div>
@@ -113,16 +137,16 @@
     <section class="feature-band">
       <div class="container grid-2" style="align-items:center;">
         <div>
-          <div class="kicker" style="background:rgba(255,255,255,0.1); color:#fca5a5; border-color:rgba(255,255,255,0.2);">Новогодний и сезонный декор</div>
+          <div class="kicker">Новогодний и сезонный декор</div>
           <h2>Готовите ресторан, бутик или праздник к новому сезону?</h2>
           <p class="lead" style="margin:12px 0 24px;">Подберём концепцию из реальных конструкций нашего склада и подготовим расчёт под вашу площадку за 1 день.</p>
           <a href="./b2b.html" class="btn btn-ruby">Условия для бизнеса</a>
         </div>
-        <div class="panel" style="background:#241f1e; border-color:#3a3230; color:#faf8f5;">
-          <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:#fca5a5; margin-bottom:10px;">Прямые контакты студии</div>
+        <div class="panel" style="background:#ffffff; border-color:#ded4c6; color:var(--text);">
+          <div style="font-size:12px; text-transform:uppercase; letter-spacing:0.1em; color:var(--ruby); font-weight:600; margin-bottom:10px;">Прямые контакты студии</div>
           <p style="margin-bottom:8px;">Основатель: <strong>Ольга Мащенко</strong> (TOP100AWARDS)</p>
-          <p style="margin-bottom:8px;">Телефон / WhatsApp: <a href="tel:+79687563504" style="color:#fff;">+7 (968) 756-35-04</a></p>
-          <p style="margin-bottom:18px;">Email: <a href="mailto:look_new_ru@mail.ru" style="color:#fff;">look_new_ru@mail.ru</a></p>
+          <p style="margin-bottom:8px;">Телефон / WhatsApp: <a href="tel:+79687563504" style="color:var(--text); text-decoration:none; font-weight:500;">+7 (968) 756-35-04</a></p>
+          <p style="margin-bottom:18px;">Email: <a href="mailto:look_new_ru@mail.ru" style="color:var(--text); text-decoration:none; font-weight:500;">look_new_ru@mail.ru</a></p>
           <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="width:100%;">Написать в WhatsApp</a>
         </div>
       </div>
