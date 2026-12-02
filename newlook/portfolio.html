@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Портфолио — NEW LOOK | Креативное декор агентство</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,500&family=Tenor+Sans&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,500&family=Philosopher:wght@400;700&family=Poiret+One&family=Tenor+Sans&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=3">
   <style>
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -64,15 +64,16 @@
     }
     @media (max-width: 900px) { .story-hero-inner { width: 92vw; } }
     .story-hero-kicker {
-      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.16em;
-      color: rgba(255,255,255,0.82); margin-bottom: 10px;
+      font-family: 'Philosopher', 'Jost', sans-serif;
+      font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.18em;
+      color: rgba(255,255,255,0.86); margin-bottom: 10px;
     }
     .story-hero-title {
-      font-family: 'Lora', Georgia, serif; font-size: clamp(30px, 4.6vw, 54px);
-      font-weight: 400; line-height: 1.12; color: #ffffff; margin-bottom: 12px;
+      font-family: 'Poiret One', 'Jost', sans-serif; font-size: clamp(34px, 5vw, 62px);
+      font-weight: 400; letter-spacing: 0.025em; line-height: 1.1; color: #ffffff; margin-bottom: 14px;
       text-shadow: 0 4px 24px rgba(0,0,0,0.42);
     }
-    .story-hero-sub { font-size: 15px; color: rgba(255,255,255,0.9); max-width: 620px; text-shadow: 0 2px 14px rgba(0,0,0,0.35); }
+    .story-hero-sub { font-family: 'Philosopher', 'Jost', sans-serif; font-size: 16px; color: rgba(255,255,255,0.92); max-width: 640px; text-shadow: 0 2px 14px rgba(0,0,0,0.35); }
     .story-scroll-hint {
       margin-top: 18px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.14em;
       color: rgba(255,255,255,0.75);
@@ -114,6 +115,7 @@
       display: block;
     }
     .story-shot img { width: 100%; height: auto; display: block; transition: transform .35s ease; }
+    .story-shot.center-half img { aspect-ratio: 2 / 1; object-fit: cover; }
     .story-shot:hover img { transform: scale(1.03); }
 
     /* Фирменная всплывающая плашка в среднем тёплом фоне фотографий, с красной чертой */
@@ -121,10 +123,10 @@
       position: absolute; left: 14px; bottom: 14px;
       background: rgba(116, 98, 86, 0.94);
       color: #faf6f2;
-      padding: 11px 15px;
-      font-family: 'Tenor Sans', 'Jost', sans-serif;
-      font-size: 13px;
-      letter-spacing: 0.02em;
+      padding: 12px 16px;
+      font-family: 'Philosopher', 'Jost', sans-serif;
+      font-size: 14px;
+      letter-spacing: 0.015em;
       line-height: 1.38;
       max-width: 82%;
       box-shadow: 0 10px 24px rgba(0,0,0,0.22);
@@ -139,17 +141,21 @@
       margin-top: 7px;
     }
     .story-shot:hover .story-tip { opacity: 1; transform: translateY(0); }
-    .story-shot.has-static-note .story-tip { display: none; }
+    .story-shot.has-static-note .story-tip,
+    .story-shot.no-tip .story-tip { display: none; }
     @media (hover: none) { .story-tip { opacity: 1; transform: none; } }
 
-    /* Статические вставки — единый средний фоновый тон фотографий (#746256), без красной черты и без засечек */
+    /* Статические вставки — выше по высоте, дизайнерский шрифт Philosopher, без красной черты */
     .story-note {
       margin: 0;
-      padding: 20px 22px;
+      padding: 36px 28px;
+      min-height: 126px;
+      display: flex;
+      align-items: center;
       background: #746256;
       color: #faf6f2;
-      font-family: 'Tenor Sans', 'Jost', sans-serif;
-      font-size: 14.5px;
+      font-family: 'Philosopher', 'Jost', sans-serif;
+      font-size: 16.5px;
       letter-spacing: 0.015em;
       line-height: 1.5;
     }
@@ -603,26 +609,30 @@
       const idx1 = Math.min(colBuckets[1].length - 1, 2);
       const idx2 = Math.min(colBuckets[2].length - 1, 4);
 
-      // Колонка 0: после 1-го фото
+      // Колонка 0: фото -> [плашка 0] -> остальные фото (подсказки через одну в шахматном ритме)
       colBuckets[0].forEach((sh, j) => {
         const el = makeShot(sh.src, sh.tip);
         if (j === idx0 && notes[0]) el.classList.add('has-static-note');
+        else if ((0 + j) % 2 === 0) el.classList.add('no-tip');
         cols[0].appendChild(el);
         if (j === idx0 && notes[0]) cols[0].appendChild(makeNote(notes[0]));
       });
 
-      // Колонка 1: после 3-го фото (уверенно ниже первой)
+      // Колонка 1: сверху «половинка» фото (center-half) для смещения на полкадра -> [плашка 1] -> остальные
       colBuckets[1].forEach((sh, j) => {
         const el = makeShot(sh.src, sh.tip);
+        if (j === 0) el.classList.add('center-half');
         if (j === idx1 && notes[1]) el.classList.add('has-static-note');
+        else if ((1 + j) % 2 === 0) el.classList.add('no-tip');
         cols[1].appendChild(el);
         if (j === idx1 && notes[1]) cols[1].appendChild(makeNote(notes[1]));
       });
 
-      // Колонка 2: после 5-го фото (внизу, диагональю от первых двух)
+      // Колонка 2: фото -> ... -> [плашка 2] -> остальные фото
       colBuckets[2].forEach((sh, j) => {
         const el = makeShot(sh.src, sh.tip);
         if (j === idx2 && notes[2]) el.classList.add('has-static-note');
+        else if ((2 + j) % 2 === 0) el.classList.add('no-tip');
         cols[2].appendChild(el);
         if (j === idx2 && notes[2]) cols[2].appendChild(makeNote(notes[2]));
       });
