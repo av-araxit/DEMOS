@@ -77,8 +77,9 @@
       position: relative; z-index: 3; background: var(--bg);
       padding-top: 40px; box-shadow: 0 -24px 60px rgba(0,0,0,0.2);
     }
-    .story-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px 64px; }
-    @media (max-width: 720px) { .story-wrap { padding: 0 14px 44px; } }
+    .story-wrap { width: min(80vw, 1480px); max-width: 1480px; margin: 0 auto; padding: 0 0 64px; }
+    @media (max-width: 900px) { .story-wrap { width: 92vw; padding: 0 0 44px; } }
+    @media (max-width: 580px) { .story-wrap { width: 94vw; } }
 
     /* Сплошная 3-колоночная мозаика вразбежку (без зазоров) */
     .story-feed {
@@ -104,10 +105,7 @@
       overflow: hidden;
       display: block;
     }
-    .story-shot img { width: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
-    .story-shot.tall img { aspect-ratio: 3 / 4; }
-    .story-shot.wide img { aspect-ratio: 4 / 3; }
-    .story-shot.mid img { aspect-ratio: 1 / 1; }
+    .story-shot img { width: 100%; height: auto; display: block; transition: transform .35s ease; }
     .story-shot:hover img { transform: scale(1.03); }
 
     /* Фирменная всплывающая плашка как «Цветочная фотозона» с красной чертой */
@@ -227,7 +225,7 @@
           <div class="card work" data-cat="wedding" onclick="openStory('chajka')">
             <div class="work-media">
               <img src="./assets/projects/chajka_1.jpg" alt="Свадьба в ресторане Чайка">
-              <span class="work-badge">8 фото · разбор</span>
+              <span class="work-badge">20 фото · разбор</span>
               <div class="work-thumbs">
                 <img src="./assets/projects/chajka_2.jpg" alt="">
                 <img src="./assets/projects/chajka_3.jpg" alt="">
@@ -386,25 +384,37 @@
       chajka: {
         kicker: 'Свадьбы у воды · Ресторан «Чайка»',
         title: 'Свадьба в ресторане «Чайка»',
-        sub: '8 кадров · Презентация проекта',
+        sub: '20 кадров · Полная презентация проекта',
         lead: 'Палубный ресторан на воде: открытая линия взгляда, тёплое свечение свечей и сдержанная палитра без визуального шума.',
         blocks: [
-          { type: 'single', src: './assets/projects/chajka_1.jpg', tip: 'Свадьба в ресторане «Чайка» · Общая панорама зала' },
-          { type: 'note', tone: 'tone-plum', text: 'Низкая посадка флористики оставляет воду и сцену открытыми — зал кажется вдвое просторнее.' },
+          { type: 'single', src: './assets/projects/chajka_1.jpg', tip: 'Свадьба в ресторане «Чайка» · Главный кадр церемонии' },
+          { type: 'note', text: 'Низкая посадка флористики оставляет воду и сцену открытыми — зал кажется вдвое просторнее.' },
           { type: 'pair', items: [
             { src: './assets/projects/chajka_2.jpg', tip: 'Цветочная фотозона со свечами' },
             { src: './assets/projects/chajka_3.jpg', tip: 'Детали сервировки и хрусталь' }
           ]},
-          { type: 'note', tone: 'tone-stone', text: 'Свечи в стеклянных колбах дают мягкий киношный свет без резких теней на лицах гостей.' },
+          { type: 'note', text: 'Свечи в стеклянных колбах дают мягкий киношный свет без резких теней на лицах гостей.' },
           { type: 'pair', items: [
             { src: './assets/projects/chajka_4.jpg', tip: 'Цветочный ритм банкетного стола' },
             { src: './assets/projects/chajka_5.jpg', tip: 'Свадебная арка и зона церемонии' }
           ]},
           { type: 'single', src: './assets/projects/chajka_6.jpg', tip: 'Текстиль и фактура стола' },
-          { type: 'note', tone: 'tone-ruby', text: 'Спокойная палитра без кричащего глянца выглядит дорого и современно даже спустя 10 лет.' },
+          { type: 'note', text: 'Спокойная палитра без кричащего глянца выглядит дорого и современно даже спустя 10 лет.' },
           { type: 'pair', items: [
             { src: './assets/projects/chajka_7.jpg', tip: 'Вечерняя подсветка зала' },
-            { src: './assets/projects/chajka_8.jpg', tip: 'Атмосфера приёма' }
+            { src: './assets/projects/chajka_8.jpg', tip: 'Атмосфера приёма' },
+            { src: './assets/projects/chajka_9.jpg', tip: 'Перспектива длинного стола' },
+            { src: './assets/projects/chajka_10.jpg', tip: 'Крупный план флористики' },
+            { src: './assets/projects/chajka_11.jpg', tip: 'Тёплый свет на палубе' },
+            { src: './assets/projects/chajka_12.jpg', tip: 'Композиции из белых роз' },
+            { src: './assets/projects/chajka_13.jpg', tip: 'Цветочная зона у окна' },
+            { src: './assets/projects/chajka_14.jpg', tip: 'Сервировка и карточки гостей' },
+            { src: './assets/projects/chajka_15.jpg', tip: 'Вечерний приём и свечи' },
+            { src: './assets/projects/chajka_16.jpg', tip: 'Детали президиума' },
+            { src: './assets/projects/chajka_17.jpg', tip: 'Отражение света в стекле' },
+            { src: './assets/projects/chajka_18.jpg', tip: 'Уютная посадка за столом' },
+            { src: './assets/projects/chajka_19.jpg', tip: 'Финальные акценты зала' },
+            { src: './assets/projects/chajka_20.jpg', tip: 'Вечерняя атмосфера ресторана «Чайка»' }
           ]}
         ]
       },
@@ -566,25 +576,26 @@
         return c;
       });
 
-      // Распределение по колонкам вразбежку (левая/правая начинаются с tall, центр с wide)
+      // Первый большой кадр ставим в заглавный блок с белым названием, а остальные — в мозаику
+      const galleryShots = shots.length > 4 ? shots.slice(1) : shots;
       const colBuckets = [[], [], []];
-      shots.forEach((sh, i) => colBuckets[i % 3].push(sh));
+      galleryShots.forEach((sh, i) => colBuckets[i % 3].push(sh));
 
-      // Колонка 0: tall -> [плашка 0] -> mid -> tall
+      // Колонка 0: фото -> [плашка 0] -> остальные фото
       colBuckets[0].forEach((sh, j) => {
-        cols[0].appendChild(makeShot(sh.src, sh.tip, j === 0 ? 'tall' : 'mid'));
+        cols[0].appendChild(makeShot(sh.src, sh.tip));
         if (j === 0 && notes[0]) cols[0].appendChild(makeNote(notes[0]));
       });
 
-      // Колонка 1 (центр со смещением): wide -> tall -> [плашка 1] -> wide
+      // Колонка 1 (центр со смещением): фото -> фото -> [плашка 1] -> остальные фото
       colBuckets[1].forEach((sh, j) => {
-        cols[1].appendChild(makeShot(sh.src, sh.tip, j === 0 ? 'wide' : 'tall'));
+        cols[1].appendChild(makeShot(sh.src, sh.tip));
         if (j === 1 && notes[1]) cols[1].appendChild(makeNote(notes[1]));
       });
 
-      // Колонка 2: tall -> mid -> [плашка 2] -> tall
+      // Колонка 2: фото -> фото -> [плашка 2] -> остальные фото
       colBuckets[2].forEach((sh, j) => {
-        cols[2].appendChild(makeShot(sh.src, sh.tip, j === 0 ? 'tall' : 'mid'));
+        cols[2].appendChild(makeShot(sh.src, sh.tip));
         if (j === 1 && notes[2]) cols[2].appendChild(makeNote(notes[2]));
       });
 
