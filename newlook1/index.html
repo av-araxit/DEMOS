@@ -26,30 +26,29 @@
       background: linear-gradient(90deg, rgba(18,16,14,0.48) 0%, rgba(18,16,14,0.18) 48%, rgba(18,16,14,0.04) 100%);
       transition: background .35s ease;
     }
-    .hero-full.pos-right-light .hero-scrim {
-      background: linear-gradient(270deg, rgba(248,246,242,0.52) 0%, rgba(248,246,242,0.18) 46%, rgba(248,246,242,0) 100%);
+    .hero-full.pos-bottom-right .hero-scrim {
+      background: linear-gradient(270deg, rgba(14,12,11,0.72) 0%, rgba(14,12,11,0.28) 46%, rgba(14,12,11,0) 100%);
     }
-    .hero-full.pos-bottom-left .hero-scrim {
-      background: linear-gradient(0deg, rgba(16,14,13,0.72) 0%, rgba(16,14,13,0.28) 48%, rgba(16,14,13,0) 100%);
+    .hero-full.pos-top-left .hero-scrim {
+      background: linear-gradient(135deg, rgba(16,18,15,0.66) 0%, rgba(16,18,15,0.24) 48%, rgba(16,18,15,0) 100%);
     }
 
     .hero-stage {
       position: relative; z-index: 2; height: 100%;
       display: flex; align-items: center;
     }
-    .hero-full.pos-right-light .hero-stage { justify-content: flex-end; align-items: center; }
-    .hero-full.pos-bottom-left .hero-stage { align-items: flex-end; padding-bottom: 36px; }
-    .hero-full.pos-bottom-left .hero-box h1 { font-size: clamp(32px, 3.6vw, 46px); }
-    .hero-full.pos-mid-left .hero-stage { align-items: center; padding-top: 24px; }
+    .hero-full.pos-top-left .hero-stage { align-items: flex-start; padding-top: 56px; justify-content: flex-start; }
+    .hero-full.pos-bottom-right .hero-stage { align-items: flex-end; padding-bottom: 48px; justify-content: flex-end; }
+    .hero-full.pos-mid-left .hero-stage { align-items: center; padding-top: 24px; justify-content: flex-start; }
 
-    .hero-box { max-width: 580px; color: #ffffff; transition: color .25s ease; }
+    .hero-box { max-width: 560px; color: #ffffff; transition: color .25s ease; }
     .hero-box h1 {
       font-family: 'Philosopher', Georgia, serif;
       color: #ffffff;
-      font-size: clamp(36px, 4.4vw, 56px);
+      font-size: clamp(36px, 4.2vw, 54px);
       font-weight: 700;
       line-height: 1.08;
-      text-shadow: 0 3px 22px rgba(0,0,0,0.42);
+      text-shadow: 0 3px 22px rgba(0,0,0,0.45);
     }
     .hero-box p {
       margin-top: 16px;
@@ -249,7 +248,7 @@
       {
         src: './assets/projects/suxanovo_2.jpg',
         objPos: 'center center',
-        layout: 'pos-mid-left',
+        layout: 'pos-top-left',
         title: 'Вечер, в котором легко дышать и не хочется спешить',
         desc: 'Тёплый свет, живые фактуры и тихая продуманность — гости ещё не знают почему, но им уже удивительно хорошо.',
         ctaText: 'Смотреть историю события',
@@ -257,8 +256,8 @@
       },
       {
         src: './assets/projects/chekhoff_1.jpg',
-        objPos: 'center 12%',
-        layout: 'pos-bottom-left',
+        objPos: 'center 42%',
+        layout: 'pos-bottom-right',
         title: 'Пространство, которое говорит за вас с порога',
         desc: 'Естественная притягательность, выверенный силуэт и настроение, мимо которого невозможно пройти равнодушно.',
         ctaText: 'Смотреть проект Chekhoff',
