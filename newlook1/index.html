@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEW LOOK — Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
   <style>
-    /* Полноэкранный первый экран: фото от края до края, текст в естественной тёмной верхней/средней зоне */
+    /* Полноэкранный первый экран: фото от края до края, мягкая левая глубина для чёткого чтения */
     .hero-full {
       position: relative;
       width: 100%;
-      min-height: 86vh;
+      min-height: 78vh;
       display: flex;
-      align-items: flex-start;
-      padding: 84px 0 36px;
+      align-items: center;
+      padding: 72px 0;
       overflow: hidden;
       background: #1b1918;
     }
@@ -25,49 +25,56 @@
     }
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(20,18,16,0.34) 0%, rgba(20,18,16,0.16) 58%, rgba(20,18,16,0.46) 100%);
+      background: linear-gradient(90deg, rgba(18,16,14,0.68) 0%, rgba(18,16,14,0.42) 44%, rgba(18,16,14,0.08) 100%);
     }
-    .hero-box { max-width: 660px; color: #ffffff; }
+    .hero-box { max-width: 650px; color: #ffffff; }
     .hero-box h1 {
       color: #ffffff;
-      text-shadow: 0 4px 28px rgba(0,0,0,0.35);
+      font-size: clamp(44px, 5.4vw, 70px);
+      font-weight: 600;
+      line-height: 1.03;
+      text-shadow: 0 4px 26px rgba(0,0,0,0.45);
     }
     .hero-box p {
-      margin-top: 18px;
-      color: rgba(255,255,255,0.9);
-      font-size: 16px;
-      max-width: 54ch;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.3);
+      margin-top: 20px;
+      color: rgba(255,255,255,0.95);
+      font-size: 16.5px;
+      font-weight: 400;
+      max-width: 52ch;
+      text-shadow: 0 2px 14px rgba(0,0,0,0.45);
     }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
-    .btn-white { background: #ffffff; color: #1c1917; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
+    .btn-white { background: #ffffff; color: #1c1917; font-weight: 500; }
     .btn-white:hover { background: #efe7dc; color: #1c1917; }
-    .btn-white-outline {
-      background: transparent; color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.55);
+    .btn-solid-dark {
+      background: rgba(28, 25, 23, 0.92); color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.28); font-weight: 500;
     }
-    .btn-white-outline:hover { background: rgba(255,255,255,0.12); border-color: #ffffff; }
+    .btn-solid-dark:hover { background: #1c1917; border-color: #ffffff; }
 
-    /* Аккуратные текстовые переключатели внизу без лишней разделительной линии и рамок */
+    /* Панель переключения сцен ПОД фотографией на чистом светлом фоне */
+    .scene-bar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--line);
+      padding: 18px 0;
+    }
     .scene-links {
-      display: flex; gap: 26px; flex-wrap: wrap;
-      margin-top: 150px;
+      display: flex; gap: 28px; flex-wrap: wrap; align-items: center;
     }
     .scene-link {
-      background: none; border: 0; padding: 0 0 5px;
-      font-family: inherit; font-size: 14.5px; font-weight: 400;
-      color: rgba(255,255,255,0.82); cursor: pointer;
-      text-shadow: 0 1px 10px rgba(0,0,0,0.45);
+      background: none; border: 0; padding: 4px 0;
+      font-family: inherit; font-size: 15px; font-weight: 400;
+      color: var(--ink-soft); cursor: pointer;
       border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
     }
     .scene-link:hover, .scene-link.active {
-      color: #ffffff;
-      border-bottom-color: #ffffff;
+      color: var(--ink);
+      border-bottom-color: var(--ink);
     }
 
     @media (max-width: 760px) {
-      .hero-full { min-height: 76vh; padding: 48px 0 32px; }
-      .scene-links { gap: 16px; margin-top: 56px; }
+      .hero-full { min-height: 68vh; padding: 52px 0; }
+      .scene-links { gap: 16px; }
     }
 
     /* Гармоничные витрины направлений по единой сетке */
@@ -127,14 +134,19 @@
           <p>Архитектурный подход к декору свадеб в Москве и за границей, сезонных фасадов и витрин, корпоративных показов и собственной коллекции авторского реквизита.</p>
           <div class="hero-actions">
             <a href="./portfolio.html" class="btn btn-white">Смотреть портфолио</a>
-            <a href="./ai-studio.html" class="btn btn-white-outline">Примерить на фото</a>
+            <a href="./ai-studio.html" class="btn btn-solid-dark">Примерить на фото</a>
           </div>
-          <div class="scene-links">
-            <button type="button" class="scene-link active" onclick="switchScene('./assets/projects/chajka_1.jpg', this)">Ресторан «Чайка»</button>
-            <button type="button" class="scene-link" onclick="switchScene('./assets/projects/zhan_remi_1.jpg', this)">Жан Реми</button>
-            <button type="button" class="scene-link" onclick="switchScene('./assets/projects/chekhoff_1.jpg', this)">Веранда Chekhoff</button>
-            <button type="button" class="scene-link" onclick="switchScene('./assets/projects/suxanovo_1.jpg', this)">Усадьба Суханово</button>
-          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="scene-bar">
+      <div class="wrap">
+        <div class="scene-links">
+          <button type="button" class="scene-link active" onclick="switchScene('./assets/projects/chajka_1.jpg', this)">Ресторан «Чайка»</button>
+          <button type="button" class="scene-link" onclick="switchScene('./assets/projects/zhan_remi_1.jpg', this)">Жан Реми</button>
+          <button type="button" class="scene-link" onclick="switchScene('./assets/projects/chekhoff_1.jpg', this)">Веранда Chekhoff</button>
+          <button type="button" class="scene-link" onclick="switchScene('./assets/projects/suxanovo_1.jpg', this)">Усадьба Суханово</button>
         </div>
       </div>
     </div>
