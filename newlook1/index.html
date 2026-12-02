@@ -6,18 +6,16 @@
   <title>NEW LOOK — Креативное декор агентство</title>
   <link rel="stylesheet" href="./styles.css?v=5">
   <style>
-    /* Полноэкранный первый экран: фото от края до края, мягкая левая глубина для чёткого чтения */
+    /* Полноэкранный первый экран: фото от края до края, позиция и тон текста подстраиваются под каждый кадр */
     .hero-full {
       position: relative;
       width: 100%;
-      min-height: 78vh;
-      display: flex;
-      align-items: center;
-      padding: 72px 0;
+      height: 82vh;
+      min-height: 540px;
+      max-height: 820px;
       overflow: hidden;
       background: #1b1918;
     }
-    .hero-full .wrap { width: 100%; position: relative; z-index: 2; }
     .hero-bg {
       position: absolute; inset: 0; width: 100%; height: 100%;
       object-fit: cover; object-position: center 45%; z-index: 0;
@@ -25,32 +23,54 @@
     }
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(90deg, rgba(18,16,14,0.68) 0%, rgba(18,16,14,0.42) 44%, rgba(18,16,14,0.08) 100%);
+      background: linear-gradient(90deg, rgba(18,16,14,0.48) 0%, rgba(18,16,14,0.18) 48%, rgba(18,16,14,0.04) 100%);
+      transition: background .35s ease;
     }
-    .hero-box { max-width: 650px; color: #ffffff; }
+    .hero-full.pos-right-light .hero-scrim {
+      background: linear-gradient(270deg, rgba(248,246,242,0.52) 0%, rgba(248,246,242,0.18) 46%, rgba(248,246,242,0) 100%);
+    }
+    .hero-full.pos-bottom-left .hero-scrim {
+      background: linear-gradient(0deg, rgba(16,14,13,0.72) 0%, rgba(16,14,13,0.28) 48%, rgba(16,14,13,0) 100%);
+    }
+
+    .hero-stage {
+      position: relative; z-index: 2; height: 100%;
+      display: flex; align-items: center;
+    }
+    .hero-full.pos-right-light .hero-stage { justify-content: flex-end; align-items: center; }
+    .hero-full.pos-bottom-left .hero-stage { align-items: flex-end; padding-bottom: 52px; }
+    .hero-full.pos-mid-left .hero-stage { align-items: center; padding-top: 24px; }
+
+    .hero-box { max-width: 580px; color: #ffffff; transition: color .25s ease; }
     .hero-box h1 {
+      font-family: 'Philosopher', Georgia, serif;
       color: #ffffff;
-      font-size: clamp(44px, 5.4vw, 70px);
-      font-weight: 600;
-      line-height: 1.03;
-      text-shadow: 0 4px 26px rgba(0,0,0,0.45);
+      font-size: clamp(36px, 4.4vw, 56px);
+      font-weight: 700;
+      line-height: 1.08;
+      text-shadow: 0 3px 22px rgba(0,0,0,0.42);
     }
     .hero-box p {
-      margin-top: 20px;
-      color: rgba(255,255,255,0.95);
-      font-size: 16.5px;
+      margin-top: 16px;
+      color: rgba(255,255,255,0.94);
+      font-size: 16px;
       font-weight: 400;
-      max-width: 52ch;
-      text-shadow: 0 2px 14px rgba(0,0,0,0.45);
+      max-width: 48ch;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.4);
     }
-    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 30px; }
-    .btn-white { background: #ffffff; color: #1c1917; font-weight: 500; }
-    .btn-white:hover { background: #efe7dc; color: #1c1917; }
-    .btn-solid-dark {
-      background: rgba(28, 25, 23, 0.92); color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.28); font-weight: 500;
+    .hero-actions { margin-top: 26px; }
+    .hero-cta {
+      background: #ffffff; color: #1c1917; font-weight: 500;
+      padding: 13px 28px; font-size: 15px;
     }
-    .btn-solid-dark:hover { background: #1c1917; border-color: #ffffff; }
+    .hero-cta:hover { background: #efe7dc; color: #1c1917; }
+
+    /* Светлая сцена (Жан Реми): тёмный благородный текст справа */
+    .hero-full.pos-right-light .hero-box { color: #1c1917; max-width: 520px; }
+    .hero-full.pos-right-light .hero-box h1 { color: #1c1917; text-shadow: none; }
+    .hero-full.pos-right-light .hero-box p { color: #3d3834; text-shadow: none; }
+    .hero-full.pos-right-light .hero-cta { background: #1c1917; color: #ffffff; }
+    .hero-full.pos-right-light .hero-cta:hover { background: var(--moss); color: #ffffff; }
 
     /* Панель переключения сцен ПОД фотографией на чистом светлом фоне */
     .scene-bar {
@@ -58,22 +78,18 @@
       border-bottom: 1px solid var(--line);
       padding: 18px 0;
     }
-    .scene-links {
-      display: flex; gap: 28px; flex-wrap: wrap; align-items: center;
-    }
+    .scene-links { display: flex; gap: 28px; flex-wrap: wrap; align-items: center; }
     .scene-link {
       background: none; border: 0; padding: 4px 0;
       font-family: inherit; font-size: 15px; font-weight: 400;
       color: var(--ink-soft); cursor: pointer;
       border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
     }
-    .scene-link:hover, .scene-link.active {
-      color: var(--ink);
-      border-bottom-color: var(--ink);
-    }
+    .scene-link:hover, .scene-link.active { color: var(--ink); border-bottom-color: var(--ink); }
 
     @media (max-width: 760px) {
-      .hero-full { min-height: 68vh; padding: 52px 0; }
+      .hero-full { height: auto; min-height: 500px; }
+      .hero-stage { padding: 48px 0 !important; justify-content: flex-start !important; align-items: flex-end !important; }
       .scene-links { gap: 16px; }
     }
 
@@ -125,16 +141,15 @@
   </header>
 
   <main>
-    <div class="hero-full">
+    <div class="hero-full" id="heroFull">
       <img id="stageImg" src="./assets/projects/chajka_1.jpg" alt="Свадьба в ресторане Чайка" class="hero-bg">
       <div class="hero-scrim"></div>
-      <div class="wrap">
+      <div class="wrap hero-stage">
         <div class="hero-box">
-          <h1>Необычный взгляд на обычные вещи</h1>
-          <p>Архитектурный подход к декору свадеб в Москве и за границей, сезонных фасадов и витрин, корпоративных показов и собственной коллекции авторского реквизита.</p>
+          <h1 id="heroTitle">Необычный взгляд на обычные вещи</h1>
+          <p id="heroDesc">Декор свадеб и ресторанов в Москве и Европе, где каждая деталь выстроена для лёгкости гостей и живых кадров.</p>
           <div class="hero-actions">
-            <a href="./portfolio.html" class="btn btn-white">Смотреть портфолио</a>
-            <a href="./ai-studio.html" class="btn btn-solid-dark">Примерить на фото</a>
+            <a id="heroCta" href="./portfolio.html?project=chajka" class="btn hero-cta">Смотреть портфолио</a>
           </div>
         </div>
       </div>
@@ -143,10 +158,10 @@
     <div class="scene-bar">
       <div class="wrap">
         <div class="scene-links">
-          <button type="button" class="scene-link active" onclick="switchScene('./assets/projects/chajka_1.jpg', this)">Ресторан «Чайка»</button>
-          <button type="button" class="scene-link" onclick="switchScene('./assets/projects/zhan_remi_1.jpg', this)">Жан Реми</button>
-          <button type="button" class="scene-link" onclick="switchScene('./assets/projects/chekhoff_1.jpg', this)">Веранда Chekhoff</button>
-          <button type="button" class="scene-link" onclick="switchScene('./assets/projects/suxanovo_1.jpg', this)">Усадьба Суханово</button>
+          <button type="button" class="scene-link active" onclick="setScene(0, this)">Ресторан «Чайка»</button>
+          <button type="button" class="scene-link" onclick="setScene(1, this)">Жан Реми</button>
+          <button type="button" class="scene-link" onclick="setScene(2, this)">Веранда Chekhoff</button>
+          <button type="button" class="scene-link" onclick="setScene(3, this)">Усадьба Суханово</button>
         </div>
       </div>
     </div>
@@ -220,13 +235,61 @@
   </footer>
 
   <script>
-    function switchScene(src, btn) {
+    const SCENES = [
+      {
+        src: './assets/projects/chajka_1.jpg',
+        objPos: 'center 45%',
+        layout: '',
+        title: 'Необычный взгляд на обычные вещи',
+        desc: 'Декор свадеб и ресторанов в Москве и Европе, где каждая деталь выстроена для лёгкости гостей и живых кадров.',
+        ctaText: 'Смотреть портфолио',
+        ctaHref: './portfolio.html?project=chajka'
+      },
+      {
+        src: './assets/projects/zhan_remi_3.jpg',
+        objPos: 'center center',
+        layout: 'pos-right-light',
+        title: 'Концепт и смету под ваш зал — за один день',
+        desc: 'Подбираем живую флористику, свет и фактуры так, чтобы гости с первой минуты чувствовали заботу и атмосферу.',
+        ctaText: 'Смотреть проект «Жан Реми»',
+        ctaHref: './portfolio.html?project=zhan_remi'
+      },
+      {
+        src: './assets/projects/chekhoff_1.jpg',
+        objPos: 'center 35%',
+        layout: 'pos-bottom-left',
+        title: 'Декор, который приводит гостей с улицы',
+        desc: 'Сезонные фасады и витрины для ресторанов и бутиков: стойкие конструкции работают на ваш трафик четыре сезона в год.',
+        ctaText: 'Смотреть проект Chekhoff',
+        ctaHref: './portfolio.html?project=chekhoff'
+      },
+      {
+        src: './assets/projects/suxanovo_5.jpg',
+        objPos: 'center center',
+        layout: 'pos-mid-left',
+        title: 'Под ключ со своего склада в Москве',
+        desc: 'Десять лет опыта, собственная база мебели, света и посуды — от идеи до монтажа за один день без лишних подрядчиков.',
+        ctaText: 'Открыть все проекты студии',
+        ctaHref: './portfolio.html?project=suxanovo'
+      }
+    ];
+
+    function setScene(idx, btn) {
+      const s = SCENES[idx];
+      const hero = document.getElementById('heroFull');
       const img = document.getElementById('stageImg');
-      img.style.opacity = '0.25';
+      img.style.opacity = '0.2';
       setTimeout(() => {
-        img.src = src;
+        hero.className = 'hero-full' + (s.layout ? ' ' + s.layout : '');
+        img.src = s.src;
+        img.style.objectPosition = s.objPos;
+        document.getElementById('heroTitle').textContent = s.title;
+        document.getElementById('heroDesc').textContent = s.desc;
+        const cta = document.getElementById('heroCta');
+        cta.textContent = s.ctaText;
+        cta.href = s.ctaHref;
         img.style.opacity = '1';
-      }, 150);
+      }, 160);
       document.querySelectorAll('.scene-link').forEach(t => t.classList.remove('active'));
       btn.classList.add('active');
     }
