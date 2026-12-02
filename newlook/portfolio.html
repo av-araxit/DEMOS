@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Портфолио — NEW LOOK | Креативное декор агентство</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,400;0,500;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Jost:wght@300;400&family=Lora:ital,wght@0,400;0,500;1,500&family=Tenor+Sans&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./styles.css?v=3">
   <style>
     .filters { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 28px; }
@@ -108,16 +108,18 @@
     .story-shot img { width: 100%; height: auto; display: block; transition: transform .35s ease; }
     .story-shot:hover img { transform: scale(1.03); }
 
-    /* Фирменная всплывающая плашка как «Цветочная фотозона» с красной чертой */
+    /* Фирменная всплывающая плашка в среднем тёплом фоне фотографий, с красной чертой */
     .story-tip {
       position: absolute; left: 14px; bottom: 14px;
-      background: rgba(27, 25, 24, 0.94);
-      color: #f5f2ed;
+      background: rgba(116, 98, 86, 0.94);
+      color: #faf6f2;
       padding: 11px 15px;
-      font-size: 12.5px;
-      line-height: 1.35;
+      font-family: 'Tenor Sans', 'Jost', sans-serif;
+      font-size: 13px;
+      letter-spacing: 0.02em;
+      line-height: 1.38;
       max-width: 82%;
-      box-shadow: 0 10px 24px rgba(0,0,0,0.28);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.22);
       opacity: 0; transform: translateY(6px); transition: all .22s ease;
     }
     .story-tip::after {
@@ -129,25 +131,19 @@
       margin-top: 7px;
     }
     .story-shot:hover .story-tip { opacity: 1; transform: translateY(0); }
+    .story-shot.has-static-note .story-tip { display: none; }
     @media (hover: none) { .story-tip { opacity: 1; transform: none; } }
 
-    /* Единый строгий чёрный стиль вставок между фотографиями (3 плашки на проект, вразбежку) */
+    /* Статические вставки — единый средний фоновый тон фотографий (#746256), без красной черты и без засечек */
     .story-note {
       margin: 0;
       padding: 20px 22px;
-      background: #1b1918;
-      color: #f5f2ed;
-      font-family: 'Lora', Georgia, serif;
-      font-size: 14px;
+      background: #746256;
+      color: #faf6f2;
+      font-family: 'Tenor Sans', 'Jost', sans-serif;
+      font-size: 14.5px;
+      letter-spacing: 0.015em;
       line-height: 1.5;
-    }
-    .story-note::after {
-      content: '';
-      display: block;
-      width: 26px;
-      height: 2px;
-      background: #c81e1e;
-      margin-top: 10px;
     }
 
     /* Компактная правая панель как на оригинале */
@@ -581,22 +577,32 @@
       const colBuckets = [[], [], []];
       galleryShots.forEach((sh, i) => colBuckets[i % 3].push(sh));
 
-      // Колонка 0: фото -> [плашка 0] -> остальные фото
+      const idx0 = 0;
+      const idx1 = Math.min(colBuckets[1].length - 1, 2);
+      const idx2 = Math.min(colBuckets[2].length - 1, 4);
+
+      // Колонка 0: после 1-го фото
       colBuckets[0].forEach((sh, j) => {
-        cols[0].appendChild(makeShot(sh.src, sh.tip));
-        if (j === 0 && notes[0]) cols[0].appendChild(makeNote(notes[0]));
+        const el = makeShot(sh.src, sh.tip);
+        if (j === idx0 && notes[0]) el.classList.add('has-static-note');
+        cols[0].appendChild(el);
+        if (j === idx0 && notes[0]) cols[0].appendChild(makeNote(notes[0]));
       });
 
-      // Колонка 1 (центр со смещением): фото -> фото -> [плашка 1] -> остальные фото
+      // Колонка 1: после 3-го фото (уверенно ниже первой)
       colBuckets[1].forEach((sh, j) => {
-        cols[1].appendChild(makeShot(sh.src, sh.tip));
-        if (j === 1 && notes[1]) cols[1].appendChild(makeNote(notes[1]));
+        const el = makeShot(sh.src, sh.tip);
+        if (j === idx1 && notes[1]) el.classList.add('has-static-note');
+        cols[1].appendChild(el);
+        if (j === idx1 && notes[1]) cols[1].appendChild(makeNote(notes[1]));
       });
 
-      // Колонка 2: фото -> фото -> [плашка 2] -> остальные фото
+      // Колонка 2: после 5-го фото (внизу, диагональю от первых двух)
       colBuckets[2].forEach((sh, j) => {
-        cols[2].appendChild(makeShot(sh.src, sh.tip));
-        if (j === 1 && notes[2]) cols[2].appendChild(makeNote(notes[2]));
+        const el = makeShot(sh.src, sh.tip);
+        if (j === idx2 && notes[2]) el.classList.add('has-static-note');
+        cols[2].appendChild(el);
+        if (j === idx2 && notes[2]) cols[2].appendChild(makeNote(notes[2]));
       });
 
       // Первый большой кадр ставим в заглавный блок с белым названием
