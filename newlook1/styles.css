@@ -1,163 +1,107 @@
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=Philosopher:wght@400;700&family=Poiret+One&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant:wght@400;500&family=Inter:wght@400;500&family=Philosopher:wght@400;700&family=Poiret+One&display=swap');
 
 :root {
-  --bg: #f7f3ed;
-  --surface: #ffffff;
-  --stone: #efe7dc;
-  --stone-deep: #e6dccf;
+  --canvas: #fcfbf9;
+  --surface: #f4f1ec;
+  --ink: #1c1917;
+  --ink-soft: #5c5650;
   --taupe: #746256;
-  --taupe-dark: #4f4138;
-  --ruby: #6f1d27;
-  --ruby-hover: #56141c;
-  --ruby-soft: #f8eeee;
-  --border: rgba(27, 25, 24, 0.12);
-  --text: #1b1918;
-  --muted: #5c5650;
+  --taupe-deep: #4f4138;
+  --moss: #4d5948;
+  --line: rgba(28, 25, 23, 0.11);
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
+
 body {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  background: var(--bg);
-  color: var(--text);
-  line-height: 1.58;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--canvas);
   -webkit-font-smoothing: antialiased;
 }
-.container { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
 
-/* Верхний прогресс-бар прокрутки (CSS Scroll-Driven Animation) */
-.scroll-progress {
-  position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 90;
-  background: var(--ruby); transform-origin: 0 50%; transform: scaleX(0);
-  pointer-events: none;
-}
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: scroll()) and (animation-range: 0% 100%)) {
-    @keyframes grow-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-    .scroll-progress {
-      animation: grow-progress auto linear both;
-      animation-timeline: scroll(root block);
-    }
-  }
-}
+.wrap { max-width: 1320px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 720px) { .wrap { padding: 0 20px; } }
 
-/* Шапка ателье */
+/* Чистая галерейная шапка */
 header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(247, 243, 237, 0.92);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--border);
-  padding: 15px 0;
+  background: rgba(252, 251, 249, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 0;
 }
-.nav { display: flex; justify-content: space-between; align-items: center; gap: 18px; flex-wrap: wrap; }
-.logo {
-  display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px;
-  text-decoration: none; line-height: 1;
-}
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.logo { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px; text-decoration: none; line-height: 1; }
 .logo-main {
   font-family: 'Poiret One', sans-serif;
   font-size: 27px; font-weight: 400;
   letter-spacing: -0.055em; word-spacing: -0.05em;
-  -webkit-text-stroke: 0.35px #1b1918;
-  color: #1b1918; line-height: 1;
+  -webkit-text-stroke: 0.35px #1c1917;
+  color: #1c1917; line-height: 1;
 }
-.logo-sub {
-  font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 400;
-  color: var(--muted); letter-spacing: 0.01em;
-}
-.nav-links { display: flex; gap: 24px; align-items: center; font-size: 16px; flex-wrap: wrap; }
-.nav-links a { color: var(--muted); text-decoration: none; font-weight: 300; transition: color .18s; }
-.nav-links a:hover, .nav-links a.active { color: var(--ruby); }
+.logo-sub { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 400; color: var(--ink-soft); }
 
-/* Кнопки */
+.nav-links { display: flex; gap: 26px; align-items: center; font-size: 16px; flex-wrap: wrap; }
+.nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 400; transition: color .18s; }
+.nav-links a:hover, .nav-links a.active { color: var(--ink); }
+
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
-  background: var(--text); color: #fff; border: 0; border-radius: 999px;
-  padding: 12px 24px; font-size: 14px; font-weight: 500; cursor: pointer;
-  text-decoration: none; transition: background .2s, transform .18s;
+  display: inline-flex; align-items: center; justify-content: center;
+  background: var(--ink); color: #fff; border: 0; border-radius: 2px;
+  padding: 13px 26px; font-size: 15px; font-weight: 400; cursor: pointer;
+  text-decoration: none; transition: background .2s ease;
 }
-.btn:hover { background: var(--ruby); transform: translateY(-1px); }
-.btn-ruby { background: var(--ruby); color: #fff; }
-.btn-ruby:hover { background: var(--ruby-hover); }
-.btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-.btn-ghost:hover { border-color: var(--ruby); color: var(--ruby); background: var(--ruby-soft); }
+.btn:hover { background: var(--moss); }
+.btn-outline {
+  background: transparent; color: var(--ink); border: 1px solid rgba(28,25,23,0.28);
+}
+.btn-outline:hover { background: var(--surface); border-color: var(--ink); }
 
-/* Типографика */
-.kicker {
-  display: inline-block; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.16em;
-  color: var(--ruby); border-bottom: 1px solid rgba(111, 29, 39, 0.35);
-  padding-bottom: 4px; font-weight: 500; margin-bottom: 16px;
-}
-h1 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(38px, 5.2vw, 62px); line-height: 1.04; font-weight: 400; margin-bottom: 18px;
-  letter-spacing: -0.01em;
-}
-h1 em, h2 em { font-style: italic; color: var(--ruby); }
-h2 {
-  font-family: 'Cormorant Garamond', Georgia, serif;
-  font-size: clamp(28px, 3.6vw, 42px); line-height: 1.1; font-weight: 400; margin-bottom: 10px;
-}
-.lead { font-size: 16px; color: var(--muted); max-width: 620px; }
+h1, h2, h3 { font-family: 'Cormorant', Georgia, serif; font-weight: 400; color: var(--ink); }
+h1 { font-size: clamp(40px, 4.8vw, 64px); line-height: 1.05; letter-spacing: -0.015em; }
+h2 { font-size: clamp(30px, 3.4vw, 44px); line-height: 1.1; }
+.prose { font-size: 16px; color: var(--ink-soft); max-width: 54ch; }
 
-section { padding: 72px 0; border-bottom: 1px solid var(--border); }
-.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 28px; }
-
-/* Архитектурные карточки */
+/* Универсальные компоненты для внутренних страниц */
+section.band { padding: 76px 0; border-bottom: 1px solid var(--line); }
+.grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 28px; }
+.grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 32px; }
 .card {
-  background: var(--surface); border: 1px solid var(--border); overflow: hidden;
-  display: flex; flex-direction: column; transition: transform .25s ease, box-shadow .25s ease;
+  background: #fff; border: 1px solid var(--line); overflow: hidden;
+  display: flex; flex-direction: column; transition: border-color .2s;
 }
-.card:hover { transform: translateY(-4px); box-shadow: 0 18px 40px rgba(27, 25, 24, 0.08); }
-.card img { width: 100%; height: 255px; object-fit: cover; display: block; }
+.card:hover { border-color: rgba(28,25,23,0.35); }
+.card img { width: 100%; height: 260px; object-fit: cover; display: block; }
 .card-body { padding: 22px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.card-cat { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--ruby); font-weight: 500; }
-.card-title { font-family: 'Cormorant Garamond', serif; font-size: 23px; font-weight: 500; line-height: 1.18; color: var(--text); }
-.card-desc { font-size: 14px; color: var(--muted); line-height: 1.5; }
+.card-cat { font-size: 13px; color: var(--moss); }
+.card-title { font-family: 'Cormorant', serif; font-size: 25px; line-height: 1.18; color: var(--ink); }
+.card-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; }
 
-.panel { background: var(--surface); border: 1px solid var(--border); padding: 28px; }
-label { display: block; font-size: 12px; font-weight: 500; color: var(--muted); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+.panel { background: var(--surface); border: 1px solid var(--line); padding: 28px; }
+label { display: block; font-size: 13px; font-weight: 500; color: var(--ink-soft); margin: 14px 0 6px; }
 label:first-child { margin-top: 0; }
 input, select, textarea {
-  width: 100%; background: var(--bg); border: 1px solid var(--border);
-  padding: 11px 14px; font-size: 14.5px; color: var(--text); outline: none; font-family: inherit;
+  width: 100%; background: #fff; border: 1px solid var(--line);
+  padding: 11px 14px; font-size: 15px; color: var(--ink); outline: none; font-family: inherit;
 }
-input:focus, select:focus, textarea:focus { border-color: var(--ruby); }
+input:focus, select:focus, textarea:focus { border-color: var(--ink); }
 
-/* Проявление блоков при прокрутке (Scroll-Driven Animation + fallback) */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes editorial-reveal {
-      entry 0% { opacity: 0; transform: translateY(22px); }
-      entry 100% { opacity: 1; transform: translateY(0); }
-    }
-    .reveal-card {
-      animation: editorial-reveal auto ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 55%;
-    }
-  }
-}
-
-/* Нативный модал-лайтбокс с блокировкой цепного скролла */
 dialog.nl-dialog {
   margin: auto; border: 0; padding: 0; max-width: 94vw; max-height: 90vh;
   background: transparent; color: #fff; overflow: visible;
 }
 dialog.nl-dialog:modal { overscroll-behavior: contain; }
-dialog.nl-dialog::backdrop {
-  background: rgba(20, 18, 17, 0.92);
-  overflow: hidden;
-  overscroll-behavior: contain;
-}
+dialog.nl-dialog::backdrop { background: rgba(20, 18, 17, 0.92); overflow: hidden; overscroll-behavior: contain; }
 
-/* Благородный светлый подвал */
 footer {
-  background: var(--stone-deep); color: var(--muted); padding: 42px 0; font-size: 13.5px;
-  border-top: 1px solid var(--border);
+  background: var(--surface); color: var(--ink-soft); padding: 44px 0; font-size: 14px;
+  border-top: 1px solid var(--line);
 }
 .foot-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; }
-footer a { color: var(--text); text-decoration: none; font-weight: 500; }
-footer a:hover { color: var(--ruby); }
+footer a { color: var(--ink); text-decoration: none; }
+footer a:hover { color: var(--moss); }

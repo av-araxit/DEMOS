@@ -6,7 +6,7 @@
   <title>Примерка декора на фото площадки — DECOR NEW LOOK</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=1">
+  <link rel="stylesheet" href="./styles.css?v=2">
   <style>
     .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
     @media (max-width: 880px) { .studio-grid { grid-template-columns: 1fr; } }
@@ -29,9 +29,8 @@
   </style>
 </head>
 <body>
-  <div class="scroll-progress" aria-hidden="true"></div>
-  <header>
-    <div class="container nav">
+    <header>
+    <div class="wrap nav">
       <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
       <nav class="nav-links">
         <a href="./index.html">Главная</a>
@@ -39,14 +38,14 @@
         <a href="./arenda.html">Аренда декора</a>
         <a href="./ai-studio.html" class="active">Примерка на фото</a>
         <a href="./b2b.html">Ресторанам и B2B</a>
-        <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; color:#fff;">WhatsApp</a>
+        <a href="https://wa.me/79687563504" target="_blank" class="btn " style="padding:8px 16px; color:#fff;">WhatsApp</a>
       </nav>
     </div>
   </header>
 
   <main>
     <section>
-      <div class="container">
+      <div class="wrap">
         <div class="kicker">Эксклюзивный сервис студии</div>
         <h1>Примерка реального декора на ваше пространство</h1>
         <p class="lead" style="margin-bottom:28px;">Мы не рисуем абстрактные картинки из интернета: концепт собирается строго из реальных конструкций, ваз, света и флористики, которые есть на нашем складе и доступны к монтажу.</p>
@@ -88,7 +87,7 @@
             <textarea id="sNote" rows="3" placeholder="Например: входная группа шириной 4 метра, хотим без лишнего пластика..."></textarea>
 
             <div style="margin-top:18px;">
-              <button type="button" class="btn btn-ruby" style="width:100%;" onclick="sendStudio()">Получить визуальный концепт в WhatsApp</button>
+              <button type="button" class="btn " style="width:100%;" onclick="sendStudio()">Получить визуальный концепт в WhatsApp</button>
             </div>
             <p style="font-size:12.5px; color:var(--muted); margin-top:10px;">Откроется чат с Ольгой Мащенко: приложите туда же выбранное фото площадки — мы соберём визуализацию на базе реального реквизита.</p>
           </div>
@@ -98,7 +97,7 @@
   </main>
 
   <footer>
-    <div class="container foot-row">
+    <div class="wrap foot-row">
       <div>© 2026 DECOR NEW LOOK · Москва</div>
       <div><a href="tel:+79687563504">+7 (968) 756-35-04</a> · <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a></div>
     </div>
