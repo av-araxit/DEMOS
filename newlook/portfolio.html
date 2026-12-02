@@ -38,24 +38,47 @@
       background: rgba(245, 240, 233, 0.97); overflow-y: auto;
     }
     .story-modal.open { display: block; }
-    .story-bar {
-      position: sticky; top: 0; z-index: 10;
-      background: rgba(250, 248, 245, 0.94); backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--border); padding: 14px 24px;
-      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+    /* Вступительный большой кадр с белым названием и растворением при скролле */
+    .story-hero {
+      position: sticky; top: 0; height: 82vh; min-height: 460px; z-index: 1;
+      overflow: hidden; background: #181514;
+      display: flex; align-items: flex-end;
     }
-    .story-bar-title { font-family: 'Lora', serif; font-size: 20px; color: var(--text); }
-    .story-bar-sub { font-size: 12.5px; color: var(--muted); }
-    .story-close {
-      background: var(--surface); border: 1px solid var(--border); color: var(--text);
-      border-radius: 999px; padding: 8px 18px; font-size: 13px; font-weight: 500; cursor: pointer;
+    .story-hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform .15s ease-out, opacity .15s ease-out;
     }
-    .story-close:hover { border-color: var(--ruby); color: var(--ruby); }
+    .story-hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(20,17,15,0.24) 0%, rgba(20,17,15,0.45) 55%, rgba(20,17,15,0.78) 100%);
+    }
+    .story-hero-inner {
+      position: relative; z-index: 2; width: 100%; max-width: 1140px;
+      margin: 0 auto; padding: 0 28px 52px; color: #fff;
+    }
+    .story-hero-kicker {
+      font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.16em;
+      color: rgba(255,255,255,0.82); margin-bottom: 10px;
+    }
+    .story-hero-title {
+      font-family: 'Lora', Georgia, serif; font-size: clamp(30px, 4.6vw, 54px);
+      font-weight: 400; line-height: 1.12; color: #ffffff; margin-bottom: 12px;
+      text-shadow: 0 4px 24px rgba(0,0,0,0.35);
+    }
+    .story-hero-sub { font-size: 15px; color: rgba(255,255,255,0.88); max-width: 620px; }
+    .story-scroll-hint {
+      margin-top: 22px; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.14em;
+      color: rgba(255,255,255,0.72);
+    }
 
-    .story-wrap { width: 100%; max-width: none; margin: 0; padding: 20px 68px 56px 28px; }
-    @media (max-width: 720px) { .story-wrap { padding: 16px 14px 44px; } }
-    .story-intro { margin-bottom: 18px; max-width: 760px; }
-    .story-intro p { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
+    /* Наплывающий лист с трёхрядной мозаикой */
+    .story-sheet {
+      position: relative; z-index: 3; background: var(--bg);
+      padding-top: 40px; box-shadow: 0 -24px 60px rgba(0,0,0,0.2);
+    }
+    .story-wrap { width: 100%; max-width: 1140px; margin: 0 auto; padding: 0 24px 64px; }
+    @media (max-width: 720px) { .story-wrap { padding: 0 14px 44px; } }
 
     /* Сплошная 3-колоночная мозаика вразбежку (без зазоров) */
     .story-feed {
@@ -131,7 +154,7 @@
 
     /* Компактная правая панель как на оригинале */
     .story-rail {
-      position: fixed; right: 16px; top: 82px; z-index: 65;
+      position: fixed; right: 20px; top: 22px; z-index: 65;
       display: flex; flex-direction: column; gap: 10px;
     }
     .rail-btn {
@@ -320,31 +343,30 @@
       <button class="rail-btn" title="Закрыть проект" onclick="closeStory()">&times;</button>
       <button class="rail-btn" title="Наверх" onclick="document.getElementById('storyModal').scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
     </div>
-    <div class="story-bar">
-      <div>
-        <div class="story-bar-title" id="storyTitle"></div>
-        <div class="story-bar-sub" id="storySub"></div>
-      </div>
-      <div style="display:flex; gap:10px; align-items:center;">
-        <a id="storyWaBtn" href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; font-size:12.5px;">Обсудить похожий проект</a>
-        <button class="story-close" onclick="closeStory()">Закрыть &times;</button>
+
+    <div class="story-hero" id="storyHero">
+      <img class="story-hero-bg" id="storyHeroImg" src="" alt="">
+      <div class="story-hero-scrim"></div>
+      <div class="story-hero-inner" id="storyHeroInner">
+        <div class="story-hero-kicker" id="storyKicker"></div>
+        <h2 class="story-hero-title" id="storyH2"></h2>
+        <p class="story-hero-sub" id="storyLead"></p>
+        <div class="story-scroll-hint">Листайте вниз &darr;</div>
       </div>
     </div>
-    <div class="story-wrap">
-      <div class="story-intro">
-        <div class="kicker" id="storyKicker"></div>
-        <h2 id="storyH2"></h2>
-        <p id="storyLead"></p>
-      </div>
-      <div class="story-feed" id="storyFeed"></div>
-      <div class="story-cta">
-        <div>
-          <h3 style="font-family:'Lora',serif; font-size:22px; font-weight:500; margin-bottom:6px;">Понравилась логика и атмосфера этого проекта?</h3>
-          <p style="font-size:14.5px; color:var(--muted); max-width:560px;">Мы адаптируем архитектуру декора под вашу площадку и бюджет, или сначала покажем примерку прямо на фото вашего зала.</p>
-        </div>
-        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-          <a href="./ai-studio.html" class="btn btn-ghost" style="background:#fff;">Примерить на своё фото</a>
-          <a id="storyWaBtnBottom" href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby">Запросить расчёт в WhatsApp</a>
+
+    <div class="story-sheet">
+      <div class="story-wrap">
+        <div class="story-feed" id="storyFeed"></div>
+        <div class="story-cta">
+          <div>
+            <h3 style="font-family:'Lora',serif; font-size:22px; font-weight:500; margin-bottom:6px;">Понравилась логика и атмосфера этого проекта?</h3>
+            <p style="font-size:14.5px; color:var(--muted); max-width:560px;">Мы адаптируем архитектуру декора под вашу площадку и бюджет, или сначала покажем примерку прямо на фото вашего зала.</p>
+          </div>
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="./ai-studio.html" class="btn btn-ghost" style="background:#fff;">Примерить на своё фото</a>
+            <a id="storyWaBtnBottom" href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby">Запросить расчёт в WhatsApp</a>
+          </div>
         </div>
       </div>
     </div>
@@ -498,14 +520,11 @@
     function openStory(key) {
       const s = STORIES[key];
       if (!s) return;
-      document.getElementById('storyTitle').textContent = s.title;
-      document.getElementById('storySub').textContent = s.sub;
       document.getElementById('storyKicker').textContent = s.kicker;
       document.getElementById('storyH2').textContent = s.title;
       document.getElementById('storyLead').textContent = s.lead;
 
       const waUrl = 'https://wa.me/79687563504?text=' + encodeURIComponent('Здравствуйте, Ольга! Понравился проект «' + s.title + '». Хочу обсудить оформление нашей площадки.');
-      document.getElementById('storyWaBtn').href = waUrl;
       document.getElementById('storyWaBtnBottom').href = waUrl;
 
       currentShots = [];
@@ -569,11 +588,34 @@
         if (j === 1 && notes[2]) cols[2].appendChild(makeNote(notes[2]));
       });
 
+      // Первый большой кадр ставим в заглавный блок с белым названием
+      const heroImgEl = document.getElementById('storyHeroImg');
+      const heroInnerEl = document.getElementById('storyHeroInner');
+      if (shots.length > 0) {
+        heroImgEl.src = shots[0].src;
+        heroImgEl.alt = shots[0].tip;
+      }
+      heroImgEl.style.opacity = '1';
+      heroImgEl.style.transform = 'scale(1)';
+      heroInnerEl.style.opacity = '1';
+
       const modal = document.getElementById('storyModal');
       modal.classList.add('open');
       modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
+
+    // Плавное растворение первого фото при наплыве мозаики
+    document.getElementById('storyModal').addEventListener('scroll', function() {
+      const y = this.scrollTop;
+      const heroH = document.getElementById('storyHero').offsetHeight || 500;
+      const progress = Math.min(1, Math.max(0, y / (heroH * 0.85)));
+      const bg = document.getElementById('storyHeroImg');
+      const inner = document.getElementById('storyHeroInner');
+      bg.style.opacity = String(1 - progress * 0.85);
+      bg.style.transform = `scale(${1 + progress * 0.05})`;
+      inner.style.opacity = String(Math.max(0, 1 - progress * 1.4));
+    });
 
     function closeStory() {
       document.getElementById('storyModal').classList.remove('open');
