@@ -149,19 +149,26 @@
       line-height: 1.5;
     }
 
-    /* Компактная правая панель как на оригинале */
+    /* Крупные чистые иконки закрытия и подъёма без кружков */
     .story-rail {
-      position: fixed; right: 20px; top: 22px; z-index: 65;
-      display: flex; flex-direction: column; gap: 10px;
+      position: fixed; right: 26px; top: 24px; z-index: 65;
+      display: flex; flex-direction: column; gap: 16px;
     }
     .rail-btn {
-      width: 36px; height: 36px; border-radius: 50%;
-      background: rgba(255,255,255,0.92); border: 1px solid var(--border);
-      color: var(--text); font-size: 16px; cursor: pointer;
+      width: 44px; height: 44px;
+      background: transparent; border: 0; box-shadow: none; padding: 0;
+      color: #ffffff; cursor: pointer;
       display: flex; align-items: center; justify-content: center;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+      filter: drop-shadow(0 2px 8px rgba(0,0,0,0.38));
+      transition: color .25s ease, transform .18s ease, filter .25s ease;
     }
-    .rail-btn:hover { border-color: var(--ruby); color: var(--ruby); }
+    .rail-btn svg { width: 34px; height: 34px; stroke: currentColor; stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .rail-btn:hover { transform: scale(1.08); }
+    .story-rail.on-light .rail-btn {
+      color: #4f4138;
+      filter: none;
+    }
+    .story-rail.on-light .rail-btn:hover { color: #362b24; }
 
     .story-cta {
       margin-top: 34px; background: #efe7dc; border: 1px solid #dfd5c7;
@@ -336,9 +343,13 @@
 
   <!-- Непрерывная лента презентации проекта -->
   <div class="story-modal" id="storyModal">
-    <div class="story-rail">
-      <button class="rail-btn" title="Закрыть проект" onclick="closeStory()">&times;</button>
-      <button class="rail-btn" title="Наверх" onclick="document.getElementById('storyModal').scrollTo({top:0,behavior:'smooth'})">&#8593;</button>
+    <div class="story-rail" id="storyRail">
+      <button class="rail-btn" title="Закрыть проект" onclick="closeStory()" aria-label="Закрыть проект">
+        <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"></line><line x1="19" y1="5" x2="5" y2="19"></line></svg>
+      </button>
+      <button class="rail-btn" title="Наверх" onclick="document.getElementById('storyModal').scrollTo({top:0,behavior:'smooth'})" aria-label="Наверх">
+        <svg viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"></line><polyline points="6 11 12 5 18 11"></polyline></svg>
+      </button>
     </div>
 
     <div class="story-hero" id="storyHero">
@@ -620,12 +631,13 @@
       heroInnerEl.style.opacity = '1';
 
       const modal = document.getElementById('storyModal');
+      document.getElementById('storyRail').classList.remove('on-light');
       modal.classList.add('open');
       modal.scrollTop = 0;
       document.body.style.overflow = 'hidden';
     }
 
-    // Плавное растворение первого фото при наплыве мозаики
+    // Плавное растворение первого фото и переключение цвета кнопок на светлом фоне
     document.getElementById('storyModal').addEventListener('scroll', function() {
       const y = this.scrollTop;
       const heroH = document.getElementById('storyHero').offsetHeight || 500;
@@ -635,6 +647,7 @@
       bg.style.opacity = String(1 - progress * 0.85);
       bg.style.transform = `scale(${1 + progress * 0.05})`;
       inner.style.opacity = String(Math.max(0, 1 - progress * 1.4));
+      document.getElementById('storyRail').classList.toggle('on-light', y > heroH - 95);
     });
 
     function closeStory() {
