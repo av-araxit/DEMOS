@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NEW LOOK — Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
   <style>
-    /* Полноэкранный первый экран без перекосов: фото от края до края, текст строго по линии логотипа */
+    /* Полноэкранный первый экран: фото от края до края, текст в естественной тёмной верхней/средней зоне */
     .hero-full {
       position: relative;
       width: 100%;
       min-height: 86vh;
       display: flex;
-      align-items: flex-end;
-      padding: 64px 0 42px;
+      align-items: flex-start;
+      padding: 84px 0 36px;
       overflow: hidden;
       background: #1b1918;
     }
@@ -25,7 +25,7 @@
     }
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(20,18,16,0.12) 0%, rgba(20,18,16,0.34) 45%, rgba(20,18,16,0.78) 100%);
+      background: linear-gradient(180deg, rgba(20,18,16,0.34) 0%, rgba(20,18,16,0.16) 58%, rgba(20,18,16,0.46) 100%);
     }
     .hero-box { max-width: 660px; color: #ffffff; }
     .hero-box h1 {
@@ -48,16 +48,16 @@
     }
     .btn-white-outline:hover { background: rgba(255,255,255,0.12); border-color: #ffffff; }
 
-    /* Аккуратные текстовые переключатели внизу без рамок-кнопок */
+    /* Аккуратные текстовые переключатели внизу без лишней разделительной линии и рамок */
     .scene-links {
       display: flex; gap: 26px; flex-wrap: wrap;
-      margin-top: 40px; padding-top: 20px;
-      border-top: 1px solid rgba(255,255,255,0.22);
+      margin-top: 150px;
     }
     .scene-link {
-      background: none; border: 0; padding: 0 0 6px;
+      background: none; border: 0; padding: 0 0 5px;
       font-family: inherit; font-size: 14.5px; font-weight: 400;
-      color: rgba(255,255,255,0.72); cursor: pointer;
+      color: rgba(255,255,255,0.82); cursor: pointer;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.45);
       border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
     }
     .scene-link:hover, .scene-link.active {
@@ -67,7 +67,7 @@
 
     @media (max-width: 760px) {
       .hero-full { min-height: 76vh; padding: 48px 0 32px; }
-      .scene-links { gap: 16px; margin-top: 28px; }
+      .scene-links { gap: 16px; margin-top: 56px; }
     }
 
     /* Гармоничные витрины направлений по единой сетке */
@@ -112,7 +112,7 @@
         <a href="./arenda.html">Аренда декора</a>
         <a href="./ai-studio.html">Примерка на фото</a>
         <a href="./b2b.html">Ресторанам и B2B</a>
-        <a href="https://wa.me/79687563504" target="_blank" class="btn" style="padding:10px 20px; font-size:15px;">Написать в WhatsApp</a>
+        <a href="https://wa.me/79687563504" target="_blank" class="btn btn-outline" style="padding:9px 20px; font-size:15px;">Написать в WhatsApp</a>
       </nav>
     </div>
   </header>

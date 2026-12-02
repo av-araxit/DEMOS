@@ -49,8 +49,10 @@ header {
 .nav-links { display: flex; gap: 26px; align-items: center; font-size: 16px; flex-wrap: wrap; }
 .nav-links a { color: var(--ink-soft); text-decoration: none; font-weight: 400; transition: color .18s; }
 .nav-links a:hover, .nav-links a.active { color: var(--ink); }
-.nav-links a.btn { color: #ffffff; }
-.nav-links a.btn:hover { color: #ffffff; }
+.nav-links a.btn:not(.btn-outline) { color: #ffffff; }
+.nav-links a.btn:not(.btn-outline):hover { color: #ffffff; }
+.nav-links a.btn-outline { color: var(--ink); border-color: rgba(28, 25, 23, 0.26); }
+.nav-links a.btn-outline:hover { color: var(--ink); background: var(--surface); border-color: var(--ink); }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
