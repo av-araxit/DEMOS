@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 32" fill="none">
+  <g stroke="#1c1917" stroke-width="1.9" stroke-linecap="butt" stroke-linejoin="miter">
+    <!-- N -->
+    <polyline points="2,29 2,4 20,28 20,3"/>
+    <!-- E -->
+    <polyline points="44,3 29,3 29,29 44,29"/>
+    <line x1="29" y1="16" x2="42" y2="16"/>
+    <!-- W -->
+    <polyline points="50,3 56.5,28 63,4 69.5,28 76,3"/>
+    <!-- L -->
+    <polyline points="94,3 94,29 108,29"/>
+    <!-- O -->
+    <circle cx="123" cy="16" r="13"/>
+    <!-- O -->
+    <circle cx="152" cy="16" r="13"/>
+    <!-- K -->
+    <line x1="172" y1="3" x2="172" y2="29"/>
+    <line x1="190" y1="3" x2="172" y2="17.5"/>
+    <line x1="178" y1="13" x2="191" y2="29"/>
+  </g>
+</svg>

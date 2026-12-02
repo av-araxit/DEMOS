@@ -42,10 +42,9 @@ header {
   line-height: 1;
 }
 .logo img {
-  height: 24px;
+  height: 23px;
   width: auto;
   display: block;
-  mix-blend-mode: multiply;
 }
 .logo-sub {
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
