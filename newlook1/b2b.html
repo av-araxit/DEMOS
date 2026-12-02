@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ресторанам, бутикам и event-агентствам — DECOR NEW LOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=1">
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Главная</a>
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html">Аренда декора</a>
+        <a href="./ai-studio.html">Примерка на фото</a>
+        <a href="./b2b.html" class="active">Ресторанам и B2B</a>
+        <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; color:#fff;">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container grid-2" style="align-items:center;">
+        <div>
+          <div class="kicker">Коммерческий декор · Москва и МО</div>
+          <h1>Оформление ресторанов, витрин и деловых событий</h1>
+          <p class="lead" style="margin-bottom:24px;">Помогаем заведениям и брендам привлекать гостей с улицы и делать яркие инфоповоды: 4 сезонных обновления в год или разовые проекты под открытие, показ и Новый год.</p>
+          <a href="#b2b-form" class="btn btn-ruby">Запросить концепцию для объекта</a>
+        </div>
+        <div>
+          <img src="./assets/real_port_1.jpg" alt="Сезонное оформление фасада Chekhoff Cafe&Bar" style="width:100%; height:340px; object-fit:cover; border-radius:10px; border:1px solid var(--border);">
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2>Форматы работы с бизнесом</h2>
+        <p class="lead" style="margin-bottom:28px;">Работаем напрямую с ресторанами, бутиками, ТЦ, а также на субподряде у свадебных и event-агентств.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-body">
+              <div class="card-cat">HoReCa и ритейл</div>
+              <div class="card-title">Сезонный декор 4 раза в год</div>
+              <div class="card-desc">Весна, лето (веранды), осень и Новый год. Берём на себя концепцию, закупку, монтаж и смену экспозиции.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div class="card-cat">Бренды и показы</div>
+              <div class="card-title">Открытия и презентации</div>
+              <div class="card-desc">Фотозоны, подиумы, витрины и сценические инсталляции под брендбук заказчика в сжатые сроки.</div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-body">
+              <div class="card-cat">Event-агентствам</div>
+              <div class="card-title">Надёжный декор-подрядчик</div>
+              <div class="card-desc">Собственный склад реквизита, проверенная монтажная бригада, точные сметы и выезды за границу.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="b2b-form">
+      <div class="container grid-2">
+        <div class="panel">
+          <h3 class="serif" style="font-size:22px; margin-bottom:10px;">Запрос для коммерческого объекта</h3>
+          <label>Тип объекта / компании</label>
+          <select id="bObj">
+            <option>Ресторан / кафе / веранда</option>
+            <option>Бутик / витрина / ТЦ</option>
+            <option>Event- или свадебное агентство</option>
+            <option>Корпоративное мероприятие</option>
+          </select>
+          <label>Адрес или название площадки</label>
+          <input type="text" id="bPlace" placeholder="Например: фасад на Трубной">
+          <label>Задача и бюджетный ориентир</label>
+          <textarea id="bText" rows="3" placeholder="Новогоднее оформление входа, нужна концепция и смета..."></textarea>
+          <div style="margin-top:16px;">
+            <button type="button" class="btn btn-ruby" style="width:100%;" onclick="sendB2B()">Отправить запрос в WhatsApp</button>
+          </div>
+        </div>
+        <div class="panel" style="background:var(--dark); color:#faf8f5; border-color:var(--dark); display:flex; flex-direction:column; justify-content:space-between;">
+          <div>
+            <div class="card-cat" style="color:#fca5a5; margin-bottom:10px;">Контакты</div>
+            <h3 class="serif" style="font-size:24px; color:#fff; margin-bottom:14px;">Decor New Look</h3>
+            <p style="color:#d6d3d1; margin-bottom:16px;">Руководитель студии: Ольга Мащенко (Москва, работа по РФ и за рубежом).</p>
+            <p style="margin-bottom:8px;">Тел. / WhatsApp: <a href="tel:+79687563504" style="color:#fff;">+7 (968) 756-35-04</a></p>
+            <p>Email: <a href="mailto:look_new_ru@mail.ru" style="color:#fff;">look_new_ru@mail.ru</a></p>
+          </div>
+          <a href="./ai-studio.html" class="btn btn-ghost" style="color:#fff; border-color:#57534e; margin-top:20px;">Попробовать примерку декора на фото</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 DECOR NEW LOOK · Москва</div>
+      <div><a href="tel:+79687563504">+7 (968) 756-35-04</a> · <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a></div>
+    </div>
+  </footer>
+
+  <script>
+    function sendB2B() {
+      const o = document.getElementById('bObj').value;
+      const p = document.getElementById('bPlace').value || 'не указана';
+      const t = document.getElementById('bText').value || '—';
+      const msg = `Здравствуйте! Коммерческий запрос в New Look:\n• Объект: ${o}\n• Площадка: ${p}\n• Задача: ${t}`;
+      window.open('https://wa.me/79687563504?text=' + encodeURIComponent(msg), '_blank');
+    }
+  </script>
+</body>
+</html>

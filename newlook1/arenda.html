@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Аренда декора и реквизита — DECOR NEW LOOK | Москва</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=1">
+  <style>
+    .rent-layout { display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: start; }
+    @media (max-width: 900px) { .rent-layout { grid-template-columns: 1fr; } }
+    .rent-card { cursor: pointer; position: relative; }
+    .rent-card.selected { border-color: var(--ruby); box-shadow: 0 0 0 2px var(--ruby-soft); }
+    .rent-badge {
+      position: absolute; top: 12px; right: 12px; background: rgba(24,21,20,0.8); color: #fff;
+      font-size: 11.5px; padding: 4px 10px; border-radius: 999px;
+    }
+    .rent-card.selected .rent-badge { background: var(--ruby); }
+    .sticky-box { position: sticky; top: 86px; }
+    .pick-list { list-style: none; margin: 14px 0 20px; display: flex; flex-direction: column; gap: 8px; font-size: 13.5px; min-height: 80px; }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Главная</a>
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html" class="active">Аренда декора</a>
+        <a href="./ai-studio.html">Примерка на фото</a>
+        <a href="./b2b.html">Ресторанам и B2B</a>
+        <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; color:#fff;">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="kicker">Собственный склад реквизита</div>
+        <h1>Аренда авторского декора</h1>
+        <p class="lead" style="margin-bottom:28px;">Нажмите на нужные позиции — они сразу добавятся в вашу подборку справа для быстрого расчёта в WhatsApp.</p>
+
+        <div class="rent-layout">
+          <div class="grid-2" style="gap:18px;">
+            <div class="card rent-card" onclick="toggleItem(this, 'Зеркальные подиумы и конструкции')">
+              <span class="rent-badge">+ Выбрать</span>
+              <img src="./assets/retail_decor.jpg" alt="Зеркальные подиумы">
+              <div class="card-body">
+                <div class="card-cat">Крупногабаритный декор</div>
+                <div class="card-title">Зеркальные подиумы и кубы</div>
+                <div class="card-desc">Для витрин, фотозон, церемоний и презентации товаров.</div>
+              </div>
+            </div>
+
+            <div class="card rent-card" onclick="toggleItem(this, 'Вазы-цилиндры, латунные канделябры и хрусталь')">
+              <span class="rent-badge">+ Выбрать</span>
+              <img src="./assets/rental_decor.jpg" alt="Вазы, канделябры, посуда">
+              <div class="card-body">
+                <div class="card-cat">Сервировка и свет</div>
+                <div class="card-title">Вазы, канделябры и посуда</div>
+                <div class="card-desc">Высокое стекло, латунные подсвечники, цветной хрусталь и текстиль.</div>
+              </div>
+            </div>
+
+            <div class="card rent-card" onclick="toggleItem(this, 'Архитектурная сетка с неоном и кашпо')">
+              <span class="rent-badge">+ Выбрать</span>
+              <img src="./assets/real_port_4.jpg" alt="Сетка и неон">
+              <div class="card-body">
+                <div class="card-cat">Фотозоны и лаунж</div>
+                <div class="card-title">Сетки, арки и неоновые вывески</div>
+                <div class="card-desc">Модульные металлические рамы и кашпо для открытых террас и залов.</div>
+              </div>
+            </div>
+
+            <div class="card rent-card" onclick="toggleItem(this, 'Кенди-бар, стойки и стеклянные ярусы')">
+              <span class="rent-badge">+ Выбрать</span>
+              <img src="./assets/real_rent_1.jpg" alt="Кенди-бар">
+              <div class="card-body">
+                <div class="card-cat">Праздничные зоны</div>
+                <div class="card-title">Кенди-бары и стойки</div>
+                <div class="card-desc">Готовые комплекты для свадеб, детских праздников и корпоративов.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel sticky-box">
+            <div class="card-cat" style="margin-bottom:6px;">Ваша заявка на аренду</div>
+            <h3 class="serif" style="font-size:20px;">Выбранные позиции</h3>
+            <ul class="pick-list" id="pickList">
+              <li style="color:var(--muted);">Отметьте нужные карточки слева…</li>
+            </ul>
+            <label>Дата и город доставки</label>
+            <input type="text" id="rDate" placeholder="Например: 20 декабря, Москва">
+            <div style="margin-top:16px;">
+              <a href="https://wa.me/79687563504" id="rWa" target="_blank" class="btn btn-ruby" style="width:100%;">Уточнить наличие в WhatsApp</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 DECOR NEW LOOK · Москва</div>
+      <div><a href="tel:+79687563504">+7 (968) 756-35-04</a> · <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a></div>
+    </div>
+  </footer>
+
+  <script>
+    const set = new Set();
+    function toggleItem(card, title) {
+      card.classList.toggle('selected');
+      const badge = card.querySelector('.rent-badge');
+      if (set.has(title)) { set.delete(title); badge.textContent = '+ Выбрать'; }
+      else { set.add(title); badge.textContent = '✓ В подборке'; }
+      const ul = document.getElementById('pickList');
+      ul.innerHTML = set.size ? Array.from(set).map(i => '<li>✓ ' + i + '</li>').join('') : '<li style="color:var(--muted);">Отметьте нужные карточки слева…</li>';
+      updateLink();
+    }
+    document.getElementById('rDate').addEventListener('input', updateLink);
+    function updateLink() {
+      const d = document.getElementById('rDate').value || 'уточняется';
+      const msg = 'Здравствуйте! Интересует аренда декора New Look (' + d + '): ' + (set.size ? Array.from(set).join('; ') : 'нужна подборка позиций');
+      document.getElementById('rWa').href = 'https://wa.me/79687563504?text=' + encodeURIComponent(msg);
+    }
+    updateLink();
+  </script>
+</body>
+</html>

@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Примерка декора на фото площадки — DECOR NEW LOOK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css?v=1">
+  <style>
+    .studio-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    @media (max-width: 880px) { .studio-grid { grid-template-columns: 1fr; } }
+    .drop-zone {
+      border: 2px dashed #cbbba6; border-radius: 10px; padding: 28px; text-align: center;
+      background: var(--bg); cursor: pointer; transition: border-color .15s;
+    }
+    .drop-zone:hover { border-color: var(--ruby); }
+    .preview-wrap {
+      margin-top: 14px; border-radius: 10px; overflow: hidden; border: 1px solid var(--border);
+      position: relative; min-height: 240px; background: #efe9e0; display: flex; align-items: center; justify-content: center;
+    }
+    .preview-wrap img { width: 100%; max-height: 360px; object-fit: cover; display: block; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .chip {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--bg);
+      font-size: 13px; cursor: pointer; color: var(--text);
+    }
+    .chip.on { background: var(--ruby); color: #fff; border-color: var(--ruby); }
+  </style>
+</head>
+<body>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
+      <nav class="nav-links">
+        <a href="./index.html">Главная</a>
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html">Аренда декора</a>
+        <a href="./ai-studio.html" class="active">Примерка на фото</a>
+        <a href="./b2b.html">Ресторанам и B2B</a>
+        <a href="https://wa.me/79687563504" target="_blank" class="btn btn-ruby" style="padding:8px 16px; color:#fff;">WhatsApp</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <div class="kicker">Эксклюзивный сервис студии</div>
+        <h1>Примерка реального декора на ваше пространство</h1>
+        <p class="lead" style="margin-bottom:28px;">Мы не рисуем абстрактные картинки из интернета: концепт собирается строго из реальных конструкций, ваз, света и флористики, которые есть на нашем складе и доступны к монтажу.</p>
+
+        <div class="studio-grid">
+          <div class="panel">
+            <h3 class="serif" style="font-size:20px; margin-bottom:10px;">1. Загрузите фото пустого зала или фасада</h3>
+            <label class="drop-zone" for="fileIn">
+              <strong style="display:block; margin-bottom:4px;">Нажмите, чтобы выбрать фото вашей площадки</strong>
+              <span style="font-size:13px; color:var(--muted);">Подойдёт снимок ресторана, витрины, усадьбы или террасы с телефона</span>
+              <input type="file" id="fileIn" accept="image/*" style="display:none;" onchange="loadPhoto(event)">
+            </label>
+            <div class="preview-wrap" id="prevBox">
+              <span style="font-size:13.5px; color:var(--muted); padding:20px;">Здесь появится фото вашей площадки</span>
+            </div>
+          </div>
+
+          <div class="panel">
+            <h3 class="serif" style="font-size:20px; margin-bottom:10px;">2. Выберите реальные позиции склада и повод</h3>
+            <label>Какие элементы со склада New Look включаем в концепт:</label>
+            <div class="chip-group" id="chips">
+              <button type="button" class="chip on" onclick="toggleChip(this)">Зеркальные подиумы</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Сетка + неон</button>
+              <button type="button" class="chip on" onclick="toggleChip(this)">Живая флористика / зелень</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Высокие вазы и свечи</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Новогодний декор и огни</button>
+              <button type="button" class="chip" onclick="toggleChip(this)">Кенди-бар / стойка</button>
+            </div>
+
+            <label>Сезон или задача</label>
+            <select id="sTask">
+              <option>Новогоднее оформление фасада / зала</option>
+              <option>Свадебная церемония или банкет</option>
+              <option>Сезонное оформление витрины / террасы</option>
+              <option>Корпоратив / презентация бренда</option>
+            </select>
+
+            <label>Комментарий (ориентир ширины, цвета, даты)</label>
+            <textarea id="sNote" rows="3" placeholder="Например: входная группа шириной 4 метра, хотим без лишнего пластика..."></textarea>
+
+            <div style="margin-top:18px;">
+              <button type="button" class="btn btn-ruby" style="width:100%;" onclick="sendStudio()">Получить визуальный концепт в WhatsApp</button>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted); margin-top:10px;">Откроется чат с Ольгой Мащенко: приложите туда же выбранное фото площадки — мы соберём визуализацию на базе реального реквизита.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot-row">
+      <div>© 2026 DECOR NEW LOOK · Москва</div>
+      <div><a href="tel:+79687563504">+7 (968) 756-35-04</a> · <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a></div>
+    </div>
+  </footer>
+
+  <script>
+    function loadPhoto(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const url = URL.createObjectURL(f);
+      document.getElementById('prevBox').innerHTML = '<img src="' + url + '" alt="Ваша площадка">';
+    }
+    function toggleChip(btn) { btn.classList.toggle('on'); }
+    function sendStudio() {
+      const selected = Array.from(document.querySelectorAll('#chips .chip.on')).map(c => c.textContent);
+      const task = document.getElementById('sTask').value;
+      const note = document.getElementById('sNote').value || '—';
+      const msg = `Здравствуйте! Хочу примерку реального декора New Look на фото моей площадки.\n• Задача: ${task}\n• Элементы склада: ${selected.join(', ') || 'на выбор студии'}\n• Детали: ${note}`;
+      window.open('https://wa.me/79687563504?text=' + encodeURIComponent(msg), '_blank');
+    }
+  </script>
+</body>
+</html>
