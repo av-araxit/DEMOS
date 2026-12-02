@@ -57,18 +57,24 @@
     .story-intro { margin-bottom: 18px; max-width: 760px; }
     .story-intro p { font-size: 14.5px; color: var(--muted); margin-top: 6px; }
 
-    /* Сплошная 3-колоночная мозаика на всю ширину монитора без зазоров */
+    /* Сплошная 3-колоночная мозаика вразбежку (без зазоров) */
     .story-feed {
-      column-count: 3;
-      column-gap: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0;
+      align-items: start;
       width: 100%;
     }
-    @media (max-width: 960px) { .story-feed { column-count: 2; } }
-    @media (max-width: 580px) { .story-feed { column-count: 1; } }
+    .story-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    @media (max-width: 900px) { .story-feed { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 580px) { .story-feed { grid-template-columns: 1fr; } }
 
     .story-shot {
       position: relative;
-      break-inside: avoid;
       margin: 0;
       padding: 0;
       cursor: zoom-in;
@@ -76,12 +82,15 @@
       display: block;
     }
     .story-shot img { width: 100%; display: block; object-fit: cover; transition: transform .35s ease; }
+    .story-shot.tall img { aspect-ratio: 3 / 4; }
+    .story-shot.wide img { aspect-ratio: 4 / 3; }
+    .story-shot.mid img { aspect-ratio: 1 / 1; }
     .story-shot:hover img { transform: scale(1.03); }
 
     /* Фирменная всплывающая плашка как «Цветочная фотозона» с красной чертой */
     .story-tip {
       position: absolute; left: 14px; bottom: 14px;
-      background: rgba(34, 32, 30, 0.94);
+      background: rgba(27, 25, 24, 0.94);
       color: #f5f2ed;
       padding: 11px 15px;
       font-size: 12.5px;
@@ -101,19 +110,24 @@
     .story-shot:hover .story-tip { opacity: 1; transform: translateY(0); }
     @media (hover: none) { .story-tip { opacity: 1; transform: none; } }
 
-    /* Короткие однотонные полосочки-вставки между фото (разные оттенки, 1 фраза) */
+    /* Единый строгий чёрный стиль вставок между фотографиями (3 плашки на проект, вразбежку) */
     .story-note {
-      break-inside: avoid;
       margin: 0;
-      padding: 16px 20px;
+      padding: 20px 22px;
+      background: #1b1918;
+      color: #f5f2ed;
       font-family: 'Lora', Georgia, serif;
-      font-size: 14.5px;
-      line-height: 1.45;
+      font-size: 14px;
+      line-height: 1.5;
     }
-    .story-note.tone-plum { background: #4b1738; color: #faf7f5; }
-    .story-note.tone-stone { background: #e8dfd3; color: #1c1917; padding: 13px 20px; font-size: 13.5px; }
-    .story-note.tone-ruby { background: #7f1d1d; color: #faf7f5; padding: 18px 20px; }
-    .story-note.tone-linen { background: #f2ece3; color: #1c1917; padding: 12px 20px; font-size: 13.5px; }
+    .story-note::after {
+      content: '';
+      display: block;
+      width: 26px;
+      height: 2px;
+      background: #c81e1e;
+      margin-top: 10px;
+    }
 
     /* Компактная правая панель как на оригинале */
     .story-rail {
@@ -498,27 +512,61 @@
       const feed = document.getElementById('storyFeed');
       feed.innerHTML = '';
 
-      const makeShot = (src, tip) => {
+      const makeShot = (src, tip, shape) => {
         const idx = currentShots.length;
         currentShots.push({ src, tip });
         const div = document.createElement('div');
-        div.className = 'story-shot';
+        div.className = 'story-shot ' + (shape || '');
         div.onclick = () => openCarousel(idx);
         div.innerHTML = `<img src="${src}" alt="${tip}"><div class="story-tip">${tip}</div>`;
         return div;
       };
 
+      const makeNote = (text) => {
+        const note = document.createElement('div');
+        note.className = 'story-note';
+        note.textContent = text;
+        return note;
+      };
+
+      // Собираем все фото и 3 плашки в 3 явные колонки вразбежку:
+      // центр начинается с низкого кадра (wide), чтобы стыки сместились относительно левого и правого столбцов,
+      // а 3 чёрные плашки распределены по 1-й, 2-й и 3-й колонкам на разных уровнях.
+      const shots = [];
+      const notes = [];
       s.blocks.forEach(b => {
-        if (b.type === 'single') {
-          feed.appendChild(makeShot(b.src, b.tip));
-        } else if (b.type === 'pair') {
-          b.items.forEach(it => feed.appendChild(makeShot(it.src, it.tip)));
-        } else if (b.type === 'note') {
-          const note = document.createElement('div');
-          note.className = 'story-note ' + (b.tone || 'tone-plum');
-          note.textContent = b.text;
-          feed.appendChild(note);
-        }
+        if (b.type === 'single') shots.push({ src: b.src, tip: b.tip });
+        else if (b.type === 'pair') b.items.forEach(it => shots.push({ src: it.src, tip: it.tip }));
+        else if (b.type === 'note') notes.push(b.text);
+      });
+
+      const cols = [0, 1, 2].map(() => {
+        const c = document.createElement('div');
+        c.className = 'story-col';
+        feed.appendChild(c);
+        return c;
+      });
+
+      // Распределение по колонкам вразбежку (левая/правая начинаются с tall, центр с wide)
+      const colBuckets = [[], [], []];
+      shots.forEach((sh, i) => colBuckets[i % 3].push(sh));
+
+      // Колонка 0: tall -> [плашка 0] -> mid -> tall
+      colBuckets[0].forEach((sh, j) => {
+        cols[0].appendChild(makeShot(sh.src, sh.tip, j === 0 ? 'tall' : 'mid'));
+        if (j === 0 && notes[0]) cols[0].appendChild(makeNote(notes[0]));
+      });
+
+      // Колонка 1 (центр со смещением): wide -> tall -> [плашка 1] -> wide
+      colBuckets[1].forEach((sh, j) => {
+        cols[1].appendChild(makeShot(sh.src, sh.tip, j === 0 ? 'wide' : 'tall'));
+        if (j === 1 && notes[1]) cols[1].appendChild(makeNote(notes[1]));
+      });
+
+      // Колонка 2: tall -> mid -> [плашка 2] -> tall
+      colBuckets[2].forEach((sh, j) => {
+        cols[2].appendChild(makeShot(sh.src, sh.tip, j === 0 ? 'tall' : 'mid'));
+        if (j === 1 && notes[2]) cols[2].appendChild(makeNote(notes[2]));
       });
 
       const modal = document.getElementById('storyModal');
