@@ -43,9 +43,11 @@ header {
 }
 .logo-main {
   font-family: 'Poiret One', sans-serif;
-  font-size: 28px;
+  font-size: 27px;
   font-weight: 400;
-  letter-spacing: 0.01em;
+  letter-spacing: -0.055em;
+  word-spacing: -0.05em;
+  -webkit-text-stroke: 0.35px #1c1917;
   color: #1c1917;
   line-height: 1;
 }
