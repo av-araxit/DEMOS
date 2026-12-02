@@ -38,25 +38,27 @@ header {
   flex-direction: column;
   align-items: flex-start;
   gap: 3px;
-  color: var(--text);
+  color: #1c1917;
   text-decoration: none;
   line-height: 1;
 }
 .logo-main {
+  display: block;
   font-family: 'Jost', 'Inter', sans-serif;
-  font-size: 24px;
-  font-weight: 300;
-  letter-spacing: 0.05em;
+  font-size: 26px;
+  font-weight: 200;
+  letter-spacing: 0.04em;
   text-transform: uppercase;
   color: #1c1917;
 }
 .logo-sub {
+  display: block;
   font-family: 'Lora', Georgia, serif;
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 400;
   font-style: normal;
   letter-spacing: 0.01em;
-  color: var(--muted);
+  color: #1c1917;
 }
 .nav-links { display: flex; gap: 20px; align-items: center; font-size: 13.5px; flex-wrap: wrap; }
 .nav-links a { color: var(--muted); text-decoration: none; font-weight: 500; transition: color .15s; }
