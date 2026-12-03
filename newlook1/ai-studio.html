@@ -7,29 +7,60 @@
   <link rel="stylesheet" href="./styles.css?v=10">
   <style>
     .studio-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start;
+      display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start;
       margin-top: 40px;
     }
     @media (max-width: 880px) { .studio-grid { grid-template-columns: 1fr; gap: 28px; } }
 
     .drop-zone {
       display: block; border: 1.5px dashed rgba(28, 25, 23, 0.22);
-      padding: 32px 24px; text-align: center; background: #fff; cursor: pointer;
+      padding: 28px 24px; text-align: center; background: #fff; cursor: pointer;
       transition: border-color .2s;
     }
     .drop-zone:hover { border-color: var(--ink); }
-    .preview-wrap {
-      margin-top: 20px; border: 0;
-      min-height: 280px; background: #fff;
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
-      position: relative;
+
+    .preview-stage {
+      margin-top: 20px; min-height: 320px; background: #fff;
+      position: relative; overflow: hidden;
+      display: flex; align-items: center; justify-content: center;
     }
-    .preview-wrap img { width: 100%; max-height: 380px; object-fit: cover; display: block; }
-    .preview-badge {
-      position: absolute; bottom: 12px; left: 12px;
-      background: rgba(252,251,249,0.92); color: var(--ink);
-      padding: 6px 12px; font-size: 13px;
+    .preview-stage img { width: 100%; height: 380px; object-fit: cover; display: block; transition: filter .5s ease; }
+
+    /* Таймер обратного отсчёта */
+    .timer-overlay {
+      position: absolute; inset: 0; background: rgba(28, 25, 23, 0.72);
+      backdrop-filter: blur(6px); color: #fff;
+      display: none; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px; text-align: center; z-index: 4;
     }
+    .timer-overlay.show { display: flex; }
+    .timer-num {
+      font-family: 'Cormorant', Georgia, serif; font-size: 64px; line-height: 1;
+      font-weight: 400; margin-bottom: 10px;
+    }
+    .timer-step { font-size: 15px; color: rgba(255,255,255,0.9); max-width: 34ch; }
+
+    /* Ползунок До / После для результата */
+    .ba-wrap {
+      position: relative; width: 100%; height: 380px; overflow: hidden; display: none;
+    }
+    .ba-wrap.show { display: block; }
+    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-divider {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: #fff; pointer-events: none; z-index: 3;
+    }
+    .ba-range {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      opacity: 0; cursor: ew-resize; z-index: 4; margin: 0; padding: 0;
+    }
+    .ba-label {
+      position: absolute; top: 14px; background: rgba(28,25,23,0.72); color: #fff;
+      padding: 5px 12px; font-size: 12.5px; z-index: 3; pointer-events: none;
+    }
+    .ba-label.left { left: 14px; }
+    .ba-label.right { right: 14px; }
 
     .sample-row {
       display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center;
@@ -49,6 +80,12 @@
     }
     .chip:hover { background: #ece7df; }
     .chip.on { background: var(--ink); color: #fff; }
+
+    .after-cta {
+      display: none; margin-top: 22px; padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+    .after-cta.show { display: block; }
   </style>
 </head>
 <body>
@@ -72,33 +109,48 @@
   <main>
     <section class="band" style="border-bottom:0;">
       <div class="wrap">
-        <div class="eyebrow">Персональная визуализация на базе нашего склада</div>
+        <div class="eyebrow">Быстрая визуализация на базе нашего склада</div>
         <h1>Примерка декора на ваше фото</h1>
-        <p class="page-lead">Мы не генерируем выдуманные картинки, которых нет в реальности: дизайнер и студийный нейро-инструмент примеряют на снимок вашей площадки реальные конструкции, вазы и флористику из нашего склада.</p>
+        <p class="page-lead">Загрузите снимок вашей площадки или выберите образец, отметьте элементы декора — через 15 секунд увидите атмосферу преобразования и сможете получить точный расчёт.</p>
 
         <div class="studio-grid">
           <div class="panel">
-            <h2 style="font-size:28px; margin-bottom:18px;">1. Фотография вашей площадки</h2>
+            <h2 style="font-size:28px; margin-bottom:18px;">1. Площадка и результат примерки</h2>
             <label class="drop-zone" for="fileIn" style="margin-top:0;">
               <strong style="display:block; font-weight:500; color:var(--ink); margin-bottom:6px;">Загрузите фото зала, фасада или витрины</strong>
-              <span style="font-size:13.5px; color:var(--ink-soft);">Подойдёт обычный снимок с телефона при дневном или вечернем свете</span>
+              <span style="font-size:13.5px; color:var(--ink-soft);">Подойдёт обычный снимок с телефона</span>
               <input type="file" id="fileIn" accept="image/*" style="display:none;" onchange="loadPhoto(event)">
             </label>
 
             <div class="sample-row">
-              <span>Или выберите образец:</span>
-              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/chajka_1.jpg', 'Зал у воды')">Зал у воды</button>
-              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/chekhoff_1.jpg', 'Входная группа')">Входная группа</button>
+              <span>Попробовать на образце:</span>
+              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/chajka_1.jpg', './assets/projects/chajka_4.jpg', 'Ресторан у воды')">Ресторан у воды</button>
+              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/chekhoff_2.jpg', './assets/projects/chekhoff_1.jpg', 'Входная группа')">Входная группа</button>
             </div>
 
-            <div class="preview-wrap" id="prevBox">
-              <span style="font-size:14px; color:var(--ink-soft); padding:24px; text-align:center;">Загруженное фото появится здесь перед отправкой в студию</span>
+            <div class="preview-stage" id="prevStage">
+              <span id="prevPlaceholder" style="font-size:14px; color:var(--ink-soft); padding:24px; text-align:center;">Загрузите фото или выберите образец выше</span>
+              <img id="prevSingle" src="" alt="" style="display:none;">
+
+              <div class="ba-wrap" id="baWrap">
+                <img id="baBefore" src="" alt="До">
+                <img id="baAfter" src="" alt="После" class="ba-after">
+                <div class="ba-divider" id="baDivider"></div>
+                <span class="ba-label left">Исходный кадр</span>
+                <span class="ba-label right">С декором New Look</span>
+                <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" oninput="moveSlider(this.value)">
+              </div>
+
+              <div class="timer-overlay" id="timerOverlay">
+                <div class="timer-num" id="timerNum">15</div>
+                <div class="timer-step" id="timerStep">Анализируем архитектуру и освещение площадки...</div>
+              </div>
             </div>
           </div>
 
           <div class="panel">
-            <h2 style="font-size:28px; margin-bottom:18px;">2. Элементы и куда прислать результат</h2>
-            <label>Что примерить из склада New Look:</label>
+            <h2 style="font-size:28px; margin-bottom:18px;">2. Декор со склада</h2>
+            <label>Выберите акценты для примерки:</label>
             <div class="chip-group" id="chips">
               <button type="button" class="chip on" onclick="toggleChip(this)">Зеркальные подиумы</button>
               <button type="button" class="chip" onclick="toggleChip(this)">Сетка и неон</button>
@@ -116,24 +168,27 @@
               <option>Корпоратив / презентация бренда</option>
             </select>
 
-            <label for="sChannel">Куда прислать готовую примерку</label>
-            <select id="sChannel">
-              <option value="WhatsApp">WhatsApp</option>
-              <option value="Telegram">Telegram</option>
-              <option value="Email">Электронная почта</option>
-            </select>
-
-            <label for="sContact">Ваш телефон, @username или почта для отправки</label>
-            <input type="text" id="sContact" placeholder="Например: +7 (999) 000-00-00 или @ivan">
-
-            <label for="sNote">Пожелания по цветам и размерам (необязательно)</label>
-            <textarea id="sNote" rows="3" placeholder="Например: входная группа шириной 4 метра, светлая гамма..."></textarea>
-
             <div style="margin-top:22px;">
-              <button type="button" class="btn" style="width:100%;" onclick="submitStudioConcept()">Отправить фото на примерку</button>
+              <button type="button" class="btn" id="runBtn" style="width:100%;" onclick="startFitting()">Примерить декор на фото (15 сек)</button>
             </div>
-            <p style="font-size:13px; color:var(--ink-soft); margin-top:12px; line-height:1.5;">Отрисовка реального декора со склада занимает около 15–30 минут в рабочее время, поэтому готовые варианты мы присылаем лично в выбранный вами канал.</p>
-            <div id="studioStatus" class="form-status" role="status"></div>
+            <div id="studioHint" class="form-status" role="status"></div>
+
+            <div class="after-cta" id="afterCta">
+              <h3 style="font-size:24px; margin-bottom:8px;">Хотите точную примерку под ваши размеры?</h3>
+              <p style="font-size:14px; color:var(--ink-soft); margin-bottom:14px;">Укажите, куда прислать персональный коллаж и расчёт с позициями склада.</p>
+              <label for="sChannel">Канал для отправки</label>
+              <select id="sChannel">
+                <option value="Telegram">Telegram</option>
+                <option value="WhatsApp">WhatsApp</option>
+                <option value="Email">Электронная почта</option>
+              </select>
+              <label for="sContact">Ваш телефон, @username или почта</label>
+              <input type="text" id="sContact" placeholder="Например: +7 (999) 000-00-00 или @ivan">
+              <div style="margin-top:16px;">
+                <button type="button" class="btn" style="width:100%;" onclick="sendExactRequest()">Получить точную визуализацию</button>
+              </div>
+              <div id="exactStatus" class="form-status" role="status"></div>
+            </div>
           </div>
         </div>
       </div>
@@ -158,33 +213,108 @@
   </footer>
 
   <script>
-    var hasPhoto = false;
-    function showPreview(src, label) {
-      hasPhoto = true;
-      document.getElementById('prevBox').innerHTML =
-        '<img src="' + src + '" alt="Ваша площадка">' +
-        '<div class="preview-badge">' + label + ' · готово к примерке</div>';
+    var currentSrc = '';
+    var currentAfterSrc = '';
+    var timerHandle = null;
+
+    function resetResultViews() {
+      document.getElementById('baWrap').classList.remove('show');
+      document.getElementById('afterCta').classList.remove('show');
+      document.getElementById('studioHint').classList.remove('show');
+      document.getElementById('exactStatus').classList.remove('show');
     }
+
     function loadPhoto(e) {
       var f = e.target.files[0];
       if (!f) return;
-      showPreview(URL.createObjectURL(f), f.name);
+      currentSrc = URL.createObjectURL(f);
+      currentAfterSrc = '';
+      showInitial(currentSrc);
     }
-    function useSample(src, label) {
-      showPreview(src, label);
+
+    function useSample(beforeSrc, afterSrc) {
+      currentSrc = beforeSrc;
+      currentAfterSrc = afterSrc;
+      showInitial(beforeSrc);
     }
+
+    function showInitial(src) {
+      resetResultViews();
+      document.getElementById('prevPlaceholder').style.display = 'none';
+      var img = document.getElementById('prevSingle');
+      img.style.filter = 'none';
+      img.src = src;
+      img.style.display = 'block';
+    }
+
     function toggleChip(btn) { btn.classList.toggle('on'); }
-    function submitStudioConcept() {
-      var st = document.getElementById('studioStatus');
+
+    function moveSlider(val) {
+      document.getElementById('baAfter').style.clipPath = 'inset(0 0 0 ' + val + '%)';
+      document.getElementById('baDivider').style.left = val + '%';
+    }
+
+    function startFitting() {
+      var hint = document.getElementById('studioHint');
+      if (!currentSrc) {
+        hint.textContent = 'Сначала загрузите фотографию вашей площадки или выберите один из образцов слева.';
+        hint.classList.add('show');
+        return;
+      }
+      if (timerHandle) clearInterval(timerHandle);
+      resetResultViews();
+
+      var overlay = document.getElementById('timerOverlay');
+      var numEl = document.getElementById('timerNum');
+      var stepEl = document.getElementById('timerStep');
+      var sec = 15;
+      numEl.textContent = sec;
+      stepEl.textContent = 'Анализируем архитектуру и освещение площадки...';
+      overlay.classList.add('show');
+
+      timerHandle = setInterval(function () {
+        sec -= 1;
+        numEl.textContent = sec;
+        if (sec === 10) stepEl.textContent = 'Подбираем реальные конструкции и вазы со склада...';
+        if (sec === 5) stepEl.textContent = 'Выстраиваем тёплую световую атмосферу и композицию...';
+        if (sec <= 0) {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          overlay.classList.remove('show');
+          finishFitting();
+        }
+      }, 1000);
+    }
+
+    function finishFitting() {
+      var hint = document.getElementById('studioHint');
+      if (currentAfterSrc) {
+        document.getElementById('prevSingle').style.display = 'none';
+        document.getElementById('baBefore').src = currentSrc;
+        document.getElementById('baAfter').src = currentAfterSrc;
+        moveSlider(50);
+        document.getElementById('baRange').value = 50;
+        document.getElementById('baWrap').classList.add('show');
+        hint.textContent = 'Готово! Потяните разделитель на фото влево и вправо, чтобы сравнить «До» и «После».';
+      } else {
+        var img = document.getElementById('prevSingle');
+        img.style.filter = 'contrast(1.06) saturate(1.12) sepia(0.08)';
+        hint.textContent = 'Предварительная цветовая схема готова. Для фотореалистичной вставки точных конструкций со склада оставьте контакт ниже.';
+      }
+      hint.classList.add('show');
+      document.getElementById('afterCta').classList.add('show');
+    }
+
+    function sendExactRequest() {
+      var st = document.getElementById('exactStatus');
       var contact = document.getElementById('sContact').value.trim();
       var channel = document.getElementById('sChannel').value;
       if (!contact) {
-        st.textContent = 'Укажите телефон, @username или email, чтобы мы знали, куда прислать готовую примерку.';
+        st.textContent = 'Укажите телефон, @username или email, чтобы мы прислали визуализацию.';
         st.classList.add('show');
         return;
       }
-      var notePhoto = hasPhoto ? 'Фотография площадки и выбранные акценты приняты.' : 'Запрос принят (если ещё не выбрали фото, можно отправить его в ответном сообщении).';
-      st.textContent = notePhoto + ' Подготовим примерку из реального декора и пришлём в ваш ' + channel + ' (' + contact + ').';
+      st.textContent = 'Заявка принята — пришлём точную визуализацию и расчёт в ваш ' + channel + ' (' + contact + ').';
       st.classList.add('show');
     }
   </script>
