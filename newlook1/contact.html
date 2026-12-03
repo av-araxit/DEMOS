@@ -15,10 +15,10 @@
     .channels-list { display: flex; flex-direction: column; gap: 14px; }
     .channel-row {
       display: flex; justify-content: space-between; align-items: center; gap: 16px;
-      background: #fff; border: 1px solid var(--line); padding: 18px 22px;
-      text-decoration: none; color: inherit; transition: border-color .2s;
+      background: var(--surface); border: 0; padding: 18px 22px;
+      text-decoration: none; color: inherit; transition: background .2s;
     }
-    .channel-row:hover { border-color: rgba(28,25,23,0.42); }
+    .channel-row:hover { background: #ece7df; }
     .channel-title { font-family: 'Cormorant', Georgia, serif; font-size: 24px; line-height: 1.15; color: var(--ink); }
     .channel-sub { font-size: 14px; color: var(--ink-soft); margin-top: 3px; }
     .channel-go { font-size: 14px; color: var(--moss); white-space: nowrap; }

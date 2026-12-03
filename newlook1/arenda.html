@@ -13,10 +13,10 @@
     @media (max-width: 620px) { .cat-grid { grid-template-columns: 1fr; } }
 
     .cat-card {
-      background: #fff; border: 1px solid var(--line); cursor: pointer;
-      display: flex; flex-direction: column; transition: border-color .2s;
+      background: var(--surface); border: 0; cursor: pointer;
+      display: flex; flex-direction: column; transition: background .2s;
     }
-    .cat-card:hover { border-color: rgba(28,25,23,0.42); }
+    .cat-card:hover { background: #ece7df; }
     .cat-cover { width: 100%; height: 280px; object-fit: cover; display: block; background: var(--surface); }
     .cat-thumbs {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
@@ -45,11 +45,11 @@
     @media (max-width: 620px) { .items-grid { grid-template-columns: 1fr; } }
 
     .rent-card {
-      background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column;
-      transition: border-color .2s;
+      background: var(--surface); border: 0; display: flex; flex-direction: column;
+      transition: background .2s;
     }
-    .rent-card:hover { border-color: rgba(28,25,23,0.38); }
-    .rent-card.selected { border-color: var(--ink); }
+    .rent-card:hover { background: #ece7df; }
+    .rent-card.selected { background: #e8e2d8; }
     .rent-photo { width: 100%; height: 290px; object-fit: cover; display: block; cursor: zoom-in; background: var(--surface); }
     .rent-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
     .rent-cap { font-size: 15px; line-height: 1.55; color: var(--ink); }
