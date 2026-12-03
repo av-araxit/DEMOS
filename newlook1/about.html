@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас — NEW LOOK · Креативное декор агентство</title>
+  <link rel="stylesheet" href="./styles.css?v=9">
+  <style>
+    .team-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      gap: 32px 24px; margin-top: 44px;
+    }
+    @media (max-width: 980px) { .team-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .team-grid { grid-template-columns: 1fr; } }
+
+    .team-card img {
+      width: 100%; aspect-ratio: 4/5; object-fit: cover; object-position: top center;
+      display: block; filter: grayscale(14%);
+    }
+    .team-name { font-family: 'Cormorant', Georgia, serif; font-size: 25px; margin-top: 14px; color: var(--ink); line-height: 1.15; }
+    .team-role { font-size: 14px; color: var(--moss); margin-top: 4px; }
+    .team-edu { font-size: 13.5px; color: var(--ink-soft); margin-top: 4px; line-height: 1.45; }
+
+    .about-bottom {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+    }
+    @media (max-width: 860px) { .about-bottom { grid-template-columns: 1fr; gap: 40px; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="./index.html" class="logo">
+        <span class="logo-main">NEW LOOK</span>
+        <span class="logo-sub">Креативное декор агентство</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./about.html" class="active">О нас</a>
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html">Аренда декора</a>
+        <a href="./ai-studio.html">Примерка на фото</a>
+        <a href="./b2b.html">Ресторанам и B2B</a>
+        <a href="./contact.html" class="btn btn-outline" style="padding:9px 20px; font-size:15px;">Связаться с нами</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band">
+      <div class="wrap">
+        <div class="eyebrow">Команда и производство · с 2014 года</div>
+        <h1>О нас</h1>
+        <p class="page-lead">Архитекторы, художники, конструкторы и флористы с академическим образованием и собственным производственным цехом — каждая деталь собирается вручную нашей командой, а не случайными подрядчиками.</p>
+
+        <div class="team-grid">
+          <div class="team-card">
+            <img src="./assets/team/olya.jpg" alt="Ольга Мащенко">
+            <div class="team-name">Ольга</div>
+            <div class="team-role">Сооснователь, руководитель</div>
+            <div class="team-edu">БНТУ, Архитектура</div>
+          </div>
+          <div class="team-card">
+            <img src="./assets/team/yulia.jpg" alt="Юлия">
+            <div class="team-name">Юлия</div>
+            <div class="team-role">Декоратор и флорист</div>
+            <div class="team-edu">ЕГУ, визуальный дизайн · Школа Риты Гарайссилс</div>
+          </div>
+          <div class="team-card">
+            <img src="./assets/team/alena.jpg" alt="Алёна">
+            <div class="team-name">Алёна</div>
+            <div class="team-role">PR-директор</div>
+            <div class="team-edu">Управление социально-культурной сферой</div>
+          </div>
+          <div class="team-card">
+            <img src="./assets/team/member4.jpg" alt="Алексей">
+            <div class="team-name">Алексей</div>
+            <div class="team-role">Управляющий цеха, конструктор</div>
+            <div class="team-edu">Производство и деревянные конструкции</div>
+          </div>
+          <div class="team-card">
+            <img src="./assets/team/ilyina.jpg" alt="Ольга">
+            <div class="team-name">Ольга</div>
+            <div class="team-role">Графический дизайнер</div>
+            <div class="team-edu">Училище им. Глебова · Академия Искусств</div>
+          </div>
+          <div class="team-card">
+            <img src="./assets/team/pasha.jpg" alt="Павел">
+            <div class="team-name">Павел</div>
+            <div class="team-role">Художник-иллюстратор</div>
+            <div class="team-edu">БГКИ, МГКИ · декоративно-прикладное искусство</div>
+          </div>
+          <div class="team-card">
+            <img src="./assets/team/anna.jpg" alt="Анна">
+            <div class="team-name">Анна</div>
+            <div class="team-role">Художник-декоратор, флорист</div>
+            <div class="team-edu">Училище им. Глебова · МГКИ</div>
+          </div>
+          <div class="team-card">
+            <img src="./assets/team/anton.jpg" alt="Антон">
+            <div class="team-name">Антон</div>
+            <div class="team-role">Архитектор, художник-дизайнер</div>
+            <div class="team-edu">БНТУ, Архитектура</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band" style="border-bottom:0;">
+      <div class="wrap about-bottom">
+        <div>
+          <h2 style="margin-bottom:24px;">Частые вопросы</h2>
+          <div class="faq-list">
+            <div class="faq-item open">
+              <button type="button" class="faq-q">За сколько времени до события обращаться?<span class="plus">−</span></button>
+              <div class="faq-a">Для камерных ужинов, фотозон и сезонного оформления витрин достаточно 3–7 дней. Для крупных свадеб и усадебных проектов лучше обращаться за 3–6 недель, чтобы спокойно проработать архитектуру пространства и живую флористику.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">Можно ли взять декор в аренду без полного оформления?<span class="plus">+</span></button>
+              <div class="faq-a">Да. У нас собственный склад в Москве — зеркальные алтари, подиумы, стойки, неон, вазы, канделябры и посуду можно арендовать как отдельными позициями, так и комплектом с доставкой и монтажом.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">Как проходит первый разговор, если нет готовой идеи?<span class="plus">+</span></button>
+              <div class="faq-a">Пришлите 2–3 фотографии вашего зала или ресторана. Руководитель студии Ольга Мащенко предложит 2–3 направления под архитектуру именно вашей площадки и сориентирует по бюджету.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">Работаете ли вы с ресторанами и бутиками по сезону?<span class="plus">+</span></button>
+              <div class="faq-a">Да, оформляем входные группы, террасы и витрины четыре сезона в год — от летних цветочных арок до зимних новогодних инсталляций из стойких материалов.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">Выезжаете ли вы в другие города и за границу?<span class="plus">+</span></button>
+              <div class="faq-a">Да, у студии более 10 лет опыта реализации свадеб и частных приёмов как в Москве и Подмосковье, так и на выездных европейских площадках.</div>
+            </div>
+            <div class="faq-item">
+              <button type="button" class="faq-q">Что входит в памятную фотокнигу события?<span class="plus">+</span></button>
+              <div class="faq-a">После торжества мы собираем и печатаем авторский альбом в твёрдом переплёте с лучшими кадрами декора, деталей сервировки и живых эмоций гостей.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 style="font-size:32px; margin-bottom:10px;">Ваше сообщение</h2>
+          <p class="prose" style="font-size:15px; margin-bottom:20px;">Оставьте контакты и пару слов о вашей задаче — сообщение сразу попадёт в студию, и мы свяжемся с вами.</p>
+          <form id="aboutForm" onsubmit="event.preventDefault(); submitStudioMessage('aboutForm', 'aboutStatus');">
+            <label for="abName">Ваше имя</label>
+            <input type="text" id="abName" data-field="name" placeholder="Анна">
+            <label for="abPhone">Номер телефона</label>
+            <input type="tel" id="abPhone" data-field="phone" placeholder="+7 (999) 000-00-00">
+            <label for="abTask">Формат задачи</label>
+            <select id="abTask">
+              <option>Частное событие / свадьба</option>
+              <option>Оформление ресторана, витрины или фасада</option>
+              <option>Аренда декора со склада</option>
+              <option>Корпоративное или деловое мероприятие</option>
+            </select>
+            <label for="abMsg">Комментарий</label>
+            <textarea id="abMsg" rows="4" placeholder="Площадка, ориентировочная дата, пожелания..."></textarea>
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
+            </div>
+            <div id="aboutStatus" class="form-status" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>
+        <strong style="color:var(--ink); font-weight:500;">NEW LOOK</strong> · Креативное декор агентство, Москва<br>
+        <span>Руководитель студии: Ольга Мащенко</span>
+      </div>
+      <div>
+        <a href="tel:+79687563504">+7 (968) 756-35-04</a> ·
+        <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a> ·
+        <a href="https://instagram.com/new_look_ru" target="_blank">@new_look_ru</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js"></script>
+</body>
+</html>

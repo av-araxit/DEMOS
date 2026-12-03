@@ -3,17 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ресторанам, бутикам и event-агентствам — DECOR NEW LOOK</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Lora:ital,wght@0,500;1,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <title>Ресторанам, бутикам и B2B — NEW LOOK</title>
+  <link rel="stylesheet" href="./styles.css?v=9">
+  <style>
+    .b2b-hero {
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
+    }
+    @media (max-width: 880px) { .b2b-hero { grid-template-columns: 1fr; gap: 32px; } }
+    .b2b-hero img { width: 100%; height: 420px; object-fit: cover; display: block; border: 1px solid var(--line); }
+
+    .b2b-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+  </style>
 </head>
 <body>
-    <header>
+  <header>
     <div class="wrap nav">
-      <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
+      <a href="./index.html" class="logo">
+        <span class="logo-main">NEW LOOK</span>
+        <span class="logo-sub">Креативное декор агентство</span>
+      </a>
       <nav class="nav-links">
-        <a href="./index.html#about">О нас</a>
+        <a href="./about.html">О нас</a>
         <a href="./portfolio.html">Портфолио</a>
         <a href="./arenda.html">Аренда декора</a>
         <a href="./ai-studio.html">Примерка на фото</a>
@@ -24,78 +34,95 @@
   </header>
 
   <main>
-    <section>
-      <div class="wrap grid-2" style="align-items:center;">
+    <section class="band">
+      <div class="wrap b2b-hero">
         <div>
-          <div class="kicker">Коммерческий декор · Москва и МО</div>
+          <div class="eyebrow">Коммерческий декор · Москва и МО</div>
           <h1>Оформление ресторанов, витрин и деловых событий</h1>
-          <p class="lead" style="margin-bottom:24px;">Помогаем заведениям и брендам привлекать гостей с улицы и делать яркие инфоповоды: 4 сезонных обновления в год или разовые проекты под открытие, показ и Новый год.</p>
-          <a href="#b2b-form" class="btn ">Запросить концепцию для объекта</a>
+          <p class="page-lead">Помогаем заведениям и брендам привлекать гостей с улицы и создавать яркие инфоповоды: 4 сезонных обновления в год или разовые проекты под открытие, показ и Новый год.</p>
+          <div class="b2b-actions">
+            <a href="#b2b-form" class="btn">Запросить концепцию для объекта</a>
+            <a href="./portfolio.html?project=chekhoff" class="btn btn-outline">Смотреть проекты HoReCa</a>
+          </div>
         </div>
         <div>
-          <img src="./assets/real_port_1.jpg" alt="Сезонное оформление фасада Chekhoff Cafe&Bar" style="width:100%; height:340px; object-fit:cover; border-radius:10px; border:1px solid var(--border);">
+          <img src="./assets/projects/chekhoff_1.jpg" alt="Сезонное оформление фасада Chekhoff Cafe&Bar">
         </div>
       </div>
     </section>
 
-    <section>
+    <section class="band">
       <div class="wrap">
         <h2>Форматы работы с бизнесом</h2>
-        <p class="lead" style="margin-bottom:28px;">Работаем напрямую с ресторанами, бутиками, ТЦ, а также на субподряде у свадебных и event-агентств.</p>
+        <p class="page-lead" style="margin-bottom:36px;">Работаем напрямую с ресторанами, бутиками, ТЦ, а также как декор-подрядчик со свадебными и event-агентствами.</p>
         <div class="grid-3">
           <div class="card">
             <div class="card-body">
               <div class="card-cat">HoReCa и ритейл</div>
               <div class="card-title">Сезонный декор 4 раза в год</div>
-              <div class="card-desc">Весна, лето (веранды), осень и Новый год. Берём на себя концепцию, закупку, монтаж и смену экспозиции.</div>
+              <div class="card-desc">Весна, лето (веранды), осень и Новый год. Берём на себя концепцию, закупку, монтаж и аккуратную смену экспозиции.</div>
             </div>
           </div>
           <div class="card">
             <div class="card-body">
               <div class="card-cat">Бренды и показы</div>
               <div class="card-title">Открытия и презентации</div>
-              <div class="card-desc">Фотозоны, подиумы, витрины и сценические инсталляции под брендбук заказчика в сжатые сроки.</div>
+              <div class="card-desc">Фотозоны, подиумы, витрины и сценические инсталляции под брендбук заказчика в согласованные сроки.</div>
             </div>
           </div>
           <div class="card">
             <div class="card-body">
               <div class="card-cat">Event-агентствам</div>
               <div class="card-title">Надёжный декор-подрядчик</div>
-              <div class="card-desc">Собственный склад реквизита, проверенная монтажная бригада, точные сметы и выезды за границу.</div>
+              <div class="card-desc">Собственный склад реквизита, проверенная монтажная бригада, точные сметы и выезды на площадки в России и Европе.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section id="b2b-form">
-      <div class="wrap grid-2">
+    <section class="band" id="b2b-form" style="border-bottom:0;">
+      <div class="wrap grid-2" style="gap:40px; align-items:start;">
         <div class="panel">
-          <h3 class="serif" style="font-size:22px; margin-bottom:10px;">Запрос для коммерческого объекта</h3>
-          <label>Тип объекта / компании</label>
-          <select id="bObj">
-            <option>Ресторан / кафе / веранда</option>
-            <option>Бутик / витрина / ТЦ</option>
-            <option>Event- или свадебное агентство</option>
-            <option>Корпоративное мероприятие</option>
-          </select>
-          <label>Адрес или название площадки</label>
-          <input type="text" id="bPlace" placeholder="Например: фасад на Трубной">
-          <label>Задача и бюджетный ориентир</label>
-          <textarea id="bText" rows="3" placeholder="Новогоднее оформление входа, нужна концепция и смета..."></textarea>
-          <div style="margin-top:16px;">
-            <button type="button" class="btn " style="width:100%;" onclick="sendB2B()">Отправить запрос в WhatsApp</button>
-          </div>
+          <h2 style="font-size:32px; margin-bottom:10px;">Запрос для коммерческого объекта</h2>
+          <p class="prose" style="font-size:15px; margin-bottom:20px;">Опишите площадку и задачу — мы подготовим коммерческое предложение и сроки реализации.</p>
+
+          <form id="b2bForm" onsubmit="event.preventDefault(); submitStudioMessage('b2bForm', 'b2bStatus');">
+            <label for="bObj">Тип объекта / компании</label>
+            <select id="bObj">
+              <option>Ресторан / кафе / веранда</option>
+              <option>Бутик / витрина / ТЦ</option>
+              <option>Event- или свадебное агентство</option>
+              <option>Корпоративное мероприятие</option>
+            </select>
+
+            <label for="bName">Контактное лицо и телефон</label>
+            <input type="text" id="bName" data-field="phone" placeholder="Например: Алексей, +7 (999) 000-00-00">
+
+            <label for="bPlace">Адрес или название площадки</label>
+            <input type="text" id="bPlace" placeholder="Например: фасад на Трубной">
+
+            <label for="bText">Задача и ориентиры по срокам</label>
+            <textarea id="bText" rows="3" placeholder="Новогоднее оформление входа, нужна концепция и смета..."></textarea>
+
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
+            </div>
+            <div id="b2bStatus" class="form-status" role="status"></div>
+          </form>
         </div>
-        <div class="panel" style="background:var(--dark); color:#faf8f5; border-color:var(--dark); display:flex; flex-direction:column; justify-content:space-between;">
+
+        <div class="panel" style="background:var(--ink); color:#faf8f5; border-color:var(--ink); display:flex; flex-direction:column; justify-content:space-between; min-height:360px;">
           <div>
-            <div class="card-cat" style="color:#fca5a5; margin-bottom:10px;">Контакты</div>
-            <h3 class="serif" style="font-size:24px; color:#fff; margin-bottom:14px;">Decor New Look</h3>
-            <p style="color:#d6d3d1; margin-bottom:16px;">Руководитель студии: Ольга Мащенко (Москва, работа по РФ и за рубежом).</p>
-            <p style="margin-bottom:8px;">Тел. / WhatsApp: <a href="tel:+79687563504" style="color:#fff;">+7 (968) 756-35-04</a></p>
-            <p>Email: <a href="mailto:look_new_ru@mail.ru" style="color:#fff;">look_new_ru@mail.ru</a></p>
+            <div class="card-cat" style="color:#d6d3d1; margin-bottom:12px;">Прямые контакты B2B</div>
+            <h2 style="font-size:34px; color:#fff; margin-bottom:16px;">NEW LOOK</h2>
+            <p style="color:#d6d3d1; margin-bottom:20px; line-height:1.6;">Руководитель студии: Ольга Мащенко (Москва, работа по РФ и за рубежом).</p>
+            <p style="margin-bottom:10px;">Телефон / WhatsApp: <a href="tel:+79687563504" style="color:#fff; text-decoration:none;">+7 (968) 756-35-04</a></p>
+            <p>Email: <a href="mailto:look_new_ru@mail.ru" style="color:#fff; text-decoration:none;">look_new_ru@mail.ru</a></p>
           </div>
-          <a href="./ai-studio.html" class="btn btn-ghost" style="color:#fff; border-color:#57534e; margin-top:20px;">Попробовать примерку декора на фото</a>
+          <div style="margin-top:28px;">
+            <a href="./ai-studio.html" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.35);">Примерить декор на фото фасада</a>
+          </div>
         </div>
       </div>
     </section>
@@ -103,19 +130,18 @@
 
   <footer>
     <div class="wrap foot-row">
-      <div>© 2026 DECOR NEW LOOK · Москва</div>
-      <div><a href="tel:+79687563504">+7 (968) 756-35-04</a> · <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a></div>
+      <div>
+        <strong style="color:var(--ink); font-weight:500;">NEW LOOK</strong> · Креативное декор агентство, Москва<br>
+        <span>Руководитель студии: Ольга Мащенко</span>
+      </div>
+      <div>
+        <a href="tel:+79687563504">+7 (968) 756-35-04</a> ·
+        <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a> ·
+        <a href="https://instagram.com/new_look_ru" target="_blank">@new_look_ru</a>
+      </div>
     </div>
   </footer>
 
-  <script>
-    function sendB2B() {
-      const o = document.getElementById('bObj').value;
-      const p = document.getElementById('bPlace').value || 'не указана';
-      const t = document.getElementById('bText').value || '—';
-      const msg = `Здравствуйте! Коммерческий запрос в New Look:\n• Объект: ${o}\n• Площадка: ${p}\n• Задача: ${t}`;
-      window.open('https://wa.me/79687563504?text=' + encodeURIComponent(msg), '_blank');
-    }
-  </script>
+  <script src="./site.js"></script>
 </body>
 </html>

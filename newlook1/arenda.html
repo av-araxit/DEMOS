@@ -3,76 +3,86 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Аренда декора — NEW LOOK | Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <title>Аренда декора — NEW LOOK · Собственный склад в Москве</title>
+  <link rel="stylesheet" href="./styles.css?v=9">
   <style>
-    .rent-head { padding: 72px 0 40px; }
-    .rent-head h1 { margin-bottom: 16px; }
-    .rent-filters {
-      display: flex; gap: 10px; flex-wrap: wrap;
-      margin: 36px 0 44px; padding-bottom: 24px;
-      border-bottom: 1px solid var(--line);
+    .cat-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 44px;
     }
-    .rf-btn {
-      background: #fff; border: 1px solid var(--line); color: var(--ink-soft);
-      padding: 10px 20px; border-radius: 999px; font-size: 14px; cursor: pointer;
-      font-family: inherit; transition: all .2s;
-    }
-    .rf-btn.active, .rf-btn:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+    @media (max-width: 980px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .cat-grid { grid-template-columns: 1fr; } }
 
-    /* Просторная сетка с большим количеством воздуха */
-    .rent-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
-      gap: 44px 32px;
-      padding-bottom: 88px;
+    .cat-card {
+      background: #fff; border: 1px solid var(--line); cursor: pointer;
+      display: flex; flex-direction: column; transition: border-color .2s;
     }
+    .cat-card:hover { border-color: rgba(28,25,23,0.42); }
+    .cat-cover { width: 100%; height: 280px; object-fit: cover; display: block; background: var(--surface); }
+    .cat-thumbs {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
+      padding: 4px; background: var(--surface);
+    }
+    .cat-thumbs img { width: 100%; height: 74px; object-fit: cover; display: block; }
+    .cat-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .cat-meta { font-size: 13px; color: var(--moss); }
+    .cat-title { font-family: 'Cormorant', Georgia, serif; font-size: 28px; line-height: 1.15; color: var(--ink); }
+    .cat-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+
+    .cat-toolbar {
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
+      margin-bottom: 36px;
+    }
+    .back-btn {
+      background: none; border: 1px solid rgba(28,25,23,0.28); color: var(--ink);
+      padding: 10px 20px; font-size: 14.5px; cursor: pointer; transition: background .2s;
+    }
+    .back-btn:hover { background: var(--surface); border-color: var(--ink); }
+
+    .items-grid {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px;
+    }
+    @media (max-width: 980px) { .items-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 620px) { .items-grid { grid-template-columns: 1fr; } }
+
     .rent-card {
-      background: #fff; border: 1px solid var(--line);
-      display: flex; flex-direction: column;
+      background: #fff; border: 1px solid var(--line); display: flex; flex-direction: column;
       transition: border-color .2s;
     }
-    .rent-card:hover { border-color: rgba(28,25,23,0.35); }
-    .rent-card img {
-      width: 100%; height: 290px; object-fit: cover; display: block; cursor: zoom-in;
+    .rent-card:hover { border-color: rgba(28,25,23,0.38); }
+    .rent-card.selected { border-color: var(--ink); }
+    .rent-photo { width: 100%; height: 290px; object-fit: cover; display: block; cursor: zoom-in; background: var(--surface); }
+    .rent-body { padding: 22px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
+    .rent-cap { font-size: 15px; line-height: 1.55; color: var(--ink); }
+    .rent-pick {
+      width: 100%; background: transparent; border: 1px solid rgba(28,25,23,0.28);
+      color: var(--ink); padding: 11px 16px; font-size: 14px; cursor: pointer; transition: all .18s;
     }
-    .rent-body {
-      padding: 26px 26px 28px;
-      display: flex; flex-direction: column; gap: 12px; flex: 1;
-    }
-    .rent-cat { font-size: 12px; color: var(--moss); letter-spacing: 0.04em; }
-    .rent-title {
-      font-family: 'Cormorant', serif; font-size: 24px; line-height: 1.24; color: var(--ink);
-    }
-    .rent-meta {
-      margin-top: auto; padding-top: 16px; border-top: 1px solid var(--line);
-      display: flex; justify-content: space-between; align-items: center; gap: 14px;
-    }
-    .rent-price { font-size: 16px; font-weight: 500; color: var(--ink); }
-    .pick-btn {
-      background: transparent; border: 1px solid rgba(28,25,23,0.28); color: var(--ink);
-      padding: 9px 18px; border-radius: 2px; font-size: 14px; cursor: pointer; font-family: inherit;
-      transition: all .18s;
-    }
-    .pick-btn:hover { background: var(--surface); border-color: var(--ink); }
-    .pick-btn.picked { background: var(--ink); color: #fff; border-color: var(--ink); }
+    .rent-pick:hover { background: var(--surface); border-color: var(--ink); }
+    .rent-card.selected .rent-pick { background: var(--ink); color: #fff; border-color: var(--ink); }
 
-    .bag-bar {
-      position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%);
-      z-index: 50; background: var(--ink); color: #fff;
-      padding: 14px 24px; border-radius: 4px;
-      display: none; align-items: center; gap: 22px; flex-wrap: wrap;
-      box-shadow: 0 18px 42px rgba(0,0,0,0.24);
+    .sel-bar {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      width: min(920px, calc(100vw - 32px));
+      background: var(--ink); color: #fff; padding: 16px 24px;
+      display: none; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
+      z-index: 35; box-shadow: 0 14px 36px rgba(28,25,23,0.22);
     }
-    .bag-bar.show { display: flex; }
+    .sel-bar.show { display: flex; }
+
+    .lb-box { max-width: 92vw; max-height: 86vh; display: flex; flex-direction: column; align-items: center; gap: 12px; }
+    .lb-box img { max-width: 90vw; max-height: 76vh; object-fit: contain; display: block; }
+    .lb-cap { color: #f4f1ec; font-size: 14.5px; text-align: center; max-width: 68ch; }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
+      <a href="./index.html" class="logo">
+        <span class="logo-main">NEW LOOK</span>
+        <span class="logo-sub">Креативное декор агентство</span>
+      </a>
       <nav class="nav-links">
-        <a href="./index.html#about">О нас</a>
+        <a href="./about.html">О нас</a>
         <a href="./portfolio.html">Портфолио</a>
         <a href="./arenda.html" class="active">Аренда декора</a>
         <a href="./ai-studio.html">Примерка на фото</a>
@@ -83,549 +93,191 @@
   </header>
 
   <main>
-    <div class="wrap">
-      <div class="rent-head">
-        <h1>Аренда декора и конструкций</h1>
-        <p class="prose">Собственный склад в Москве: зеркальные алтари и колонны, крупногабаритный декор, вазы, подсвечники и посуда. Отмечайте нужные позиции — подборка сразу соберётся в сообщение для студии.</p>
+    <section class="band" style="border-bottom:0;">
+      <div class="wrap">
+        <div id="catOverview">
+          <div class="eyebrow">Собственный склад реквизита в Москве · 72 позиции</div>
+          <h1>Аренда декора</h1>
+          <p class="page-lead">Выберите нужный раздел склада, чтобы посмотреть реальные конструкции, габариты и стоимость аренды, и соберите подборку под вашу площадку.</p>
+          <div class="cat-grid" id="catGrid"></div>
+        </div>
 
-        <div class="rent-filters">
-          <button class="rf-btn active" onclick="setCat('all', this)">Все позиции</button>
-          <button class="rf-btn" onclick="setCat('mirror', this)">Зеркальные конструкции</button>
-          <button class="rf-btn" onclick="setCat('large', this)">Крупногабаритный декор</button>
-          <button class="rf-btn" onclick="setCat('vases', this)">Вазы, стойки, подсвечники</button>
-          <button class="rf-btn" onclick="setCat('posuda', this)">Посуда</button>
-          <button class="rf-btn" onclick="setCat('flora', this)">Флористика и зелень</button>
-          <button class="rf-btn" onclick="setCat('acc', this)">Аксессуары и детали</button>
+        <div id="catDetail" style="display:none;">
+          <div class="cat-toolbar">
+            <div>
+              <div class="eyebrow" id="detailEyebrow">Раздел склада</div>
+              <h1 id="detailTitle">Категория</h1>
+            </div>
+            <button type="button" class="back-btn" onclick="showCategories()">← Все категории аренды</button>
+          </div>
+          <div class="items-grid" id="itemsGrid"></div>
         </div>
       </div>
-
-      <div class="rent-grid" id="rentGrid"></div>
-    </div>
+    </section>
   </main>
 
-  <div class="bag-bar" id="bagBar">
-    <span id="bagInfo" style="font-size:15px;">Выбрано: 0</span>
-    <button type="button" class="btn" style="background:#fff; color:#1c1917; padding:9px 20px;" onclick="sendBag()">Отправить подборку в WhatsApp</button>
+  <div class="sel-bar" id="selBar">
+    <div>
+      <strong id="selCount" style="font-weight:500;">Выбрано позиций: 0</strong>
+      <div style="font-size:13px; color:#d6d3d1;">Подборка готова к уточнению дат и доставки</div>
+    </div>
+    <div style="display:flex; gap:12px; flex-wrap:wrap;">
+      <button type="button" class="btn btn-outline" style="color:#fff; border-color:rgba(255,255,255,0.35);" onclick="clearSelection()">Сбросить</button>
+      <a href="./contact.html" class="btn" style="background:#fff; color:var(--ink);">Оформить запрос</a>
+    </div>
   </div>
 
-  <dialog class="nl-dialog" id="imgDlg" closedby="any" aria-label="Просмотр позиции">
-    <div style="position:relative;">
-      <button type="button" onclick="imgDlg.close()" style="position:fixed;top:18px;right:24px;background:none;border:0;color:#fff;font-size:36px;cursor:pointer;">&times;</button>
-      <img id="dlgImg" src="" alt="" style="max-width:88vw;max-height:84vh;display:block;">
+  <dialog class="nl-dialog" id="zoomDlg" onclick="if(event.target===this) this.close()">
+    <div class="lb-box">
+      <img id="zoomImg" src="" alt="">
+      <div class="lb-cap" id="zoomCap"></div>
     </div>
   </dialog>
 
   <footer>
     <div class="wrap foot-row">
-      <div>© 2026 NEW LOOK — Креативное декор агентство, Москва</div>
-      <div style="display:flex; gap:20px; flex-wrap:wrap;">
-        <a href="./index.html#about">О нас</a>
-        <a href="./portfolio.html">Портфолио</a>
-        <a href="./b2b.html">Ресторанам и B2B</a>
-        <a href="./contact.html">Связаться с нами</a>
+      <div>
+        <strong style="color:var(--ink); font-weight:500;">NEW LOOK</strong> · Креативное декор агентство, Москва<br>
+        <span>Руководитель студии: Ольга Мащенко</span>
+      </div>
+      <div>
+        <a href="tel:+79687563504">+7 (968) 756-35-04</a> ·
+        <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a> ·
+        <a href="https://instagram.com/new_look_ru" target="_blank">@new_look_ru</a>
       </div>
     </div>
   </footer>
 
   <script>
-    const CATALOG = [
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_1.jpg",
-    "caption": "3D зеркало с ретро-лампочками. Цена =15.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_2.jpg",
-    "caption": "Зеркальный олень, H=2,7 м. Цена =от 45.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_3.jpg",
-    "caption": "Зеркальное сердце. Изготовление под заказ. Цена от 50.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_4.jpg",
-    "caption": "Колонны зеркальные. В наличии габариты : h=800 мм; h=1000 мм; h=1200 мм;"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_5.jpg",
-    "caption": "Зеркальная стойка с кристаллами и с пазами для флористики.( зеркало может быть серебро / золото) Бронь за месяц. ( в наличии 10 шт) d=1000 мм, h=1300 мм; Цена =10.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_6.jpg",
-    "caption": "Зеркальная колонна 300*300*1000 мм. Цена =2000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_7.jpg",
-    "caption": "Зеркальный алтарь h=3200 мм. Верхний диаметр ротонды имеет паз для декора искусственной или живой флористикой, стразами или другими элементами декора. Цена =80.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_8.jpg",
-    "caption": "Зеркальный квадратный алтарь с прозрачной крышей и нитями кристаллов по периметру. Отдельные пазы на центральном фасаде и колоннах. Цена с учетом нашего д/монтажа =140.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_9.jpg",
-    "caption": "Зеркальный квадратный алтарь с прозрачной крышей и нитями кристаллов по периметру. Отдельные пазы на центральном фасаде и колоннах. Цена с учетом нашего д/монтажа =140.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_10.jpg",
-    "caption": "Зеркальная колонна 300*300*1000 мм. Цена =2000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_11.jpg",
-    "caption": "Зеркальный квадратный алтарь с прозрачной крышей и нитями кристаллов по периметру. Отдельные пазы на центральном фасаде и колоннах. Цена с учетом нашего д/монтажа =140.000 руб"
-  },
-  {
-    "cat": "mirror",
-    "catName": "Зеркальные конструкции",
-    "file": "mirror_12.jpg",
-    "caption": "Зеркальный квадратный алтарь с прозрачной крышей и нитями кристаллов по периметру. Отдельные пазы на центральном фасаде и колоннах. Цена с учетом нашего д/монтажа =140.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_1.jpg",
-    "caption": "Конструция для зоны росписи. Металлический круг на ногах. Можно декорировать любой флористикой. Цена проката чистой конструкции =7000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_2.jpg",
-    "caption": "Стенд фотозона плоская с встроенными лампочками вокруг крыльев; Лого и надпись возможно изменять. Цена=9.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_3.jpg",
-    "caption": "Стенд фотозона плоская с встроенными лампочками вокруг крыльев; Лого и надпись возможно изменять. Цена=9.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_4.jpg",
-    "caption": "Крылья АНГЕЛА. Крылья объемные с аэрографией. Требуют обязательное заполнение флористикой отдельных пазов. Модель выстроена с учетом градации высот для передачи объема. Цена =12.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_5.jpg",
-    "caption": "Задник пикованный с пластиковым обрамлением и встроенными лампочками. Цена =10.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_6.jpg",
-    "caption": "Задник пикованный с пластиковым обрамлением и встроенными лампочками. Цена =10.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_7.jpg",
-    "caption": "Зеленое панно &#8220;Алиса&#8221;. Требует дополнение флористикой. Цена с д/монтажом =15.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_8.jpg",
-    "caption": "Зеленое панно &#8220;Алиса&#8221;. Требует дополнение флористикой. Цена с д/монтажом =15.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_9.jpg",
-    "caption": "Зона молодых &#8220;под ключ&#8221; с д/монтажом =70.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_10.jpg",
-    "caption": "Зона молодых &#8220;под ключ&#8221; с д/монтажом =70.000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_11.jpg",
-    "caption": "Арка для зоны росписи. Каркас внутри жесткий, дополнительно оформляется живыми лианами и ветками. Флористика подбирается отдельно. Цена проката БЕЗ монтажа=8 000 руб"
-  },
-  {
-    "cat": "large",
-    "catName": "Крупногабаритный декор",
-    "file": "large_12.jpg",
-    "caption": "Круглый алтарь для зоны росписи. Флористика заказывается отдельно. Цена с д/монтажом =45.000 руб"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_1.jpg",
-    "caption": "Вазы белые пикованные(с кристаллами) H=1500 мм с чашами для флористики. Цена за 1 шт =7000 руб. (в наличии 2 шт)"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_2.jpg",
-    "caption": "Хромированная ваза (металл), в наличии 2шт. Цена проката =1500 руб/шт"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_3.jpg",
-    "caption": "Зеркальная стойка с кристаллами и с пазами для флористики.( зеркало может быть серебро / золото) Бронь за месяц. ( в наличии 10 шт) d=1000 мм, h=1300 мм; Цена =10.000 руб"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_4.jpg",
-    "caption": "Зеркальная стойка с кристаллами и с пазами для флористики.( зеркало может быть серебро / золото) Бронь за месяц. ( в наличии 10 шт) d=1000 мм, h=1300 мм; Цена =10.000 руб"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_5.jpg",
-    "caption": "Зеркальная стойка с кристаллами и с пазами для флористики. ( зеркало может быть серебро / золото) Бронь за месяц. ( в наличии 10 шт) d=1000 мм, h=1300 мм; Цена =10.000 руб"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_6.jpg",
-    "caption": "Геометрическая хромированная стойка для флористики. Можно использовать с чашей или БЕЗ чаши. Цена =1200 руб/шт"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_7.jpg",
-    "caption": "Стойка армированная с утяжелителем H=1500 мм с креплением для флористики. Цена =2000 руб/шт"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_8.jpg",
-    "caption": "Стойка армированная с утяжелителем H=1500 мм с креплением для флористики. Цена =2000 руб/шт"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_9.jpg",
-    "caption": "Подсвечник хромированный с 5 насадками для свечей из страз, h=80 см. Цена =800 руб/шт"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_10.jpg",
-    "caption": "Подсвечник хромированный с 5 насадками для свечей из страз, h=80 см. Цена =800 руб/шт"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_11.jpg",
-    "caption": "Подсвечник стекло + хром. h=20 и 30 см. Цена =600 руб/шт"
-  },
-  {
-    "cat": "vases",
-    "catName": "Вазы, стойки, подсвечники",
-    "file": "vases_12.jpg",
-    "caption": "Подсвечник стекло + хром. h=20 и 30 см. Цена =600 руб/шт"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_1.jpg",
-    "caption": "Набор хромированный (есть зеркальные предметы) для Candy Bara. Цена проката набор=9 000 руб"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_2.jpg",
-    "caption": "Набор золотой (столик на колесиках с посудой) в стиле Гэтсби. Цена проката набора=4 000 руб"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_3.jpg",
-    "caption": "Набор золотой (столик на колесиках с посудой) в стиле Гэтсби. Цена проката набора=4 000 руб. Цена за каждый предмет: отдельно по запросу."
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_4.jpg",
-    "caption": "Набор золотой (столик на колесиках с посудой) в стиле Гэтсби. Цена проката набора=4 000 руб. Цена за каждый предмет: отдельно по запросу."
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_5.jpg",
-    "caption": "Тарелка &#8220;классика&#8221; (стекло). Цена=180 руб/шт"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_6.jpg",
-    "caption": "Тарелка &#8220;кантри&#8221; (керамика). Цена=150 руб/шт"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_7.jpg",
-    "caption": "Тарелка ( 2 шт) &#8220;геометрия&#8221;. Цена=200 руб/шт"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_8.jpg",
-    "caption": "Тарелка ( 2 шт) &#8220;геометрия&#8221;. Цена=200 руб/шт"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_9.jpg",
-    "caption": "Бокал и стакан &#8220;геометрия&#8221;. Цена =250 руб/шт"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_10.jpg",
-    "caption": "Хромированные подносы с кристаллами. Цена =500 руб/шт"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_11.jpg",
-    "caption": "Посуда для чайного или Candy bara. Цена комплекса =6000 руб;"
-  },
-  {
-    "cat": "posuda",
-    "catName": "Посуда",
-    "file": "posuda_12.jpg",
-    "caption": "Посуда для чайного или Candy bara. Цена комплекса =6000 руб;"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_1.jpg",
-    "caption": "Дендробиум белый (в наличии 5000 шт) Цена =40 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_2.jpg",
-    "caption": "Глициния белая премиум качество (в наличии 5000 шт) Цена =80 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_3.jpg",
-    "caption": "Орхидея Цимбидиум, прорезиненная , очень хорошего качества (в наличии 30 шт) Цена =80 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_4.jpg",
-    "caption": "Орхидея фаленопсис белый (в наличии 150 шт) Цена =40 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_5.jpg",
-    "caption": "Амариллис белый (в наличии 255 шт) Цена =120 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_6.jpg",
-    "caption": "Гортензия белая (в наличии 200 шт) Цена =45 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_7.jpg",
-    "caption": "Калла белая MINI h=33 см (в наличии 50 шт) Цена =50 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_8.jpg",
-    "caption": "Калла белая MEDIUM h=66 см (в наличии 50 шт) Цена =60 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_9.jpg",
-    "caption": "Калла белая MAX h=90 см (в наличии 190 шт) Цена =130 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_10.jpg",
-    "caption": "Роза пионовидная, цвета: бело-розовая, малиновая, персиковая (наличие уточнять) Цена =40 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_11.jpg",
-    "caption": "Роза пионовидная, цвета: бело-розовая, малиновая, персиковая (наличие уточнять) Цена =40 руб/шт"
-  },
-  {
-    "cat": "flora",
-    "catName": "Флористика и зелень",
-    "file": "flora_12.jpg",
-    "caption": "Роза пионовидная, цвета: бело-розовая, малиновая, персиковая (наличие уточнять) Цена =40 руб/шт"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_1.jpg",
-    "caption": "Нити страз на нитке (!) В наличии 250 м. Цена проката =70 руб/метр (минимальный заказ от 20 м)"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_2.jpg",
-    "caption": "Кристаллы, шаровидной формы и кристалловидной. В наличии большое количество. Цена проката =100 руб/шт"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_3.jpg",
-    "caption": "Цифры зеркальные для нумерации столов. Цена =200 руб/шт"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_4.jpg",
-    "caption": "Нити кристаллов. d =14 мм, акрил; Цена за 1 м =50 руб (минимальный заказ от 50 м)"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_5.jpg",
-    "caption": "Стеклянные шары (со свечами электронными или БЕЗ), Цена =50 руб/шт"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_6.jpg",
-    "caption": "Нити кристаллов. d =14 мм, акрил; Цена за 1 м =50 руб (минимальный заказ от 50 м)"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_7.jpg",
-    "caption": "Нити кристаллов. d =14 мм, акрил; Цена за 1 м =50 руб (минимальный заказ от 50 м)"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_8.jpg",
-    "caption": "Подсвечники стекло. В наличии 56 шт. Цена = 100 руб/шт"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_9.jpg",
-    "caption": "Крупные кристаллы. d =50 мм; Цена за 1шт =150 руб"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_10.jpg",
-    "caption": "Крупные кристаллы. d =50 мм; Цена за 1шт =150 руб"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_11.jpg",
-    "caption": "Дискоболы d ( диаметр) = от 30 до 60 см; Цена проката=от 500 руб/шт"
-  },
-  {
-    "cat": "acc",
-    "catName": "Аксессуары и детали",
-    "file": "acc_12.jpg",
-    "caption": "Люстра хрустальная. Цена =2000 руб"
-  }
-];
-    const picked = new Set();
-    let activeCat = 'all';
+    var CAT_DESC = {
+      mirror: 'Зеркальные алтари, подиумы, арки и тумбы из собственного цеха.',
+      large: 'Ширмы, фотозоны, арки, неон и масштабные архитектурные конструкции.',
+      vases: 'Стеклянные и металлические вазы, канделябры и высокие стойки.',
+      tableware: 'Подтарельники, бокалы, приборы и элементы банкетной сервировки.',
+      floristry: 'Композиции, зелень и фактурные растительные акценты.',
+      details: 'Свечи, таблички, текстиль, подставки и камерные детали.'
+    };
+    var ALL_ITEMS = [];
+    var SELECTED = {};
 
-    function parsePrice(cap) {
-      const m = cap.match(/Цена[^0-9]*([0-9][0-9 .]+)/i) || cap.match(/отs*([0-9][0-9 .]+)s*руб/i) || cap.match(/([0-9][0-9 .]+)s*руб/i);
-      return m ? m[1].trim() + ' ₽' : 'По запросу';
-    }
+    fetch('./assets/rental/catalog.json')
+      .then(function (r) { return r.json(); })
+      .then(function (data) {
+        ALL_ITEMS = data;
+        renderCategories();
+      });
 
-    function cleanTitle(cap) {
-      return cap.replace(/Ценаs*=?s*(?:отs*)?[0-9 .]+(?:s*руб.?)?/i, '').replace(/s+/g, ' ').trim().replace(/[.;]+$/, '');
-    }
-
-    function render() {
-      const grid = document.getElementById('rentGrid');
+    function renderCategories() {
+      var groups = {};
+      ALL_ITEMS.forEach(function (it) {
+        if (!groups[it.cat]) groups[it.cat] = { cat: it.cat, name: it.catName, items: [] };
+        groups[it.cat].items.push(it);
+      });
+      var grid = document.getElementById('catGrid');
       grid.innerHTML = '';
-      CATALOG.forEach((item, idx) => {
-        if (activeCat !== 'all' && item.cat !== activeCat) return;
-        const isPicked = picked.has(idx);
-        const card = document.createElement('div');
-        card.className = 'rent-card';
-        const title = cleanTitle(item.caption) || item.catName;
-        const price = parsePrice(item.caption);
-        card.innerHTML = `
-          <img src="./assets/rental/${item.file}" alt="${title}" onclick="openZoom('./assets/rental/${item.file}')">
-          <div class="rent-body">
-            <div class="rent-cat">${item.catName}</div>
-            <div class="rent-title">${title}</div>
-            <div class="rent-meta">
-              <div class="rent-price">${price}</div>
-              <button type="button" class="pick-btn ${isPicked ? 'picked' : ''}" onclick="togglePick(${idx})">${isPicked ? 'В подборке' : 'Выбрать'}</button>
-            </div>
-          </div>`;
+      Object.keys(groups).forEach(function (key) {
+        var g = groups[key];
+        var cover = g.items[0] ? './assets/rental/' + g.items[0].file : '';
+        var thumbs = g.items.slice(1, 4).map(function (t) {
+          return '<img src="./assets/rental/' + t.file + '" alt="" loading="lazy">';
+        }).join('');
+        var card = document.createElement('div');
+        card.className = 'cat-card';
+        card.onclick = function () { openCategory(g.cat); };
+        card.innerHTML =
+          '<img class="cat-cover" src="' + cover + '" alt="' + g.name + '" loading="lazy">' +
+          '<div class="cat-thumbs">' + thumbs + '</div>' +
+          '<div class="cat-body">' +
+            '<div class="cat-meta">' + g.items.length + ' позиций на складе</div>' +
+            '<div class="cat-title">' + g.name + '</div>' +
+            '<div class="cat-desc">' + (CAT_DESC[g.cat] || 'Позиции из собственного склада студии.') + '</div>' +
+          '</div>';
         grid.appendChild(card);
       });
     }
 
-    function setCat(cat, btn) {
-      activeCat = cat;
-      document.querySelectorAll('.rf-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      render();
+    function openCategory(catKey) {
+      var list = ALL_ITEMS.filter(function (it) { return it.cat === catKey; });
+      if (!list.length) return;
+      document.getElementById('detailEyebrow').textContent = list.length + ' позиций · склад в Москве';
+      document.getElementById('detailTitle').textContent = list[0].catName;
+      var grid = document.getElementById('itemsGrid');
+      grid.innerHTML = '';
+      list.forEach(function (it) {
+        var card = document.createElement('div');
+        card.className = 'rent-card' + (SELECTED[it.file] ? ' selected' : '');
+        card.dataset.file = it.file;
+
+        var img = document.createElement('img');
+        img.className = 'rent-photo';
+        img.src = './assets/rental/' + it.file;
+        img.alt = it.caption;
+        img.loading = 'lazy';
+        img.onclick = function () { openZoom(img.src, it.caption); };
+
+        var body = document.createElement('div');
+        body.className = 'rent-body';
+        var cap = document.createElement('div');
+        cap.className = 'rent-cap';
+        cap.textContent = it.caption;
+
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'rent-pick';
+        btn.textContent = SELECTED[it.file] ? 'В подборке ✓' : 'Выбрать в подборку';
+        btn.onclick = function () {
+          if (SELECTED[it.file]) {
+            delete SELECTED[it.file];
+            card.classList.remove('selected');
+            btn.textContent = 'Выбрать в подборку';
+          } else {
+            SELECTED[it.file] = it;
+            card.classList.add('selected');
+            btn.textContent = 'В подборке ✓';
+          }
+          syncBar();
+        };
+
+        body.appendChild(cap);
+        body.appendChild(btn);
+        card.appendChild(img);
+        card.appendChild(body);
+        grid.appendChild(card);
+      });
+
+      document.getElementById('catOverview').style.display = 'none';
+      document.getElementById('catDetail').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function togglePick(idx) {
-      if (picked.has(idx)) picked.delete(idx);
-      else picked.add(idx);
-      const bar = document.getElementById('bagBar');
-      bar.classList.toggle('show', picked.size > 0);
-      document.getElementById('bagInfo').textContent = 'Выбрано позиций: ' + picked.size;
-      render();
+    function showCategories() {
+      document.getElementById('catDetail').style.display = 'none';
+      document.getElementById('catOverview').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
-    function sendBag() {
-      const lines = Array.from(picked).map(i => '• ' + CATALOG[i].caption);
-      const msg = 'Здравствуйте, Ольга! Хочу уточнить наличие и бронь позиций из каталога аренды:\n' + lines.join('\n');
-      window.open('https://wa.me/79687563504?text=' + encodeURIComponent(msg), '_blank');
+    function syncBar() {
+      var n = Object.keys(SELECTED).length;
+      document.getElementById('selCount').textContent = 'Выбрано позиций: ' + n;
+      document.getElementById('selBar').classList.toggle('show', n > 0);
     }
 
-    function openZoom(src) {
-      document.getElementById('dlgImg').src = src;
-      document.getElementById('imgDlg').showModal();
+    function clearSelection() {
+      SELECTED = {};
+      document.querySelectorAll('.rent-card.selected').forEach(function (el) {
+        el.classList.remove('selected');
+        var b = el.querySelector('.rent-pick');
+        if (b) b.textContent = 'Выбрать в подборку';
+      });
+      syncBar();
     }
 
-    render();
+    function openZoom(src, cap) {
+      document.getElementById('zoomImg').src = src;
+      document.getElementById('zoomCap').textContent = cap;
+      document.getElementById('zoomDlg').showModal();
+    }
   </script>
+  <script src="./site.js"></script>
 </body>
 </html>

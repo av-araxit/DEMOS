@@ -3,37 +3,47 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Связаться с нами — NEW LOOK | Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=6">
+  <title>Связаться с нами — NEW LOOK · Креативное декор агентство</title>
+  <link rel="stylesheet" href="./styles.css?v=9">
   <style>
-    .contact-layout {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 36px;
+    .contact-top-grid {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
+      margin-top: 44px;
     }
-    @media (max-width: 880px) { .contact-layout { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .contact-top-grid { grid-template-columns: 1fr; gap: 40px; } }
 
     .channels-list { display: flex; flex-direction: column; gap: 14px; }
-    .channel-card {
-      background: #fff; border: 1px solid var(--line); padding: 22px 26px;
-      text-decoration: none; color: inherit; display: flex; justify-content: space-between;
-      align-items: center; gap: 16px; transition: border-color .2s, background .2s;
+    .channel-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: #fff; border: 1px solid var(--line); padding: 18px 22px;
+      text-decoration: none; color: inherit; transition: border-color .2s;
     }
-    .channel-card:hover { border-color: var(--ink); background: var(--surface); }
-    .channel-title { font-family: 'Cormorant', serif; font-size: 26px; font-weight: 500; }
-    .channel-sub { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
-    .channel-go { font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+    .channel-row:hover { border-color: rgba(28,25,23,0.42); }
+    .channel-title { font-family: 'Cormorant', Georgia, serif; font-size: 24px; line-height: 1.15; color: var(--ink); }
+    .channel-sub { font-size: 14px; color: var(--ink-soft); margin-top: 3px; }
+    .channel-go { font-size: 14px; color: var(--moss); white-space: nowrap; }
+
+    .msg-half {
+      margin-top: 48px;
+      width: calc(50% - 28px);
+    }
+    @media (max-width: 900px) { .msg-half { width: 100%; } }
   </style>
 </head>
 <body>
   <header>
     <div class="wrap nav">
-      <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
+      <a href="./index.html" class="logo">
+        <span class="logo-main">NEW LOOK</span>
+        <span class="logo-sub">Креативное декор агентство</span>
+      </a>
       <nav class="nav-links">
-        <a href="./index.html#about">О нас</a>
+        <a href="./about.html">О нас</a>
         <a href="./portfolio.html">Портфолио</a>
         <a href="./arenda.html">Аренда декора</a>
         <a href="./ai-studio.html">Примерка на фото</a>
         <a href="./b2b.html">Ресторанам и B2B</a>
-        <a href="./contact.html" class="btn btn-outline" style="padding:9px 20px; font-size:15px; border-color:var(--ink);">Связаться с нами</a>
+        <a href="./contact.html" class="btn" style="padding:9px 20px; font-size:15px;">Связаться с нами</a>
       </nav>
     </div>
   </header>
@@ -41,86 +51,118 @@
   <main>
     <section class="band" style="border-bottom:0;">
       <div class="wrap">
+        <div class="eyebrow">Прямой контакт со студией</div>
         <h1>Связаться с нами</h1>
-        <p class="prose" style="margin-top:12px;">Выберите любой удобный канал — отвечаем быстро и без лишних формальностей.</p>
+        <p class="page-lead">Выберите удобный канал связи или отправьте сообщение прямо на сайте — команда Ольги Мащенко отвечает в течение рабочего дня.</p>
 
-        <div class="contact-layout">
+        <div class="contact-top-grid">
+          <!-- Левая колонка: 6 вариантов связи -->
           <div class="channels-list">
-            <a href="https://wa.me/79687563504" target="_blank" class="channel-card">
+            <a href="https://wa.me/79687563504" target="_blank" class="channel-row">
               <div>
                 <div class="channel-title">WhatsApp</div>
-                <div class="channel-sub">+7 (968) 756-35-04 · быстрый чат и отправка фото площадки</div>
+                <div class="channel-sub">Быстрый обмен фото площадки и подбор декора · +7 (968) 756-35-04</div>
               </div>
               <span class="channel-go">Написать</span>
             </a>
 
-            <a href="https://t.me/+79687563504" target="_blank" class="channel-card">
+            <a href="https://t.me/+79687563504" target="_blank" class="channel-row">
               <div>
                 <div class="channel-title">Telegram</div>
-                <div class="channel-sub">Оперативная связь с командой и обсуждение проектов</div>
+                <div class="channel-sub">Переписка по проекту, файлы и планировки зала</div>
               </div>
               <span class="channel-go">Открыть</span>
             </a>
 
-            <a href="https://instagram.com/new_look_ru" target="_blank" class="channel-card">
+            <a href="https://instagram.com/new_look_ru" target="_blank" class="channel-row">
               <div>
                 <div class="channel-title">Instagram</div>
-                <div class="channel-sub">@new_look_ru · живые проекты, сторис и новинки склада</div>
+                <div class="channel-sub">@new_look_ru — свежие монтажи, витрины и сторис</div>
               </div>
               <span class="channel-go">Перейти</span>
             </a>
 
-            <a href="https://www.facebook.com/" target="_blank" class="channel-card">
+            <a href="https://www.facebook.com/decornewlook" target="_blank" class="channel-row">
               <div>
                 <div class="channel-title">Facebook</div>
-                <div class="channel-sub">Декор-агентство NEW LOOK · Москва</div>
+                <div class="channel-sub">Архив проектов и деловые публикации студии</div>
               </div>
               <span class="channel-go">Перейти</span>
             </a>
 
-            <a href="tel:+79687563504" class="channel-card">
+            <a href="tel:+79687563504" class="channel-row">
               <div>
-                <div class="channel-title">Телефон студии</div>
-                <div class="channel-sub">+7 (968) 756-35-04 · Ольга Мащенко</div>
+                <div class="channel-title">Телефон</div>
+                <div class="channel-sub">+7 (968) 756-35-04 · прямой звонок руководителю</div>
               </div>
               <span class="channel-go">Позвонить</span>
             </a>
 
-            <a href="mailto:look_new_ru@mail.ru" class="channel-card">
+            <a href="mailto:look_new_ru@mail.ru" class="channel-row">
               <div>
                 <div class="channel-title">Электронная почта</div>
-                <div class="channel-sub">look_new_ru@mail.ru · для B2B-запросов, смет и презентаций</div>
+                <div class="channel-sub">look_new_ru@mail.ru · сметы, договоры и B2B-запросы</div>
               </div>
               <span class="channel-go">Написать</span>
             </a>
           </div>
 
-          <div class="panel">
-            <h2 style="font-size:32px; margin-bottom:10px;">Оставить сообщение</h2>
-            <p class="prose" style="margin-bottom:20px; font-size:15px;">Коротко расскажите о событии или площадке — сообщение сразу откроется в удобном мессенджере или отправится на почту.</p>
-
-            <label>Ваше имя</label>
-            <input type="text" id="cName" placeholder="Например, Анна или ресторан «Веранда»">
-
-            <label>Телефон или мессенджер для ответа</label>
-            <input type="text" id="cPhone" placeholder="+7 (___) ___-__-__">
-
-            <label>Формат задачи</label>
-            <select id="cType">
-              <option>Свадьба или частное торжество</option>
-              <option>Оформление ресторана, фасада или витрины</option>
-              <option>Аренда декора и зеркальных конструкций</option>
-              <option>Корпоративное событие или показ</option>
-            </select>
-
-            <label>Комментарий (дата, площадка, пожелания)</label>
-            <textarea id="cMsg" rows="4" placeholder="Например: планируем свадьбу в июле, площадка у воды, нужен декор церемонии и фотозоны..."></textarea>
-
-            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
-              <button type="button" class="btn" style="flex:1;" onclick="sendContact('wa')">Отправить в WhatsApp</button>
-              <button type="button" class="btn btn-outline" style="flex:1;" onclick="sendContact('mail')">Отправить на Email</button>
+          <!-- Правая колонка: Частые вопросы -->
+          <div>
+            <h2 style="font-size:32px; margin-bottom:20px;">Часто задаваемые вопросы</h2>
+            <div class="faq-list">
+              <div class="faq-item open">
+                <button type="button" class="faq-q">За сколько времени до события нужно обратиться?<span class="plus">−</span></button>
+                <div class="faq-a">Для камерных ужинов, фотозон и сезонного оформления витрин достаточно 3–7 дней. Для крупных свадеб и усадебных проектов лучше обращаться за 3–6 недель.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Можно ли взять декор в аренду без полного монтажа?<span class="plus">+</span></button>
+                <div class="faq-a">Да. У нас собственный склад в Москве — конструкции, подиумы, вазы, канделябры и посуду можно арендовать как отдельными позициями, так и готовым комплектом.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">С чего начать, если пока нет готовой идеи?<span class="plus">+</span></button>
+                <div class="faq-a">Достаточно прислать 2–3 фотографии вашего зала или фасада. Ольга Мащенко предложит 2–3 направления под архитектуру именно вашей площадки и сориентирует по бюджету.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Работаете ли вы с ресторанами и витринами по сезону?<span class="plus">+</span></button>
+                <div class="faq-a">Да, оформляем входные группы, террасы и витрины четыре сезона в год — от летних цветочных арок до зимних новогодних инсталляций.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Выезжаете ли вы в другие города и за границу?<span class="plus">+</span></button>
+                <div class="faq-a">Да, у студии более 10 лет опыта реализации свадеб и частных приёмов как в Москве и Подмосковье, так и на европейских площадках.</div>
+              </div>
             </div>
           </div>
+        </div>
+
+        <!-- Форма обратной связи под шестью вариантами связи, шириной в половину грида -->
+        <div class="panel msg-half">
+          <h2 style="font-size:32px; margin-bottom:10px;">Ваше сообщение</h2>
+          <p class="prose" style="font-size:15px; margin-bottom:20px;">Заполните короткую форму — сообщение сразу поступит команде студии, и мы свяжемся с вами в ближайшее время.</p>
+
+          <form id="contactForm" onsubmit="event.preventDefault(); submitStudioMessage('contactForm', 'contactStatus');">
+            <label for="cName">Ваше имя</label>
+            <input type="text" id="cName" data-field="name" placeholder="Мария">
+
+            <label for="cPhone">Номер телефона</label>
+            <input type="tel" id="cPhone" data-field="phone" placeholder="+7 (999) 000-00-00">
+
+            <label for="cType">Формат задачи</label>
+            <select id="cType">
+              <option>Свадьба или частное торжество</option>
+              <option>Оформление ресторана, витрины или фасада</option>
+              <option>Аренда декора со склада</option>
+              <option>Корпоративное или деловое мероприятие</option>
+            </select>
+
+            <label for="cMsg">Комментарий</label>
+            <textarea id="cMsg" rows="4" placeholder="Площадка, ориентировочная дата, пожелания..."></textarea>
+
+            <div style="margin-top:20px;">
+              <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
+            </div>
+            <div id="contactStatus" class="form-status" role="status"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -128,29 +170,18 @@
 
   <footer>
     <div class="wrap foot-row">
-      <div>© 2026 NEW LOOK — Креативное декор агентство, Москва</div>
-      <div style="display:flex; gap:20px; flex-wrap:wrap;">
-        <a href="./index.html#about">О нас</a>
-        <a href="./portfolio.html">Портфолио</a>
-        <a href="./arenda.html">Аренда декора</a>
-        <a href="./b2b.html">Ресторанам и B2B</a>
+      <div>
+        <strong style="color:var(--ink); font-weight:500;">NEW LOOK</strong> · Креативное декор агентство, Москва<br>
+        <span>Руководитель студии: Ольга Мащенко</span>
+      </div>
+      <div>
+        <a href="tel:+79687563504">+7 (968) 756-35-04</a> ·
+        <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a> ·
+        <a href="https://instagram.com/new_look_ru" target="_blank">@new_look_ru</a>
       </div>
     </div>
   </footer>
 
-  <script>
-    function sendContact(mode) {
-      const name = document.getElementById('cName').value || 'Гость сайта';
-      const phone = document.getElementById('cPhone').value || 'не указан';
-      const type = document.getElementById('cType').value;
-      const msg = document.getElementById('cMsg').value || '—';
-      const body = `Здравствуйте, Ольга!\nИмя: ${name}\nКонтакт: ${phone}\nФормат: ${type}\nДетали: ${msg}`;
-      if (mode === 'wa') {
-        window.open('https://wa.me/79687563504?text=' + encodeURIComponent(body), '_blank');
-      } else {
-        window.location.href = 'mailto:look_new_ru@mail.ru?subject=' + encodeURIComponent('Запрос с сайта NEW LOOK: ' + type) + '&body=' + encodeURIComponent(body);
-      }
-    }
-  </script>
+  <script src="./site.js"></script>
 </body>
 </html>
