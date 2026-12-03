@@ -39,9 +39,9 @@ header {
 .logo { display: inline-flex; flex-direction: column; align-items: flex-start; gap: 5px; text-decoration: none; line-height: 1; }
 .logo-main {
   font-family: 'Poiret One', sans-serif;
-  font-size: 27px; font-weight: 400;
+  font-size: 36px; font-weight: 400;
   letter-spacing: -0.055em; word-spacing: -0.05em;
-  -webkit-text-stroke: 0.35px #1c1917;
+  -webkit-text-stroke: 0.4px #1c1917;
   color: #1c1917; line-height: 1;
 }
 .logo-sub { font-family: 'Inter', sans-serif; font-size: 12.5px; font-weight: 400; color: var(--ink-soft); }
