@@ -84,7 +84,7 @@
       color: var(--ink-soft); cursor: pointer; outline: none;
       border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
     }
-    .scene-link:focus { outline: none; }
+    .scene-link:focus, .scene-link:focus-visible { outline: none !important; box-shadow: none !important; }
     .scene-link:hover, .scene-link.active { color: var(--ink); border-bottom-color: var(--ink); }
 
     @media (max-width: 760px) {
@@ -323,7 +323,7 @@
       },
       {
         src: './assets/projects/chekhoff_1.jpg',
-        objPos: 'center 88%',
+        objPos: 'center 100%',
         layout: 'pos-mid-right',
         title: 'Пространство, которое говорит за вас с порога',
         desc: 'Естественная притягательность, выверенный силуэт и настроение, мимо которого невозможно пройти равнодушно.',
