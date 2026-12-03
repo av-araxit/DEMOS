@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Связаться с нами — NEW LOOK · Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=9">
+  <link rel="stylesheet" href="./styles.css?v=10">
   <style>
     .contact-top-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
@@ -28,6 +28,10 @@
       width: calc(50% - 28px);
     }
     @media (max-width: 900px) { .msg-half { width: 100%; } }
+    .vintage-art {
+      width: 100%; display: block; margin-bottom: 32px;
+      aspect-ratio: 3/2; object-fit: cover;
+    }
   </style>
 </head>
 <body>
@@ -53,7 +57,7 @@
       <div class="wrap">
         <div class="eyebrow">Прямой контакт со студией</div>
         <h1>Связаться с нами</h1>
-        <p class="page-lead">Выберите удобный канал связи или отправьте сообщение прямо на сайте — команда Ольги Мащенко отвечает в течение рабочего дня.</p>
+        <p class="page-lead">Выберите удобный мессенджер, позвоните нам или напишите прямо здесь.<br>Студия Ольги Мащенко отвечает в течение рабочего дня.</p>
 
         <div class="contact-top-grid">
           <!-- Левая колонка: 6 вариантов связи -->
@@ -107,8 +111,9 @@
             </a>
           </div>
 
-          <!-- Правая колонка: Частые вопросы -->
+          <!-- Правая колонка: винтажная иллюстрация + Частые вопросы -->
           <div>
+            <img src="./assets/contact_vintage.jpg" alt="Ждём вашего сообщения" class="vintage-art">
             <h2 style="font-size:32px; margin-bottom:20px;">Часто задаваемые вопросы</h2>
             <div class="faq-list">
               <div class="faq-item open">
@@ -174,10 +179,13 @@
         <strong style="color:var(--ink); font-weight:500;">NEW LOOK</strong> · Креативное декор агентство, Москва<br>
         <span>Руководитель студии: Ольга Мащенко</span>
       </div>
-      <div>
-        <a href="tel:+79687563504">+7 (968) 756-35-04</a> ·
-        <a href="mailto:look_new_ru@mail.ru">look_new_ru@mail.ru</a> ·
-        <a href="https://instagram.com/new_look_ru" target="_blank">@new_look_ru</a>
+      <div class="foot-links">
+        <a href="tel:+79687563504">Тел.: +7 (968) 756-35-04</a>
+        <a href="https://wa.me/79687563504" target="_blank">WhatsApp</a>
+        <a href="https://t.me/+79687563504" target="_blank">Telegram</a>
+        <a href="https://instagram.com/new_look_ru" target="_blank">Instagram: @new_look_ru</a>
+        <a href="https://www.facebook.com/decornewlook" target="_blank">Facebook</a>
+        <a href="mailto:look_new_ru@mail.ru">Email: look_new_ru@mail.ru</a>
       </div>
     </div>
   </footer>
