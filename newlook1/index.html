@@ -26,8 +26,8 @@
       background: linear-gradient(90deg, rgba(18,16,14,0.48) 0%, rgba(18,16,14,0.18) 48%, rgba(18,16,14,0.04) 100%);
       transition: background .35s ease;
     }
-    .hero-full.pos-bottom-right .hero-scrim {
-      background: linear-gradient(270deg, rgba(14,12,11,0.72) 0%, rgba(14,12,11,0.28) 46%, rgba(14,12,11,0) 100%);
+    .hero-full.pos-top-right .hero-scrim {
+      background: linear-gradient(225deg, rgba(16,12,10,0.72) 0%, rgba(16,12,10,0.28) 46%, rgba(16,12,10,0) 100%);
     }
     .hero-full.pos-top-left .hero-scrim {
       background: linear-gradient(135deg, rgba(16,18,15,0.66) 0%, rgba(16,18,15,0.24) 48%, rgba(16,18,15,0) 100%);
@@ -35,11 +35,14 @@
 
     .hero-stage {
       position: relative; z-index: 2; height: 100%;
-      display: flex; align-items: center;
+      display: flex; align-items: flex-start; padding-top: 56px;
     }
     .hero-full.pos-top-left .hero-stage { align-items: flex-start; padding-top: 56px; justify-content: flex-start; }
-    .hero-full.pos-bottom-right .hero-stage { align-items: flex-end; padding-bottom: 48px; justify-content: flex-end; }
-    .hero-full.pos-mid-left .hero-stage { align-items: center; padding-top: 24px; justify-content: flex-start; }
+    .hero-full.pos-top-right .hero-stage { align-items: flex-start; padding-top: 44px; justify-content: flex-end; }
+    .hero-full.pos-top-right .hero-box {
+      text-align: right;
+      display: flex; flex-direction: column; align-items: flex-end;
+    }
 
     .hero-box { max-width: 560px; color: #ffffff; transition: color .25s ease; }
     .hero-box h1 {
@@ -141,7 +144,7 @@
   </header>
 
   <main>
-    <div class="hero-full" id="heroFull">
+    <div class="hero-full pos-top-left" id="heroFull">
       <img id="stageImg" src="./assets/projects/chajka_1.jpg" alt="Свадьба в ресторане Чайка" class="hero-bg">
       <div class="hero-scrim"></div>
       <div class="wrap hero-stage">
@@ -239,7 +242,7 @@
       {
         src: './assets/projects/chajka_1.jpg',
         objPos: 'center 45%',
-        layout: '',
+        layout: 'pos-top-left',
         title: 'Необычный взгляд на обычные вещи',
         desc: 'Когда привычный зал превращается в пространство, где каждый штрих звучит как продолжение вашего вкуса.',
         ctaText: 'Смотреть портфолио',
@@ -256,8 +259,8 @@
       },
       {
         src: './assets/projects/chekhoff_1.jpg',
-        objPos: 'center 42%',
-        layout: 'pos-bottom-right',
+        objPos: 'center 68%',
+        layout: 'pos-top-right',
         title: 'Пространство, которое говорит за вас с порога',
         desc: 'Естественная притягательность, выверенный силуэт и настроение, мимо которого невозможно пройти равнодушно.',
         ctaText: 'Смотреть проект Chekhoff',
@@ -266,7 +269,7 @@
       {
         src: './assets/projects/suxanovo_5.jpg',
         objPos: 'center center',
-        layout: 'pos-mid-left',
+        layout: 'pos-top-left',
         title: 'Вечер, которым хочется гордиться перед близкими',
         desc: 'Выверенная архитектура праздника, где всё выглядит благородно, масштабно и достойно самых тёплых воспоминаний.',
         ctaText: 'Открыть все проекты студии',
