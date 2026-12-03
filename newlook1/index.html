@@ -21,6 +21,21 @@
       object-fit: cover; object-position: center 45%; z-index: 0;
       transition: opacity .35s ease;
     }
+    .hero-bg.contain-mode {
+      object-fit: contain;
+      object-position: center center;
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+    }
+    .hero-bg-blur {
+      display: none;
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; z-index: 0;
+      filter: blur(28px) saturate(1.1) brightness(0.92);
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+    .hero-bg-blur.on { display: block; }
     .hero-scrim {
       position: absolute; inset: 0; z-index: 1;
       background: linear-gradient(90deg, rgba(18,16,14,0.48) 0%, rgba(18,16,14,0.18) 48%, rgba(18,16,14,0.04) 100%);
@@ -205,6 +220,7 @@
 
   <main>
     <div class="hero-full pos-top-left" id="heroFull">
+      <img id="stageBlur" src="" alt="" class="hero-bg-blur" aria-hidden="true">
       <img id="stageImg" src="./assets/projects/chajka_1.jpg" alt="Свадьба в ресторане Чайка" class="hero-bg">
       <div class="hero-scrim"></div>
       <svg class="hero-top-arc" viewBox="0 0 1440 44" preserveAspectRatio="none" aria-hidden="true">
@@ -323,7 +339,8 @@
       },
       {
         src: './assets/projects/chekhoff_1.jpg',
-        objPos: 'center 100%',
+        objPos: 'center center',
+        contain: true,
         layout: 'pos-mid-right',
         title: 'Пространство, которое говорит за вас с порога',
         desc: 'Естественная притягательность, выверенный силуэт и настроение, мимо которого невозможно пройти равнодушно.',
@@ -345,9 +362,17 @@
       const s = SCENES[idx];
       const hero = document.getElementById('heroFull');
       const img = document.getElementById('stageImg');
+      const blur = document.getElementById('stageBlur');
       img.style.opacity = '0.2';
       setTimeout(() => {
         hero.className = 'hero-full' + (s.layout ? ' ' + s.layout : '');
+        img.classList.toggle('contain-mode', !!s.contain);
+        if (s.contain) {
+          blur.src = s.src;
+          blur.classList.add('on');
+        } else {
+          blur.classList.remove('on');
+        }
         img.src = s.src;
         img.style.objectPosition = s.objPos;
         document.getElementById('heroTitle').textContent = s.title;
