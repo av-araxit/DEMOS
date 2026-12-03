@@ -31,8 +31,7 @@ body {
 /* Чистая галерейная шапка */
 header {
   position: sticky; top: 0; z-index: 40;
-  background: rgba(252, 251, 249, 0.94);
-  backdrop-filter: blur(12px);
+  background: var(--canvas);
   border-bottom: 1px solid transparent;
   transition: border-color .2s ease;
   padding: 16px 0;
