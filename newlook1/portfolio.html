@@ -70,9 +70,12 @@
 
     .story-sheet {
       position: relative; z-index: 3; background: var(--canvas);
-      padding-top: 96px;
-      clip-path: polygon(0 64px, 100% 0, 100% 100%, 0 100%);
-      filter: drop-shadow(0 -18px 36px rgba(0,0,0,0.12));
+      padding-top: 32px;
+      margin-top: 36px;
+    }
+    .story-arc {
+      position: absolute; top: -119px; left: 0; width: 100%; height: 120px;
+      display: block; pointer-events: none;
     }
     .story-wrap { width: min(80vw, 1480px); max-width: 1480px; margin: 0 auto; padding: 0 0 64px; }
     @media (max-width: 900px) { .story-wrap { width: 92vw; padding: 0 0 44px; } }
@@ -307,6 +310,9 @@
       </div>
 
       <div class="story-sheet" id="storySheet">
+        <svg class="story-arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M0,120 Q580,12 1440,0 L1440,120 Z" fill="#fcfbf9"/>
+        </svg>
         <div class="story-wrap">
           <div class="story-feed" id="storyFeed"></div>
           <div class="story-cta">
