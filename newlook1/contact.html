@@ -266,12 +266,12 @@
     (function () {
       var el = document.getElementById('nlMap');
       if (!el || typeof L === 'undefined') return;
-      var map = L.map(el, { scrollWheelZoom: false, attributionControl: false }).setView([55.749248, 37.617698], 12);
+      var map = L.map(el, { scrollWheelZoom: false, attributionControl: false }).setView([55.756, 37.575], 11);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19
       }).addTo(map);
       var icon = L.divIcon({ className: 'nl-map-pin', iconSize: [14, 14], iconAnchor: [7, 7] });
-      L.marker([55.749248, 37.617698], { icon: icon }).addTo(map)
+      L.marker([55.764, 37.547], { icon: icon }).addTo(map)
         .bindPopup('<strong>NEW LOOK</strong><br>Москва · +7 (968) 756-35-04');
     })();
   </script>
