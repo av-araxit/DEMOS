@@ -41,6 +41,9 @@
       width: 100%; flex: 1; min-height: 360px; border: 0; display: block;
       background: #efece6; z-index: 1;
     }
+    .map-frame .leaflet-tile-pane {
+      filter: grayscale(94%) contrast(0.95) brightness(1.04);
+    }
     .nl-map-pin {
       width: 14px; height: 14px; border-radius: 999px;
       background: #4d5948; border: 2px solid #fff;
@@ -245,8 +248,7 @@
       var el = document.getElementById('nlMap');
       if (!el || typeof L === 'undefined') return;
       var map = L.map(el, { scrollWheelZoom: false, attributionControl: false }).setView([55.749248, 37.617698], 12);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-        subdomains: 'abcd',
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19
       }).addTo(map);
       var icon = L.divIcon({ className: 'nl-map-pin', iconSize: [14, 14], iconAnchor: [7, 7] });
