@@ -142,6 +142,12 @@ function initConciergeWidget() {
   fab.className = 'nl-bot-fab';
   fab.innerHTML = '<span>Консьерж NEW LOOK · 24/7</span>';
 
+  var mskHour = (new Date().getUTCHours() + 3) % 24;
+  var isNight = mskHour >= 22 || mskHour < 9;
+  var greeting = isNight
+    ? 'Здравствуйте! Сейчас в Москве ночь и команда отдыхает, но я на связи: подберу декор со склада или посмотрю на фотографию вашей площадки.'
+    : 'Здравствуйте! Помогу подобрать декор со склада, сориентирую по срокам и проектам или посмотрю на фотографию вашей площадки.';
+
   var panel = document.createElement('div');
   panel.id = 'nlBotPanel';
   panel.className = 'nl-bot-panel';
@@ -154,7 +160,7 @@ function initConciergeWidget() {
       '<button type="button" class="nl-bot-close" id="nlBotClose" aria-label="Закрыть">&times;</button>' +
     '</div>' +
     '<div class="nl-bot-msgs" id="nlBotMsgs">' +
-      '<div class="nl-msg bot">Здравствуйте! Даже если сейчас ночь и студия отдыхает, я помогу подобрать декор со склада или посмотрю на фотографию вашей площадки.</div>' +
+      '<div class="nl-msg bot">' + greeting + '</div>' +
     '</div>' +
     '<div class="nl-bot-foot">' +
       '<div id="nlBotFileLabel" style="display:none; font-size:12.5px; color:var(--moss);"></div>' +
