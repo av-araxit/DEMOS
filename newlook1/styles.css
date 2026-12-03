@@ -12,6 +12,7 @@
 }
 
 * { box-sizing: border-box; margin: 0; padding: 0; }
+button:focus:not(:focus-visible), a:focus:not(:focus-visible) { outline: none; }
 html { scroll-behavior: smooth; }
 
 body {

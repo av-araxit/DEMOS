@@ -81,9 +81,10 @@
     .scene-link {
       background: none; border: 0; padding: 4px 0;
       font-family: inherit; font-size: 15px; font-weight: 400;
-      color: var(--ink-soft); cursor: pointer;
+      color: var(--ink-soft); cursor: pointer; outline: none;
       border-bottom: 1.5px solid transparent; transition: color .2s, border-color .2s;
     }
+    .scene-link:focus { outline: none; }
     .scene-link:hover, .scene-link.active { color: var(--ink); border-bottom-color: var(--ink); }
 
     @media (max-width: 760px) {
