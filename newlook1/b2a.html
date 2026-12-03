@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>B2A — интеграция для AI-агентов · NEW LOOK</title>
+  <title>B2A — открытый доступ для AI-агентов · NEW LOOK</title>
   <link rel="stylesheet" href="./styles.css?v=11">
   <style>
     .b2a-code {
@@ -11,6 +11,8 @@
       font-size: 13.5px; line-height: 1.6; color: var(--ink); overflow-x: auto; margin-top: 16px;
     }
     .b2a-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 24px; }
+    .b2a-band { padding: 72px 0; }
+    .b2a-band.last { padding-bottom: 110px; }
   </style>
 </head>
 <body>
@@ -33,83 +35,72 @@
   </header>
 
   <main>
-    <section class="band">
+    <section class="b2a-band">
       <div class="wrap">
-        <div class="eyebrow">Business-to-Agent · Открытый интерфейс для ИИ-ассистентов</div>
-        <h1>B2A — заказы через AI-агентов</h1>
-        <p class="page-lead">Персональные ИИ-помощники, event-платформы и корпоративные агенты могут напрямую считывать наш склад реквизита, проверять форматы оформления и передавать структурированные брифы в студию.</p>
+        <div class="eyebrow">Business-to-Agent · Открыто без регистрации</div>
+        <h1>B2A — доступ для AI-агентов</h1>
+        <p class="page-lead">Персональные ИИ-ассистенты и внешние агенты могут без регистрации читать паспорт студии, забирать каталог склада в JSON и обращаться к нашему консьерж-эндпоинту напрямую.</p>
         <div class="b2a-actions">
-          <a href="./assets/rental/catalog.json" target="_blank" class="btn">Открыть каталог JSON</a>
-          <a href="./contact.html" class="btn btn-outline">Подключить агента к студии</a>
+          <a href="./llms.txt" target="_blank" class="btn">Открыть паспорт llms.txt</a>
+          <a href="./assets/rental/catalog.json" target="_blank" class="btn btn-outline">Открыть каталог JSON</a>
         </div>
       </div>
     </section>
 
-    <section class="band">
+    <section class="b2a-band" style="padding-top:20px;">
       <div class="wrap">
-        <h2>Что доступно электронному агенту</h2>
-        <p class="page-lead" style="margin-bottom:36px;">Три структурированных точки входа для автоматического подбора декора без ручного поиска по сайту.</p>
+        <h2>Как электронный агент работает со студией</h2>
+        <p class="page-lead" style="margin-bottom:36px;">Для чтения каталога регистрация не нужна. Программный сервер (MCP / API) нужен только чтобы задавать живые вопросы и передавать бронь.</p>
 
         <div class="grid-3">
           <div class="card">
             <div class="card-body">
-              <div class="card-cat">01 · Данные склада</div>
+              <div class="card-cat">01 · Карта для ИИ</div>
+              <div class="card-title">Открытый паспорт llms.txt</div>
+              <div class="card-desc">Краткое машиночитаемое описание студии, услуг, сроков и прямых ссылок — агент сразу понимает специализацию NEW LOOK.</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-body">
+              <div class="card-cat">02 · Данные склада</div>
               <div class="card-title">Каталог аренды в JSON</div>
-              <div class="card-desc">72 реальные позиции с категориями, габаритами, стоимостью аренды и прямыми ссылками на фотографии для мгновенной фильтрации агентом.</div>
+              <div class="card-desc">72 реальные позиции с категориями, габаритами, ценами и фото доступны для прямого скачивания без ключей и паролей.</div>
             </div>
           </div>
 
           <div class="card">
             <div class="card-body">
-              <div class="card-cat">02 · Архитектура площадок</div>
-              <div class="card-title">Привязка к типу события</div>
-              <div class="card-desc">Готовые профили решений для свадеб у воды, загородных усадеб, фасадов ресторанов, витрин и деловых презентаций.</div>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-body">
-              <div class="card-cat">03 · Заявка от агента</div>
-              <div class="card-title">MCP-бриф и смета</div>
-              <div class="card-desc">Агент передаёт дату, площадку, бюджетный коридор и контакт заказчика — студия подтверждает наличие реквизита на дату.</div>
+              <div class="card-cat">03 · Живой сервер (API / MCP)</div>
+              <div class="card-title">Подбор и передача заказа</div>
+              <div class="card-desc">В отличие от статического файла, серверный шлюз позволяет агенту в диалоге подобрать декор под фото или задачу и передать заказ.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" style="border-bottom:0;">
+    <section class="b2a-band last" style="padding-top:20px;">
       <div class="wrap grid-2" style="gap:40px; align-items:start;">
         <div class="panel">
-          <h2 style="font-size:30px; margin-bottom:10px;">Пример схемы запроса (MCP / JSON)</h2>
-          <p class="prose" style="font-size:15px;">Формат, в котором внешний AI-агент может передать запрос на подбор декора или аренду со склада.</p>
-          <pre class="b2a-code">{
-  "studio": "NEW LOOK",
-  "endpoint": "/assets/rental/catalog.json",
-  "request": {
-    "event_type": "restaurant_facade",
-    "season": "winter",
-    "width_meters": 4.5,
-    "preferred_items": ["mirror", "large"],
-    "delivery_city": "Moscow",
-    "reply_channel": "telegram"
-  }
+          <h2 style="font-size:30px; margin-bottom:10px;">Прямой JSON-запрос к агенту</h2>
+          <p class="prose" style="font-size:15px;">Внешний агент может сразу отправить POST-запрос на наш рабочий шлюз и получить ответ по наличию и стилю.</p>
+          <pre class="b2a-code">POST https://newlook-concierge.av-araxit.workers.dev
+Content-Type: application/json
+
+{
+  "message": "Нужен декор для фасада 4.5 м на зиму, бюджет и сроки?"
 }</pre>
         </div>
 
         <div class="panel">
-          <h2 style="font-size:30px; margin-bottom:10px;">Заявка на B2A-подключение</h2>
-          <p class="prose" style="font-size:15px; margin-bottom:20px;">Если вы строите event-агрегатор, консьерж-сервис или корпоративного ассистента — оставьте контакт для выдачи спецификации.</p>
-          <form id="b2aForm" onsubmit="event.preventDefault(); submitStudioMessage('b2aForm', 'b2aStatus');">
-            <label for="aOrg">Проект или платформа</label>
-            <input type="text" id="aOrg" data-field="name" placeholder="Например: Concierge AI">
-            <label for="aContact">Контакт (Telegram, телефон или email)</label>
-            <input type="text" id="aContact" data-field="phone" placeholder="@username или email">
-            <div style="margin-top:20px;">
-              <button type="submit" class="btn" style="width:100%;">Запросить B2A-доступ</button>
-            </div>
-            <div id="b2aStatus" class="form-status" role="status"></div>
-          </form>
+          <h2 style="font-size:30px; margin-bottom:10px;">Открытые ссылки для подключения</h2>
+          <p class="prose" style="font-size:15px; margin-bottom:18px;">Любой AI-ассистент может использовать эти адреса сразу, без регистрации и заявок:</p>
+          <div style="display:flex; flex-direction:column; gap:12px; font-size:14.5px;">
+            <a href="./llms.txt" target="_blank" style="color:var(--ink); text-decoration:none; background:#fff; padding:12px 14px;">Паспорт студии: <strong>/llms.txt</strong></a>
+            <a href="./assets/rental/catalog.json" target="_blank" style="color:var(--ink); text-decoration:none; background:#fff; padding:12px 14px;">Каталог 72 позиций: <strong>/assets/rental/catalog.json</strong></a>
+            <a href="./contact.html" style="color:var(--ink); text-decoration:none; background:#fff; padding:12px 14px;">Передача заказа человеку: <strong>Связаться с нами →</strong></a>
+          </div>
         </div>
       </div>
     </section>

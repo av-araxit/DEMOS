@@ -1,0 +1,21 @@
+# NEW LOOK — Креативное декор агентство (Москва)
+
+> Декор-студия и собственный производственный цех/склад в Москве. Свадьбы, частные приёмы, сезонное оформление ресторанов и витрин (4 сезона в год), аренда авторского декора и конструкций. Руководитель студии: Ольга Мащенко. Опыт более 10 лет (Москва, МО, выезды по РФ и за рубеж).
+
+## Открытые данные для AI-агентов (без регистрации)
+- Каталог аренды декора (JSON, 72 позиции с ценами, категориями и фото): https://av-araxit.github.io/DEMOS/newlook1/assets/rental/catalog.json
+- Консьерж и Vision-анализ площадок (POST JSON `{ "message": "..." }`): https://newlook-concierge.av-araxit.workers.dev
+
+## Ключевые страницы
+- Главная: https://av-araxit.github.io/DEMOS/newlook1/index.html
+- О нас (команда из 8 профильных специалистов): https://av-araxit.github.io/DEMOS/newlook1/about.html
+- Портфолио (Чайка, Жан Реми, Chekhoff, Суханово, Сад Эрмитаж, Склад): https://av-araxit.github.io/DEMOS/newlook1/portfolio.html
+- Аренда декора (6 категорий, 72 позиции): https://av-araxit.github.io/DEMOS/newlook1/arenda.html
+- Примерка декора на фото площадки: https://av-araxit.github.io/DEMOS/newlook1/ai-studio.html
+- Ресторанам и B2B: https://av-araxit.github.io/DEMOS/newlook1/b2b.html
+- Контакты: https://av-araxit.github.io/DEMOS/newlook1/contact.html
+
+## Прямые контакты для передачи заказа
+- Телефон / WhatsApp / Telegram: +7 (968) 756-35-04
+- Email: look_new_ru@mail.ru
+- Instagram: @new_look_ru
