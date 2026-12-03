@@ -20,11 +20,11 @@
     .drop-zone:hover { border-color: var(--ink); }
 
     .preview-stage {
-      margin-top: 20px; min-height: 360px; background: #e9e4dc;
+      margin-top: 20px; min-height: 260px; background: #fff;
       position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
-    .preview-stage img { width: 100%; height: 500px; object-fit: contain; display: block; transition: filter .5s ease; }
+    .preview-stage > img { width: 100%; height: auto; max-height: 640px; object-fit: contain; display: block; transition: filter .5s ease; }
 
     /* Таймер обратного отсчёта */
     .timer-overlay {
@@ -40,13 +40,13 @@
     }
     .timer-step { font-size: 15px; color: rgba(255,255,255,0.9); max-width: 34ch; }
 
-    /* Ползунок До / После для результата */
+    /* Ползунок До / После: размер строго по загруженному фото, без лишних полей */
     .ba-wrap {
-      position: relative; width: 100%; height: 500px; overflow: hidden; display: none; background: #e9e4dc;
+      position: relative; width: 100%; overflow: hidden; display: none;
     }
     .ba-wrap.show { display: block; }
-    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .ba-after { clip-path: inset(0 0 0 50%); }
+    .ba-before { position: relative; width: 100%; height: auto; display: block; }
+    .ba-after { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; clip-path: inset(0 0 0 50%); }
     .ba-divider {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
       background: #fff; pointer-events: none; z-index: 3;
@@ -63,12 +63,11 @@
       position: absolute; inset: 0; width: 100%; height: 100%;
       opacity: 0; cursor: ew-resize; z-index: 4; margin: 0; padding: 0;
     }
-    .ba-label {
-      position: absolute; top: 14px; background: rgba(28,25,23,0.72); color: #fff;
-      padding: 5px 12px; font-size: 12.5px; z-index: 3; pointer-events: none;
+    .ba-caption-row {
+      display: none; justify-content: space-between; align-items: center;
+      margin-top: 16px; margin-bottom: 6px; font-size: 13.5px; color: var(--ink);
     }
-    .ba-label.left { left: 14px; }
-    .ba-label.right { right: 14px; }
+    .ba-caption-row.show { display: flex; }
     .ba-tools { display: none; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
     .ba-tools.show { display: flex; }
 
@@ -90,8 +89,9 @@
     }
     .sample-btn {
       background: #fff; border: 0; color: var(--ink); padding: 7px 14px;
-      font-size: 13px; cursor: pointer; transition: background .15s;
+      font-size: 13px; cursor: pointer; transition: background .15s; outline: none;
     }
+    .sample-btn:focus, .sample-btn:focus-visible { outline: none !important; box-shadow: none !important; }
     .sample-btn:hover { background: #ece7df; }
 
     .chip-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 18px; }
@@ -151,16 +151,19 @@
               <button type="button" class="sample-btn" onclick="useSample('./assets/samples/entrance_empty.jpg')">Входная группа</button>
             </div>
 
+            <div class="ba-caption-row" id="baCaptions">
+              <span>Исходный кадр</span>
+              <span>С декором New Look</span>
+            </div>
+
             <div class="preview-stage" id="prevStage">
               <span id="prevPlaceholder" style="font-size:14px; color:var(--ink-soft); padding:24px; text-align:center;">Загрузите фото или выберите образец выше</span>
               <img id="prevSingle" src="" alt="" style="display:none;">
 
               <div class="ba-wrap" id="baWrap">
-                <img id="baBefore" src="" alt="До">
+                <img id="baBefore" src="" alt="До" class="ba-before">
                 <img id="baAfter" src="" alt="После" class="ba-after">
                 <div class="ba-divider" id="baDivider"><div class="ba-knob">↔</div></div>
-                <span class="ba-label left">Исходный кадр</span>
-                <span class="ba-label right">С декором New Look</span>
                 <input type="range" min="3" max="97" value="50" class="ba-range" id="baRange" oninput="moveSlider(this.value)">
               </div>
 
@@ -269,6 +272,7 @@
 
     function resetResultViews() {
       document.getElementById('baWrap').classList.remove('show');
+      document.getElementById('baCaptions').classList.remove('show');
       document.getElementById('baTools').classList.remove('show');
       document.getElementById('afterCta').classList.remove('show');
       document.getElementById('studioHint').classList.remove('show');
@@ -388,6 +392,7 @@
         moveSlider(50);
         document.getElementById('baRange').value = 50;
         document.getElementById('baWrap').classList.add('show');
+        document.getElementById('baCaptions').classList.add('show');
         document.getElementById('baTools').classList.add('show');
         hint.textContent = 'Готово! Потяните шторку ↔ или нажмите «Увеличить со шторкой» под фото.';
       } else {
