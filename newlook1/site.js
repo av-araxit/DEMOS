@@ -1,5 +1,5 @@
-// URL вашего Cloudflare Worker (вставьте после деплоя b2a_concierge_worker.js)
-window.NEWLOOK_CONCIERGE_ENDPOINT = window.NEWLOOK_CONCIERGE_ENDPOINT || '';
+// URL вашего Cloudflare Worker (подключён к Gemini Vision)
+window.NEWLOOK_CONCIERGE_ENDPOINT = window.NEWLOOK_CONCIERGE_ENDPOINT || 'https://newlook-concierge.av-araxit.workers.dev';
 
 (function () {
   var header = document.querySelector('header');
