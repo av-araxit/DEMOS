@@ -249,7 +249,18 @@
         iconSize: [110, 22],
         iconAnchor: [7, 11]
       });
-      L.marker([55.764, 37.547], { icon: icon }).addTo(map);
+      var marker = L.marker([55.764, 37.547], { icon: icon }).addTo(map);
+      marker.bindPopup(
+        '<div style="font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:#1c1917;">' +
+          '<strong style="font-weight:500;">NEW LOOK</strong><br>' +
+          'Москва, Пресненский район<br>' +
+          '+7 (968) 756-35-04<br>' +
+          '<a href="https://yandex.ru/maps/?pt=37.547,55.764&z=15&l=map" target="_blank" style="color:#4d5948; text-decoration:none; display:inline-block; margin-top:4px;">Построить маршрут →</a>' +
+        '</div>'
+      );
+      marker.on('click', function () {
+        map.flyTo([55.764, 37.547], 14, { duration: 0.65 });
+      });
     })();
   </script>
   <script src="./site.js"></script>
