@@ -125,8 +125,8 @@
 
             <div class="sample-row">
               <span>Попробовать на образце:</span>
-              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/chajka_1.jpg', './assets/projects/chajka_4.jpg', 'Ресторан у воды')">Ресторан у воды</button>
-              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/chekhoff_2.jpg', './assets/projects/chekhoff_1.jpg', 'Входная группа')">Входная группа</button>
+              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/zhan_remi_1.jpg')">Зал ресторана</button>
+              <button type="button" class="sample-btn" onclick="useSample('./assets/projects/chekhoff_2.jpg')">Входная группа</button>
             </div>
 
             <div class="preview-stage" id="prevStage">
@@ -242,11 +242,13 @@
       showInitial(currentSrc);
     }
 
-    function useSample(beforeSrc, afterSrc) {
-      currentFileObj = null;
-      currentSrc = beforeSrc;
-      currentAfterSrc = afterSrc;
-      showInitial(beforeSrc);
+    function useSample(src) {
+      currentAfterSrc = '';
+      currentSrc = src;
+      showInitial(src);
+      fetch(src).then(function (r) { return r.blob(); }).then(function (blob) {
+        currentFileObj = new File([blob], 'sample.jpg', { type: blob.type || 'image/jpeg' });
+      }).catch(function () { currentFileObj = null; });
     }
 
     function showInitial(src) {
@@ -320,9 +322,9 @@
       document.getElementById('afterCta').classList.add('show');
 
       if (window.askNewLookRobot) {
-        robotBox.textContent = 'Ассистент анализирует площадку...';
+        robotBox.textContent = 'Ассистент внимательно изучает вашу фотографию...';
         robotBox.classList.add('show');
-        window.askNewLookRobot('Задача: ' + task + '. Выбраны акценты: ' + (chips || 'на выбор студии') + '. Проанализируй площадку на фото и посоветуй позиции нашего склада и похожие проекты.', currentFileObj)
+        window.askNewLookRobot('Задача: ' + task + '. Выбраны акценты: ' + (chips || 'на выбор студии') + '. Опиши, что именно ты видишь на этом фото, и предложи только съёмный декор со склада, не меняя стены, столы и окружение.', currentFileObj)
           .then(function (reply) {
             robotBox.textContent = reply;
           });
