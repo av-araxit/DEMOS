@@ -109,7 +109,8 @@ footer {
   border-top: 0.5px solid rgba(28, 25, 23, 0.08);
 }
 .foot-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
-.foot-links { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 6px 10px; align-items: center; }
+.foot-sep { color: var(--ink-soft); opacity: 0.55; }
 footer a { color: var(--ink); text-decoration: none; font-weight: 400; }
 footer a:hover { color: var(--moss); }
 

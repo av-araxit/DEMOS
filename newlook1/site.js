@@ -18,6 +18,20 @@
       if (sign) sign.textContent = willOpen ? '−' : '+';
     });
   });
+
+  document.querySelectorAll('.copy-link[data-copy]').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      e.preventDefault();
+      var val = el.getAttribute('data-copy');
+      var orig = el.getAttribute('data-label') || el.textContent;
+      el.setAttribute('data-label', orig);
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val);
+      }
+      el.textContent = 'Скопировано';
+      setTimeout(function () { el.textContent = orig; }, 1400);
+    });
+  });
 })();
 
 function submitStudioMessage(formId, statusId) {
