@@ -160,7 +160,7 @@ footer a:hover { color: var(--moss); }
 .nl-bot-fab:hover { background: var(--moss); transform: translateY(-1px); }
 .nl-bot-panel {
   position: fixed; right: 24px; bottom: 78px; z-index: 51;
-  width: min(390px, calc(100vw - 32px)); max-height: 74vh;
+  width: min(460px, calc(100vw - 32px)); max-height: 80vh;
   background: var(--canvas); box-shadow: 0 18px 48px rgba(28, 25, 23, 0.22);
   display: none; flex-direction: column; overflow: hidden;
 }
@@ -186,21 +186,22 @@ footer a:hover { color: var(--moss); }
 .nl-msg.user { background: var(--ink); color: #fff; align-self: flex-end; }
 .nl-msg img { width: 100%; max-height: 150px; object-fit: cover; display: block; margin-bottom: 8px; }
 .nl-bot-foot {
-  background: var(--surface); padding: 12px 14px;
-  display: flex; flex-direction: column; gap: 8px;
+  background: var(--surface); padding: 14px 16px;
+  display: flex; flex-direction: column; gap: 10px;
 }
-.nl-bot-row { display: flex; gap: 8px; align-items: center; }
+.nl-bot-row { display: flex; justify-content: space-between; gap: 10px; align-items: center; }
 .nl-bot-input {
-  flex: 1; background: #fff; border: 0; padding: 10px 12px;
-  font-size: 14px; color: var(--ink); font-family: inherit;
+  width: 100%; background: #fff; border: 0; padding: 12px 14px;
+  font-size: 14.5px; line-height: 1.45; color: var(--ink); font-family: inherit;
+  resize: vertical; min-height: 76px;
 }
 .nl-bot-iconbtn {
-  background: #fff; border: 0; color: var(--ink); padding: 10px 12px;
-  font-size: 13px; cursor: pointer; white-space: nowrap;
+  background: #fff; border: 0; color: var(--ink); padding: 9px 14px;
+  font-size: 13.5px; cursor: pointer; white-space: nowrap;
 }
 .nl-bot-iconbtn:hover { background: #e8e2d8; }
 .nl-bot-send {
-  background: var(--ink); color: #fff; border: 0; padding: 10px 16px;
-  font-size: 13.5px; cursor: pointer;
+  background: var(--ink); color: #fff; border: 0; padding: 9px 18px;
+  font-size: 13.5px; cursor: pointer; white-space: nowrap;
 }
 .nl-bot-send:hover { background: var(--moss); }

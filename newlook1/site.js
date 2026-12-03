@@ -158,10 +158,10 @@ function initConciergeWidget() {
     '</div>' +
     '<div class="nl-bot-foot">' +
       '<div id="nlBotFileLabel" style="display:none; font-size:12.5px; color:var(--moss);"></div>' +
+      '<textarea class="nl-bot-input" id="nlBotInput" rows="3" placeholder="Опишите площадку, задачу или прикрепите фото..."></textarea>' +
       '<div class="nl-bot-row">' +
-        '<label class="nl-bot-iconbtn" style="margin:0;" title="Прикрепить фото площадки">Фото<input type="file" id="nlBotFile" accept="image/*" style="display:none;"></label>' +
-        '<input type="text" class="nl-bot-input" id="nlBotInput" placeholder="Спросите или прикрепите фото...">' +
-        '<button type="button" class="nl-bot-send" id="nlBotSend">→</button>' +
+        '<label class="nl-bot-iconbtn" style="margin:0;" title="Прикрепить фото площадки">Прикрепить фото<input type="file" id="nlBotFile" accept="image/*" style="display:none;"></label>' +
+        '<button type="button" class="nl-bot-send" id="nlBotSend">Отправить</button>' +
       '</div>' +
     '</div>';
 
@@ -224,6 +224,9 @@ function initConciergeWidget() {
 
   document.getElementById('nlBotSend').onclick = sendBot;
   input.addEventListener('keydown', function (e) {
-    if (e.key === 'Enter') sendBot();
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendBot();
+    }
   });
 }
