@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Связаться с нами — NEW LOOK · Креативное декор агентство</title>
   <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     .contact-top-grid {
       display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: start;
@@ -38,7 +39,13 @@
     }
     .map-frame {
       width: 100%; flex: 1; min-height: 360px; border: 0; display: block;
-      filter: grayscale(92%) contrast(0.95) brightness(1.03);
+      background: #efece6; z-index: 1;
+    }
+    .nl-map-pin {
+      width: 14px; height: 14px; border-radius: 999px;
+      background: #4d5948; border: 2px solid #fff;
+      box-shadow: 0 0 0 0 rgba(77, 89, 72, 0.5);
+      animation: nlPulse 2.4s ease-out infinite;
     }
     .map-bar {
       padding: 18px 24px; background: var(--surface);
@@ -196,13 +203,13 @@
           </div>
 
           <div class="map-card">
-            <iframe class="map-frame" title="Карта — NEW LOOK Москва" loading="lazy" src="https://yandex.ru/map-widget/v1/?ll=37.617698%2C55.755864&z=11&l=map"></iframe>
+            <div id="nlMap" class="map-frame" aria-label="Карта — NEW LOOK Москва"></div>
             <div class="map-bar">
               <div class="map-dot-wrap">
                 <span class="map-dot" aria-hidden="true"></span>
                 <span><strong>Москва</strong> · склад декора и выезды по МО, РФ и Европе</span>
               </div>
-              <a href="https://yandex.ru/maps/?ll=37.617698%2C55.755864&z=12" target="_blank" style="font-size:13.5px; color:var(--moss); text-decoration:none;">Открыть карту →</a>
+              <a href="https://yandex.ru/maps/?ll=37.617698%2C55.755864&z=12" target="_blank" style="font-size:13.5px; color:var(--moss); text-decoration:none;">Открыть маршрут →</a>
             </div>
           </div>
         </div>
@@ -233,6 +240,21 @@
     </div>
   </footer>
 
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    (function () {
+      var el = document.getElementById('nlMap');
+      if (!el || typeof L === 'undefined') return;
+      var map = L.map(el, { scrollWheelZoom: false, attributionControl: false }).setView([55.749248, 37.617698], 12);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+        subdomains: 'abcd',
+        maxZoom: 19
+      }).addTo(map);
+      var icon = L.divIcon({ className: 'nl-map-pin', iconSize: [14, 14], iconAnchor: [7, 7] });
+      L.marker([55.749248, 37.617698], { icon: icon }).addTo(map)
+        .bindPopup('<strong>NEW LOOK</strong><br>Москва · +7 (968) 756-35-04');
+    })();
+  </script>
   <script src="./site.js"></script>
 </body>
 </html>
