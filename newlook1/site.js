@@ -149,7 +149,7 @@ function initConciergeWidget() {
     '<div class="nl-bot-head">' +
       '<div>' +
         '<div class="nl-bot-title">Ассистент студии</div>' +
-        '<div class="nl-bot-sub">Зрячий разбор фото и склад 24/7</div>' +
+        '<div class="nl-bot-sub">Подбор декора по вашему фото · 24/7</div>' +
       '</div>' +
       '<button type="button" class="nl-bot-close" id="nlBotClose" aria-label="Закрыть">&times;</button>' +
     '</div>' +
