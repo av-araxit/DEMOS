@@ -34,11 +34,11 @@
       aspect-ratio: 3/2; object-fit: cover;
     }
     .map-card {
-      position: relative; background: var(--surface); min-height: 420px;
+      position: relative; background: var(--surface); min-height: 460px;
       overflow: hidden; display: flex; flex-direction: column;
     }
     .map-frame {
-      width: 100%; flex: 1; min-height: 360px; border: 0; display: block;
+      width: 100%; flex: 1; min-height: 460px; border: 0; display: block;
       background: #efece6; z-index: 1;
     }
     .map-frame .leaflet-tile-pane {
@@ -46,7 +46,7 @@
       opacity: 0.72;
     }
     .map-overlay-text {
-      position: absolute; inset: 0 0 60px 0; z-index: 2; pointer-events: none;
+      position: absolute; inset: 0; z-index: 2; pointer-events: none;
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       text-align: center; padding: 24px;
       background: radial-gradient(circle, rgba(252,251,249,0.56) 0%, rgba(252,251,249,0.18) 100%);
@@ -59,21 +59,20 @@
       font-family: 'Poiret One', sans-serif; font-size: clamp(28px, 3vw, 38px);
       line-height: 1.18; color: var(--ink);
     }
+    .nl-map-marker {
+      display: inline-flex; align-items: center; gap: 7px;
+      white-space: nowrap; transform: translate(-7px, -50%);
+    }
     .nl-map-pin {
-      width: 14px; height: 14px; border-radius: 999px;
+      width: 14px; height: 14px; border-radius: 999px; flex-shrink: 0;
       background: #4d5948; border: 2px solid #fff;
       box-shadow: 0 0 0 0 rgba(77, 89, 72, 0.5);
       animation: nlPulse 2.4s ease-out infinite;
     }
-    .map-bar {
-      padding: 18px 24px; background: var(--surface);
-      display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap;
-    }
-    .map-dot-wrap { display: inline-flex; align-items: center; gap: 10px; font-size: 14.5px; color: var(--ink); }
-    .map-dot {
-      width: 9px; height: 9px; border-radius: 999px; background: var(--moss);
-      box-shadow: 0 0 0 0 rgba(77, 89, 72, 0.45);
-      animation: nlPulse 2.4s ease-out infinite;
+    .nl-map-label {
+      font-family: 'Poiret One', sans-serif; font-size: 15px; font-weight: 400;
+      color: #1c1917; background: rgba(252, 251, 249, 0.9); padding: 2px 8px;
+      letter-spacing: 0.04em;
     }
     @keyframes nlPulse {
       0% { box-shadow: 0 0 0 0 rgba(77, 89, 72, 0.45); }
@@ -225,13 +224,6 @@
               <div class="map-overlay-kicker">КОНТАКТЫ</div>
               <div class="map-overlay-title">Ваши письма и звонки<br>важны для нас!</div>
             </div>
-            <div class="map-bar">
-              <div class="map-dot-wrap">
-                <span class="map-dot" aria-hidden="true"></span>
-                <span><strong>Москва</strong> · склад декора и выезды по МО, РФ и Европе</span>
-              </div>
-              <a href="https://yandex.ru/maps/?ll=37.617698%2C55.755864&z=12" target="_blank" style="font-size:13.5px; color:var(--moss); text-decoration:none;">Открыть маршрут →</a>
-            </div>
           </div>
         </div>
       </div>
@@ -270,9 +262,13 @@
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19
       }).addTo(map);
-      var icon = L.divIcon({ className: 'nl-map-pin', iconSize: [14, 14], iconAnchor: [7, 7] });
-      L.marker([55.764, 37.547], { icon: icon }).addTo(map)
-        .bindPopup('<strong>NEW LOOK</strong><br>Москва · +7 (968) 756-35-04');
+      var icon = L.divIcon({
+        className: 'nl-map-marker',
+        html: '<span class="nl-map-pin"></span><span class="nl-map-label">NEW LOOK</span>',
+        iconSize: [110, 22],
+        iconAnchor: [7, 11]
+      });
+      L.marker([55.764, 37.547], { icon: icon }).addTo(map);
     })();
   </script>
   <script src="./site.js"></script>
