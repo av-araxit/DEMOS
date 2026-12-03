@@ -42,22 +42,7 @@
       background: #efece6; z-index: 1;
     }
     .map-frame .leaflet-tile-pane {
-      filter: grayscale(94%) contrast(0.92) brightness(1.06);
-      opacity: 0.72;
-    }
-    .map-overlay-text {
-      position: absolute; inset: 0; z-index: 2; pointer-events: none;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      text-align: center; padding: 24px;
-      background: radial-gradient(circle, rgba(252,251,249,0.56) 0%, rgba(252,251,249,0.18) 100%);
-    }
-    .map-overlay-kicker {
-      font-family: 'Poiret One', sans-serif; font-size: 18px; letter-spacing: 0.14em;
-      color: var(--ink-soft); margin-bottom: 10px;
-    }
-    .map-overlay-title {
-      font-family: 'Poiret One', sans-serif; font-size: clamp(28px, 3vw, 38px);
-      line-height: 1.18; color: var(--ink);
+      filter: grayscale(85%) contrast(1.04) brightness(0.98);
     }
     .nl-map-marker {
       display: inline-flex; align-items: center; gap: 7px;
@@ -220,10 +205,6 @@
 
           <div class="map-card">
             <div id="nlMap" class="map-frame" aria-label="Карта — NEW LOOK Москва"></div>
-            <div class="map-overlay-text">
-              <div class="map-overlay-kicker">КОНТАКТЫ</div>
-              <div class="map-overlay-title">Ваши письма и звонки<br>важны для нас!</div>
-            </div>
           </div>
         </div>
       </div>
