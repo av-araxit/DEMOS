@@ -331,7 +331,7 @@
               <p style="font-size:15px; color:var(--ink-soft); max-width:560px;">Мы бережно адаптируем эту идею под ваше пространство и характер события.</p>
             </div>
             <div>
-              <a id="storyWaBtnBottom" href="https://wa.me/79687563504" target="_blank" class="btn">Обсудить в WhatsApp</a>
+              <a id="storyContactBtnBottom" href="./contact.html" class="btn">Связаться с нами</a>
             </div>
           </div>
         </div>
@@ -505,8 +505,7 @@
       document.getElementById('storyH2').textContent = s.title;
       document.getElementById('storyLead').textContent = s.lead;
 
-      const waUrl = 'https://wa.me/79687563504?text=' + encodeURIComponent('Здравствуйте, Ольга! Понравился проект «' + s.title + '». Хочу обсудить оформление нашей площадки.');
-      document.getElementById('storyWaBtnBottom').href = waUrl;
+      document.getElementById('storyContactBtnBottom').href = './contact.html';
 
       currentShots = [];
       const feed = document.getElementById('storyFeed');
