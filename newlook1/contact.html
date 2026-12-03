@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Связаться с нами — NEW LOOK | Креативное декор агентство</title>
+  <link rel="stylesheet" href="./styles.css?v=6">
+  <style>
+    .contact-layout {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-top: 36px;
+    }
+    @media (max-width: 880px) { .contact-layout { grid-template-columns: 1fr; } }
+
+    .channels-list { display: flex; flex-direction: column; gap: 14px; }
+    .channel-card {
+      background: #fff; border: 1px solid var(--line); padding: 22px 26px;
+      text-decoration: none; color: inherit; display: flex; justify-content: space-between;
+      align-items: center; gap: 16px; transition: border-color .2s, background .2s;
+    }
+    .channel-card:hover { border-color: var(--ink); background: var(--surface); }
+    .channel-title { font-family: 'Cormorant', serif; font-size: 26px; font-weight: 500; }
+    .channel-sub { font-size: 14px; color: var(--ink-soft); margin-top: 2px; }
+    .channel-go { font-size: 14px; font-weight: 500; color: var(--ink); white-space: nowrap; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a href="./index.html" class="logo"><span class="logo-main">NEW LOOK</span><span class="logo-sub">Креативное декор агентство</span></a>
+      <nav class="nav-links">
+        <a href="./index.html#about">О нас</a>
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html">Аренда декора</a>
+        <a href="./ai-studio.html">Примерка на фото</a>
+        <a href="./b2b.html">Ресторанам и B2B</a>
+        <a href="./contact.html" class="btn btn-outline" style="padding:9px 20px; font-size:15px; border-color:var(--ink);">Связаться с нами</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="band" style="border-bottom:0;">
+      <div class="wrap">
+        <h1>Связаться с нами</h1>
+        <p class="prose" style="margin-top:12px;">Выберите любой удобный канал — отвечаем быстро и без лишних формальностей.</p>
+
+        <div class="contact-layout">
+          <div class="channels-list">
+            <a href="https://wa.me/79687563504" target="_blank" class="channel-card">
+              <div>
+                <div class="channel-title">WhatsApp</div>
+                <div class="channel-sub">+7 (968) 756-35-04 · быстрый чат и отправка фото площадки</div>
+              </div>
+              <span class="channel-go">Написать</span>
+            </a>
+
+            <a href="https://t.me/+79687563504" target="_blank" class="channel-card">
+              <div>
+                <div class="channel-title">Telegram</div>
+                <div class="channel-sub">Оперативная связь с командой и обсуждение проектов</div>
+              </div>
+              <span class="channel-go">Открыть</span>
+            </a>
+
+            <a href="https://instagram.com/new_look_ru" target="_blank" class="channel-card">
+              <div>
+                <div class="channel-title">Instagram</div>
+                <div class="channel-sub">@new_look_ru · живые проекты, сторис и новинки склада</div>
+              </div>
+              <span class="channel-go">Перейти</span>
+            </a>
+
+            <a href="https://www.facebook.com/" target="_blank" class="channel-card">
+              <div>
+                <div class="channel-title">Facebook</div>
+                <div class="channel-sub">Декор-агентство NEW LOOK · Москва</div>
+              </div>
+              <span class="channel-go">Перейти</span>
+            </a>
+
+            <a href="tel:+79687563504" class="channel-card">
+              <div>
+                <div class="channel-title">Телефон студии</div>
+                <div class="channel-sub">+7 (968) 756-35-04 · Ольга Мащенко</div>
+              </div>
+              <span class="channel-go">Позвонить</span>
+            </a>
+
+            <a href="mailto:look_new_ru@mail.ru" class="channel-card">
+              <div>
+                <div class="channel-title">Электронная почта</div>
+                <div class="channel-sub">look_new_ru@mail.ru · для B2B-запросов, смет и презентаций</div>
+              </div>
+              <span class="channel-go">Написать</span>
+            </a>
+          </div>
+
+          <div class="panel">
+            <h2 style="font-size:32px; margin-bottom:10px;">Оставить сообщение</h2>
+            <p class="prose" style="margin-bottom:20px; font-size:15px;">Коротко расскажите о событии или площадке — сообщение сразу откроется в удобном мессенджере или отправится на почту.</p>
+
+            <label>Ваше имя</label>
+            <input type="text" id="cName" placeholder="Например, Анна или ресторан «Веранда»">
+
+            <label>Телефон или мессенджер для ответа</label>
+            <input type="text" id="cPhone" placeholder="+7 (___) ___-__-__">
+
+            <label>Формат задачи</label>
+            <select id="cType">
+              <option>Свадьба или частное торжество</option>
+              <option>Оформление ресторана, фасада или витрины</option>
+              <option>Аренда декора и зеркальных конструкций</option>
+              <option>Корпоративное событие или показ</option>
+            </select>
+
+            <label>Комментарий (дата, площадка, пожелания)</label>
+            <textarea id="cMsg" rows="4" placeholder="Например: планируем свадьбу в июле, площадка у воды, нужен декор церемонии и фотозоны..."></textarea>
+
+            <div style="display:flex; gap:12px; flex-wrap:wrap; margin-top:20px;">
+              <button type="button" class="btn" style="flex:1;" onclick="sendContact('wa')">Отправить в WhatsApp</button>
+              <button type="button" class="btn btn-outline" style="flex:1;" onclick="sendContact('mail')">Отправить на Email</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot-row">
+      <div>© 2026 NEW LOOK — Креативное декор агентство, Москва</div>
+      <div style="display:flex; gap:20px; flex-wrap:wrap;">
+        <a href="./index.html#about">О нас</a>
+        <a href="./portfolio.html">Портфолио</a>
+        <a href="./arenda.html">Аренда декора</a>
+        <a href="./b2b.html">Ресторанам и B2B</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function sendContact(mode) {
+      const name = document.getElementById('cName').value || 'Гость сайта';
+      const phone = document.getElementById('cPhone').value || 'не указан';
+      const type = document.getElementById('cType').value;
+      const msg = document.getElementById('cMsg').value || '—';
+      const body = `Здравствуйте, Ольга!\nИмя: ${name}\nКонтакт: ${phone}\nФормат: ${type}\nДетали: ${msg}`;
+      if (mode === 'wa') {
+        window.open('https://wa.me/79687563504?text=' + encodeURIComponent(body), '_blank');
+      } else {
+        window.location.href = 'mailto:look_new_ru@mail.ru?subject=' + encodeURIComponent('Запрос с сайта NEW LOOK: ' + type) + '&body=' + encodeURIComponent(body);
+      }
+    }
+  </script>
+</body>
+</html>
