@@ -108,7 +108,7 @@ dialog.nl-dialog:modal { overscroll-behavior: contain; }
 dialog.nl-dialog::backdrop { background: rgba(20, 18, 17, 0.92); overflow: hidden; overscroll-behavior: contain; }
 
 footer {
-  background: var(--surface); color: var(--ink-soft); padding: 48px 0; font-size: 14px;
+  background: var(--surface); color: var(--ink-soft); padding: 58px 0; font-size: 14px;
   border-top: 0.5px solid rgba(28, 25, 23, 0.08);
 }
 .foot-row { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 24px; }
