@@ -67,6 +67,10 @@ header.scrolled { border-bottom-color: var(--line); }
   background: transparent; color: var(--ink); border: 1px solid rgba(28,25,23,0.28);
 }
 .btn-outline:hover { background: var(--surface); border-color: var(--ink); }
+.btn-on-dark {
+  background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.38);
+}
+.btn-on-dark:hover { background: #fff; color: var(--ink); border-color: #fff; }
 
 h1, h2, h3 { font-family: 'Cormorant', Georgia, serif; font-weight: 400; color: var(--ink); }
 h1 { font-size: clamp(40px, 4.8vw, 64px); line-height: 1.05; letter-spacing: -0.015em; }
