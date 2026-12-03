@@ -173,6 +173,7 @@
               <button type="button" class="btn" id="runBtn" style="width:100%;" onclick="startFitting()">Примерить декор на фото (15 сек)</button>
             </div>
             <div id="studioHint" class="form-status" role="status"></div>
+            <div id="robotVisionBox" class="form-status" style="color:var(--ink); background:#fff;" role="status"></div>
 
             <div class="after-cta" id="afterCta">
               <h3 style="font-size:24px; margin-bottom:8px;">Хотите точную примерку под ваши размеры?</h3>
@@ -221,24 +222,28 @@
   <script>
     var currentSrc = '';
     var currentAfterSrc = '';
+    var currentFileObj = null;
     var timerHandle = null;
 
     function resetResultViews() {
       document.getElementById('baWrap').classList.remove('show');
       document.getElementById('afterCta').classList.remove('show');
       document.getElementById('studioHint').classList.remove('show');
+      document.getElementById('robotVisionBox').classList.remove('show');
       document.getElementById('exactStatus').classList.remove('show');
     }
 
     function loadPhoto(e) {
       var f = e.target.files[0];
       if (!f) return;
+      currentFileObj = f;
       currentSrc = URL.createObjectURL(f);
       currentAfterSrc = '';
       showInitial(currentSrc);
     }
 
     function useSample(beforeSrc, afterSrc) {
+      currentFileObj = null;
       currentSrc = beforeSrc;
       currentAfterSrc = afterSrc;
       showInitial(beforeSrc);
@@ -294,6 +299,10 @@
 
     function finishFitting() {
       var hint = document.getElementById('studioHint');
+      var robotBox = document.getElementById('robotVisionBox');
+      var chips = Array.from(document.querySelectorAll('#chips .chip.on')).map(function (c) { return c.textContent; }).join(', ');
+      var task = document.getElementById('sTask').value;
+
       if (currentAfterSrc) {
         document.getElementById('prevSingle').style.display = 'none';
         document.getElementById('baBefore').src = currentSrc;
@@ -305,10 +314,19 @@
       } else {
         var img = document.getElementById('prevSingle');
         img.style.filter = 'contrast(1.06) saturate(1.12) sepia(0.08)';
-        hint.textContent = 'Предварительная цветовая схема готова. Для фотореалистичной вставки точных конструкций со склада оставьте контакт ниже.';
+        hint.textContent = 'Предварительная цветовая схема готова. Ниже — заключение нашего ассистента по вашей площадке.';
       }
       hint.classList.add('show');
       document.getElementById('afterCta').classList.add('show');
+
+      if (window.askNewLookRobot) {
+        robotBox.textContent = 'Ассистент анализирует площадку...';
+        robotBox.classList.add('show');
+        window.askNewLookRobot('Задача: ' + task + '. Выбраны акценты: ' + (chips || 'на выбор студии') + '. Проанализируй площадку на фото и посоветуй позиции нашего склада и похожие проекты.', currentFileObj)
+          .then(function (reply) {
+            robotBox.textContent = reply;
+          });
+      }
     }
 
     function sendExactRequest() {

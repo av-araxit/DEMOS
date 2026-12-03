@@ -147,3 +147,60 @@ footer a:hover { color: var(--moss); }
   font-size: 14.5px; line-height: 1.5;
 }
 .form-status.show { display: block; }
+
+/* Робот-консьерж в правом нижнем углу */
+.nl-bot-fab {
+  position: fixed; right: 24px; bottom: 24px; z-index: 50;
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--ink); color: #fff; border: 0; border-radius: 999px;
+  padding: 12px 20px; font-family: inherit; font-size: 14px; font-weight: 400;
+  cursor: pointer; box-shadow: 0 10px 28px rgba(28, 25, 23, 0.18);
+  transition: background .2s ease, transform .2s ease;
+}
+.nl-bot-fab:hover { background: var(--moss); transform: translateY(-1px); }
+.nl-bot-panel {
+  position: fixed; right: 24px; bottom: 78px; z-index: 51;
+  width: min(390px, calc(100vw - 32px)); max-height: 74vh;
+  background: var(--canvas); box-shadow: 0 18px 48px rgba(28, 25, 23, 0.22);
+  display: none; flex-direction: column; overflow: hidden;
+}
+.nl-bot-panel.open { display: flex; }
+.nl-bot-head {
+  background: var(--surface); padding: 16px 20px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+}
+.nl-bot-title { font-family: 'Cormorant', Georgia, serif; font-size: 23px; color: var(--ink); line-height: 1.1; }
+.nl-bot-sub { font-size: 12.5px; color: var(--moss); margin-top: 2px; }
+.nl-bot-close {
+  background: none; border: 0; font-size: 22px; color: var(--ink-soft);
+  cursor: pointer; line-height: 1; padding: 4px;
+}
+.nl-bot-msgs {
+  padding: 16px 18px; overflow-y: auto; flex: 1;
+  display: flex; flex-direction: column; gap: 12px; background: var(--canvas);
+}
+.nl-msg {
+  padding: 12px 14px; font-size: 14px; line-height: 1.5; max-width: 90%;
+}
+.nl-msg.bot { background: var(--surface); color: var(--ink); align-self: flex-start; }
+.nl-msg.user { background: var(--ink); color: #fff; align-self: flex-end; }
+.nl-msg img { width: 100%; max-height: 150px; object-fit: cover; display: block; margin-bottom: 8px; }
+.nl-bot-foot {
+  background: var(--surface); padding: 12px 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.nl-bot-row { display: flex; gap: 8px; align-items: center; }
+.nl-bot-input {
+  flex: 1; background: #fff; border: 0; padding: 10px 12px;
+  font-size: 14px; color: var(--ink); font-family: inherit;
+}
+.nl-bot-iconbtn {
+  background: #fff; border: 0; color: var(--ink); padding: 10px 12px;
+  font-size: 13px; cursor: pointer; white-space: nowrap;
+}
+.nl-bot-iconbtn:hover { background: #e8e2d8; }
+.nl-bot-send {
+  background: var(--ink); color: #fff; border: 0; padding: 10px 16px;
+  font-size: 13.5px; cursor: pointer;
+}
+.nl-bot-send:hover { background: var(--moss); }

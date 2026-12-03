@@ -1,3 +1,6 @@
+// URL вашего Cloudflare Worker (вставьте после деплоя b2a_concierge_worker.js)
+window.NEWLOOK_CONCIERGE_ENDPOINT = window.NEWLOOK_CONCIERGE_ENDPOINT || '';
+
 (function () {
   var header = document.querySelector('header');
   if (header) {
@@ -32,6 +35,8 @@
       setTimeout(function () { el.textContent = orig; }, 1400);
     });
   });
+
+  initConciergeWidget();
 })();
 
 function submitStudioMessage(formId, statusId) {
@@ -50,4 +55,161 @@ function submitStudioMessage(formId, statusId) {
   status.textContent = 'Сообщение получено — свяжемся с вами в ближайшее время.';
   status.classList.add('show');
   form.reset();
+}
+
+window.askNewLookRobot = function (message, imageFile) {
+  var endpoint = window.NEWLOOK_CONCIERGE_ENDPOINT;
+  if (!endpoint) {
+    return localRobotFallback(message, !!imageFile);
+  }
+  var toBase64 = imageFile ? fileToBase64(imageFile) : Promise.resolve(null);
+  return toBase64.then(function (imgData) {
+    var payload = { message: message };
+    if (imgData) {
+      payload.imageBase64 = imgData.base64;
+      payload.mimeType = imgData.mimeType;
+    }
+    return fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) { return r.json(); }).then(function (data) {
+      if (data && data.reply) return data.reply;
+      return localRobotFallback(message, !!imageFile);
+    }).catch(function () {
+      return localRobotFallback(message, !!imageFile);
+    });
+  });
+};
+
+function fileToBase64(file) {
+  return new Promise(function (resolve) {
+    var reader = new FileReader();
+    reader.onload = function () {
+      var res = String(reader.result || '');
+      var idx = res.indexOf(',');
+      resolve({
+        base64: idx >= 0 ? res.slice(idx + 1) : res,
+        mimeType: file.type || 'image/jpeg'
+      });
+    };
+    reader.onerror = function () { resolve(null); };
+    reader.readAsDataURL(file);
+  });
+}
+
+function localRobotFallback(message, hasImage) {
+  var q = (message || '').toLowerCase();
+  if (hasImage) {
+    return Promise.resolve(
+      'Снимок площадки принят. Для такого пространства мы обычно подбираем зеркальные подиумы, стойки с живой флористикой и тёплый вечерний свет — похожие решения можно посмотреть в проектах «Чайка» и «Усадьба Суханово» в разделе Портфолио. Чтобы робот детально описал именно ваш кадр в реальном времени, подключите ключ Google AI Studio через Cloudflare Worker.'
+    );
+  }
+  if (q.indexOf('цен') >= 0 || q.indexOf('стоит') >= 0 || q.indexOf('аренд') >= 0 || q.indexOf('зеркал') >= 0) {
+    return fetch('./assets/rental/catalog.json').then(function (r) { return r.json(); }).then(function (items) {
+      var sample = items.slice(0, 3).map(function (it) { return it.caption; }).join('; ');
+      return 'На собственном складе в Москве 72 позиции аренды. Например: ' + sample + '. Все категории открыты в разделе «Аренда декора».';
+    }).catch(function () {
+      return 'На нашем складе в Москве 72 позиции декора — зеркальные конструкции, вазы, посуда и крупногабаритный декор. Подробности в разделе «Аренда декора».';
+    });
+  }
+  if (q.indexOf('срок') >= 0 || q.indexOf('когд') >= 0 || q.indexOf('врем') >= 0) {
+    return Promise.resolve('Для камерных ужинов, витрин и фотозон достаточно 3–7 дней. Для крупных свадеб и усадебных проектов лучше обращаться за 3–6 недель.');
+  }
+  return Promise.resolve('Здравствуйте! Я ночной ассистент студии NEW LOOK. Прикрепите фото вашей площадки скрепочкой ниже или спросите про аренду декора, сроки и проекты — отвечу сразу.');
+}
+
+function initConciergeWidget() {
+  if (document.getElementById('nlBotFab')) return;
+
+  var fab = document.createElement('button');
+  fab.type = 'button';
+  fab.id = 'nlBotFab';
+  fab.className = 'nl-bot-fab';
+  fab.innerHTML = '<span>Консьерж NEW LOOK · 24/7</span>';
+
+  var panel = document.createElement('div');
+  panel.id = 'nlBotPanel';
+  panel.className = 'nl-bot-panel';
+  panel.innerHTML =
+    '<div class="nl-bot-head">' +
+      '<div>' +
+        '<div class="nl-bot-title">Ассистент студии</div>' +
+        '<div class="nl-bot-sub">Зрячий разбор фото и склад 24/7</div>' +
+      '</div>' +
+      '<button type="button" class="nl-bot-close" id="nlBotClose" aria-label="Закрыть">&times;</button>' +
+    '</div>' +
+    '<div class="nl-bot-msgs" id="nlBotMsgs">' +
+      '<div class="nl-msg bot">Здравствуйте! Даже если сейчас ночь и студия отдыхает, я помогу подобрать декор со склада или посмотрю на фотографию вашей площадки.</div>' +
+    '</div>' +
+    '<div class="nl-bot-foot">' +
+      '<div id="nlBotFileLabel" style="display:none; font-size:12.5px; color:var(--moss);"></div>' +
+      '<div class="nl-bot-row">' +
+        '<label class="nl-bot-iconbtn" style="margin:0;" title="Прикрепить фото площадки">Фото<input type="file" id="nlBotFile" accept="image/*" style="display:none;"></label>' +
+        '<input type="text" class="nl-bot-input" id="nlBotInput" placeholder="Спросите или прикрепите фото...">' +
+        '<button type="button" class="nl-bot-send" id="nlBotSend">→</button>' +
+      '</div>' +
+    '</div>';
+
+  document.body.appendChild(fab);
+  document.body.appendChild(panel);
+
+  var pendingFile = null;
+  var msgs = document.getElementById('nlBotMsgs');
+  var fileInput = document.getElementById('nlBotFile');
+  var fileLabel = document.getElementById('nlBotFileLabel');
+  var input = document.getElementById('nlBotInput');
+
+  fab.onclick = function () { panel.classList.toggle('open'); };
+  document.getElementById('nlBotClose').onclick = function () { panel.classList.remove('open'); };
+
+  fileInput.onchange = function (e) {
+    pendingFile = e.target.files[0] || null;
+    if (pendingFile) {
+      fileLabel.textContent = 'Прикреплено фото: ' + pendingFile.name;
+      fileLabel.style.display = 'block';
+    } else {
+      fileLabel.style.display = 'none';
+    }
+  };
+
+  function sendBot() {
+    var text = input.value.trim();
+    if (!text && !pendingFile) return;
+
+    var userBubble = document.createElement('div');
+    userBubble.className = 'nl-msg user';
+    if (pendingFile) {
+      var img = document.createElement('img');
+      img.src = URL.createObjectURL(pendingFile);
+      userBubble.appendChild(img);
+    }
+    var span = document.createElement('div');
+    span.textContent = text || 'Посмотрите, пожалуйста, на фото площадки и предложите декор.';
+    userBubble.appendChild(span);
+    msgs.appendChild(userBubble);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    var sentFile = pendingFile;
+    pendingFile = null;
+    fileInput.value = '';
+    fileLabel.style.display = 'none';
+    input.value = '';
+
+    var waitBubble = document.createElement('div');
+    waitBubble.className = 'nl-msg bot';
+    waitBubble.textContent = sentFile ? 'Смотрю на фотографию вашей площадки...' : 'Подбираю ответ по базе студии...';
+    msgs.appendChild(waitBubble);
+    msgs.scrollTop = msgs.scrollHeight;
+
+    window.askNewLookRobot(span.textContent, sentFile).then(function (reply) {
+      waitBubble.textContent = reply;
+      msgs.scrollTop = msgs.scrollHeight;
+    });
+  }
+
+  document.getElementById('nlBotSend').onclick = sendBot;
+  input.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') sendBot();
+  });
 }
