@@ -239,7 +239,7 @@
     (function () {
       var el = document.getElementById('nlMap');
       if (!el || typeof L === 'undefined') return;
-      var map = L.map(el, { scrollWheelZoom: false, attributionControl: false, zoomSnap: 0.25 }).setView([55.752, 37.618], 10.5);
+      var map = L.map(el, { scrollWheelZoom: false, attributionControl: false, zoomSnap: 0.25 }).setView([55.742, 37.620], 10);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19
       }).addTo(map);
