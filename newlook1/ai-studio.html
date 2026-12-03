@@ -20,11 +20,11 @@
     .drop-zone:hover { border-color: var(--ink); }
 
     .preview-stage {
-      margin-top: 20px; min-height: 320px; background: #fff;
+      margin-top: 20px; min-height: 360px; background: #e9e4dc;
       position: relative; overflow: hidden;
       display: flex; align-items: center; justify-content: center;
     }
-    .preview-stage img { width: 100%; height: 380px; object-fit: cover; display: block; transition: filter .5s ease; }
+    .preview-stage img { width: 100%; height: 500px; object-fit: contain; display: block; transition: filter .5s ease; }
 
     /* Таймер обратного отсчёта */
     .timer-overlay {
@@ -42,14 +42,22 @@
 
     /* Ползунок До / После для результата */
     .ba-wrap {
-      position: relative; width: 100%; height: 380px; overflow: hidden; display: none;
+      position: relative; width: 100%; height: 500px; overflow: hidden; display: none; background: #e9e4dc;
     }
     .ba-wrap.show { display: block; }
-    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .ba-wrap img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .ba-after { clip-path: inset(0 0 0 50%); }
     .ba-divider {
       position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
       background: #fff; pointer-events: none; z-index: 3;
+      box-shadow: 0 0 8px rgba(0,0,0,0.35);
+    }
+    .ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 36px; height: 36px; border-radius: 999px;
+      background: #fff; color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
     }
     .ba-range {
       position: absolute; inset: 0; width: 100%; height: 100%;
@@ -61,6 +69,20 @@
     }
     .ba-label.left { left: 14px; }
     .ba-label.right { right: 14px; }
+    .ba-tools { display: none; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+    .ba-tools.show { display: flex; }
+
+    .fs-box {
+      width: 90vw; height: 84vh; background: #181615; position: relative;
+      display: flex; flex-direction: column;
+    }
+    .fs-head {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding: 12px 18px; color: #fff; background: rgba(255,255,255,0.06); font-size: 14px;
+    }
+    .fs-stage { position: relative; flex: 1; overflow: hidden; }
+    .fs-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+    .fs-close { background: none; border: 0; color: #fff; font-size: 24px; cursor: pointer; padding: 2px 8px; }
 
     .sample-row {
       display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center;
@@ -136,16 +158,21 @@
               <div class="ba-wrap" id="baWrap">
                 <img id="baBefore" src="" alt="До">
                 <img id="baAfter" src="" alt="После" class="ba-after">
-                <div class="ba-divider" id="baDivider"></div>
+                <div class="ba-divider" id="baDivider"><div class="ba-knob">↔</div></div>
                 <span class="ba-label left">Исходный кадр</span>
                 <span class="ba-label right">С декором New Look</span>
-                <input type="range" min="0" max="100" value="50" class="ba-range" id="baRange" oninput="moveSlider(this.value)">
+                <input type="range" min="3" max="97" value="50" class="ba-range" id="baRange" oninput="moveSlider(this.value)">
               </div>
 
               <div class="timer-overlay" id="timerOverlay">
                 <div class="timer-num" id="timerNum">15</div>
                 <div class="timer-step" id="timerStep">Анализируем архитектуру и освещение площадки...</div>
               </div>
+            </div>
+
+            <div class="ba-tools" id="baTools">
+              <button type="button" class="sample-btn" onclick="openFullscreenCompare(true)">Увеличить со шторкой</button>
+              <button type="button" class="sample-btn" onclick="openFullscreenCompare(false)">Открыть готовый вариант крупно</button>
             </div>
           </div>
 
@@ -197,6 +224,21 @@
     </section>
   </main>
 
+  <dialog class="nl-dialog" id="fsDlg" onclick="if(event.target===this) this.close()">
+    <div class="fs-box">
+      <div class="fs-head">
+        <span id="fsTitle">Сравнение «До / После» — потяните шторку</span>
+        <button type="button" class="fs-close" onclick="document.getElementById('fsDlg').close()">&times;</button>
+      </div>
+      <div class="fs-stage">
+        <img id="fsBefore" src="" alt="До">
+        <img id="fsAfter" src="" alt="После" class="ba-after">
+        <div class="ba-divider" id="fsDivider"><div class="ba-knob">↔</div></div>
+        <input type="range" min="3" max="97" value="50" class="ba-range" id="fsRange" oninput="moveFsSlider(this.value)">
+      </div>
+    </div>
+  </dialog>
+
   <footer>
     <div class="wrap foot-row">
       <div>
@@ -227,6 +269,7 @@
 
     function resetResultViews() {
       document.getElementById('baWrap').classList.remove('show');
+      document.getElementById('baTools').classList.remove('show');
       document.getElementById('afterCta').classList.remove('show');
       document.getElementById('studioHint').classList.remove('show');
       document.getElementById('robotVisionBox').classList.remove('show');
@@ -265,6 +308,23 @@
     function moveSlider(val) {
       document.getElementById('baAfter').style.clipPath = 'inset(0 0 0 ' + val + '%)';
       document.getElementById('baDivider').style.left = val + '%';
+    }
+    function moveFsSlider(val) {
+      document.getElementById('fsAfter').style.clipPath = 'inset(0 0 0 ' + val + '%)';
+      document.getElementById('fsDivider').style.left = val + '%';
+    }
+    function openFullscreenCompare(withSlider) {
+      var beforeSrc = document.getElementById('baBefore').src;
+      var afterSrc = document.getElementById('baAfter').src;
+      document.getElementById('fsBefore').src = beforeSrc;
+      document.getElementById('fsAfter').src = afterSrc;
+      document.getElementById('fsDivider').style.display = withSlider ? 'block' : 'none';
+      document.getElementById('fsRange').style.display = withSlider ? 'block' : 'none';
+      document.getElementById('fsTitle').textContent = withSlider ? 'Сравнение «До / После» — потяните шторку' : 'Готовый вариант с декором NEW LOOK';
+      var val = withSlider ? document.getElementById('baRange').value : 0;
+      document.getElementById('fsRange').value = val;
+      moveFsSlider(val);
+      document.getElementById('fsDlg').showModal();
     }
 
     var pendingAiPromise = null;
@@ -328,7 +388,8 @@
         moveSlider(50);
         document.getElementById('baRange').value = 50;
         document.getElementById('baWrap').classList.add('show');
-        hint.textContent = 'Готово! Потяните разделитель на фото влево и вправо — стены и столы остались прежними, добавлен только декор.';
+        document.getElementById('baTools').classList.add('show');
+        hint.textContent = 'Готово! Потяните шторку ↔ или нажмите «Увеличить со шторкой» под фото.';
       } else {
         hint.textContent = 'Разбор вашей площадки готов ниже. Для точной визуализации декора оставьте контакт в форме.';
       }
