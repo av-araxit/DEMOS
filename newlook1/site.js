@@ -57,14 +57,22 @@ function submitStudioMessage(formId, statusId) {
   form.reset();
 }
 
-window.askNewLookRobot = function (message, imageFile) {
+window.askNewLookRobot = function (message, imageFile, options) {
+  var opts = options || {};
   var endpoint = window.NEWLOOK_CONCIERGE_ENDPOINT;
   if (!endpoint) {
-    return localRobotFallback(message, !!imageFile);
+    return localRobotFallback(message, !!imageFile).then(function (txt) {
+      return opts.fullResponse ? { reply: txt } : txt;
+    });
   }
   var toBase64 = imageFile ? fileToBase64(imageFile) : Promise.resolve(null);
   return toBase64.then(function (imgData) {
-    var payload = { message: message };
+    var payload = {
+      message: message,
+      mode: opts.mode || 'chat',
+      accents: opts.accents || '',
+      task: opts.task || ''
+    };
     if (imgData) {
       payload.imageBase64 = imgData.base64;
       payload.mimeType = imgData.mimeType;
@@ -74,10 +82,16 @@ window.askNewLookRobot = function (message, imageFile) {
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(payload)
     }).then(function (r) { return r.json(); }).then(function (data) {
-      if (data && data.reply) return data.reply;
-      return localRobotFallback(message, !!imageFile);
+      if (data && data.reply) {
+        return opts.fullResponse ? data : data.reply;
+      }
+      return localRobotFallback(message, !!imageFile).then(function (txt) {
+        return opts.fullResponse ? { reply: txt } : txt;
+      });
     }).catch(function () {
-      return localRobotFallback(message, !!imageFile);
+      return localRobotFallback(message, !!imageFile).then(function (txt) {
+        return opts.fullResponse ? { reply: txt } : txt;
+      });
     });
   });
 };

@@ -267,6 +267,8 @@
       document.getElementById('baDivider').style.left = val + '%';
     }
 
+    var pendingAiPromise = null;
+
     function startFitting() {
       var hint = document.getElementById('studioHint');
       if (!currentSrc) {
@@ -277,58 +279,63 @@
       if (timerHandle) clearInterval(timerHandle);
       resetResultViews();
 
+      var chips = Array.from(document.querySelectorAll('#chips .chip.on')).map(function (c) { return c.textContent; }).join(', ');
+      var task = document.getElementById('sTask').value;
+      if (window.askNewLookRobot) {
+        pendingAiPromise = window.askNewLookRobot(
+          'Задача: ' + task + '. Выбраны акценты: ' + (chips || 'на выбор студии') + '. Опиши, что именно ты видишь на этом фото, и предложи только съёмный декор со склада, не меняя стены, столы и окружение.',
+          currentFileObj,
+          { mode: 'visualize', accents: chips || 'зеркальные подиумы, живая флористика и свечи', task: task, fullResponse: true }
+        );
+      } else {
+        pendingAiPromise = Promise.resolve({ reply: 'Ассистент не подключён.' });
+      }
+
       var overlay = document.getElementById('timerOverlay');
       var numEl = document.getElementById('timerNum');
       var stepEl = document.getElementById('timerStep');
       var sec = 15;
       numEl.textContent = sec;
-      stepEl.textContent = 'Анализируем архитектуру и освещение площадки...';
+      stepEl.textContent = 'Анализируем стены, столы и освещение на фото...';
       overlay.classList.add('show');
 
       timerHandle = setInterval(function () {
         sec -= 1;
-        numEl.textContent = sec;
+        numEl.textContent = sec > 0 ? sec : 0;
         if (sec === 10) stepEl.textContent = 'Подбираем реальные конструкции и вазы со склада...';
-        if (sec === 5) stepEl.textContent = 'Выстраиваем тёплую световую атмосферу и композицию...';
+        if (sec === 5) stepEl.textContent = 'Вписываем декор в ваш кадр, сохраняя стены и столы...';
         if (sec <= 0) {
           clearInterval(timerHandle);
           timerHandle = null;
-          overlay.classList.remove('show');
-          finishFitting();
+          stepEl.textContent = 'Завершаем визуализацию...';
+          pendingAiPromise.then(function (data) {
+            overlay.classList.remove('show');
+            finishFitting(data || {});
+          });
         }
       }, 1000);
     }
 
-    function finishFitting() {
+    function finishFitting(data) {
       var hint = document.getElementById('studioHint');
       var robotBox = document.getElementById('robotVisionBox');
-      var chips = Array.from(document.querySelectorAll('#chips .chip.on')).map(function (c) { return c.textContent; }).join(', ');
-      var task = document.getElementById('sTask').value;
 
-      if (currentAfterSrc) {
+      if (data.editedImageBase64) {
+        var editedUrl = 'data:' + (data.editedMimeType || 'image/png') + ';base64,' + data.editedImageBase64;
         document.getElementById('prevSingle').style.display = 'none';
         document.getElementById('baBefore').src = currentSrc;
-        document.getElementById('baAfter').src = currentAfterSrc;
+        document.getElementById('baAfter').src = editedUrl;
         moveSlider(50);
         document.getElementById('baRange').value = 50;
         document.getElementById('baWrap').classList.add('show');
-        hint.textContent = 'Готово! Потяните разделитель на фото влево и вправо, чтобы сравнить «До» и «После».';
+        hint.textContent = 'Готово! Потяните разделитель на фото влево и вправо — стены и столы остались прежними, добавлен только декор.';
       } else {
-        var img = document.getElementById('prevSingle');
-        img.style.filter = 'contrast(1.06) saturate(1.12) sepia(0.08)';
-        hint.textContent = 'Предварительная цветовая схема готова. Ниже — заключение нашего ассистента по вашей площадке.';
+        hint.textContent = 'Разбор вашей площадки готов ниже. Для точной визуализации декора оставьте контакт в форме.';
       }
       hint.classList.add('show');
+      robotBox.textContent = data.reply || 'Анализ готов.';
+      robotBox.classList.add('show');
       document.getElementById('afterCta').classList.add('show');
-
-      if (window.askNewLookRobot) {
-        robotBox.textContent = 'Ассистент внимательно изучает вашу фотографию...';
-        robotBox.classList.add('show');
-        window.askNewLookRobot('Задача: ' + task + '. Выбраны акценты: ' + (chips || 'на выбор студии') + '. Опиши, что именно ты видишь на этом фото, и предложи только съёмный декор со склада, не меняя стены, столы и окружение.', currentFileObj)
-          .then(function (reply) {
-            robotBox.textContent = reply;
-          });
-      }
     }
 
     function sendExactRequest() {
