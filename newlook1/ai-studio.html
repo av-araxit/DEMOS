@@ -1,10 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Примерка декора на фото площадки — NEW LOOK</title>
-  <link rel="stylesheet" href="./styles.css?v=19">
+  <link rel="stylesheet" href="./styles.css?v=20">
   <style>
     .studio-grid {
       display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: start;
@@ -208,7 +208,12 @@
               <option>Корпоратив / презентация бренда</option>
             </select>
 
-            <div style="margin-top:22px;">
+            <label for="forceTwoPass" style="display:flex; align-items:center; gap:8px; margin:14px 0 0; padding:7px 10px; background:rgba(28,25,23,0.04); border-radius:6px; font-size:12.5px; font-weight:400; color:var(--ink-soft); cursor:pointer;">
+              <input type="checkbox" id="forceTwoPass" style="width:auto; margin:0; accent-color:var(--ink); flex-shrink:0;">
+              <span>Принудительная очистка зала (2&nbsp;прохода · макс. качество)</span>
+            </label>
+
+            <div style="margin-top:16px;">
               <button type="button" class="btn" id="runBtn" style="width:100%;" onclick="startFitting()">Примерить декор на фото (15 сек)</button>
             </div>
             <div id="studioHint" class="form-status" role="status"></div>
@@ -357,11 +362,12 @@
 
       var chips = Array.from(document.querySelectorAll('#chips .chip.on')).map(function (c) { return c.textContent; }).join(', ');
       var task = document.getElementById('sTask').value;
+      var forceClean = !!(document.getElementById('forceTwoPass') && document.getElementById('forceTwoPass').checked);
       if (window.askNewLookRobot) {
         pendingAiPromise = window.askNewLookRobot(
           'Задача: ' + task + '. Выбраны акценты: ' + (chips || 'на выбор студии') + '. Опиши, что именно ты видишь на этом фото, и предложи только съёмный декор со склада, не меняя стены, столы и окружение.',
           currentFileObj,
-          { mode: 'visualize', accents: chips || 'зеркальные подиумы, живая флористика и свечи', task: task, fullResponse: true }
+          { mode: 'visualize', accents: chips || 'зеркальные подиумы, живая флористика и свечи', task: task, twoPassMode: forceClean ? 'force' : 'auto', fullResponse: true }
         );
       } else {
         pendingAiPromise = Promise.resolve({ reply: 'Ассистент не подключён.' });
@@ -431,6 +437,6 @@
       st.classList.add('show');
     }
   </script>
-  <script src="./site.js?v=19"></script>
+  <script src="./site.js?v=20"></script>
 </body>
 </html>

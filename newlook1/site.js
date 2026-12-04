@@ -190,6 +190,7 @@ window.askNewLookRobot = function (message, imageFile, options) {
       mode: opts.mode || 'chat',
       accents: opts.accents || '',
       task: opts.task || '',
+      twoPassMode: opts.twoPassMode || 'auto',
       history: Array.isArray(opts.history) ? opts.history : []
     };
     if (imgData) {
