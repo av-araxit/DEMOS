@@ -83,6 +83,21 @@
     .fs-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
     .fs-close { background: none; border: 0; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; padding: 6px 14px; outline: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
     .fs-close:focus, .fs-close:focus-visible { outline: none !important; box-shadow: none !important; }
+    .fs-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .fs-save {
+      height: 28px; padding: 0 12px; border-radius: 7px; border: 0;
+      background: #1f1f1f; color: #ddd; font-size: 13px; cursor: pointer;
+      outline: none !important; box-shadow: none !important;
+    }
+    .fs-save:hover { background: #282828; }
+    .fs-foot {
+      padding: 10px 20px 14px; background: rgba(255,255,255,0.05);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .fs-meta { font-size: 12.5px; color: #c7c2bc; line-height: 1.4; }
+    .fs-foot .variants-strip { margin-top: 0; }
+    .fs-foot .var-thumb { width: 62px; height: 46px; background: #282828; }
+    .fs-foot .var-thumb.on { border-color: #fff; }
     #sDensity, #sDensity:focus, #sDensity:focus-visible, #sDensity:active { outline: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
 
     .sample-row {
@@ -274,13 +289,20 @@
     <div class="fs-box">
       <div class="fs-head">
         <span id="fsTitle">Сравнение «До / После» — потяните шторку</span>
-        <button type="button" class="fs-close" onclick="document.getElementById('fsDlg').close()">&times;</button>
+        <div class="fs-actions">
+          <button type="button" class="fs-save" onclick="downloadCurrentVariant()">Сохранить</button>
+          <button type="button" class="fs-close" onclick="document.getElementById('fsDlg').close()">&times;</button>
+        </div>
       </div>
       <div class="fs-stage">
         <img id="fsBefore" src="" alt="До">
         <img id="fsAfter" src="" alt="После" class="ba-after">
         <div class="ba-divider" id="fsDivider"><div class="ba-knob">↔</div></div>
         <input type="range" min="3" max="97" value="50" class="ba-range" id="fsRange" oninput="moveFsSlider(this.value)">
+      </div>
+      <div class="fs-foot">
+        <div class="fs-meta" id="fsMeta"></div>
+        <div class="variants-strip" id="fsVariantsStrip"></div>
       </div>
     </div>
   </dialog>
@@ -321,15 +343,18 @@
     var lastRunMeta = null;
     var timerHandle = null;
 
+    function formatVariantMeta(v) {
+      if (!v) return '';
+      if (v.isCleanBase) return 'Очищенная база зала (1-й проход, без добавления декора)';
+      var parts = [];
+      if (v.task) parts.push(v.task);
+      parts.push(v.chips && v.chips.length ? v.chips.join(', ') : 'акценты на выбор студии');
+      parts.push('Насыщенность ' + (v.density || 3) + '/5');
+      return parts.join(' · ');
+    }
+
     function renderVariants() {
-      var strip = document.getElementById('variantsStrip');
-      if (!strip) return;
-      if (!variantsList.length) {
-        strip.innerHTML = '';
-        strip.classList.remove('show');
-        return;
-      }
-      strip.innerHTML = variantsList.map(function (v) {
+      var html = variantsList.map(function (v) {
         var cls = 'var-thumb' + (v.id === activeVariantId ? ' on' : '');
         var title = v.isCleanBase ? 'Очищенная база' : ('Вариант ' + v.id);
         return '<div class="' + cls + '" role="button" tabindex="0" title="' + title + '" onclick="selectVariant(' + v.id + ')">' +
@@ -337,7 +362,17 @@
           '<button type="button" class="var-del" title="Удалить" onclick="removeVariant(' + v.id + ', event)">&times;</button>' +
         '</div>';
       }).join('');
-      strip.classList.add('show');
+      ['variantsStrip', 'fsVariantsStrip'].forEach(function (sid) {
+        var strip = document.getElementById(sid);
+        if (!strip) return;
+        if (!variantsList.length) {
+          strip.innerHTML = '';
+          strip.classList.remove('show');
+        } else {
+          strip.innerHTML = html;
+          strip.classList.add('show');
+        }
+      });
     }
 
     function selectVariant(id) {
@@ -347,11 +382,19 @@
       document.getElementById('prevSingle').style.display = 'none';
       document.getElementById('baBefore').src = currentSrc;
       document.getElementById('baAfter').src = v.url;
-      moveSlider(50);
-      document.getElementById('baRange').value = 50;
+      var curSlider = document.getElementById('baRange').value || 50;
+      moveSlider(curSlider);
       document.getElementById('baWrap').classList.add('show');
       document.getElementById('baCaptions').classList.add('show');
       document.getElementById('baTools').classList.add('show');
+
+      var fsDlg = document.getElementById('fsDlg');
+      if (fsDlg && fsDlg.open) {
+        document.getElementById('fsBefore').src = currentSrc;
+        document.getElementById('fsAfter').src = v.url;
+        var fsMeta = document.getElementById('fsMeta');
+        if (fsMeta) fsMeta.textContent = formatVariantMeta(v);
+      }
 
       var chipEls = document.querySelectorAll('#chips .chip');
       chipEls.forEach(function (c) {
@@ -487,6 +530,10 @@
       var val = withSlider ? document.getElementById('baRange').value : 0;
       document.getElementById('fsRange').value = val;
       moveFsSlider(val);
+      var activeV = variantsList.find(function (item) { return item.id === activeVariantId; });
+      var fsMeta = document.getElementById('fsMeta');
+      if (fsMeta) fsMeta.textContent = formatVariantMeta(activeV);
+      renderVariants();
       document.getElementById('fsDlg').showModal();
     }
 
@@ -586,6 +633,8 @@
           density: lastRunMeta ? lastRunMeta.density : 3,
           reply: data.reply || 'Анализ готов.'
         });
+        document.getElementById('baRange').value = 50;
+        moveSlider(50);
         selectVariant(newId);
         hint.textContent = 'Готово! Потяните шторку ↔ или переключайте варианты по иконкам ниже.';
       } else {
