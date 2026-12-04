@@ -104,6 +104,25 @@
     .sample-btn:focus, .sample-btn:focus-visible { outline: none !important; box-shadow: none !important; }
     .sample-btn:hover { background: #ece7df; }
 
+    .variants-strip {
+      display: none; flex-wrap: wrap; gap: 8px; margin-top: 12px;
+    }
+    .variants-strip.show { display: flex; }
+    .var-thumb {
+      position: relative; width: 72px; height: 54px; border-radius: 8px; overflow: hidden;
+      border: 2px solid transparent; cursor: pointer; background: #ece7df; flex-shrink: 0;
+      padding: 0; outline: none; transition: border-color .15s, transform .12s;
+    }
+    .var-thumb:focus, .var-thumb:focus-visible { outline: none !important; box-shadow: none !important; }
+    .var-thumb.on { border-color: var(--ink); }
+    .var-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .var-del {
+      position: absolute; top: 2px; right: 2px; width: 18px; height: 18px; border-radius: 50%;
+      border: 0; background: rgba(24,22,21,0.72); color: #fff; font-size: 13px; line-height: 18px;
+      text-align: center; cursor: pointer; padding: 0; outline: none;
+    }
+    .var-del:focus, .var-del:focus-visible { outline: none !important; box-shadow: none !important; }
+
     .chip-group { display: flex; flex-wrap: wrap; gap: 10px; margin: 10px 0 18px; }
     .chip {
       padding: 8px 16px; border-radius: 999px; border: 0;
@@ -187,16 +206,11 @@
               </div>
             </div>
 
+            <div class="variants-strip" id="variantsStrip"></div>
+
             <div class="ba-tools" id="baTools">
               <button type="button" class="sample-btn" onclick="openFullscreenCompare(true)">Увеличить</button>
-            </div>
-
-            <div id="cleanedBox" style="display:none; margin-top:16px;">
-              <div style="font-size:12.5px; color:var(--ink-soft); margin-bottom:6px;">Очищенная база зала (1-й проход)</div>
-              <div class="preview-stage" style="min-height:180px;">
-                <span id="cleanedPlaceholder" style="font-size:13px; color:var(--ink-soft); padding:18px; text-align:center;">После генерации здесь отобразится очищенный кадр без людей и лишних предметов</span>
-                <img id="cleanedImg" src="" alt="Очищенная база зала" style="display:none; width:100%; height:auto; border-radius:inherit;">
-              </div>
+              <button type="button" class="sample-btn" onclick="downloadCurrentVariant()">Сохранить</button>
             </div>
           </div>
 
@@ -224,7 +238,7 @@
             <input type="range" id="sDensity" min="1" max="5" step="1" value="3" style="width:100%; padding:0; margin:2px 0 0; border:0; outline:none; box-shadow:none; background:transparent; accent-color:var(--ink); cursor:pointer;">
 
             <label for="forceTwoPass" style="display:flex; align-items:center; gap:8px; margin:14px 0 0; padding:4px 0; background:transparent; font-size:12.5px; font-weight:400; color:var(--ink-soft); cursor:pointer;">
-              <input type="checkbox" id="forceTwoPass" onchange="syncCleanedBox()" style="width:auto; margin:0; accent-color:var(--ink); flex-shrink:0;">
+              <input type="checkbox" id="forceTwoPass" style="width:auto; margin:0; accent-color:var(--ink); flex-shrink:0;">
               <span id="forceTwoPassLbl">Принудительная очистка зала (2&nbsp;прохода · макс. качество)</span>
             </label>
 
@@ -301,36 +315,94 @@
     var currentAfterSrc = '';
     var currentFileObj = null;
     var cleanedFileObj = null;
-    var cleanedDataUrl = '';
+    var variantsList = [];
+    var activeVariantId = null;
+    var variantSeq = 0;
+    var lastRunMeta = null;
     var timerHandle = null;
 
-    function syncCleanedBox() {
-      var cb = document.getElementById('forceTwoPass');
-      var box = document.getElementById('cleanedBox');
-      var img = document.getElementById('cleanedImg');
-      var ph = document.getElementById('cleanedPlaceholder');
-      if (!box) return;
-      if (cb && cb.checked) {
-        box.style.display = 'block';
-        if (cleanedDataUrl && img && ph) {
-          img.src = cleanedDataUrl;
-          img.style.display = 'block';
-          ph.style.display = 'none';
-        } else if (img && ph) {
-          img.style.display = 'none';
-          ph.style.display = 'block';
-        }
-      } else {
-        box.style.display = 'none';
+    function renderVariants() {
+      var strip = document.getElementById('variantsStrip');
+      if (!strip) return;
+      if (!variantsList.length) {
+        strip.innerHTML = '';
+        strip.classList.remove('show');
+        return;
       }
+      strip.innerHTML = variantsList.map(function (v) {
+        var cls = 'var-thumb' + (v.id === activeVariantId ? ' on' : '');
+        var title = v.isCleanBase ? 'Очищенная база' : ('Вариант ' + v.id);
+        return '<div class="' + cls + '" role="button" tabindex="0" title="' + title + '" onclick="selectVariant(' + v.id + ')">' +
+          '<img src="' + v.url + '" alt="' + title + '">' +
+          '<button type="button" class="var-del" title="Удалить" onclick="removeVariant(' + v.id + ', event)">&times;</button>' +
+        '</div>';
+      }).join('');
+      strip.classList.add('show');
+    }
+
+    function selectVariant(id) {
+      var v = variantsList.find(function (item) { return item.id === id; });
+      if (!v) return;
+      activeVariantId = id;
+      document.getElementById('prevSingle').style.display = 'none';
+      document.getElementById('baBefore').src = currentSrc;
+      document.getElementById('baAfter').src = v.url;
+      moveSlider(50);
+      document.getElementById('baRange').value = 50;
+      document.getElementById('baWrap').classList.add('show');
+      document.getElementById('baCaptions').classList.add('show');
+      document.getElementById('baTools').classList.add('show');
+
+      var chipEls = document.querySelectorAll('#chips .chip');
+      chipEls.forEach(function (c) {
+        c.classList.toggle('on', !v.isCleanBase && v.chips.indexOf(c.textContent) !== -1);
+      });
+      var taskEl = document.getElementById('sTask');
+      if (taskEl && v.task) taskEl.value = v.task;
+      var dEl = document.getElementById('sDensity');
+      if (dEl) dEl.value = v.isCleanBase ? 3 : (v.density || 3);
+
+      var robotBox = document.getElementById('robotVisionBox');
+      if (robotBox) {
+        robotBox.textContent = v.reply || 'Анализ готов.';
+        robotBox.classList.add('show');
+      }
+      renderVariants();
+    }
+
+    function removeVariant(id, ev) {
+      if (ev) ev.stopPropagation();
+      variantsList = variantsList.filter(function (v) { return v.id !== id; });
+      if (activeVariantId === id) {
+        if (variantsList.length) {
+          selectVariant(variantsList[variantsList.length - 1].id);
+          return;
+        }
+        activeVariantId = null;
+        resetResultViews();
+        if (currentSrc) showInitial(currentSrc);
+      }
+      renderVariants();
+    }
+
+    function downloadCurrentVariant() {
+      var img = document.getElementById('baAfter');
+      if (!img || !img.src) return;
+      var a = document.createElement('a');
+      a.href = img.src;
+      a.download = 'newlook_decor_' + (activeVariantId || Date.now()) + '.png';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
     }
 
     function resetCleanCache() {
       cleanedFileObj = null;
-      cleanedDataUrl = '';
+      variantsList = [];
+      activeVariantId = null;
       var lbl = document.getElementById('forceTwoPassLbl');
       if (lbl) lbl.innerHTML = 'Принудительная очистка зала (2&nbsp;прохода · макс. качество)';
-      syncCleanedBox();
+      renderVariants();
     }
 
     function resetResultViews() {
@@ -430,10 +502,12 @@
       if (timerHandle) clearInterval(timerHandle);
       resetResultViews();
 
-      var chips = Array.from(document.querySelectorAll('#chips .chip.on')).map(function (c) { return c.textContent; }).join(', ');
+      var chipArr = Array.from(document.querySelectorAll('#chips .chip.on')).map(function (c) { return c.textContent; });
+      var chips = chipArr.join(', ');
       var task = document.getElementById('sTask').value;
       var dVal = document.getElementById('sDensity') ? Number(document.getElementById('sDensity').value) : 3;
       var density = (dVal >= 1 && dVal <= 5) ? dVal : 3;
+      lastRunMeta = { chips: chipArr, task: task, density: density };
       var forceClean = !!(document.getElementById('forceTwoPass') && document.getElementById('forceTwoPass').checked);
       var sourceFile = cleanedFileObj || currentFileObj;
       var twoPassMode = cleanedFileObj ? 'skip' : (forceClean ? 'force' : 'auto');
@@ -485,30 +559,42 @@
           for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
           var cMime = data.cleanedMimeType || 'image/png';
           cleanedFileObj = new File([arr], 'cleaned_base.png', { type: cMime });
-          cleanedDataUrl = 'data:' + cMime + ';base64,' + data.cleanedImageBase64;
+          var cleanUrl = 'data:' + cMime + ';base64,' + data.cleanedImageBase64;
           var lbl = document.getElementById('forceTwoPassLbl');
           if (lbl) lbl.innerHTML = 'Зал уже очищен — смена стиля идёт в 1&nbsp;проход (экономия)';
-          syncCleanedBox();
+          variantsList.push({
+            id: ++variantSeq,
+            url: cleanUrl,
+            isCleanBase: true,
+            chips: [],
+            task: lastRunMeta ? lastRunMeta.task : '',
+            density: 3,
+            reply: 'Очищенная база зала без людей и лишних предметов.'
+          });
         } catch (err) {}
       }
 
       if (data.editedImageBase64) {
         var editedUrl = 'data:' + (data.editedMimeType || 'image/png') + ';base64,' + data.editedImageBase64;
-        document.getElementById('prevSingle').style.display = 'none';
-        document.getElementById('baBefore').src = currentSrc;
-        document.getElementById('baAfter').src = editedUrl;
-        moveSlider(50);
-        document.getElementById('baRange').value = 50;
-        document.getElementById('baWrap').classList.add('show');
-        document.getElementById('baCaptions').classList.add('show');
-        document.getElementById('baTools').classList.add('show');
-        hint.textContent = 'Готово! Потяните шторку ↔ или нажмите «Увеличить со шторкой» под фото.';
+        var newId = ++variantSeq;
+        variantsList.push({
+          id: newId,
+          url: editedUrl,
+          isCleanBase: false,
+          chips: lastRunMeta ? lastRunMeta.chips.slice() : [],
+          task: lastRunMeta ? lastRunMeta.task : '',
+          density: lastRunMeta ? lastRunMeta.density : 3,
+          reply: data.reply || 'Анализ готов.'
+        });
+        selectVariant(newId);
+        hint.textContent = 'Готово! Потяните шторку ↔ или переключайте варианты по иконкам ниже.';
       } else {
         hint.textContent = 'Разбор вашей площадки готов ниже. Для точной визуализации декора оставьте контакт в форме.';
+        robotBox.textContent = data.reply || 'Анализ готов.';
+        robotBox.classList.add('show');
+        renderVariants();
       }
       hint.classList.add('show');
-      robotBox.textContent = data.reply || 'Анализ готов.';
-      robotBox.classList.add('show');
       document.getElementById('afterCta').classList.add('show');
     }
 
