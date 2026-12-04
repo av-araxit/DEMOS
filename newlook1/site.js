@@ -9,6 +9,37 @@ window.NEWLOOK_CONCIERGE_ENDPOINT = window.NEWLOOK_CONCIERGE_ENDPOINT || 'https:
     };
     syncHeader();
     window.addEventListener('scroll', syncHeader, { passive: true });
+
+    var navWrap = header.querySelector('.nav');
+    var navLinks = header.querySelector('.nav-links');
+    if (navWrap && navLinks && !header.querySelector('.nav-toggle')) {
+      var toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = 'nav-toggle';
+      toggleBtn.setAttribute('aria-label', 'Открыть меню');
+      toggleBtn.setAttribute('aria-expanded', 'false');
+      toggleBtn.innerHTML = '<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg>';
+      navWrap.insertBefore(toggleBtn, navLinks);
+
+      toggleBtn.addEventListener('click', function () {
+        var open = header.classList.toggle('nav-open');
+        toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      });
+
+      navLinks.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+          header.classList.remove('nav-open');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        });
+      });
+
+      document.addEventListener('click', function (e) {
+        if (header.classList.contains('nav-open') && !header.contains(e.target)) {
+          header.classList.remove('nav-open');
+          toggleBtn.setAttribute('aria-expanded', 'false');
+        }
+      });
+    }
   }
 
   document.querySelectorAll('.faq-q').forEach(function (btn) {

@@ -208,3 +208,36 @@ footer a:hover { color: var(--moss); }
   font-size: 13.5px; cursor: pointer; white-space: nowrap;
 }
 .nl-bot-send:hover { background: var(--moss); }
+
+/* Мобильное меню-гамбургер (3 полоски) на всех страницах */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  color: var(--ink);
+  cursor: pointer;
+  padding: 0;
+  flex-shrink: 0;
+}
+.nav-toggle:hover { background: var(--surface); }
+@media (max-width: 900px) {
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0 6px;
+    border-top: 1px solid var(--line);
+    margin-top: 8px;
+  }
+  header.nav-open .nav-links { display: flex; }
+  .nav-links a { font-size: 17px; }
+  .nav-links a.btn { width: 100%; text-align: center; margin-top: 4px; }
+}
