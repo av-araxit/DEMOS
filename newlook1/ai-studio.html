@@ -87,9 +87,15 @@
       display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center;
       font-size: 13px; color: var(--ink-soft);
     }
+    .sample-btns { display: flex; gap: 8px; flex-wrap: wrap; }
     .sample-btn {
       background: #fff; border: 0; color: var(--ink); padding: 7px 14px;
       font-size: 13px; cursor: pointer; transition: background .15s; outline: none;
+    }
+    @media (max-width: 640px) {
+      .sample-row { flex-direction: column; align-items: stretch; gap: 8px; }
+      .sample-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; }
+      .sample-btn { padding: 9px 6px; font-size: 12.5px; text-align: center; white-space: nowrap; }
     }
     .sample-btn:focus, .sample-btn:focus-visible { outline: none !important; box-shadow: none !important; }
     .sample-btn:hover { background: #ece7df; }
@@ -147,8 +153,11 @@
 
             <div class="sample-row">
               <span>Попробовать на образце:</span>
-              <button type="button" class="sample-btn" onclick="useSample('./assets/samples/restaurant_empty.jpg')">Ресторан</button>
-              <button type="button" class="sample-btn" onclick="useSample('./assets/samples/entrance_empty.jpg')">Входная группа</button>
+              <div class="sample-btns">
+                <button type="button" class="sample-btn" onclick="useSample('./assets/samples/restaurant_empty.jpg')">Ресторан</button>
+                <button type="button" class="sample-btn" onclick="useSample('./assets/samples/entrance_empty.jpg')">Входная группа</button>
+                <button type="button" class="sample-btn" onclick="useSample('./assets/samples/terrace_empty.jpg')">Терраса</button>
+              </div>
             </div>
 
             <div class="ba-caption-row" id="baCaptions">
@@ -364,6 +373,8 @@
       numEl.textContent = sec;
       stepEl.textContent = 'Анализируем стены, столы и освещение на фото...';
       overlay.classList.add('show');
+      var stageEl = document.getElementById('prevStage');
+      if (stageEl) stageEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
 
       timerHandle = setInterval(function () {
         sec -= 1;
