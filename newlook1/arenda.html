@@ -7,26 +7,49 @@
   <link rel="stylesheet" href="./styles.css?v=11">
   <style>
     .cat-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; margin-top: 44px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px;
     }
     @media (max-width: 980px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 620px) { .cat-grid { grid-template-columns: 1fr; } }
 
     .cat-card {
+      position: relative; aspect-ratio: 1 / 1; overflow: hidden;
       background: var(--surface); border: 0; cursor: pointer;
-      display: flex; flex-direction: column; transition: background .2s;
+      display: block;
     }
-    .cat-card:hover { background: #ece7df; }
-    .cat-cover { width: 100%; height: 280px; object-fit: cover; display: block; background: var(--surface); }
-    .cat-thumbs {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px;
-      padding: 4px; background: var(--surface);
+    .cat-slide {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; display: block;
+      transition: opacity .38s ease, transform .55s ease;
     }
-    .cat-thumbs img { width: 100%; height: 74px; object-fit: cover; display: block; }
-    .cat-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .cat-meta { font-size: 13px; color: var(--moss); }
-    .cat-title { font-family: 'Cormorant', Georgia, serif; font-size: 28px; line-height: 1.15; color: var(--ink); }
-    .cat-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.55; margin-top: 4px; }
+    .cat-card:hover .cat-slide { transform: scale(1.03); }
+    .cat-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(28,25,23,0) 48%, rgba(28,25,23,0.72) 100%);
+    }
+    .cat-overlay {
+      position: absolute; left: 0; right: 0; bottom: 0;
+      padding: 22px 24px; color: #fff; pointer-events: none;
+      display: flex; justify-content: space-between; align-items: flex-end; gap: 12px;
+    }
+    .cat-title {
+      font-family: 'Cormorant', Georgia, serif; font-size: 27px; line-height: 1.12;
+      color: #fff; font-weight: 500;
+    }
+    .cat-meta {
+      font-size: 12.5px; color: rgba(255,255,255,0.82); white-space: nowrap;
+      letter-spacing: 0.03em;
+    }
+    .cat-dots {
+      position: absolute; top: 14px; right: 14px; display: flex; gap: 5px;
+      opacity: 0; transition: opacity .22s ease; pointer-events: none;
+    }
+    .cat-card:hover .cat-dots { opacity: 1; }
+    .cat-dot {
+      width: 6px; height: 6px; border-radius: 50%;
+      background: rgba(255,255,255,0.42); transition: background .2s;
+    }
+    .cat-dot.active { background: #fff; }
 
     .cat-toolbar {
       display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
@@ -189,21 +212,73 @@
       grid.innerHTML = '';
       Object.keys(groups).forEach(function (key) {
         var g = groups[key];
-        var cover = g.items[0] ? './assets/rental/' + g.items[0].file : '';
-        var thumbs = g.items.slice(1, 4).map(function (t) {
-          return '<img src="./assets/rental/' + t.file + '" alt="" loading="lazy">';
-        }).join('');
+        var slides = g.items.map(function (it) { return './assets/rental/' + it.file; });
+        if (g.cat === 'mirror') {
+          slides = ['./assets/rental/mirror_cover.jpg'].concat(
+            slides.filter(function (s) { return !/mirror_1\.jpg$|mirror_3\.jpg$/.test(s); })
+          );
+        }
+        slides = slides.slice(0, 6);
+
         var card = document.createElement('div');
         card.className = 'cat-card';
         card.onclick = function () { openCategory(g.cat); };
-        card.innerHTML =
-          '<img class="cat-cover" src="' + cover + '" alt="' + g.name + '" loading="lazy">' +
-          '<div class="cat-thumbs">' + thumbs + '</div>' +
-          '<div class="cat-body">' +
-            '<div class="cat-meta">' + g.items.length + ' позиций на складе</div>' +
-            '<div class="cat-title">' + g.name + '</div>' +
-            '<div class="cat-desc">' + (CAT_DESC[g.cat] || 'Позиции из собственного склада студии.') + '</div>' +
-          '</div>';
+
+        var img = document.createElement('img');
+        img.className = 'cat-slide';
+        img.src = slides[0];
+        img.alt = g.name;
+        img.loading = 'lazy';
+
+        var scrim = document.createElement('div');
+        scrim.className = 'cat-scrim';
+
+        var dots = document.createElement('div');
+        dots.className = 'cat-dots';
+        var dotEls = slides.map(function (_, i) {
+          var d = document.createElement('span');
+          d.className = 'cat-dot' + (i === 0 ? ' active' : '');
+          dots.appendChild(d);
+          return d;
+        });
+
+        var overlay = document.createElement('div');
+        overlay.className = 'cat-overlay';
+        overlay.innerHTML =
+          '<div class="cat-title">' + g.name + '</div>' +
+          '<div class="cat-meta">' + g.items.length + ' поз.</div>';
+
+        card.appendChild(img);
+        card.appendChild(scrim);
+        card.appendChild(dots);
+        card.appendChild(overlay);
+
+        var idx = 0;
+        var timer = null;
+        function setSlide(nextIdx) {
+          idx = nextIdx;
+          img.style.opacity = '0.45';
+          setTimeout(function () {
+            img.src = slides[idx];
+            img.style.opacity = '1';
+          }, 140);
+          dotEls.forEach(function (d, i) { d.classList.toggle('active', i === idx); });
+        }
+        card.addEventListener('mouseenter', function () {
+          if (slides.length < 2) return;
+          slides.forEach(function (src) { var p = new Image(); p.src = src; });
+          clearInterval(timer);
+          setSlide((idx + 1) % slides.length);
+          timer = setInterval(function () {
+            setSlide((idx + 1) % slides.length);
+          }, 950);
+        });
+        card.addEventListener('mouseleave', function () {
+          clearInterval(timer);
+          timer = null;
+          if (idx !== 0) setSlide(0);
+        });
+
         grid.appendChild(card);
       });
     }
