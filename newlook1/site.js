@@ -26,13 +26,23 @@ window.NEWLOOK_CONCIERGE_ENDPOINT = window.NEWLOOK_CONCIERGE_ENDPOINT || 'https:
     el.addEventListener('click', function (e) {
       e.preventDefault();
       var val = el.getAttribute('data-copy');
-      var orig = el.getAttribute('data-label') || el.textContent;
-      el.setAttribute('data-label', orig);
+      var target = el.querySelector('.channel-go') || el;
+      var orig = target.getAttribute('data-label') || target.textContent;
+      target.setAttribute('data-label', orig);
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(val);
+        navigator.clipboard.writeText(val).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = val;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
       }
-      el.textContent = 'Скопировано';
-      setTimeout(function () { el.textContent = orig; }, 1400);
+      target.textContent = 'Скопировано';
+      setTimeout(function () { target.textContent = orig; }, 1400);
     });
   });
 
