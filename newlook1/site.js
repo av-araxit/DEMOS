@@ -71,7 +71,8 @@ window.askNewLookRobot = function (message, imageFile, options) {
       message: message,
       mode: opts.mode || 'chat',
       accents: opts.accents || '',
-      task: opts.task || ''
+      task: opts.task || '',
+      history: Array.isArray(opts.history) ? opts.history : []
     };
     if (imgData) {
       payload.imageBase64 = imgData.base64;
@@ -175,6 +176,7 @@ function initConciergeWidget() {
   document.body.appendChild(panel);
 
   var pendingFile = null;
+  var chatHistory = [];
   var msgs = document.getElementById('nlBotMsgs');
   var fileInput = document.getElementById('nlBotFile');
   var fileLabel = document.getElementById('nlBotFileLabel');
@@ -222,8 +224,11 @@ function initConciergeWidget() {
     msgs.appendChild(waitBubble);
     msgs.scrollTop = msgs.scrollHeight;
 
-    window.askNewLookRobot(span.textContent, sentFile).then(function (reply) {
+    var sentText = span.textContent;
+    window.askNewLookRobot(sentText, sentFile, { history: chatHistory.slice(-12) }).then(function (reply) {
       waitBubble.textContent = reply;
+      chatHistory.push({ role: 'user', text: sentText });
+      chatHistory.push({ role: 'model', text: reply });
       msgs.scrollTop = msgs.scrollHeight;
     });
   }
