@@ -160,7 +160,10 @@ footer a:hover { color: var(--moss); }
   cursor: pointer; box-shadow: 0 10px 28px rgba(28, 25, 23, 0.18);
   transition: background .2s ease, transform .2s ease;
 }
-.nl-bot-fab:hover { background: var(--moss); transform: translateY(-1px); }
+.nl-bot-fab.open { background: #1e3a5f; }
+@media (hover: hover) {
+  .nl-bot-fab:hover { background: #1e3a5f; transform: translateY(-1px); }
+}
 .nl-bot-panel {
   position: fixed; right: 24px; bottom: 78px; z-index: 51;
   width: min(460px, calc(100vw - 32px)); max-height: 80vh;

@@ -314,6 +314,7 @@ function initConciergeWidget() {
     }
     if (localStorage.getItem(OPEN_KEY) === '1') {
       panel.classList.add('open');
+      fab.classList.add('open');
     }
   } catch (e) {}
 
@@ -333,11 +334,13 @@ function initConciergeWidget() {
 
   fab.onclick = function () {
     var isOpen = panel.classList.toggle('open');
+    fab.classList.toggle('open', isOpen);
     try { localStorage.setItem(OPEN_KEY, isOpen ? '1' : '0'); } catch (e) {}
     if (isOpen) msgs.scrollTop = msgs.scrollHeight;
   };
   document.getElementById('nlBotClose').onclick = function () {
     panel.classList.remove('open');
+    fab.classList.remove('open');
     try { localStorage.setItem(OPEN_KEY, '0'); } catch (e) {}
   };
   document.getElementById('nlBotReset').onclick = function () {
