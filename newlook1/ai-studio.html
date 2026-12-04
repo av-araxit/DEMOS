@@ -211,9 +211,21 @@
               <option>Корпоратив / презентация бренда</option>
             </select>
 
+            <div style="margin-top:16px;">
+              <div style="display:flex; justify-content:space-between; align-items:baseline; margin-bottom:6px;">
+                <label for="sDensity" style="margin:0;">Насыщенность декора</label>
+                <span id="densityVal" style="font-size:12.5px; color:var(--ink-soft);">Сбалансированно</span>
+              </div>
+              <input type="range" id="sDensity" min="1" max="3" step="1" value="2" oninput="updateDensityLabel(this.value)" style="width:100%; padding:0; border:0; background:transparent; accent-color:var(--ink); cursor:pointer;">
+              <div style="display:flex; justify-content:space-between; font-size:11.5px; color:var(--ink-soft); margin-top:2px;">
+                <span>Меньше элементов</span>
+                <span>Больше элементов</span>
+              </div>
+            </div>
+
             <label for="forceTwoPass" style="display:flex; align-items:center; gap:8px; margin:14px 0 0; padding:4px 0; background:transparent; font-size:12.5px; font-weight:400; color:var(--ink-soft); cursor:pointer;">
               <input type="checkbox" id="forceTwoPass" style="width:auto; margin:0; accent-color:var(--ink); flex-shrink:0;">
-              <span>Принудительная очистка зала (2&nbsp;прохода · макс. качество)</span>
+              <span id="forceTwoPassLbl">Принудительная очистка зала (2&nbsp;прохода · макс. качество)</span>
             </label>
 
             <div style="margin-top:16px;">
@@ -288,7 +300,20 @@
     var currentSrc = '';
     var currentAfterSrc = '';
     var currentFileObj = null;
+    var cleanedFileObj = null;
     var timerHandle = null;
+
+    function resetCleanCache() {
+      cleanedFileObj = null;
+      var lbl = document.getElementById('forceTwoPassLbl');
+      if (lbl) lbl.innerHTML = 'Принудительная очистка зала (2&nbsp;прохода · макс. качество)';
+    }
+
+    function updateDensityLabel(v) {
+      var map = { '1': 'Минимализм', '2': 'Сбалансированно', '3': 'Пышный декор' };
+      var el = document.getElementById('densityVal');
+      if (el) el.textContent = map[String(v)] || 'Сбалансированно';
+    }
 
     function resetResultViews() {
       document.getElementById('baWrap').classList.remove('show');
@@ -325,6 +350,7 @@
     function loadPhoto(e) {
       var f = e.target.files[0];
       if (!f) return;
+      resetCleanCache();
       currentFileObj = f;
       currentSrc = URL.createObjectURL(f);
       currentAfterSrc = '';
@@ -332,6 +358,7 @@
     }
 
     function useSample(src) {
+      resetCleanCache();
       currentAfterSrc = '';
       currentSrc = src;
       showInitial(src);
@@ -387,12 +414,16 @@
 
       var chips = Array.from(document.querySelectorAll('#chips .chip.on')).map(function (c) { return c.textContent; }).join(', ');
       var task = document.getElementById('sTask').value;
+      var dVal = document.getElementById('sDensity') ? document.getElementById('sDensity').value : '2';
+      var density = dVal === '1' ? 'minimal' : (dVal === '3' ? 'rich' : 'balanced');
       var forceClean = !!(document.getElementById('forceTwoPass') && document.getElementById('forceTwoPass').checked);
+      var sourceFile = cleanedFileObj || currentFileObj;
+      var twoPassMode = cleanedFileObj ? 'skip' : (forceClean ? 'force' : 'auto');
       if (window.askNewLookRobot) {
         pendingAiPromise = window.askNewLookRobot(
           'Задача: ' + task + '. Выбраны акценты: ' + (chips || 'на выбор студии') + '. Опиши, что именно ты видишь на этом фото, и предложи только съёмный декор со склада, не меняя стены, столы и окружение.',
-          currentFileObj,
-          { mode: 'visualize', accents: chips || 'зеркальные подиумы, живая флористика и свечи', task: task, twoPassMode: forceClean ? 'force' : 'auto', fullResponse: true }
+          sourceFile,
+          { mode: 'visualize', accents: chips || 'зеркальные подиумы, живая флористика и свечи', task: task, density: density, twoPassMode: twoPassMode, fullResponse: true }
         );
       } else {
         pendingAiPromise = Promise.resolve({ reply: 'Ассистент не подключён.' });
@@ -428,6 +459,18 @@
     function finishFitting(data) {
       var hint = document.getElementById('studioHint');
       var robotBox = document.getElementById('robotVisionBox');
+
+      if (data.cleanedImageBase64 && !cleanedFileObj) {
+        try {
+          var bin = atob(data.cleanedImageBase64);
+          var arr = new Uint8Array(bin.length);
+          for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+          var cMime = data.cleanedMimeType || 'image/png';
+          cleanedFileObj = new File([arr], 'cleaned_base.png', { type: cMime });
+          var lbl = document.getElementById('forceTwoPassLbl');
+          if (lbl) lbl.innerHTML = 'Зал уже очищен — смена стиля идёт в 1&nbsp;проход (экономия)';
+        } catch (err) {}
+      }
 
       if (data.editedImageBase64) {
         var editedUrl = 'data:' + (data.editedMimeType || 'image/png') + ';base64,' + data.editedImageBase64;
