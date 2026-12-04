@@ -3,146 +3,127 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Спецпредложение — NEW LOOK · Примерка декора и памятный ритуал</title>
+  <title>Преобразите своё пространство за 15 секунд — NEW LOOK</title>
   <link rel="stylesheet" href="./styles.css?v=11">
   <style>
-    .promo-hero {
-      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
+    body { min-height: 100vh; display: flex; flex-direction: column; }
+    .funnel-head {
+      padding: 22px 0; text-align: center;
     }
-    @media (max-width: 880px) { .promo-hero { grid-template-columns: 1fr; gap: 32px; } }
-    .promo-photo { width: 100%; height: 440px; object-fit: cover; display: block; }
-    .promo-grid {
-      display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start;
+    .funnel-main {
+      flex: 1; display: flex; align-items: center; padding: 20px 0 64px;
     }
-    @media (max-width: 880px) { .promo-grid { grid-template-columns: 1fr; gap: 32px; } }
-    .bonus-item {
-      background: var(--surface); padding: 24px 28px; margin-bottom: 18px;
+    .funnel-grid {
+      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 48px; align-items: center;
     }
-    .bonus-item:last-child { margin-bottom: 0; }
-    .bonus-title { font-family: 'Cormorant', Georgia, serif; font-size: 26px; color: var(--ink); line-height: 1.15; margin-bottom: 8px; }
-    .bonus-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.6; }
+    @media (max-width: 900px) { .funnel-grid { grid-template-columns: 1fr; gap: 32px; } }
+
+    /* Статическая картинка со шторкой (не таскается — дразнит перед переходом) */
+    .static-ba {
+      position: relative; width: 100%; overflow: hidden; user-select: none; cursor: pointer;
+    }
+    .static-ba-before { position: relative; width: 100%; height: auto; display: block; }
+    .static-ba-after {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      clip-path: inset(0 0 0 50%);
+    }
+    .static-ba-line {
+      position: absolute; top: 0; bottom: 0; left: 50%; width: 2px;
+      background: #fff; box-shadow: 0 0 8px rgba(0,0,0,0.35); z-index: 3; pointer-events: none;
+    }
+    .static-ba-knob {
+      position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+      width: 38px; height: 38px; border-radius: 999px;
+      background: #fff; color: var(--ink);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; box-shadow: 0 4px 14px rgba(0,0,0,0.28);
+    }
+    .static-ba-hint {
+      margin-top: 10px; font-size: 13px; color: var(--ink-soft);
+      display: flex; justify-content: space-between;
+    }
+    .funnel-lock-msg {
+      display: none; margin-top: 10px; font-size: 13.5px; color: var(--moss);
+    }
+    .funnel-lock-msg.show { display: block; }
   </style>
 </head>
 <body>
-  <header>
-    <div class="wrap nav">
-      <a href="./index.html" class="logo">
+  <!-- Воронка без верхнего меню: только логотип, чтобы не уводить внимание до действия -->
+  <div class="funnel-head">
+    <div class="wrap">
+      <div class="logo" style="align-items:center;">
         <span class="logo-main">NEW LOOK</span>
         <span class="logo-sub">Креативное декор агентство</span>
-      </a>
-      <nav class="nav-links">
-        <a href="./about.html">О нас</a>
-        <a href="./portfolio.html">Портфолио</a>
-        <a href="./arenda.html">Аренда декора</a>
-        <a href="./ai-studio.html">Примерка на фото</a>
-        <a href="./b2b.html">Ресторанам и B2B</a>
-        <a href="./b2a.html">B2A</a>
-        <a href="./contact.html" class="btn btn-outline" style="padding:9px 20px; font-size:15px;">Связаться с нами</a>
-      </nav>
+      </div>
     </div>
-  </header>
+  </div>
 
-  <main>
-    <section class="band">
-      <div class="wrap promo-hero">
-        <div>
-          <div class="eyebrow">Специальное предложение · Подарок к вашему событию</div>
-          <h1>Поиграйте со своим пространством прямо сейчас</h1>
-          <p class="page-lead">Загрузите фото пустого зала или веранды — через 15 секунд увидите преображение без звонков и менеджеров. А при бронировании даты подарим памятный ритуал для ваших гостей.</p>
-          <div style="display:flex; gap:14px; flex-wrap:wrap; margin-top:28px;">
-            <a href="./ai-studio.html" class="btn">Примерить декор на своё фото</a>
-            <a href="#promo-claim" class="btn btn-outline">Зафиксировать бонус</a>
-          </div>
-        </div>
-        <div>
-          <img src="./assets/photobook_gift.jpg" alt="Авторская упаковка и сургучная печать NEW LOOK" class="promo-photo">
-        </div>
-      </div>
-    </section>
-
-    <section class="band" id="promo-claim" style="border-bottom:0; padding-bottom: 110px;">
-      <div class="wrap promo-grid">
-        <div>
-          <h2 style="margin-bottom:22px;">Что мы дарим к оформлению</h2>
-
-          <div class="bonus-item">
-            <div class="bonus-title">Капсула пожеланий с сургучной печатью</div>
-            <div class="bonus-desc">Стеклянная ампула и карточки ручной работы, куда гости на празднике записывают тёплые слова, а вы запечатываете её и открываете ровно через один год.</div>
-          </div>
-
-          <div class="bonus-item">
-            <div class="bonus-title">Авторские меню и рассадка с сургучом</div>
-            <div class="bonus-desc">Наш графический дизайнер и иллюстратор оформляют персональные меню и карточки гостей на каждый стол в стиле вашего торжества.</div>
-          </div>
-
-          <div class="bonus-item">
-            <div class="bonus-title">Или зеркальная дорожка со свечами</div>
-            <div class="bonus-desc">Готовый акцент с нашего склада в Москве для церемонии, фотозоны или торжественного выхода.</div>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h2 style="font-size:32px; margin-bottom:10px;">Зафиксировать участие</h2>
-          <p class="prose" style="font-size:15px; margin-bottom:20px;">Оставьте имя и удобный контакт — бонус закрепится за вашей датой без звонков и навязывания.</p>
-
-          <form id="promoForm" onsubmit="event.preventDefault(); submitStudioMessage('promoForm', 'promoStatus');">
-            <label for="pName">Ваше имя</label>
-            <input type="text" id="pName" data-field="name" placeholder="Екатерина">
-
-            <label for="pContact">Telegram или номер телефона</label>
-            <input type="text" id="pContact" data-field="phone" placeholder="@username или +7 (999) 000-00-00">
-
-            <label for="pBonus">Какой бонус интересен</label>
-            <select id="pBonus">
-              <option>Капсула пожеланий на 1 год с сургучной печатью</option>
-              <option>Именные меню и карточки гостей с сургучом</option>
-              <option>Зеркальная дорожка со свечами</option>
-              <option>Точка для сторис у входа (для ресторана / бутика)</option>
-            </select>
-
-            <input type="hidden" id="pSource" value="direct">
-
-            <div style="margin-top:22px;">
-              <button type="submit" class="btn" style="width:100%;">Закрепить бонус за датой</button>
-            </div>
-            <div id="promoStatus" class="form-status" role="status"></div>
-          </form>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap foot-row">
+  <main class="funnel-main">
+    <div class="wrap funnel-grid">
       <div>
-        <strong style="color:var(--ink); font-weight:500;">NEW LOOK</strong> · Креативное декор агентство, Москва<br>
-        <span>Руководитель студии: Ольга Мащенко</span><br>
-        <span>IT-лаборатория Андрея Завьялова</span>
+        <div class="static-ba-hint" style="margin-top:0; margin-bottom:6px;">
+          <span>Исходный объект</span>
+          <span>Оформление NEW LOOK</span>
+        </div>
+        <div class="static-ba" onclick="nudgeToForm()" title="Откройте доступ к примерке справа">
+          <img src="./assets/b2b_spring.jpg" alt="До оформления" class="static-ba-before">
+          <img src="./assets/b2b_winter.jpg" alt="После оформления" class="static-ba-after">
+          <div class="static-ba-line"><div class="static-ba-knob">↔</div></div>
+        </div>
+        <div class="funnel-lock-msg" id="lockMsg">Чтобы загрузить своё фото и двигать шторку в реальном времени, откройте доступ справа →</div>
       </div>
-      <div class="foot-links">
-        <a href="#" class="copy-link" data-copy="+7 (968) 756-35-04" title="Нажмите, чтобы скопировать телефон">+7 (968) 756-35-04</a>
-        <span class="foot-sep">·</span>
-        <a href="#" class="copy-link" data-copy="look_new_ru@mail.ru" title="Нажмите, чтобы скопировать email">look_new_ru@mail.ru</a>
-        <span class="foot-sep">·</span>
-        <a href="https://wa.me/79687563504" target="_blank">WhatsApp</a>
-        <span class="foot-sep">·</span>
-        <a href="https://t.me/+79687563504" target="_blank">Telegram</a>
-        <span class="foot-sep">·</span>
-        <a href="https://instagram.com/new_look_ru" target="_blank">Instagram</a>
-        <span class="foot-sep">·</span>
-        <a href="https://www.facebook.com/decornewlook" target="_blank">Facebook</a>
-        <span class="foot-sep">·</span>
-        <a href="./promo.html">Демо-акции</a>
+
+      <div class="panel" style="padding: 36px;">
+        <div class="eyebrow">Специальный доступ · Бесплатно</div>
+        <h1 style="font-size: clamp(32px, 3.4vw, 44px); line-height: 1.08;">Посмотрите, как изменится ваше пространство</h1>
+        <p class="prose" style="margin-top:14px; margin-bottom:24px; font-size:15.5px;">Загрузите снимок вашего зала, ресторана или входной группы — через 15 секунд увидите готовый образ с живым декором студии, без звонков и навязывания.</p>
+
+        <form id="funnelForm" onsubmit="event.preventDefault(); enterFittingStudio();">
+          <label for="fName">Ваше имя</label>
+          <input type="text" id="fName" placeholder="Екатерина">
+
+          <label for="fContact">Telegram или номер телефона</label>
+          <input type="text" id="fContact" placeholder="@username или +7 (999) 000-00-00">
+
+          <input type="hidden" id="fSource" value="direct">
+
+          <div style="margin-top:22px;">
+            <button type="submit" class="btn" style="width:100%;">Открыть примерку на своё фото →</button>
+          </div>
+          <div id="funnelStatus" class="form-status" role="status"></div>
+        </form>
       </div>
     </div>
-  </footer>
+  </main>
 
   <script>
     (function () {
       var src = new URLSearchParams(window.location.search).get('from');
-      if (src) document.getElementById('pSource').value = src;
+      if (src) document.getElementById('fSource').value = src;
     })();
+
+    function nudgeToForm() {
+      document.getElementById('lockMsg').classList.add('show');
+      var el = document.getElementById('fName');
+      if (el) el.focus();
+    }
+
+    function enterFittingStudio() {
+      var name = document.getElementById('fName').value.trim();
+      var contact = document.getElementById('fContact').value.trim();
+      var st = document.getElementById('funnelStatus');
+      if (!name || !contact) {
+        st.textContent = 'Укажите имя и удобный контакт, чтобы перейти к загрузке вашего фото.';
+        st.classList.add('show');
+        return;
+      }
+      st.textContent = 'Доступ открыт — переходим в студию примерки на ваше фото...';
+      st.classList.add('show');
+      setTimeout(function () {
+        window.location.href = './ai-studio.html?from=' + encodeURIComponent(document.getElementById('fSource').value);
+      }, 650);
+    }
   </script>
-  <script src="./site.js"></script>
 </body>
 </html>
