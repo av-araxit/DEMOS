@@ -11,8 +11,19 @@
     }
     @media (max-width: 880px) { .b2b-hero { grid-template-columns: 1fr; gap: 32px; } }
     .b2b-hero img { width: 100%; height: 420px; object-fit: cover; display: block; border: 0; }
-
     .b2b-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
+
+    .season-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; margin-top: 32px;
+    }
+    @media (max-width: 980px) { .season-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 560px) { .season-grid { grid-template-columns: 1fr; } }
+    .season-card { background: var(--surface); overflow: hidden; display: flex; flex-direction: column; }
+    .season-card img { width: 100%; height: 220px; object-fit: cover; display: block; }
+    .season-body { padding: 20px; }
+    .season-tag { font-size: 12.5px; color: var(--moss); margin-bottom: 6px; }
+    .season-title { font-family: 'Cormorant', Georgia, serif; font-size: 23px; color: var(--ink); line-height: 1.15; margin-bottom: 6px; }
+    .season-desc { font-size: 14px; color: var(--ink-soft); line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -40,53 +51,68 @@
         <div>
           <div class="eyebrow">Коммерческий декор · Москва и МО</div>
           <h1>Оформление ресторанов, витрин и деловых событий</h1>
-          <p class="page-lead">Помогаем заведениям и брендам привлекать гостей с улицы и создавать яркие инфоповоды: 4 сезонных обновления в год или разовые проекты под открытие, показ и Новый год.</p>
+          <p class="page-lead">Помогаем заведениям и брендам привлекать гостей с улицы и закрывать банкеты без нагрузки на администратора: 4 сезонных обновления фасада, ночной монтаж за 4 часа без остановки зала и готовый склад конструкций в Москве.</p>
           <div class="b2b-actions">
             <a href="#b2b-form" class="btn">Запросить концепцию для объекта</a>
             <a href="./portfolio.html?project=chekhoff" class="btn btn-outline">Смотреть проекты HoReCa</a>
           </div>
         </div>
         <div>
-          <img src="./assets/projects/chekhoff_1.jpg" alt="Сезонное оформление фасада Chekhoff Cafe&Bar">
+          <img src="./assets/projects/chekhoff_1_4k.jpg" alt="Сезонное оформление фасада Chekhoff Cafe&Bar">
         </div>
       </div>
     </section>
 
     <section class="band">
       <div class="wrap">
-        <h2>Форматы работы с бизнесом</h2>
-        <p class="page-lead" style="margin-bottom:36px;">Работаем напрямую с ресторанами, бутиками, ТЦ, а также как декор-подрядчик со свадебными и event-агентствами.</p>
-        <div class="grid-3">
-          <div class="card">
-            <div class="card-body">
-              <div class="card-cat">HoReCa и ритейл</div>
-              <div class="card-title">Сезонный декор 4 раза в год</div>
-              <div class="card-desc">Весна, лето (веранды), осень и Новый год. Берём на себя концепцию, закупку, монтаж и аккуратную смену экспозиции.</div>
+        <h2>Как это работает для вашего заведения</h2>
+        <p class="page-lead">Четыре реальных сценария, которые приносят ресторану и бутику новых гостей и банкетную выручку.</p>
+
+        <div class="season-grid">
+          <div class="season-card">
+            <img src="./assets/projects/chekhoff_2.jpg" alt="Сезонный фасад и входная группа">
+            <div class="season-body">
+              <div class="season-tag">01 · Трафик с улицы</div>
+              <div class="season-title">4 сезона на фасаде</div>
+              <div class="season-desc">Весна, летняя веранда, осень и Новый год. Стойкие уличные материалы выдерживают дождь и мороз от −25 °C до +35 °C.</div>
             </div>
           </div>
-          <div class="card">
-            <div class="card-body">
-              <div class="card-cat">Бренды и показы</div>
-              <div class="card-title">Открытия и презентации</div>
-              <div class="card-desc">Фотозоны, подиумы, витрины и сценические инсталляции под брендбук заказчика в согласованные сроки.</div>
+
+          <div class="season-card">
+            <img src="./assets/projects/zhan_remi_1.jpg" alt="Банкетное оформление внутри ресторана">
+            <div class="season-body">
+              <div class="season-tag">02 · Банкеты гостей</div>
+              <div class="season-title">Партнёрство под ивенты</div>
+              <div class="season-desc">Когда гость заказывает у вас банкет или свадьбу, берём весь декор на себя. Быстрый расчёт за 24 часа и бонус для площадки.</div>
             </div>
           </div>
-          <div class="card">
-            <div class="card-body">
-              <div class="card-cat">Event-агентствам</div>
-              <div class="card-title">Надёжный декор-подрядчик</div>
-              <div class="card-desc">Собственный склад реквизита, проверенная монтажная бригада, точные сметы и выезды на площадки в России и Европе.</div>
+
+          <div class="season-card">
+            <img src="./assets/projects/suxanovo_5.jpg" alt="Ночной монтаж и световая архитектура">
+            <div class="season-body">
+              <div class="season-tag">03 · Без остановки зала</div>
+              <div class="season-title">Ночной монтаж за 4 часа</div>
+              <div class="season-desc">Монтируем конструкции и свет ночью или рано утром до открытия — ресторан не теряет ни одного рабочего часа.</div>
+            </div>
+          </div>
+
+          <div class="season-card">
+            <img src="./assets/retail_decor.jpg" alt="Шоурумы, подиумы и витрины">
+            <div class="season-body">
+              <div class="season-tag">04 · Бренды и открытия</div>
+              <div class="season-title">Витрины и подиумы за 1–2 дня</div>
+              <div class="season-desc">Собственный цех и склад в Москве (зеркала, неон, кенди-бары, стойки) — оперативная сборка под открытия и показы.</div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="band" id="b2b-form" style="border-bottom:0;">
+    <section class="band" id="b2b-form" style="border-bottom:0; padding-bottom: 110px;">
       <div class="wrap grid-2" style="gap:40px; align-items:start;">
         <div class="panel">
           <h2 style="font-size:32px; margin-bottom:10px;">Запрос для коммерческого объекта</h2>
-          <p class="prose" style="font-size:15px; margin-bottom:20px;">Опишите площадку и задачу — мы подготовим коммерческое предложение и сроки реализации.</p>
+          <p class="prose" style="font-size:15px; margin-bottom:20px;">Опишите площадку и задачу — мы подготовим визуализацию и план монтажа без остановки работы заведения.</p>
 
           <form id="b2bForm" onsubmit="event.preventDefault(); submitStudioMessage('b2bForm', 'b2bStatus');">
             <label for="bObj">Тип объекта / компании</label>
@@ -104,7 +130,7 @@
             <input type="text" id="bPlace" placeholder="Например: фасад на Трубной">
 
             <label for="bText">Задача и ориентиры по срокам</label>
-            <textarea id="bText" rows="3" placeholder="Новогоднее оформление входа, нужна концепция и смета..."></textarea>
+            <textarea id="bText" rows="3" placeholder="Оформление входной группы или партнёрство по банкетам..."></textarea>
 
             <div style="margin-top:20px;">
               <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
@@ -113,7 +139,7 @@
           </form>
         </div>
 
-        <div class="panel" style="background:var(--ink); color:#faf8f5; border:0; display:flex; flex-direction:column; justify-content:space-between; min-height:360px;">
+        <div class="panel" style="background:var(--ink); color:#faf8f5; border:0; display:flex; flex-direction:column; justify-content:space-between; min-height:380px;">
           <div>
             <div class="card-cat" style="color:#d6d3d1; margin-bottom:12px;">Прямые контакты B2B</div>
             <h2 style="font-size:34px; color:#fff; margin-bottom:16px;">NEW LOOK</h2>
@@ -148,6 +174,8 @@
         <a href="https://instagram.com/new_look_ru" target="_blank">Instagram</a>
         <span class="foot-sep">·</span>
         <a href="https://www.facebook.com/decornewlook" target="_blank">Facebook</a>
+        <span class="foot-sep">·</span>
+        <a href="./promo.html">Демо-акции</a>
       </div>
     </div>
   </footer>
