@@ -52,6 +52,43 @@
       font-size: 15.5px; color: var(--ink-soft); line-height: 1.55;
     }
     .b2b-list li::before { content: "— "; color: var(--moss); }
+
+    /* Секция логотипов event- и рекламных агентств */
+    .agency-logos-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    @media (max-width: 900px) { .agency-logos-grid { grid-template-columns: repeat(2, 1fr); } }
+    .agency-logo-tile {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-align: center;
+      min-height: 76px;
+      transition: border-color .2s, background .2s;
+    }
+    .agency-logo-tile:hover { border-color: var(--ink); background: #fff; }
+    .agency-logo-name {
+      font-family: 'Cormorant', Georgia, serif;
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--ink);
+      line-height: 1.1;
+    }
+    .agency-logo-sub {
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
   </style>
 </head>
 <body>
@@ -77,16 +114,42 @@
     <section class="band">
       <div class="wrap b2b-hero">
         <div>
-          <div class="eyebrow">Коммерческий декор · Москва и МО</div>
-          <h1>Оформление ресторанов, витрин и деловых событий</h1>
-          <p class="page-lead">Помогаем заведениям и брендам привлекать гостей с улицы, усиливать узнаваемость через совместный пиар и проводить частные банкеты без нагрузки на команду зала.</p>
+          <div class="eyebrow">Ресторанам, B2B и event-агентствам · Москва и МО</div>
+          <h1>Оформление пространств для event-агентств, ресторанов и бизнеса</h1>
+          <p class="page-lead">Выполняем заявки от event- и рекламных агентств на оформление пространств под ключ (60% наших проектов — работа на подряде у агентств), а также оформляем рестораны, бутики и корпоративные события.</p>
           <div class="b2b-actions">
-            <a href="#b2b-form" class="btn">Запросить концепцию для объекта</a>
-            <a href="./portfolio.html?project=chekhoff" class="btn btn-outline">Смотреть проекты HoReCa</a>
+            <a href="#b2b-form" class="btn">Передать заявку на просчёт</a>
+            <a href="#agencies-pool" class="btn btn-outline">Пул event-агентств</a>
           </div>
         </div>
         <div>
-          <img src="./assets/b2b_hero.jpg" alt="Премиальный фасад ресторана и бутика">
+          <img src="./assets/b2b_hero.jpg?v=2" alt="Уютный фасад московского ресторана с сезонным декором">
+        </div>
+      </div>
+    </section>
+
+    <section class="band" id="agencies-pool">
+      <div class="wrap">
+        <div class="eyebrow">Исполнитель для агентств · 60% заказов</div>
+        <h2>Выполнение заявок от event- и рекламных агентств</h2>
+        <p class="page-lead">Берём на себя полный цикл декора под брендбук заказчика агентства: от 3D-сцены в Blender и точной сметы за 15 минут до собственного склада (72+ позиций) и послойного монтажа на площадке. Среди агентств-партнёров и пула индустрии:</p>
+        <div class="agency-logos-grid">
+          <div class="agency-logo-tile"><div class="agency-logo-name">ДЛЯ ДВОИХ</div><div class="agency-logo-sub">Wedding &amp; Event Studio</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">BM WEDDINGS</div><div class="agency-logo-sub">Events &amp; Production</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">MIRONOVA</div><div class="agency-logo-sub">Event Agency</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">WEDOAGENCY</div><div class="agency-logo-sub">TOP15MOSCOW</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">STAY STUDIO</div><div class="agency-logo-sub">TOP100AWARDS</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">DEPARTAMENT</div><div class="agency-logo-sub">New&amp;Marketing</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">EVENTUM PREMO</div><div class="agency-logo-sub">Corporate Events</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">LOUDER</div><div class="agency-logo-sub">Creative &amp; PR Agency</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">REDDAY</div><div class="agency-logo-sub">Event Production</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">AVENTURA</div><div class="agency-logo-sub">BTL &amp; Events</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">MAXMEDIUM</div><div class="agency-logo-sub">Brand Experience</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">ПОДЪЁЖИКИ</div><div class="agency-logo-sub">Event Lab</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">MAKERS</div><div class="agency-logo-sub">Creative Agency</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">BEARDED</div><div class="agency-logo-sub">Show &amp; Event</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">LIONS</div><div class="agency-logo-sub">MICE &amp; Events</div></div>
+          <div class="agency-logo-tile"><div class="agency-logo-name">ARTVIKA</div><div class="agency-logo-sub">Brand &amp; Space</div></div>
         </div>
       </div>
     </section>
