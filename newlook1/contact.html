@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Связаться с нами — NEW LOOK · Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=14">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     .contact-top-grid {
@@ -265,7 +265,35 @@
         map.flyTo([55.764, 37.547], 14, { duration: 0.65 });
       });
     })();
+
+    (function () {
+      try {
+        var raw = localStorage.getItem('newlook_selected_rental_v1');
+        if (!raw) return;
+        var items = JSON.parse(raw);
+        if (!Array.isArray(items) || !items.length) return;
+        var msgEl = document.getElementById('cMsg');
+        var typeEl = document.getElementById('cType');
+        if (typeEl) {
+          for (var i = 0; i < typeEl.options.length; i++) {
+            if (/аренда/i.test(typeEl.options[i].text)) {
+              typeEl.selectedIndex = i;
+              break;
+            }
+          }
+        }
+        if (msgEl && !msgEl.value.trim()) {
+          msgEl.value = 'Интересует аренда декора (' + items.length + ' поз.):\n' +
+            items.map(function (s, idx) { return (idx + 1) + '. ' + s; }).join('\n') +
+            '\n\nСвяжитесь со мной по этим позициям.';
+        }
+        if (location.hash === '#contactForm') {
+          var f = document.getElementById('contactForm');
+          if (f) setTimeout(function () { f.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 150);
+        }
+      } catch (e) {}
+    })();
   </script>
-  <script src="./site.js?v=13"></script>
+  <script src="./site.js?v=14"></script>
 </body>
 </html>

@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Аренда декора — NEW LOOK · Собственный склад в Москве</title>
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=14">
   <style>
     .cat-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px;
@@ -30,16 +30,24 @@
       }
       .mob-cat-row::-webkit-scrollbar { display: none; }
       .mob-cat-row .cat-card {
-        flex: 0 0 78%;
+        flex: 0 0 88%;
         scroll-snap-align: start;
       }
       .mob-cat-row .rent-card {
         display: flex;
-        flex: 0 0 78%;
+        flex: 0 0 88%;
         scroll-snap-align: start;
       }
-      .mob-cat-row .rent-photo { height: 210px; }
-      .mob-cat-row .rent-body { padding: 14px; gap: 10px; }
+      .mob-cat-row .rent-photo { aspect-ratio: 1 / 1; height: auto; }
+      .mob-cat-row .rent-body { padding: 12px 14px; gap: 10px; flex: 0 0 auto; justify-content: flex-start; }
+      .mob-cat-row .rent-cap {
+        font-size: 13.5px;
+        line-height: 1.38;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
     }
 
     .cat-card {
@@ -129,13 +137,21 @@
     .rent-card.selected .rent-pick { background: var(--ink); color: #fff; border-color: var(--ink); }
 
     .sel-bar {
-      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      width: min(920px, calc(100vw - 32px));
-      background: var(--ink); color: #fff; padding: 16px 24px;
-      display: none; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap;
-      z-index: 35; box-shadow: 0 14px 36px rgba(28,25,23,0.22);
+      position: fixed; bottom: 78px; left: 50%; transform: translateX(-50%);
+      width: min(560px, calc(100vw - 24px));
+      background: var(--ink); color: #fff; padding: 8px 14px; border-radius: 6px;
+      display: none; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: nowrap;
+      z-index: 35; box-shadow: 0 10px 28px rgba(28,25,23,0.24);
     }
     .sel-bar.show { display: flex; }
+    .sel-bar-count { font-size: 13.5px; font-weight: 500; white-space: nowrap; }
+    .sel-bar-actions { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
+    .sel-bar-btn {
+      padding: 7px 12px; font-size: 13px; line-height: 1; border-radius: 4px;
+      text-decoration: none; cursor: pointer; white-space: nowrap; border: 0;
+    }
+    .sel-bar-reset { background: rgba(255,255,255,0.14); color: #fff; }
+    .sel-bar-go { background: #fff; color: var(--ink); font-weight: 500; }
 
     .lb-box { max-width: 92vw; max-height: 86vh; display: flex; flex-direction: column; align-items: center; gap: 12px; }
     .lb-box img { max-width: 90vw; max-height: 76vh; object-fit: contain; display: block; }
@@ -186,13 +202,10 @@
   </main>
 
   <div class="sel-bar" id="selBar">
-    <div>
-      <strong id="selCount" style="font-weight:500;">Выбрано позиций: 0</strong>
-      <div style="font-size:13px; color:#d6d3d1;">Подборка готова к уточнению дат и доставки</div>
-    </div>
-    <div style="display:flex; gap:12px; flex-wrap:wrap;">
-      <button type="button" class="btn btn-on-dark" onclick="clearSelection()">Сбросить</button>
-      <a href="./contact.html" class="btn" style="background:#fff; color:var(--ink);">Оформить запрос</a>
+    <span class="sel-bar-count" id="selCount">Выбрано: 0</span>
+    <div class="sel-bar-actions">
+      <button type="button" class="sel-bar-btn sel-bar-reset" onclick="clearSelection()">Сбросить</button>
+      <a href="./contact.html#contactForm" class="sel-bar-btn sel-bar-go" onclick="saveSelectionForOrder()">Оформить</a>
     </div>
   </div>
 
@@ -401,10 +414,21 @@
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
+    function saveSelectionForOrder() {
+      try {
+        var list = Object.keys(SELECTED).map(function (k) {
+          var it = SELECTED[k];
+          return (it.catName ? it.catName + ': ' : '') + it.caption;
+        });
+        localStorage.setItem('newlook_selected_rental_v1', JSON.stringify(list));
+      } catch (e) {}
+    }
+
     function syncBar() {
       var n = Object.keys(SELECTED).length;
-      document.getElementById('selCount').textContent = 'Выбрано позиций: ' + n;
+      document.getElementById('selCount').textContent = 'Выбрано: ' + n;
       document.getElementById('selBar').classList.toggle('show', n > 0);
+      saveSelectionForOrder();
     }
 
     function clearSelection() {
@@ -423,6 +447,6 @@
       document.getElementById('zoomDlg').showModal();
     }
   </script>
-  <script src="./site.js?v=13"></script>
+  <script src="./site.js?v=14"></script>
 </body>
 </html>
