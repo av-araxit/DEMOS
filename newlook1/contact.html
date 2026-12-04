@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Связаться с нами — NEW LOOK · Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=15">
+  <link rel="stylesheet" href="./styles.css?v=16">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     .contact-top-grid {
@@ -195,7 +195,7 @@
               </select>
 
               <label for="cMsg">Комментарий</label>
-              <textarea id="cMsg" rows="4" placeholder="Площадка, ориентировочная дата, пожелания..."></textarea>
+              <textarea id="cMsg" rows="7" placeholder="Площадка, ориентировочная дата, пожелания..."></textarea>
 
               <div style="margin-top:20px;">
                 <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
@@ -268,24 +268,45 @@
 
     (function () {
       try {
-        var raw = localStorage.getItem('newlook_selected_rental_v1');
-        if (!raw) return;
-        var items = JSON.parse(raw);
-        if (!Array.isArray(items) || !items.length) return;
         var msgEl = document.getElementById('cMsg');
         var typeEl = document.getElementById('cType');
-        if (typeEl) {
-          for (var i = 0; i < typeEl.options.length; i++) {
-            if (/аренда/i.test(typeEl.options[i].text)) {
-              typeEl.selectedIndex = i;
-              break;
+        var DRAFT_KEY = 'newlook_contact_draft_msg_v1';
+        if (msgEl) {
+          var savedDraft = localStorage.getItem(DRAFT_KEY);
+          if (savedDraft && !msgEl.value.trim()) msgEl.value = savedDraft;
+          msgEl.addEventListener('input', function () {
+            try { localStorage.setItem(DRAFT_KEY, msgEl.value); } catch (e) {}
+          });
+        }
+        var raw = localStorage.getItem('newlook_selected_rental_v1');
+        if (raw) {
+          var items = JSON.parse(raw);
+          if (Array.isArray(items) && items.length) {
+            if (typeEl) {
+              for (var i = 0; i < typeEl.options.length; i++) {
+                if (/аренда/i.test(typeEl.options[i].text)) {
+                  typeEl.selectedIndex = i;
+                  break;
+                }
+              }
+            }
+            if (msgEl) {
+              var cur = msgEl.value.trim();
+              var toAdd = items.filter(function (s) { return cur.indexOf(s) === -1; });
+              if (toAdd.length) {
+                var block = toAdd.map(function (s) { return '• ' + s; }).join('\n');
+                if (!cur) {
+                  msgEl.value = 'Интересует аренда декора:\n' + block + '\n\nСвяжитесь со мной по этим позициям.';
+                } else {
+                  msgEl.value = cur + '\n\nДобавлено из аренды декора:\n' + block;
+                }
+                try { localStorage.setItem(DRAFT_KEY, msgEl.value); } catch (e) {}
+              }
+              if (msgEl.scrollHeight > msgEl.clientHeight) {
+                msgEl.style.height = Math.min(msgEl.scrollHeight + 16, 460) + 'px';
+              }
             }
           }
-        }
-        if (msgEl && !msgEl.value.trim()) {
-          msgEl.value = 'Интересует аренда декора (' + items.length + ' поз.):\n' +
-            items.map(function (s, idx) { return (idx + 1) + '. ' + s; }).join('\n') +
-            '\n\nСвяжитесь со мной по этим позициям.';
         }
         if (location.hash === '#contactForm') {
           var f = document.getElementById('contactForm');
@@ -294,6 +315,6 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./site.js?v=15"></script>
+  <script src="./site.js?v=16"></script>
 </body>
 </html>

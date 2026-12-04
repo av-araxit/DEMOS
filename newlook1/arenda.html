@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Аренда декора — NEW LOOK · Собственный склад в Москве</title>
-  <link rel="stylesheet" href="./styles.css?v=15">
+  <link rel="stylesheet" href="./styles.css?v=16">
   <style>
     .cat-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px;
@@ -257,7 +257,17 @@
       .then(function (r) { return r.json(); })
       .then(function (data) {
         ALL_ITEMS = data;
+        try {
+          var savedFiles = JSON.parse(localStorage.getItem('newlook_selected_rental_files_v1') || '[]');
+          if (Array.isArray(savedFiles)) {
+            savedFiles.forEach(function (f) {
+              var found = ALL_ITEMS.find(function (it) { return it.file === f; });
+              if (found) SELECTED[f] = found;
+            });
+          }
+        } catch (e) {}
         renderCategories();
+        syncBar();
       });
 
     function renderCategories() {
@@ -416,10 +426,12 @@
 
     function saveSelectionForOrder() {
       try {
-        var list = Object.keys(SELECTED).map(function (k) {
+        var keys = Object.keys(SELECTED);
+        var list = keys.map(function (k) {
           var it = SELECTED[k];
           return (it.catName ? it.catName + ': ' : '') + it.caption;
         });
+        localStorage.setItem('newlook_selected_rental_files_v1', JSON.stringify(keys));
         localStorage.setItem('newlook_selected_rental_v1', JSON.stringify(list));
       } catch (e) {}
     }
@@ -447,6 +459,6 @@
       document.getElementById('zoomDlg').showModal();
     }
   </script>
-  <script src="./site.js?v=15"></script>
+  <script src="./site.js?v=16"></script>
 </body>
 </html>

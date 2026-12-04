@@ -242,4 +242,5 @@ footer a:hover { color: var(--moss); }
   header.nav-open .nav-links { display: flex; }
   .nav-links a { font-size: 17px; }
   .nav-links a.btn { width: 100%; text-align: center; margin-top: 4px; }
+  textarea { min-height: 220px; }
 }
