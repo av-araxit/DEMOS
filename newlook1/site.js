@@ -225,10 +225,16 @@ function initConciergeWidget() {
     msgs.scrollTop = msgs.scrollHeight;
 
     var sentText = span.textContent;
+    var hadTurns = chatHistory.length > 0;
     window.askNewLookRobot(sentText, sentFile, { history: chatHistory.slice(-12) }).then(function (reply) {
-      waitBubble.textContent = reply;
+      var cleanReply = String(reply || '');
+      if (hadTurns) {
+        cleanReply = cleanReply.replace(/^(Здравствуйте|Добрый день|Добрый вечер|Доброе утро|Приветствую|Привет)[!,.:\s]+/i, '');
+        if (cleanReply) cleanReply = cleanReply.charAt(0).toUpperCase() + cleanReply.slice(1);
+      }
+      waitBubble.textContent = cleanReply || reply;
       chatHistory.push({ role: 'user', text: sentText });
-      chatHistory.push({ role: 'model', text: reply });
+      chatHistory.push({ role: 'model', text: waitBubble.textContent });
       msgs.scrollTop = msgs.scrollHeight;
     });
   }
