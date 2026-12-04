@@ -10,17 +10,17 @@
       display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
     }
     @media (max-width: 880px) { .b2b-hero { grid-template-columns: 1fr; gap: 32px; } }
-    .b2b-hero img { width: 100%; height: 420px; object-fit: cover; display: block; border: 0; }
+    .b2b-hero img { width: 100%; height: 400px; object-fit: cover; display: block; border: 0; }
     .b2b-actions { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 28px; }
 
-    /* Интерактивный шоукейс 4 сезонов на одном фасаде */
+    /* Компактный интерактивный блок 4 сезонов */
     .seasons-stage {
-      display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 32px; align-items: center;
-      margin-top: 32px;
+      display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 36px; align-items: center;
+      margin-top: 28px;
     }
     @media (max-width: 920px) { .seasons-stage { grid-template-columns: 1fr; gap: 24px; } }
     .season-main-wrap { position: relative; background: var(--surface); overflow: hidden; }
-    .season-main-wrap img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; transition: opacity .25s ease; }
+    .season-main-wrap img { width: 100%; height: 350px; object-fit: cover; display: block; transition: opacity .25s ease; }
     .season-tiles {
       display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
     }
@@ -29,23 +29,29 @@
       cursor: pointer; overflow: hidden; transition: background .18s; outline: none;
     }
     .season-tile:focus, .season-tile:focus-visible { outline: none !important; box-shadow: none !important; }
-    .season-tile img { width: 100%; height: 108px; object-fit: cover; display: block; opacity: 0.85; transition: opacity .2s; }
-    .season-tile-name { padding: 10px 12px; font-family: 'Cormorant', Georgia, serif; font-size: 20px; color: var(--ink); line-height: 1.1; }
+    .season-tile img { width: 100%; height: 96px; object-fit: cover; display: block; opacity: 0.85; transition: opacity .2s; }
+    .season-tile-name { padding: 9px 12px; font-family: 'Cormorant', Georgia, serif; font-size: 20px; color: var(--ink); line-height: 1.1; }
     .season-tile.active { background: var(--ink); }
     .season-tile.active .season-tile-name { color: #fff; }
     .season-tile.active img, .season-tile:hover img { opacity: 1; }
     .season-caption { margin-top: 16px; font-size: 15px; color: var(--ink-soft); line-height: 1.55; }
 
-    .b2b-cards {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 32px;
+    /* Полноценные отдельные блоки для каждого направления B2B */
+    .b2b-feature {
+      display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 52px; align-items: center;
     }
-    @media (max-width: 920px) { .b2b-cards { grid-template-columns: 1fr; } }
-    .b2b-card { background: var(--surface); overflow: hidden; display: flex; flex-direction: column; }
-    .b2b-card img { width: 100%; height: 240px; object-fit: cover; display: block; }
-    .b2b-card-body { padding: 24px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
-    .b2b-card-tag { font-size: 12.5px; color: var(--moss); }
-    .b2b-card-title { font-family: 'Cormorant', Georgia, serif; font-size: 25px; color: var(--ink); line-height: 1.15; }
-    .b2b-card-desc { font-size: 14.5px; color: var(--ink-soft); line-height: 1.58; }
+    .b2b-feature.flip { grid-template-columns: 0.92fr 1.08fr; }
+    .b2b-feature.flip .b2b-feature-media { order: 2; }
+    @media (max-width: 900px) {
+      .b2b-feature, .b2b-feature.flip { grid-template-columns: 1fr; gap: 28px; }
+      .b2b-feature.flip .b2b-feature-media { order: 0; }
+    }
+    .b2b-feature-media img { width: 100%; height: 380px; object-fit: cover; display: block; }
+    .b2b-list {
+      margin-top: 18px; list-style: none; display: flex; flex-direction: column; gap: 10px;
+      font-size: 15.5px; color: var(--ink-soft); line-height: 1.55;
+    }
+    .b2b-list li::before { content: "— "; color: var(--moss); }
   </style>
 </head>
 <body>
@@ -73,7 +79,7 @@
         <div>
           <div class="eyebrow">Коммерческий декор · Москва и МО</div>
           <h1>Оформление ресторанов, витрин и деловых событий</h1>
-          <p class="page-lead">Помогаем заведениям и брендам привлекать гостей с улицы и закрывать банкеты без нагрузки на администратора: 4 сезонных обновления фасада, ночной монтаж за 4 часа и партнёрский пиар вашей площадки.</p>
+          <p class="page-lead">Помогаем заведениям и брендам привлекать гостей с улицы, усиливать узнаваемость через совместный пиар и проводить частные банкеты без нагрузки на команду зала.</p>
           <div class="b2b-actions">
             <a href="#b2b-form" class="btn">Запросить концепцию для объекта</a>
             <a href="./portfolio.html?project=chekhoff" class="btn btn-outline">Смотреть проекты HoReCa</a>
@@ -87,12 +93,12 @@
 
     <section class="band">
       <div class="wrap">
-        <h2>4 сезона на одном фасаде</h2>
-        <p class="page-lead">Нажмите на любой сезон, чтобы увидеть, как одна входная группа работает магнитом для гостей и сторис круглый год (уличные материалы от −25 °C до +35 °C).</p>
+        <h2>4 сезона — 4 настроения заведения</h2>
+        <p class="page-lead">Переключайте сезоны, чтобы посмотреть, как разные входные группы и веранды работают магнитом для гостей круглый год (материалы для улицы от −25 °C до +35 °C).</p>
 
         <div class="seasons-stage">
           <div class="season-main-wrap">
-            <img id="seasonMainImg" src="./assets/b2b_spring.jpg" alt="Весеннее оформление фасада ресторана">
+            <img id="seasonMainImg" src="./assets/b2b_spring.jpg" alt="Весеннее оформление уютного ресторана">
           </div>
           <div>
             <div class="season-tiles">
@@ -113,44 +119,61 @@
                 <div class="season-tile-name">Зима</div>
               </button>
             </div>
-            <p class="season-caption" id="seasonCaption">Весна: воздушные ветви цветения, свежая зелень и лёгкий свет открывают тёплый сезон и сразу выделяют вход среди соседних фасадов.</p>
+            <p class="season-caption" id="seasonCaption">Весна: уютный вход в камерном переулке с цветущей магнолией и свежей зеленью сразу выделяет заведение после зимы.</p>
           </div>
         </div>
       </div>
     </section>
 
     <section class="band">
-      <div class="wrap">
-        <h2>Партнёрство, скорость и ночной монтаж</h2>
-        <p class="page-lead">Реальные преимущества для рестораторов, отелей и брендов, которым важны гости, репутация и безупречные сроки.</p>
+      <div class="wrap b2b-feature">
+        <div class="b2b-feature-media">
+          <img src="./assets/b2b_partner.jpg" alt="Партнёрство под ивенты и пиар ресторана">
+        </div>
+        <div>
+          <div class="eyebrow">Выгода для площадки</div>
+          <h2>Партнёрство по банкетам с брендом и пиаром ресторана</h2>
+          <p class="page-lead" style="margin-top:14px;">Когда гость заказывает у вас банкет или свадьбу, вы получаете не просто проверенного подрядчика по декору, а совместный рост узнаваемости и новых посетителей.</p>
+          <ul class="b2b-list">
+            <li>Интегрируем логотип и фирменный стиль ресторана в приветственные стенды, меню и детали фотозоны.</li>
+            <li>После каждого события публикуем фотоотчёт в наших соцсетях, портфолио и профильных СМИ с отметкой вашей площадки.</li>
+            <li>Проводим совместные сезонные акции и приводим на вашу площадку наших частных и корпоративных заказчиков.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-        <div class="b2b-cards">
-          <div class="b2b-card">
-            <img src="./assets/b2b_partner.jpg" alt="Партнёрство под ивенты и пиар ресторана">
-            <div class="b2b-card-body">
-              <div class="b2b-card-tag">01 · Новые гости для площадки</div>
-              <div class="b2b-card-title">Партнёрство с брендом и пиаром</div>
-              <div class="b2b-card-desc">Интегрируем логотип ресторана в декор и меню, а после банкета публикуем кейс в наших соцсетях, портфолио и СМИ с упоминанием вашего заведения и проводим совместные акции — приводим вам новых клиентов.</div>
-            </div>
-          </div>
+    <section class="band">
+      <div class="wrap b2b-feature flip">
+        <div class="b2b-feature-media">
+          <img src="./assets/b2b_night_mount.jpg" alt="Ночной монтаж декора при прожекторах">
+        </div>
+        <div>
+          <div class="eyebrow">Без простоя зала</div>
+          <h2>Ночной монтаж за 4 часа при закрытых дверях</h2>
+          <p class="page-lead" style="margin-top:14px;">Ресторан не теряет ни одного рабочего часа и ни одного утреннего стола: команда заезжает после ухода последних гостей и работает ночью под собственным светом.</p>
+          <ul class="b2b-list">
+            <li>Сборка арок, световых конструкций и цветочных инсталляций занимает от 3 до 4 часов в ночную смену.</li>
+            <li>Полная уборка и вывоз упаковки до открытия — утром зал встречает гостей в готовом виде.</li>
+            <li>Безопасное крепление без сверления исторических фасадов и порчи отделки.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-          <div class="b2b-card">
-            <img src="./assets/b2b_night_mount.jpg" alt="Ночной монтаж декора при прожекторах">
-            <div class="b2b-card-body">
-              <div class="b2b-card-tag">02 · Без остановки работы зала</div>
-              <div class="b2b-card-title">Ночной монтаж за 4 часа</div>
-              <div class="b2b-card-desc">Бригада выезжает ночью или до утреннего открытия, собирает свет, арки и конструкции под прожекторами и чисто уходит к приходу первых гостей.</div>
-            </div>
-          </div>
-
-          <div class="b2b-card">
-            <img src="./assets/b2b_express.jpg" alt="Экспресс-оформление витрин и шоурумов">
-            <div class="b2b-card-body">
-              <div class="b2b-card-tag">03 · Когда «нужно было вчера»</div>
-              <div class="b2b-card-title">Витрины и подиумы за 1–2 дня</div>
-              <div class="b2b-card-desc">Собственный склад готовых зеркальных подиумов, неона и травертина в Москве позволяет запустить открытие бутика, пресс-день или показ без долгого производства.</div>
-            </div>
-          </div>
+    <section class="band">
+      <div class="wrap b2b-feature">
+        <div class="b2b-feature-media">
+          <img src="./assets/b2b_express.jpg" alt="Экспресс-оформление витрин и шоурумов">
+        </div>
+        <div>
+          <div class="eyebrow">Когда «нужно было ещё вчера»</div>
+          <h2>Витрины, подиумы и открытия за 1–2 дня</h2>
+          <p class="page-lead" style="margin-top:14px;">Для брендов, шоурумов и горящих открытий у нас работает собственный склад готовых конструкций в Москве — без недель ожидания производства.</p>
+          <ul class="b2b-list">
+            <li>Зеркальные подиумы, тумбы из травертина, неон, стойки и живая флористика уже в наличии.</li>
+            <li>Собираем смету и концепт под ваш брендбук в день обращения и выезжаем на монтаж на следующий день.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -231,19 +254,19 @@
     var SEASONS = [
       {
         src: './assets/b2b_spring.jpg',
-        cap: 'Весна: воздушные ветви цветения, свежая зелень и лёгкий свет открывают тёплый сезон и сразу выделяют вход среди соседних фасадов.'
+        cap: 'Весна: уютный вход в камерном переулке с цветущей магнолией и свежей зеленью сразу выделяет заведение после зимы.'
       },
       {
         src: './assets/b2b_summer.jpg',
-        cap: 'Лето: цветущая летняя веранда, гортензии и плетёные кресла превращают фасад в точку притяжения для гостей и уличного трафика.'
+        cap: 'Лето: утопающая в зелени и гортензиях летняя веранда в тихом дворике — идеальная точка для отдыха и сторис.'
       },
       {
         src: './assets/b2b_autumn.jpg',
-        cap: 'Осень: тёплая багряная крона, колосья, хризантемы и фонари со свечами — самый фотогеничный вход сезона для сторис.'
+        cap: 'Осень: тёплая палитра кленовых листьев, бардовые акценты и мягкий свет фонарей на пешеходной улочке.'
       },
       {
         src: './assets/b2b_winter.jpg',
-        cap: 'Зима и Новый год: пушистые еловые гирлянды, тысячи тёплых огней и заснеженные ели создают праздничную сказку с порога.'
+        cap: 'Зима и Новый год: сказочный вход в особняк с еловыми гирляндами и тысячами тёплых огней в вечернем свете.'
       }
     ];
     function pickSeason(idx, btn) {
