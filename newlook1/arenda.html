@@ -4,28 +4,42 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Аренда декора — NEW LOOK · Собственный склад в Москве</title>
-  <link rel="stylesheet" href="./styles.css?v=12">
+  <link rel="stylesheet" href="./styles.css?v=13">
   <style>
     .cat-grid {
       display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 40px;
     }
+    .mob-cat-row { display: contents; }
+    .mob-cat-row .rent-card { display: none; }
     @media (max-width: 980px) { .cat-grid { grid-template-columns: repeat(2, 1fr); } }
     @media (max-width: 720px) {
       .cat-grid {
+        display: flex;
+        flex-direction: column;
+        gap: 26px;
+        margin-top: 24px;
+      }
+      .mob-cat-row {
         display: flex;
         overflow-x: auto;
         scroll-snap-type: x mandatory;
         -webkit-overflow-scrolling: touch;
         gap: 14px;
-        margin-top: 24px;
-        padding-bottom: 8px;
+        padding-bottom: 6px;
         scrollbar-width: none;
       }
-      .cat-grid::-webkit-scrollbar { display: none; }
-      .cat-grid .cat-card {
+      .mob-cat-row::-webkit-scrollbar { display: none; }
+      .mob-cat-row .cat-card {
         flex: 0 0 78%;
         scroll-snap-align: start;
       }
+      .mob-cat-row .rent-card {
+        display: flex;
+        flex: 0 0 78%;
+        scroll-snap-align: start;
+      }
+      .mob-cat-row .rent-photo { height: 210px; }
+      .mob-cat-row .rent-body { padding: 14px; gap: 10px; }
     }
 
     .cat-card {
@@ -310,8 +324,59 @@
           if (idx !== 0) setSlide(0);
         });
 
-        grid.appendChild(card);
+        var row = document.createElement('div');
+        row.className = 'mob-cat-row';
+        row.appendChild(card);
+        g.items.forEach(function (it) {
+          row.appendChild(createRentCard(it));
+        });
+        grid.appendChild(row);
       });
+    }
+
+    function createRentCard(it) {
+      var card = document.createElement('div');
+      card.className = 'rent-card' + (SELECTED[it.file] ? ' selected' : '');
+      card.dataset.file = it.file;
+
+      var img = document.createElement('img');
+      img.className = 'rent-photo';
+      img.src = './assets/rental/' + it.file;
+      img.alt = it.caption;
+      img.loading = 'lazy';
+      img.onclick = function () { openZoom(img.src, it.caption); };
+
+      var body = document.createElement('div');
+      body.className = 'rent-body';
+      var cap = document.createElement('div');
+      cap.className = 'rent-cap';
+      cap.textContent = it.caption;
+
+      var btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'rent-pick';
+      btn.textContent = SELECTED[it.file] ? 'В подборке ✓' : 'Выбрать в подборку';
+      btn.onclick = function () {
+        if (SELECTED[it.file]) {
+          delete SELECTED[it.file];
+        } else {
+          SELECTED[it.file] = it;
+        }
+        document.querySelectorAll('.rent-card').forEach(function (el) {
+          if (el.dataset.file !== it.file) return;
+          var on = !!SELECTED[it.file];
+          el.classList.toggle('selected', on);
+          var b = el.querySelector('.rent-pick');
+          if (b) b.textContent = on ? 'В подборке ✓' : 'Выбрать в подборку';
+        });
+        syncBar();
+      };
+
+      body.appendChild(cap);
+      body.appendChild(btn);
+      card.appendChild(img);
+      card.appendChild(body);
+      return card;
     }
 
     function openCategory(catKey) {
@@ -322,45 +387,7 @@
       var grid = document.getElementById('itemsGrid');
       grid.innerHTML = '';
       list.forEach(function (it) {
-        var card = document.createElement('div');
-        card.className = 'rent-card' + (SELECTED[it.file] ? ' selected' : '');
-        card.dataset.file = it.file;
-
-        var img = document.createElement('img');
-        img.className = 'rent-photo';
-        img.src = './assets/rental/' + it.file;
-        img.alt = it.caption;
-        img.loading = 'lazy';
-        img.onclick = function () { openZoom(img.src, it.caption); };
-
-        var body = document.createElement('div');
-        body.className = 'rent-body';
-        var cap = document.createElement('div');
-        cap.className = 'rent-cap';
-        cap.textContent = it.caption;
-
-        var btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'rent-pick';
-        btn.textContent = SELECTED[it.file] ? 'В подборке ✓' : 'Выбрать в подборку';
-        btn.onclick = function () {
-          if (SELECTED[it.file]) {
-            delete SELECTED[it.file];
-            card.classList.remove('selected');
-            btn.textContent = 'Выбрать в подборку';
-          } else {
-            SELECTED[it.file] = it;
-            card.classList.add('selected');
-            btn.textContent = 'В подборке ✓';
-          }
-          syncBar();
-        };
-
-        body.appendChild(cap);
-        body.appendChild(btn);
-        card.appendChild(img);
-        card.appendChild(body);
-        grid.appendChild(card);
+        grid.appendChild(createRentCard(it));
       });
 
       document.getElementById('catOverview').style.display = 'none';
@@ -396,6 +423,6 @@
       document.getElementById('zoomDlg').showModal();
     }
   </script>
-  <script src="./site.js?v=12"></script>
+  <script src="./site.js?v=13"></script>
 </body>
 </html>
