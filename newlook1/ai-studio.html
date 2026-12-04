@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
@@ -81,7 +81,8 @@
     }
     .fs-stage { position: relative; flex: 1; overflow: hidden; }
     .fs-stage img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
-    .fs-close { background: none; border: 0; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; padding: 6px 14px; }
+    .fs-close { background: none; border: 0; color: #fff; font-size: 36px; line-height: 1; cursor: pointer; padding: 6px 14px; outline: none !important; box-shadow: none !important; -webkit-tap-highlight-color: transparent; }
+    .fs-close:focus, .fs-close:focus-visible { outline: none !important; box-shadow: none !important; }
 
     .sample-row {
       display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; align-items: center;
