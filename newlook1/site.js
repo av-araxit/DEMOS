@@ -49,6 +49,77 @@ window.NEWLOOK_CONCIERGE_ENDPOINT = window.NEWLOOK_CONCIERGE_ENDPOINT || 'https:
   initConciergeWidget();
 })();
 
+function parseStudioContact(raw) {
+  var text = String(raw || '').trim();
+  if (!text) return { ok: false, reason: 'empty' };
+
+  // 1. Проверка email (полный или с забытым доменом .ru/.com)
+  var emailTokens = text.match(/[^\s,;]+@[^\s,;]+/g) || [];
+  for (var i = 0; i < emailTokens.length; i++) {
+    var tok = emailTokens[i].replace(/[.,!?;:]+$/, '');
+    if (/^[^\s@]+@[^\s@]+\.[a-zA-Zа-яА-ЯёЁ]{2,}$/.test(tok)) {
+      return { ok: true, type: 'email', value: tok };
+    }
+    if (/^[^\s@]+@[^\s@.]+$/.test(tok)) {
+      return {
+        ok: false,
+        reason: 'bad_email',
+        msg: 'Кажется, в адресе электронной почты не хватает окончания (например, .ru или .com). Проверьте, пожалуйста, это email или ваш ник в Telegram?'
+      };
+    }
+  }
+
+  // 2. Проверка Telegram (@username или t.me/username)
+  var tgLink = text.match(/(?:https?:\/\/)?t\.me\/([a-zA-Z][a-zA-Z0-9_]{4,31})/i);
+  if (tgLink) return { ok: true, type: 'telegram', value: '@' + tgLink[1] };
+
+  var tgHandle = text.match(/(?:^|[\s,;])@([a-zA-Z][a-zA-Z0-9_]{4,31})(?=$|[\s,;.!?])/);
+  if (tgHandle) return { ok: true, type: 'telegram', value: '@' + tgHandle[1] };
+
+  var shortHandle = text.match(/(?:^|[\s,;])@([^\s,;]+)/);
+  if (shortHandle) {
+    return {
+      ok: false,
+      reason: 'bad_telegram',
+      msg: 'Ник в Telegram обычно состоит минимум из 5 латинских символов после @. Проверьте, пожалуйста, написание.'
+    };
+  }
+
+  // 3. Проверка телефона в свободном формате (без шаблонов и масок)
+  var digits = text.replace(/\D/g, '');
+  if (digits.length > 0) {
+    var hasPlus = /^\s*\+/.test(text);
+    var isSameDigits = /^(\d)\1+$/.test(digits);
+    var isValidRu11 = (digits.length === 11 && (digits[0] === '7' || digits[0] === '8'));
+    var isValidRu10 = (digits.length === 10 && digits[0] === '9');
+    var isValidIntl = (hasPlus && digits.length >= 11 && digits.length <= 15 && digits[0] !== '7' && digits[0] !== '8');
+
+    if ((isValidRu11 || isValidRu10 || isValidIntl) && !isSameDigits) {
+      return { ok: true, type: 'phone', value: text };
+    }
+    if (digits.length >= 4 && digits.length < 10) {
+      return {
+        ok: false,
+        reason: 'phone_short',
+        msg: 'Похоже на номер телефона, но цифр не хватает — скорее всего, по этому номеру не удастся дозвониться. Проверьте, пожалуйста, номер целиком.'
+      };
+    }
+    if (digits.length > 11 || (digits.length === 10 && digits[0] !== '9') || (digits.length === 11 && digits[0] !== '7' && digits[0] !== '8') || isSameDigits) {
+      return {
+        ok: false,
+        reason: 'phone_wrong',
+        msg: 'Похоже, в номере телефона ошибка или лишние цифры — по нему не получится дозвониться. Уточните, пожалуйста, номер, либо напишите email или @username в Telegram.'
+      };
+    }
+  }
+
+  return {
+    ok: false,
+    reason: 'unknown',
+    msg: 'Не удалось распознать контакт. Укажите, пожалуйста, телефон с правильным количеством цифр, email (с доменом .ru/.com) или @username в Telegram.'
+  };
+}
+
 function submitStudioMessage(formId, statusId) {
   var form = document.getElementById(formId);
   var status = document.getElementById(statusId);
@@ -58,11 +129,17 @@ function submitStudioMessage(formId, statusId) {
   var nameVal = nameInput ? nameInput.value.trim() : '';
   var phoneVal = phoneInput ? phoneInput.value.trim() : '';
   if (!nameVal && !phoneVal) {
-    status.textContent = 'Укажите имя или номер телефона, чтобы мы могли ответить вам.';
+    status.textContent = 'Укажите имя и контакт (телефон, email или @telegram), чтобы мы могли ответить вам.';
     status.classList.add('show');
     return;
   }
-  status.textContent = 'Сообщение получено — свяжемся с вами в ближайшее время.';
+  var parsed = parseStudioContact(phoneVal);
+  if (!parsed.ok) {
+    status.textContent = parsed.msg || 'Укажите, пожалуйста, корректный телефон, email или @username в Telegram.';
+    status.classList.add('show');
+    return;
+  }
+  status.textContent = 'Контакт принят — свяжемся с вами в ближайшее время.';
   status.classList.add('show');
   form.reset();
 }
@@ -278,6 +355,18 @@ function initConciergeWidget() {
     msgs.scrollTop = msgs.scrollHeight;
 
     var sentText = span.textContent;
+    if (!sentFile && /^[+\d@.\w\s()-]{3,60}$/.test(sentText) && (/\d{4,}/.test(sentText) || /@|t\.me\//i.test(sentText))) {
+      var chatContact = parseStudioContact(sentText);
+      if (!chatContact.ok && chatContact.msg) {
+        waitBubble.textContent = chatContact.msg;
+        chatHistory.push({ role: 'user', text: sentText });
+        chatHistory.push({ role: 'model', text: waitBubble.textContent });
+        saveHistory();
+        msgs.scrollTop = msgs.scrollHeight;
+        return;
+      }
+    }
+
     var hadTurns = chatHistory.length > 0;
     window.askNewLookRobot(sentText, sentFile, { history: chatHistory.slice(-12) }).then(function (reply) {
       var cleanReply = String(reply || '');
