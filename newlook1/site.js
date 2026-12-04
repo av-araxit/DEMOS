@@ -168,7 +168,10 @@ function initConciergeWidget() {
         '<div class="nl-bot-title">Ассистент студии</div>' +
         '<div class="nl-bot-sub">Подбор декора по вашему фото · 24/7</div>' +
       '</div>' +
-      '<button type="button" class="nl-bot-close" id="nlBotClose" aria-label="Закрыть">&times;</button>' +
+      '<div style="display:flex; align-items:center; gap:8px;">' +
+        '<button type="button" id="nlBotReset" title="Начать новый диалог" style="background:none; border:0; color:rgba(255,255,255,0.68); font-size:12px; cursor:pointer; padding:4px 6px;">Новый</button>' +
+        '<button type="button" class="nl-bot-close" id="nlBotClose" aria-label="Закрыть">&times;</button>' +
+      '</div>' +
     '</div>' +
     '<div class="nl-bot-msgs" id="nlBotMsgs">' +
       '<div class="nl-msg bot">' + greeting + '</div>' +
@@ -185,6 +188,8 @@ function initConciergeWidget() {
   document.body.appendChild(fab);
   document.body.appendChild(panel);
 
+  var STORE_KEY = 'newlook_concierge_history_v1';
+  var OPEN_KEY = 'newlook_concierge_open_v1';
   var pendingFile = null;
   var chatHistory = [];
   var msgs = document.getElementById('nlBotMsgs');
@@ -192,8 +197,46 @@ function initConciergeWidget() {
   var fileLabel = document.getElementById('nlBotFileLabel');
   var input = document.getElementById('nlBotInput');
 
-  fab.onclick = function () { panel.classList.toggle('open'); };
-  document.getElementById('nlBotClose').onclick = function () { panel.classList.remove('open'); };
+  try {
+    var saved = JSON.parse(localStorage.getItem(STORE_KEY) || '[]');
+    if (Array.isArray(saved)) {
+      chatHistory = saved.filter(function (m) {
+        return m && (m.role === 'user' || m.role === 'model') && typeof m.text === 'string' && m.text.trim();
+      });
+    }
+    if (localStorage.getItem(OPEN_KEY) === '1') {
+      panel.classList.add('open');
+    }
+  } catch (e) {}
+
+  chatHistory.forEach(function (m) {
+    var b = document.createElement('div');
+    b.className = 'nl-msg ' + (m.role === 'user' ? 'user' : 'bot');
+    b.textContent = m.text;
+    msgs.appendChild(b);
+  });
+  msgs.scrollTop = msgs.scrollHeight;
+
+  function saveHistory() {
+    try {
+      localStorage.setItem(STORE_KEY, JSON.stringify(chatHistory.slice(-24)));
+    } catch (e) {}
+  }
+
+  fab.onclick = function () {
+    var isOpen = panel.classList.toggle('open');
+    try { localStorage.setItem(OPEN_KEY, isOpen ? '1' : '0'); } catch (e) {}
+    if (isOpen) msgs.scrollTop = msgs.scrollHeight;
+  };
+  document.getElementById('nlBotClose').onclick = function () {
+    panel.classList.remove('open');
+    try { localStorage.setItem(OPEN_KEY, '0'); } catch (e) {}
+  };
+  document.getElementById('nlBotReset').onclick = function () {
+    chatHistory = [];
+    saveHistory();
+    msgs.innerHTML = '<div class="nl-msg bot">' + greeting + '</div>';
+  };
 
   fileInput.onchange = function (e) {
     pendingFile = e.target.files[0] || null;
@@ -245,6 +288,7 @@ function initConciergeWidget() {
       waitBubble.textContent = cleanReply || reply;
       chatHistory.push({ role: 'user', text: sentText });
       chatHistory.push({ role: 'model', text: waitBubble.textContent });
+      saveHistory();
       msgs.scrollTop = msgs.scrollHeight;
     });
   }
