@@ -190,6 +190,14 @@
             <div class="ba-tools" id="baTools">
               <button type="button" class="sample-btn" onclick="openFullscreenCompare(true)">Увеличить</button>
             </div>
+
+            <div id="cleanedBox" style="display:none; margin-top:16px;">
+              <div style="font-size:12.5px; color:var(--ink-soft); margin-bottom:6px;">Очищенная база зала (1-й проход)</div>
+              <div class="preview-stage" style="min-height:180px;">
+                <span id="cleanedPlaceholder" style="font-size:13px; color:var(--ink-soft); padding:18px; text-align:center;">После генерации здесь отобразится очищенный кадр без людей и лишних предметов</span>
+                <img id="cleanedImg" src="" alt="Очищенная база зала" style="display:none; width:100%; height:auto; border-radius:inherit;">
+              </div>
+            </div>
           </div>
 
           <div class="panel">
@@ -216,7 +224,7 @@
             <input type="range" id="sDensity" min="1" max="5" step="1" value="3" style="width:100%; padding:0; margin:2px 0 0; border:0; outline:none; box-shadow:none; background:transparent; accent-color:var(--ink); cursor:pointer;">
 
             <label for="forceTwoPass" style="display:flex; align-items:center; gap:8px; margin:14px 0 0; padding:4px 0; background:transparent; font-size:12.5px; font-weight:400; color:var(--ink-soft); cursor:pointer;">
-              <input type="checkbox" id="forceTwoPass" style="width:auto; margin:0; accent-color:var(--ink); flex-shrink:0;">
+              <input type="checkbox" id="forceTwoPass" onchange="syncCleanedBox()" style="width:auto; margin:0; accent-color:var(--ink); flex-shrink:0;">
               <span id="forceTwoPassLbl">Принудительная очистка зала (2&nbsp;прохода · макс. качество)</span>
             </label>
 
@@ -293,12 +301,36 @@
     var currentAfterSrc = '';
     var currentFileObj = null;
     var cleanedFileObj = null;
+    var cleanedDataUrl = '';
     var timerHandle = null;
+
+    function syncCleanedBox() {
+      var cb = document.getElementById('forceTwoPass');
+      var box = document.getElementById('cleanedBox');
+      var img = document.getElementById('cleanedImg');
+      var ph = document.getElementById('cleanedPlaceholder');
+      if (!box) return;
+      if (cb && cb.checked) {
+        box.style.display = 'block';
+        if (cleanedDataUrl && img && ph) {
+          img.src = cleanedDataUrl;
+          img.style.display = 'block';
+          ph.style.display = 'none';
+        } else if (img && ph) {
+          img.style.display = 'none';
+          ph.style.display = 'block';
+        }
+      } else {
+        box.style.display = 'none';
+      }
+    }
 
     function resetCleanCache() {
       cleanedFileObj = null;
+      cleanedDataUrl = '';
       var lbl = document.getElementById('forceTwoPassLbl');
       if (lbl) lbl.innerHTML = 'Принудительная очистка зала (2&nbsp;прохода · макс. качество)';
+      syncCleanedBox();
     }
 
     function resetResultViews() {
@@ -453,8 +485,10 @@
           for (var i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
           var cMime = data.cleanedMimeType || 'image/png';
           cleanedFileObj = new File([arr], 'cleaned_base.png', { type: cMime });
+          cleanedDataUrl = 'data:' + cMime + ';base64,' + data.cleanedImageBase64;
           var lbl = document.getElementById('forceTwoPassLbl');
           if (lbl) lbl.innerHTML = 'Зал уже очищен — смена стиля идёт в 1&nbsp;проход (экономия)';
+          syncCleanedBox();
         } catch (err) {}
       }
 
