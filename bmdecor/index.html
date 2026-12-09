@@ -1,0 +1,1554 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BM Decor — Ателье свадебной режиссуры и авторской архитектуры стола</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23faf8f5'/%3E%3Crect x='2' y='2' width='12' height='12' fill='none' stroke='%23967348' stroke-width='1'/%3E%3Crect x='6' y='5' width='4' height='7' fill='%23967348'/%3E%3Crect x='7' y='3' width='2' height='2' fill='%23d49b4b'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: light;
+      /* Daytime Atelier Palette — exact opposite of Dark IDE on the same proportional grid */
+      --bg-alabaster: #faf8f5;
+      --bg-ivory: #f3efea;
+      --bg-card: #ffffff;
+      --bg-pill-hover: #ebe5dc;
+
+      --ink-primary: #1f1c18;
+      --ink-secondary: #5f564c;
+      --ink-muted: #8a7f72;
+
+      --bronze: #967348;
+      --bronze-hover: #7c5d37;
+      --bronze-soft: #efe7dc;
+      --line: #e5ded3;
+
+      --font-serif: 'Cormorant Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+      --container: 1240px;
+      --radius-btn: 7px;
+      --radius-card: 12px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-alabaster);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-alabaster);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 32px;
+    }
+
+    /* EDITORIAL BUTTONS */
+    .btn-quiet {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-btn);
+      background-color: transparent;
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-quiet:hover {
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+    }
+
+    .btn-quiet:focus-visible {
+      outline: 2px solid var(--bronze);
+      outline-offset: 2px;
+    }
+
+    .btn-quiet.is-copied {
+      background-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .btn-atelier {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 24px;
+      border: 0;
+      border-radius: var(--radius-btn);
+      background-color: var(--bronze);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.16s ease;
+    }
+
+    .btn-atelier:hover {
+      background-color: var(--bronze-hover);
+    }
+
+    .btn-atelier:focus-visible {
+      outline: 2px solid var(--ink-primary);
+      outline-offset: 2px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 20px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-btn);
+      background-color: var(--bg-card);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--bg-ivory);
+      border-color: #d2c7b8;
+    }
+
+    .btn-outline:focus-visible {
+      outline: 2px solid var(--bronze);
+      outline-offset: 2px;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(250, 248, 245, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      gap: 16px;
+    }
+
+    .brand-block {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-serif {
+      font-family: var(--font-serif);
+      font-size: 23px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      color: var(--ink-primary);
+      line-height: 1;
+    }
+
+    .brand-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--ink-muted);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .contact-chips {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .chip-border {
+      border: 1px solid var(--line);
+      background-color: var(--bg-card);
+    }
+
+    .sister-dark-pill {
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+      border: 1px solid var(--line);
+    }
+
+    /* HERO */
+    .hero {
+      padding: 52px 0 48px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.04fr 0.96fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .atelier-kicker {
+      font-size: 11.5px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      font-weight: 500;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-family: var(--font-serif);
+      font-size: 46px;
+      font-weight: 500;
+      line-height: 1.08;
+      letter-spacing: -0.01em;
+      color: var(--ink-primary);
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 15.5px;
+      line-height: 1.65;
+      color: var(--ink-secondary);
+      max-width: 54ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+
+    .hero-notes {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+    }
+
+    .note-title {
+      font-family: var(--font-serif);
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.15;
+      margin-bottom: 4px;
+    }
+
+    .note-desc {
+      font-size: 12px;
+      color: var(--ink-secondary);
+      line-height: 1.4;
+    }
+
+    /* EDITORIAL TRIPTYCH COLLAGE */
+    .hero-collage {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-rows: 195px 195px;
+      gap: 14px;
+    }
+
+    .collage-card {
+      position: relative;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+      border: 1px solid var(--line);
+    }
+
+    .collage-card.tall {
+      grid-row: 1 / 3;
+    }
+
+    .collage-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .collage-caption {
+      position: absolute;
+      inset: auto 10px 10px 10px;
+      background-color: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(6px);
+      padding: 7px 11px;
+      border-radius: 7px;
+      font-size: 11.5px;
+      color: var(--ink-primary);
+      line-height: 1.3;
+    }
+
+    /* SECTIONS */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 36px;
+      font-weight: 500;
+      line-height: 1.12;
+      color: var(--ink-primary);
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--ink-secondary);
+      max-width: 46ch;
+    }
+
+    /* 4 PILLARS INTERACTIVE SHOWCASE (accessible tablist) */
+    .pillars-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .pillar-tab {
+      position: relative;
+      text-align: left;
+      padding: 14px 16px 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background-color: var(--bg-card);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      cursor: pointer;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .pillar-tab:hover {
+      background-color: var(--bg-ivory);
+    }
+
+    .pillar-tab:focus-visible {
+      outline: 2px solid var(--bronze);
+      outline-offset: 2px;
+    }
+
+    .pillar-num {
+      display: block;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 4px;
+    }
+
+    .pillar-name {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .pillar-tab[aria-selected="true"] {
+      background-color: var(--bg-ivory);
+      border-color: var(--bronze);
+    }
+
+    .pillar-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 14px 0 14px;
+      border-block-end: 2.5px solid var(--bronze);
+    }
+
+    .pillar-panels {
+      display: grid;
+    }
+
+    .pillar-panel {
+      grid-area: 1 / 1;
+    }
+
+    .pillar-panel-inner {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 28px;
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      align-items: center;
+    }
+
+    .pillar-photos {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      grid-template-rows: 165px 165px;
+      gap: 12px;
+    }
+
+    .pillar-photo {
+      border-radius: 9px;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    .pillar-photo.main {
+      grid-row: 1 / 3;
+    }
+
+    .pillar-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pillar-tag {
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bronze);
+      margin-bottom: 8px;
+    }
+
+    .pillar-heading {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 500;
+      line-height: 1.16;
+      color: var(--ink-primary);
+      margin-bottom: 12px;
+    }
+
+    .pillar-lead {
+      font-size: 14.5px;
+      color: var(--ink-secondary);
+      line-height: 1.62;
+      margin-bottom: 18px;
+    }
+
+    .pillar-points {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .pillar-points li {
+      padding-left: 16px;
+      position: relative;
+      font-size: 13.5px;
+      color: var(--ink-primary);
+      line-height: 1.48;
+    }
+
+    .pillar-points li::before {
+      content: "◆";
+      position: absolute;
+      left: 0;
+      top: 1px;
+      font-size: 9px;
+      color: var(--bronze);
+    }
+
+    .atelier-note {
+      background-color: var(--bg-alabaster);
+      border-left: 3px solid var(--bronze);
+      padding: 11px 14px;
+      border-radius: 0 8px 8px 0;
+      font-size: 13px;
+      color: var(--ink-secondary);
+    }
+
+    /* PORTFOLIO WITH AESTHETIC FILTERS (Zero trash dates, zero broken English) */
+    .filter-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 24px;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      height: 34px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 99px;
+      background-color: var(--bg-card);
+      color: var(--ink-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .filter-btn:hover {
+      background-color: var(--bg-ivory);
+      color: var(--ink-primary);
+    }
+
+    .filter-btn[aria-pressed="true"] {
+      background-color: var(--ink-primary);
+      border-color: var(--ink-primary);
+      color: #ffffff;
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .story-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story-card[hidden] {
+      display: none;
+    }
+
+    .story-img-wrap {
+      height: 230px;
+      overflow: hidden;
+      background-color: var(--bg-ivory);
+    }
+
+    .story-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .story-card:hover .story-img-wrap img {
+      transform: scale(1.03);
+    }
+
+    .story-body {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+
+    .story-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--bronze);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .story-title {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--ink-primary);
+      line-height: 1.2;
+    }
+
+    .story-desc {
+      font-size: 13px;
+      color: var(--ink-secondary);
+      line-height: 1.5;
+    }
+
+    /* MOODBOARD ASSEMBLER & CAREFUL FORM */
+    .moodboard-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .assembler-box,
+    .atelier-form-box {
+      background-color: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-card);
+      padding: 26px;
+    }
+
+    .fieldset-atelier {
+      border: 0;
+      margin-bottom: 18px;
+    }
+
+    .fieldset-atelier legend {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--ink-primary);
+      margin-bottom: 8px;
+    }
+
+    .swatch-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .swatch-opt {
+      position: relative;
+    }
+
+    .swatch-opt input {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .swatch-opt label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background-color: var(--bg-alabaster);
+      font-size: 12.5px;
+      color: var(--ink-secondary);
+      cursor: pointer;
+    }
+
+    .swatch-opt input:checked + label {
+      border-color: var(--bronze);
+      background-color: var(--bronze-soft);
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .swatch-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.12);
+      flex: none;
+    }
+
+    .pillars-checks {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .check-card {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 11px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background-color: var(--bg-alabaster);
+      font-size: 12.5px;
+      color: var(--ink-primary);
+      cursor: pointer;
+    }
+
+    .check-card input {
+      accent-color: var(--bronze);
+      width: 15px;
+      height: 15px;
+    }
+
+    .preview-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+      margin-bottom: 14px;
+    }
+
+    .preview-thumb {
+      height: 82px;
+      border-radius: 7px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      transition: opacity 0.2s ease;
+    }
+
+    .preview-thumb.is-muted {
+      opacity: 0.25;
+      filter: grayscale(1);
+    }
+
+    .preview-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mood-summary {
+      background-color: var(--bg-ivory);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: var(--ink-primary);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-primary);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--ink-muted);
+    }
+
+    .input-light,
+    .textarea-light {
+      width: 100%;
+      border: 1px solid #cfc6b9;
+      border-radius: 8px;
+      background-color: var(--bg-alabaster);
+      color: var(--ink-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      padding: 10px 13px;
+      transition: border-color 0.15s ease, background-color 0.15s ease;
+    }
+
+    .input-light:focus,
+    .textarea-light:focus {
+      outline: none;
+      border-color: var(--bronze);
+      background-color: #ffffff;
+    }
+
+    .input-light:focus-visible,
+    .textarea-light:focus-visible {
+      outline: 2px solid var(--bronze);
+      outline-offset: 1px;
+    }
+
+    .textarea-light {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) {
+      border-color: #c2410c !important;
+      background-color: #fff7ed;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12px;
+      color: #c2410c;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+      display: block;
+    }
+
+    .polite-light {
+      display: none;
+      background-color: var(--bronze-soft);
+      border-left: 3px solid var(--bronze);
+      padding: 8px 11px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: var(--ink-primary);
+      margin-top: 4px;
+    }
+
+    .polite-light.is-visible {
+      display: block;
+    }
+
+    .site-footer {
+      padding: 28px 0 40px;
+      font-size: 12.5px;
+      color: var(--ink-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* TOP-LAYER POPOVER TOAST */
+    .toast-popover {
+      position: fixed;
+      inset: auto 24px 24px auto;
+      margin: 0;
+      border: 1px solid var(--line);
+      border-left: 3px solid var(--bronze);
+      border-radius: 8px;
+      background-color: #ffffff;
+      color: var(--ink-primary);
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      box-shadow: 0 12px 30px rgba(31, 28, 24, 0.12);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, overlay 0.18s ease, display 0.18s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .toast-popover:is(:popover-open, .\:popover-open) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      .toast-popover:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      cursor: pointer;
+      font-size: 13px;
+      padding: 2px 6px;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .pillars-tabs,
+      .pillar-panel-inner,
+      .portfolio-grid,
+      .moodboard-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <p class="visually-hidden">Системные уведомления страницы</p>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-block">
+        <span class="brand-serif">BM DECOR</span>
+        <span class="brand-sub">Ателье свадебной режиссуры · Москва</span>
+      </div>
+
+      <nav class="nav-links" aria-label="Навигация по сайту">
+        <a href="#pillars" class="btn-quiet">4 столпа стола</a>
+        <a href="#portfolio" class="btn-quiet">Торжества</a>
+        <a href="#moodboard" class="btn-quiet">Сборщик мудборда</a>
+        <a href="../artsdecor/" class="btn-quiet sister-dark-pill" title="Перейти на инженерное направление для IT и корпораций">АртСтройДекор · IT ↗</a>
+      </nav>
+
+      <div class="contact-chips" aria-label="Быстрое копирование контактов ателье">
+        <button type="button" class="btn-quiet chip-border" data-copy="+7 (495) 215-08-70" data-label="Телефон">
+          <span>+7 (495) 215-08-70</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+        <button type="button" class="btn-quiet chip-border" data-copy="atelier@bmdecor.ru" data-label="Почта">
+          <span>atelier@bmdecor.ru</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+        <button type="button" class="btn-quiet chip-border" data-copy="@bmdecor_atelier" data-label="Telegram">
+          <span>@bmdecor_atelier</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="atelier-kicker">Авторская архитектура стола и семейных торжеств</div>
+          <h1>Свадебный стол, за которым гости свободно видят друг друга и чувствуют историю вашей семьи</h1>
+          <p class="hero-lead">
+            Соединяем высокую флористику, живой огонь многослойных свечей с архивными фотографиями на стекле, именную сервировку из натурального дуба и десерты-свечи собственного ателье в Москве.
+          </p>
+          <div class="hero-cta-row">
+            <a href="#moodboard" class="btn-atelier">Собрать мудборд стола за 2 минуты</a>
+            <a href="#pillars" class="btn-outline">Смотреть 4 столпа декора</a>
+          </div>
+          <div class="hero-notes">
+            <div>
+              <div class="note-title">Высота &gt; 70 см</div>
+              <div class="note-desc">Цветочные мосты над линией взгляда не мешают разговору гостей за столом</div>
+            </div>
+            <div>
+              <div class="note-title">Печать по стеклу</div>
+              <div class="note-desc">Детские и архивные снимки пары нанесены прямо на стеклянные колбы свечей</div>
+            </div>
+            <div>
+              <div class="note-title">Собственный цех</div>
+              <div class="note-desc">Дубовые подносы 3+3 мм, латунные абажуры и свечной гель без посредников</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-collage">
+          <figure class="collage-card tall">
+            <img src="./assets/vase_02.jpg" alt="Воздушный цветочный мост 70 см над горящими цилиндрическими свечами">
+            <figcaption class="collage-caption">Воздушный мост 70 см: пышные цветы парят над линией взгляда гостей</figcaption>
+          </figure>
+          <figure class="collage-card">
+            <img src="./assets/eng_01.jpg" alt="Прямая круговая печать архивного фото молодожёнов и золотого меню на стекле">
+            <figcaption class="collage-caption">Прямая УФ-печать истории пары на стекле</figcaption>
+          </figure>
+          <figure class="collage-card">
+            <img src="./assets/cyl_01.jpg" alt="Многоярусная башня велюровых муссовых пирожных в форме белых свечей">
+            <figcaption class="collage-caption">Велюровые пирожные-свечи с шоколадным пламенем</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 PILLARS INTERACTIVE SHOWCASE -->
+    <section class="section" id="pillars">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="atelier-kicker" style="margin-bottom: 8px;">Продуктовая система BM Decor</div>
+            <h2 class="section-title">Четыре столпа авторского свадебного стола</h2>
+          </div>
+          <p class="section-sub">
+            Вместо разрозненной аренды ваз и подсвечников мы собираем стол как единый ювелирный гарнитур из стекла, живых цветов, тёплого дуба и гастрономии.
+          </p>
+        </div>
+
+        <div class="pillars-tabs" focusgroup="tablist nomemory" role="tablist" aria-label="Четыре столпа авторского стола">
+          <button type="button" class="pillar-tab" role="tab" id="ptab-1" aria-selected="true" focusgroupstart>
+            <span class="pillar-num">Столп I</span>
+            <span class="pillar-name">Свечи и фотопечать на стекле</span>
+          </button>
+          <button type="button" class="pillar-tab" role="tab" id="ptab-2" aria-selected="false">
+            <span class="pillar-num">Столп II</span>
+            <span class="pillar-name">Скульптурные вазы и кластеры</span>
+          </button>
+          <button type="button" class="pillar-tab" role="tab" id="ptab-3" aria-selected="false">
+            <span class="pillar-num">Столп III</span>
+            <span class="pillar-name">Дубовые QR-подносы и мультфильм</span>
+          </button>
+          <button type="button" class="pillar-tab" role="tab" id="ptab-4" aria-selected="false">
+            <span class="pillar-num">Столп IV</span>
+            <span class="pillar-name">Десерты-свечи и сухие ложечки</span>
+          </button>
+        </div>
+
+        <div class="pillar-panels">
+          <!-- PILLAR 1 -->
+          <div class="pillar-panel" role="tabpanel" aria-labelledby="ptab-1" tabindex="0">
+            <div class="pillar-panel-inner">
+              <div class="pillar-photos">
+                <div class="pillar-photo main">
+                  <img src="./assets/eng_01.jpg" alt="Стеклянные свечи с прямой печатью свадебного фото и золотого меню">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/v2_variant_03_twolayer.jpg" alt="Двухслойные свечи: прозрачный гель с пузырьками шампанского и белая восковая шапка">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/eng_08.jpg" alt="Компактное латунное кольцо враспор с проекцией венка сердечек на скатерть">
+                </div>
+              </div>
+              <div>
+                <div class="pillar-tag">Столп I · Живой свет и семейная память</div>
+                <h3 class="pillar-heading">Свечи с прямой печатью архивных снимков на стекле и пузырьковым гелем</h3>
+                <p class="pillar-lead">
+                  Никаких бумажных вкладок: роторный УФ-принтер переносит детские и семейные кадры пары прямо на тонкостенное стекло с белой сатиновой подложкой. Пламя свечи мягко подсвечивает снимки изнутри весь вечер.
+                </p>
+                <ul class="pillar-points">
+                  <li>Двухслойная хрустальная система: внизу застывшие пузырьки шампанского в оптическом геле, сверху — чистое белое пламя (строго нечётные группы 1, 3 или 5 огней).</li>
+                  <li>Упругие латунные кольца враспор без грамма пластика рисуют на белой скатерти венок светящихся золотых сердечек.</li>
+                  <li>Памятные фото-колбы моются и остаются молодожёнам и родителям как семейная реликвия.</li>
+                </ul>
+                <div class="atelier-note">
+                  Каждая группа свечей комплектуется защитным высоким стеклянным цилиндром: пламя не гаснет от кондиционеров и абсолютно безопасно для шёлковых скатертей.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PILLAR 2 -->
+          <div class="pillar-panel" role="tabpanel" aria-labelledby="ptab-2" hidden="until-found">
+            <div class="pillar-panel-inner">
+              <div class="pillar-photos">
+                <div class="pillar-photo main">
+                  <img src="./assets/vase_01.jpg" alt="Треугольный цветочный кластер Трилистник из трёх цилиндров в дубово-латунных обоймах">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/vase_02.jpg" alt="Высокий воздушный мост 70 см над уровнем глаз со свечами в основании">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/vase_04.jpg" alt="Коаксиальный цветочный венок вокруг центральной горящей свечи">
+                </div>
+              </div>
+              <div>
+                <div class="pillar-tag">Столп II · Архитектурная флористика</div>
+                <h3 class="pillar-heading">Скульптурные вазы и треугольные кластеры с чистым обзором за столом</h3>
+                <p class="pillar-lead">
+                  Обычный букет на высоте 35 см закрывает лица собеседников напротив, а к середине вечера обнажает подрезанные стебли. Мы превратили вазы в устойчивые архитектурные гарнитуры из дуба, латуни и стекла.
+                </p>
+                <ul class="pillar-points">
+                  <li>Треугольный кластер «Трилистник»: три разновысоких цилиндра жёстко связаны фигурными дубовыми обоймами — нулевой риск опрокидывания на банкете.</li>
+                  <li>Воздушные мосты 70 см поднимают цветочное облако выше линии взгляда, оставляя уровень глаз прозрачным для тостов и улыбок.</li>
+                  <li>Коаксиальные венки «Огонь внутри живых цветов» соединяют прохладную свежесть роз и гортензий с тёплым центральным свечением свечи.</li>
+                </ul>
+                <div class="atelier-note">
+                  Оттенок натурального дуба и сатиновой латуни на цветочных стойках точно совпадает с именными сервировочными подносами каждого гостя.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PILLAR 3 -->
+          <div class="pillar-panel" role="tabpanel" aria-labelledby="ptab-3" hidden="until-found">
+            <div class="pillar-panel-inner">
+              <div class="pillar-photos">
+                <div class="pillar-photo main">
+                  <img src="./assets/img_01_twolayer_tray.jpg" alt="Двухслойный именной дубовый поднос 3+3 мм с выжженным персональным QR-кодом">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/img_02_ai_pixar_cartoon.jpg" alt="Живой ИИ-мультфильм гостей на большом экране свадебного зала">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/eng_03.jpg" alt="Раздвижной секционный дубовый раннер на латунных направляющих">
+                </div>
+              </div>
+              <div>
+                <div class="pillar-tag">Столп III · Именная сервировка и тёплый интерактив</div>
+                <h3 class="pillar-heading">Именные дубовые QR-подносы и живой ИИ-мультфильм всех гостей вечера</h3>
+                <p class="pillar-lead">
+                  У каждого прибора лежит персональный двухслойный ложемент из дубового шпона (3+3 мм) с выгравированным именем гостя и его личным QR-кодом, открывающимся прямо в браузере за 1 секунду без скачивания приложений.
+                </p>
+                <ul class="pillar-points">
+                  <li>Единый ИИ-мультфильм свадьбы: селфи и пожелание гостя превращаются в доброго мультяшного героя, который выходит на экран к жениху и невесте и озвучивает свой тост.</li>
+                  <li>Деликатная приватность для статусных гостей: режим «Инкогнито в благородной маске» без фото и клубный планшет у хостес.</li>
+                  <li>Телескопические дубовые раннеры на латунных штырях точно подстраиваются под любую длину банкетного стола.</li>
+                </ul>
+                <div class="atelier-note">
+                  В конце вечера каждый гость получает готовый 3-минутный анимационный фильм со всеми поздравлениями близких на долгую семейную память.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PILLAR 4 -->
+          <div class="pillar-panel" role="tabpanel" aria-labelledby="ptab-4" hidden="until-found">
+            <div class="pillar-panel-inner">
+              <div class="pillar-photos">
+                <div class="pillar-photo main">
+                  <img src="./assets/cyl_01.jpg" alt="Башня велюровых пирожных в форме цилиндрических свечей с шоколадным огоньком">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/cnc_v2_03.jpg" alt="Дубовый дегустационный флайт на 4 цилиндра с сухими съедобными вафельными ложечками сверху">
+                </div>
+                <div class="pillar-photo">
+                  <img src="./assets/cyl_03.jpg" alt="Выпечка фирменных хрустящих съедобных ложечек BM и подача панна-котты">
+                </div>
+              </div>
+              <div>
+                <div class="pillar-tag">Столп IV · Гастро-декор «Цилиндр и Свеча»</div>
+                <h3 class="pillar-heading">Муссовые десерты-свечи и панна-котта с сухими хрустящими съедобными ложечками</h3>
+                <p class="pillar-lead">
+                  Продолжаем эстетику свечей в кондитерской подаче: порционные пирожные в белом шоколадном велюре с тонким язычком пламени и десертные цилиндры, где съедобная ложечка остаётся идеально сухой и хрустящей до первой секунды десерта.
+                </p>
+                <ul class="pillar-points">
+                  <li>Инженерная геометрия съедобной ложки: монолитное черпало 3.5 мм без ослабляющих выбоин и аккуратный фиксирующий прилив на ручке — ложечка лежит горизонтально на кромке стекла, не намокает в креме и не ломается.</li>
+                  <li>Индивидуальные дубовые флайт-доски на 4 цилиндра (лосось, паштет, тирамису, манго) для авторского welcome-ужина.</li>
+                  <li>Устойчивые параметрические ЧПУ-подиумы под многоярусные десертные этажерки со скрытой тёплой подсветкой.</li>
+                </ul>
+                <div class="atelier-note">
+                  Гости съедают десерт вместе с ароматной песочно-вафельной ложечкой — ноль металлического звона приборов и чистый восторг в сторис.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLEAN PORTFOLIO WITH AESTHETIC FILTERS -->
+    <section class="section" id="portfolio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="atelier-kicker" style="margin-bottom: 8px;">Избранные истории</div>
+            <h2 class="section-title">Торжества по эстетике и настроению зала</h2>
+          </div>
+          <p class="section-sub">
+            Честная подборка камерных ужинов и усадебных приёмов с точным составом декора и палитрой площадки.
+          </p>
+        </div>
+
+        <div class="filter-bar" role="group" aria-label="Фильтр портфолио по эстетике">
+          <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">Все торжества</button>
+          <button type="button" class="filter-btn" data-filter="chamber" aria-pressed="false">Камерный ужин (20–45 гостей)</button>
+          <button type="button" class="filter-btn" data-filter="estate" aria-pressed="false">Усадебная классика</button>
+          <button type="button" class="filter-btn" data-filter="minimal" aria-pressed="false">Светлый минимализм</button>
+        </div>
+
+        <div class="portfolio-grid" id="portfolio-grid">
+          <article class="story-card" data-cat="estate">
+            <div class="story-img-wrap">
+              <img src="./assets/vase_02.jpg" alt="Высокие цветочные мосты и свечи в историческом зале">
+            </div>
+            <div class="story-body">
+              <div class="story-meta"><span>Усадьба Муравьёвых-Апостолов</span><span>74 гостя</span></div>
+              <h3 class="story-title">Белый сад над свечами в парадном зале</h3>
+              <p class="story-desc">Воздушные мосты 70 см из белой гортензии и роз, каскады цилиндрических свечей по 3 огня и дубовые именные ложементы.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-cat="chamber">
+            <div class="story-img-wrap">
+              <img src="./assets/variant_01.jpg" alt="Слоистые барханы цветного воска оттенков шампань, пудры и шалфея">
+            </div>
+            <div class="story-body">
+              <div class="story-meta"><span>Особняк Спиридонова</span><span>36 гостей</span></div>
+              <h3 class="story-title">Тёплые барханы шампани, терракоты и шалфея</h3>
+              <p class="story-desc">Семейный ужин за единым длинным столом: ручная наклонная засыпка воска в палитре зала, фото-колбы с историей пары и флайт-десерты.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-cat="minimal">
+            <div class="story-img-wrap">
+              <img src="./assets/v2_variant_03_twolayer.jpg" alt="Прозрачные свечи с пузырьками шампанского на льняной скатерти">
+            </div>
+            <div class="story-body">
+              <div class="story-meta"><span>Панорамная веранда · Серебряный Бор</span><span>52 гостя</span></div>
+              <h3 class="story-title">Хрустальный гель и пузырьки шампанского</h3>
+              <p class="story-desc">Чистый дневной свет, натуральный лён, двухслойные гелевые колонны с тысячами микропузырьков и велюровые пирожные-свечи.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-cat="chamber">
+            <div class="story-img-wrap">
+              <img src="./assets/variant_08.jpg" alt="Золотые линии кинцуги на стекле и косой срез воска с золотой микой">
+            </div>
+            <div class="story-body">
+              <div class="story-meta"><span>Камерный зал · Патриаршие</span><span>28 гостей</span></div>
+              <h3 class="story-title">Золотая мика и линии кинцуги на дубовом столе</h3>
+              <p class="story-desc">Ужин без скатертей на массиве дерева: косой срез воска 45° с мерцающим озерцом золотой слюды и капсула времени со свитками.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-cat="estate">
+            <div class="story-img-wrap">
+              <img src="./assets/cyl_v2_04.jpg" alt="Двухъярусная стеклянная бонбоньерка с трюфелями в золоте и свечой сверху">
+            </div>
+            <div class="story-body">
+              <div class="story-meta"><span>Villa Michetti</span><span>90 гостей</span></div>
+              <h3 class="story-title">Персональные цилиндры-бонбоньерки у каждого прибора</h3>
+              <p class="story-desc">Трюфели с сусальным золотом и макаронс в нижней камере, живой огонёк сверху и большой ИИ-мультфильм тостов на экране.</p>
+            </div>
+          </article>
+
+          <article class="story-card" data-cat="minimal">
+            <div class="story-img-wrap">
+              <img src="./assets/cyl_v2_05.jpg" alt="Светящийся ледяной цилиндр для шампанского с вмороженными белыми орхидеями">
+            </div>
+            <div class="story-body">
+              <div class="story-meta"><span>Стеклянная оранжерея · Москва</span><span>60 гостей</span></div>
+              <h3 class="story-title">Ледяные колонны с орхидеями и треугольные вазы</h3>
+              <p class="story-desc">Президиум с подсвеченным ледяным кулером из живых орхидей, скульптурные кластеры «Трилистник» и панна-котта с вафельной ложечкой.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE TABLE MOODBOARD ASSEMBLER & CONTACT FORM -->
+    <section class="section" id="moodboard" style="border-bottom: 0;">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="atelier-kicker" style="margin-bottom: 8px;">Конструктор концепции</div>
+            <h2 class="section-title">Соберите мудборд вашего стола за 2 минуты</h2>
+          </div>
+          <p class="section-sub">
+            Отметьте близкую палитру и элементы сервировки — декоратор подготовит живую раскладку под вашу площадку и точную смету без скрытых доплат.
+          </p>
+        </div>
+
+        <div class="moodboard-layout">
+          <div class="assembler-box">
+            <fieldset class="fieldset-atelier">
+              <legend>1. Палитра и фактура вечера</legend>
+              <div class="swatch-row">
+                <div class="swatch-opt">
+                  <input type="radio" id="pal-1" name="palette" value="Тёплый алебастр и шампань" checked>
+                  <label for="pal-1"><span class="swatch-dot" style="background:#efe6d5"></span><span>Алебастр и шампань</span></label>
+                </div>
+                <div class="swatch-opt">
+                  <input type="radio" id="pal-2" name="palette" value="Пудровый шёлк и латунь">
+                  <label for="pal-2"><span class="swatch-dot" style="background:#e6cbc5"></span><span>Пудра и латунь</span></label>
+                </div>
+                <div class="swatch-opt">
+                  <input type="radio" id="pal-3" name="palette" value="Натуральный дуб и шалфей">
+                  <label for="pal-3"><span class="swatch-dot" style="background:#b9c4b1"></span><span>Дуб и шалфей</span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="fieldset-atelier">
+              <legend>2. Элементы авторского гарнитура на столах гостей</legend>
+              <div class="pillars-checks">
+                <label class="check-card">
+                  <input type="checkbox" data-pillar="0" checked>
+                  <span>Свечи с УФ-фото на стекле</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" data-pillar="1" checked>
+                  <span>Скульптурные вазы / мосты 70 см</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" data-pillar="2" checked>
+                  <span>Дубовые QR-подносы + мультфильм</span>
+                </label>
+                <label class="check-card">
+                  <input type="checkbox" data-pillar="3" checked>
+                  <span>Пирожные-свечи и сухие ложечки</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="preview-strip" aria-label="Визуальное превью выбранного комплекта стола">
+              <div class="preview-thumb" data-thumb="0"><img src="./assets/eng_01.jpg" alt="Свечи с фото на стекле"></div>
+              <div class="preview-thumb" data-thumb="1"><img src="./assets/vase_01.jpg" alt="Треугольный цветочный кластер"></div>
+              <div class="preview-thumb" data-thumb="2"><img src="./assets/img_01_twolayer_tray.jpg" alt="Дубовый QR-поднос"></div>
+              <div class="preview-thumb" data-thumb="3"><img src="./assets/cnc_v2_03.jpg" alt="Десерты с сухими съедобными ложечками"></div>
+            </div>
+
+            <div class="mood-summary" id="mood-summary" role="status" aria-live="polite">
+              Выбран полный гарнитур «4 столпа» в палитре «Тёплый алебастр и шампань» — единый ансамбль света, флористики, дуба и десертной подачи.
+            </div>
+          </div>
+
+          <div class="atelier-form-box">
+            <form id="wedding-form" action="#moodboard" method="post" aria-labelledby="wedding-form-heading" novalidate>
+              <h3 id="wedding-form-heading" style="font-family:var(--font-serif);font-size:25px;font-weight:600;margin-bottom:14px;">Получить эскиз сервировки и смету</h3>
+
+              <div class="field">
+                <label for="w-name">Ваше имя <span aria-hidden="true" style="color:var(--bronze)">*</span></label>
+                <span id="w-name-hint" class="field-hint">Как к вам обращаться</span>
+                <input type="text" id="w-name" name="bride_name" class="input-light" required autocomplete="name" aria-describedby="w-name-hint" data-error="w-name-err">
+                <div id="w-name-err" class="error-msg">Пожалуйста, напишите ваше имя.</div>
+              </div>
+
+              <div class="field">
+                <label for="w-contact">Телефон или Telegram в любом формате <span aria-hidden="true" style="color:var(--bronze)">*</span></label>
+                <span id="w-contact-hint" class="field-hint">Без строгой маски: +7 999..., 8999... или @никнейм — мы напишем бережно в мессенджер</span>
+                <input type="text" id="w-contact" name="contact" class="input-light" required autocomplete="tel" autocorrect="off" spellcheck="false" aria-describedby="w-contact-hint" data-error="w-contact-err">
+                <div id="w-contact-err" class="error-msg">Укажите номер телефона или @ник в Telegram, чтобы мы прислали мудборд.</div>
+                <div id="w-polite" class="polite-light" role="status"></div>
+              </div>
+
+              <div class="field">
+                <label for="w-notes">Дата, площадка (если уже выбрана) и пожелания</label>
+                <span id="w-notes-hint" class="field-hint">Клавиша Enter спокойно переносит строку — можно описать мечты списком</span>
+                <textarea id="w-notes" name="wishes" class="textarea-light" aria-describedby="w-notes-hint" placeholder="Например: конец августа, около 55 гостей, любим тёплый живой свет свечей, хотим удивить родителей архивными фотографиями на бокалах..."></textarea>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;">
+                <button type="submit" class="btn-atelier" id="w-submit">Прислать мудборд и расчёт в Telegram</button>
+                <span id="w-result" style="font-size:13px;color:#2f6f4e;" role="status" aria-live="polite"></span>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© BM Decor (`bmdecor.ru`) — Ателье свадебной режиссуры, свечей и авторского стола. Москва.</div>
+      <div>Корпоративное и IT-направление студии: <a href="../artsdecor/" style="color:var(--ink-primary)">artsdecor.ru (Инженерная застройка Dark IDE)</a></div>
+    </div>
+  </footer>
+
+  <!-- TOP-LAYER TOAST -->
+  <div role="region" aria-label="Уведомления">
+    <div id="copy-toast" class="toast-popover" popover="manual">
+      <span id="copy-toast-text">Скопировано</span>
+      <button type="button" class="toast-close" popovertarget="copy-toast" popovertargetaction="hide" aria-label="Закрыть уведомление">✕</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. 1-Click Copy Contacts with Popover="manual" Toast
+    (() => {
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      const announcer = document.getElementById('sr-announcer');
+      let timer = null;
+
+      const notify = (msg) => {
+        toastText.textContent = msg;
+        if (typeof document.ariaNotify === 'function') {
+          document.ariaNotify(msg);
+        } else if (announcer) {
+          announcer.textContent = '';
+          setTimeout(() => { announcer.textContent = msg; }, 40);
+        }
+        if (typeof toast.showPopover === 'function') {
+          if (!toast.matches(':popover-open')) toast.showPopover();
+        } else {
+          toast.classList.add(':popover-open');
+        }
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (toast.matches(':focus-within')) return;
+          if (typeof toast.hidePopover === 'function' && toast.matches(':popover-open')) {
+            toast.hidePopover();
+          } else {
+            toast.classList.remove(':popover-open');
+          }
+        }, 2800);
+      };
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.getAttribute('data-copy');
+          const lbl = btn.getAttribute('data-label') || 'Контакт';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(val);
+            }
+          } catch (_) {}
+          btn.classList.add('is-copied');
+          const icon = btn.querySelector('.copy-icon');
+          if (icon) icon.textContent = '✓';
+          notify(`${lbl} скопирован: ${val}`);
+          setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (icon) icon.textContent = '⧉';
+          }, 1800);
+        });
+      });
+    })();
+
+    // 2. 4 Pillars Accessible Tablist
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.pillar-tab'));
+      const panels = Array.from(document.querySelectorAll('.pillar-panel'));
+
+      const activate = (selected, focus = false) => {
+        tabs.forEach((tab, i) => {
+          const active = tab === selected;
+          tab.setAttribute('aria-selected', active ? 'true' : 'false');
+          tab.toggleAttribute('focusgroupstart', active);
+          tab.tabIndex = active ? 0 : -1;
+          const panel = panels[i];
+          if (active) {
+            panel.removeAttribute('hidden');
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+        });
+        if (focus) selected.focus();
+      };
+
+      tabs.forEach((tab, i) => {
+        tab.tabIndex = i === 0 ? 0 : -1;
+        tab.addEventListener('click', () => activate(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let next = null;
+          if (e.key === 'ArrowRight') next = (i + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') next = 0;
+          if (e.key === 'End') next = tabs.length - 1;
+          if (next !== null) {
+            e.preventDefault();
+            activate(tabs[next], true);
+          }
+        });
+      });
+
+      panels.forEach((p, i) => p.addEventListener('beforematch', () => activate(tabs[i], false)));
+    })();
+
+    // 3. Portfolio Aesthetic Filter
+    (() => {
+      const btns = Array.from(document.querySelectorAll('.filter-btn'));
+      const cards = Array.from(document.querySelectorAll('.story-card'));
+
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.getAttribute('data-filter');
+          btns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+          cards.forEach((c) => {
+            c.hidden = !(cat === 'all' || c.getAttribute('data-cat') === cat);
+          });
+        });
+      });
+    })();
+
+    // 4. Moodboard Live Configurator + Gentle Form Validation
+    (() => {
+      const radios = Array.from(document.querySelectorAll('input[name="palette"]'));
+      const checks = Array.from(document.querySelectorAll('input[data-pillar]'));
+      const thumbs = Array.from(document.querySelectorAll('[data-thumb]'));
+      const summary = document.getElementById('mood-summary');
+
+      const updateMoodboard = () => {
+        const pal = (radios.find((r) => r.checked) || radios[0]).value;
+        let count = 0;
+        checks.forEach((ch) => {
+          const idx = Number(ch.getAttribute('data-pillar'));
+          if (thumbs[idx]) thumbs[idx].classList.toggle('is-muted', !ch.checked);
+          if (ch.checked) count++;
+        });
+        summary.textContent = count > 0
+          ? `Выбрано столпов декора: ${count} из 4 · Палитра: «${pal}». Гарнитур готов к расчёту под количество столов.`
+          : `Отметьте хотя бы один элемент гарнитура · Палитра: «${pal}».`;
+      };
+
+      radios.forEach((r) => r.addEventListener('change', updateMoodboard));
+      checks.forEach((c) => c.addEventListener('change', updateMoodboard));
+
+      const form = document.getElementById('wedding-form');
+      const contact = document.getElementById('w-contact');
+      const polite = document.getElementById('w-polite');
+      const res = document.getElementById('w-result');
+
+      contact.addEventListener('blur', () => {
+        const v = contact.value.trim();
+        if (!v || v.startsWith('@') || /[a-zA-Zа-яА-Я]/.test(v)) {
+          polite.classList.remove('is-visible');
+          return;
+        }
+        const digits = v.replace(/\D/g, '');
+        if (digits.length > 0 && (digits.length < 10 || digits.length > 15)) {
+          polite.textContent = `Пожалуйста, проверьте номер: сейчас указано ${digits.length} цифр (обычно 10–11).`;
+          polite.classList.add('is-visible');
+        } else {
+          polite.classList.remove('is-visible');
+        }
+      });
+
+      contact.addEventListener('input', () => polite.classList.remove('is-visible'));
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameEl = document.getElementById('w-name');
+        let bad = null;
+        [nameEl, contact].forEach((el) => {
+          const empty = !el.value.trim();
+          el.classList.toggle('user-invalid-fallback', empty);
+          el.setAttribute('aria-invalid', empty ? 'true' : 'false');
+          if (empty && !bad) bad = el;
+        });
+        if (bad) {
+          bad.focus();
+          return;
+        }
+        const btn = document.getElementById('w-submit');
+        btn.disabled = true;
+        res.textContent = '✓ Мудборд сохранён! Декоратор бережно напишет вам в мессенджер с эскизом стола.';
+        setTimeout(() => { btn.disabled = false; }, 2000);
+      });
+    })();
+  </script>
+</body>
+</html>

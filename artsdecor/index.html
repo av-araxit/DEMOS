@@ -1,0 +1,1954 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>АртСтройДекор — Инженерная застройка IT-конференций и технофорумов</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' shape-rendering='crispEdges'%3E%3Crect width='16' height='16' fill='%23181818'/%3E%3Crect x='2' y='2' width='5' height='5' fill='%23ffffff'/%3E%3Crect x='9' y='2' width='5' height='5' fill='%237c7c7c'/%3E%3Crect x='2' y='9' width='5' height='5' fill='%237c7c7c'/%3E%3Crect x='9' y='9' width='5' height='5' fill='%23ff5a1f'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      /* 4-Level Surface Scale (DARK_UI_PATTERNS.md) */
+      --surface-1: #121417;
+      --surface-2: #181a1f;
+      --surface-2-hover: color-mix(in srgb, #181a1f, #ffffff 4%);
+      --surface-3: #1f1f1f;
+      --surface-3-alt: #1a1d23;
+      --surface-3-hover: #282828;
+      --surface-4: #2c3038;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #aaaaaa;
+      --text-muted: #78808c;
+      --subtle-hint: #525866;
+
+      --accent: #ff5a1f;
+      --accent-hover: #e64e17;
+      --amber: #f59e0b;
+      --divider: #262a32;
+      --quote-divider: #383838;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+      --container: 1240px;
+      --radius-btn: 7px;
+      --radius-card: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--surface-1);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--surface-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 32px;
+    }
+
+    /* DARK_UI_PATTERNS.md Button System: border: 0, box-shadow: none, radius 7px */
+    .btn-ui {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 28px;
+      padding: 4px 10px 5px 10px;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-2);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .btn-ui:hover {
+      background-color: var(--surface-3-hover);
+      color: var(--text-secondary);
+    }
+
+    .btn-ui:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-ui.is-copied {
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 20px;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--accent);
+      color: #ffffff;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 2px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 42px;
+      padding: 0 18px;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-3);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+
+    .btn-secondary:hover {
+      background-color: var(--surface-3-hover);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(24, 26, 31, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      flex: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .brand-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle-hint);
+      line-height: 16px;
+      height: 16px;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .copy-icon {
+      font-size: 11px;
+      opacity: 0.65;
+    }
+
+    .sister-link {
+      background-color: #23262e;
+      color: #cbd5e1;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      padding-top: 52px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .spec-box {
+      background-color: var(--surface-3-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .spec-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* HERO ARCHITECTURAL CAD BLUEPRINT */
+    .blueprint-frame {
+      background-color: var(--surface-2);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+
+    .blueprint-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .blueprint-status {
+      color: #4ade80;
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      background-color: #14171c;
+    }
+
+    /* TRUST STRIP (NO MARQUEE — STATIC ARCHITECTURAL BAR) */
+    .trust-strip {
+      background-color: var(--surface-2);
+      border-bottom: 1px solid var(--divider);
+      padding: 18px 0;
+    }
+
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .trust-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .trust-logos {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .client-badge {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .client-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #e2e8f0;
+    }
+
+    .client-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* SECTION HEADERS */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 46ch;
+    }
+
+    /* INTERACTIVE SCENARIO TABS (modern-web-guidance: tabs + DARK_UI_PATTERNS.md) */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zone-tab {
+      position: relative;
+      flex: none;
+      height: 34px;
+      padding: 6px 14px 8px 14px;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-2);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .zone-tab:hover {
+      background-color: var(--surface-3-hover);
+      color: var(--text-secondary);
+    }
+
+    .zone-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Selected tab: shape indicator (border-block-end on ::after) + surface shift, NO dimension/weight change */
+    .zone-tab[aria-selected="true"] {
+      background-color: var(--surface-3-hover);
+      color: #f8fafc;
+    }
+
+    .zone-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 0 10px;
+      border-block-end: 2px solid var(--accent);
+    }
+
+    .panels-stack {
+      display: grid;
+    }
+
+    .zone-panel {
+      grid-area: 1 / 1;
+    }
+
+    /* Inner wrapper holds padding/background so hidden="until-found" leaves zero visual strip */
+    .zone-panel-inner {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      background-color: var(--surface-3);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      align-items: center;
+    }
+
+    .zone-diagram-wrap {
+      background-color: #15181d;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .zone-diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    .zone-heading {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .zone-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .spec-table {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spec-cell {
+      background-color: #25272c;
+      border-radius: 7px;
+      padding: 10px 12px;
+    }
+
+    .spec-cell-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-cell-v {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    /* DARK_UI_PATTERNS.md Quote / Help Callout: #282828 + 3px solid #ff5a1f */
+    .eng-callout {
+      background-color: #282828;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 7px 7px 0;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #d4d8e0;
+      line-height: 1.5;
+    }
+
+    .eng-callout-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* IT CASE STUDIES */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .case-card {
+      background-color: var(--surface-3);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .case-client {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .case-venue {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .case-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .case-summary {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--quote-divider);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* SMART FLOOR-PLAN FORM */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .calc-card {
+      background-color: var(--surface-2);
+      border-radius: var(--radius-card);
+      padding: 28px;
+    }
+
+    .fieldset-clean {
+      border: 0;
+      margin-bottom: 20px;
+    }
+
+    .fieldset-clean legend {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .format-radios {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .radio-pill {
+      position: relative;
+    }
+
+    .radio-pill input {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .radio-pill label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-3);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .radio-pill label:hover {
+      background-color: var(--surface-3-hover);
+    }
+
+    .radio-pill input:checked + label {
+      background-color: #3f3f46;
+      color: #f8fafc;
+    }
+
+    .radio-pill input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Seamless Surface-3 Input (DARK_UI_PATTERNS.md: border 0, #1f1f1f, scrollbar-width none) */
+    .input-clean,
+    .textarea-clean {
+      width: 100%;
+      border: 0;
+      outline: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-3);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.45;
+      padding: 11px 14px;
+      transition: background-color 0.14s ease;
+    }
+
+    .input-clean:hover,
+    .textarea-clean:hover,
+    .input-clean:focus,
+    .textarea-clean:focus {
+      background-color: var(--surface-3-hover);
+    }
+
+    .input-clean:focus-visible,
+    .textarea-clean:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .textarea-clean {
+      min-height: 92px;
+      resize: vertical;
+      scrollbar-width: none;
+    }
+
+    .textarea-clean::-webkit-scrollbar {
+      display: none;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) {
+      outline: 1.5px solid #f87171 !important;
+      background-color: #291d1f;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12px;
+      color: #fca5a5;
+      margin-top: 2px;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+      display: block;
+    }
+
+    .polite-check {
+      display: none;
+      background-color: #282828;
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .polite-check.is-visible {
+      display: block;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .form-status {
+      font-size: 13px;
+      color: #4ade80;
+    }
+
+    /* FOOTER */
+    .site-footer {
+      padding: 28px 0 40px;
+      background-color: var(--surface-1);
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* TOP-LAYER POPOVER TOAST (modern-web-guidance: persistent-toast-notifications) */
+    .toast-region {
+      position: fixed;
+      inset: auto 24px 24px auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-popover {
+      position: fixed;
+      inset: auto 24px 24px auto;
+      margin: 0;
+      border: 0;
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-btn);
+      background-color: #282828;
+      color: #f8fafc;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      pointer-events: auto;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, overlay 0.18s ease, display 0.18s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .toast-popover:is(:popover-open, .\:popover-open) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      .toast-popover:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-popover {
+        transition: none;
+      }
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .toast-close {
+      height: 24px;
+      width: 24px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .toast-close:hover {
+      background-color: #383838;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .zone-panel-inner,
+      .cases-grid,
+      .calc-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen reader live region for clipboard & form feedback -->
+  <p class="visually-hidden">Системные уведомления страницы</p>
+  <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <svg class="brand-mark" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
+          <rect width="16" height="16" fill="#1f1f1f"/>
+          <rect x="2" y="2" width="5" height="5" fill="#ffffff"/>
+          <rect x="9" y="2" width="5" height="5" fill="#7c7c7c"/>
+          <rect x="2" y="9" width="5" height="5" fill="#7c7c7c"/>
+          <rect x="9" y="9" width="5" height="5" fill="#ff5a1f"/>
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title">АРТСТРОЙДЕКОР</span>
+          <span class="brand-hint">ARTSDECOR.RU · ЦЕХ И ЗАСТРОЙКА IT-СОБЫТИЙ</span>
+        </div>
+      </div>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="#zones" class="btn-ui">6 зон зала</a>
+        <a href="#cases" class="btn-ui">IT-кейсы</a>
+        <a href="#calc" class="btn-ui">Расчёт по плану</a>
+        <a href="../bmdecor/" class="btn-ui sister-link" title="Перейти на дневную тему частных торжеств">BM Decor · Свадьбы ↗</a>
+      </nav>
+
+      <div class="contact-bar" aria-label="Быстрое копирование контактов">
+        <button type="button" class="btn-ui mono-tag" data-copy="+7 (495) 128-44-90" data-label="Телефон">
+          <span>+7 (495) 128-44-90</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+        <button type="button" class="btn-ui mono-tag" data-copy="eng@artsdecor.ru" data-label="Почта">
+          <span>eng@artsdecor.ru</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+        <button type="button" class="btn-ui mono-tag" data-copy="@artsdecor_eng" data-label="Telegram">
+          <span>@artsdecor_eng</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>ПРОИЗВОДСТВО В МОСКВЕ 1 800 М² · ЧПУ · МЕТАЛЛ · АКУСТИКА</span>
+          </div>
+          <h1>Инженерная застройка пространств для IT-конференций, клиентских дней и технофорумов</h1>
+          <p class="hero-lead">
+            Проектируем и строим среду, в которой разработчикам и партнёрам удобно слушать доклады и общаться часами: антибликовые Keynote-сцены под 4K-трансляцию кода, тихие акустические хабы с маркерными стенами и столы с питанием USB-C 65W.
+          </p>
+          <div class="hero-actions">
+            <a href="#calc" class="btn-primary">Рассчитать застройку по плану зала</a>
+            <a href="#zones" class="btn-secondary">Конструктив 6 зон зала</a>
+          </div>
+          <div class="hero-specs">
+            <div class="spec-box">
+              <div class="spec-val">6–8 часов</div>
+              <div class="spec-lbl">Чистовой ночной монтаж зала модулями высокой заводской готовности</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-val">±0.4 мм</div>
+              <div class="spec-lbl">Точность ЧПУ-стыков каше экрана, трибун и демо-стоек без щелей</div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-val">0 проводов</div>
+              <div class="spec-lbl">100% скрытая разводка силовых и патч-линий внутри стальных каркасов</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- ARCHITECTURAL CAD / AXONOMETRIC PLAN OF IT HALL -->
+        <div class="blueprint-frame">
+          <div class="blueprint-topbar">
+            <span>CAD-СХЕМА ПОТОКОВ · ЗАЛ 1 500 М² · 750 ИНЖЕНЕРОВ</span>
+            <span class="blueprint-status">● ГОТОВНОСТЬ УЗЛОВ 100%</span>
+          </div>
+          <svg class="blueprint-svg" viewBox="0 0 540 370" role="img" aria-label="Инженерная схема зонирования IT-конференции">
+            <defs>
+              <pattern id="cadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
+                <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#1e232b" stroke-width="1"/>
+              </pattern>
+            </defs>
+            <rect width="540" height="370" fill="url(#cadGrid)"/>
+
+            <!-- Outer Hall Perimeter -->
+            <rect x="20" y="20" width="500" height="330" rx="6" fill="none" stroke="#333945" stroke-width="1.5"/>
+
+            <!-- 01. Keynote Anti-Glare Stage -->
+            <g>
+              <rect x="34" y="34" width="250" height="122" rx="5" fill="#1b1f27" stroke="#475569" stroke-width="1.2"/>
+              <rect x="52" y="44" width="214" height="14" rx="2" fill="#0d0f12" stroke="#ff5a1f" stroke-width="1.5"/>
+              <text x="159" y="54" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="8.5">LED 16:9 · DEEP MATTE CACHE (0% GLARE)</text>
+              <!-- Speaker podium with protected water niche -->
+              <rect x="218" y="72" width="36" height="20" rx="2" fill="#262b35" stroke="#94a3b8" stroke-width="1"/>
+              <text x="236" y="85" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="7.5">PODIUM</text>
+              <!-- Seating rows -->
+              <g stroke="#334155" stroke-width="3" stroke-linecap="round">
+                <line x1="56" y1="84" x2="196" y2="84"/>
+                <line x1="56" y1="98" x2="196" y2="98"/>
+                <line x1="56" y1="112" x2="196" y2="112"/>
+                <line x1="56" y1="126" x2="196" y2="126"/>
+              </g>
+              <text x="44" y="147" fill="#ff5a1f" font-family="monospace" font-size="9.5" font-weight="600">01 KEYNOTE-СЦЕНА · 4K BROADCAST</text>
+            </g>
+
+            <!-- 02. Quiet Architecture Whiteboard Pods -->
+            <g>
+              <rect x="302" y="34" width="204" height="122" rx="5" fill="#1b1f27" stroke="#3f4756" stroke-width="1.2"/>
+              <path d="M 318 56 H 392 V 108 H 318 Z" fill="#15181e" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 3"/>
+              <line x1="324" y1="60" x2="386" y2="60" stroke="#f8fafc" stroke-width="2"/>
+              <text x="355" y="84" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8">WHITEBOARD</text>
+              <text x="355" y="96" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="8">-12 dB FELT</text>
+
+              <path d="M 412 56 H 488 V 108 H 412 Z" fill="#15181e" stroke="#64748b" stroke-width="1.5" stroke-dasharray="6 3"/>
+              <line x1="418" y1="60" x2="482" y2="60" stroke="#f8fafc" stroke-width="2"/>
+              <text x="450" y="84" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="8">ARCH POD #2</text>
+              <text x="450" y="96" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="8">3500K LINE</text>
+              <text x="314" y="147" fill="#f59e0b" font-family="monospace" font-size="9.5">02 ТИХИЕ ХАБЫ С МАРКЕРНОЙ СТЕНОЙ</text>
+            </g>
+
+            <!-- 06. Airport Wayfinding Axis -->
+            <g>
+              <rect x="34" y="168" width="472" height="34" rx="4" fill="#161920" stroke="#2d333f" stroke-width="1"/>
+              <circle cx="54" cy="185" r="7" fill="#ff5a1f"/>
+              <text x="54" y="188" text-anchor="middle" fill="#fff" font-family="monospace" font-size="8.5" font-weight="700">06</text>
+              <text x="72" y="188" fill="#e2e8f0" font-family="monospace" font-size="9.5">АЭРОПОРТОВАЯ НАВИГАЦИЯ H=2200: ЗАЛ A ← · КОФЕ 10М · WC 15М · AIR LOUNGE →</text>
+            </g>
+
+            <!-- 03. USB-C 65W Networking Tables -->
+            <g>
+              <rect x="34" y="214" width="166" height="122" rx="5" fill="#1b1f27" stroke="#3f4756" stroke-width="1.2"/>
+              <circle cx="78" cy="264" r="20" fill="#14171c" stroke="#94a3b8" stroke-width="1.2"/>
+              <circle cx="78" cy="264" r="4" fill="#ff5a1f"/>
+              <circle cx="148" cy="264" r="20" fill="#14171c" stroke="#94a3b8" stroke-width="1.2"/>
+              <circle cx="148" cy="264" r="4" fill="#ff5a1f"/>
+              <text x="113" y="304" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="8">4× USB-C PD 65W + КРЮЧКИ</text>
+              <text x="44" y="324" fill="#cbd5e1" font-family="monospace" font-size="9">03 СТОЛЫ С ЗАРЯДКОЙ</text>
+            </g>
+
+            <!-- 04. Concept-Store Swag Drop -->
+            <g>
+              <rect x="212" y="214" width="142" height="122" rx="5" fill="#1b1f27" stroke="#3f4756" stroke-width="1.2"/>
+              <rect x="226" y="232" width="114" height="22" rx="3" fill="#14171c" stroke="#64748b" stroke-width="1"/>
+              <text x="283" y="246" text-anchor="middle" fill="#e2e8f0" font-family="monospace" font-size="8">РЕЙЛ S / M / L / XL</text>
+              <rect x="226" y="264" width="34" height="28" rx="2" fill="#252a34"/>
+              <rect x="266" y="264" width="34" height="28" rx="2" fill="#252a34"/>
+              <rect x="306" y="264" width="34" height="28" rx="2" fill="#252a34"/>
+              <text x="222" y="324" fill="#cbd5e1" font-family="monospace" font-size="9">04 МЕРЧ-БУТИК БЕЗ ОЧЕРЕДИ</text>
+            </g>
+
+            <!-- 05. Physical Git-Graph Wall -->
+            <g>
+              <rect x="366" y="214" width="140" height="122" rx="5" fill="#1b1f27" stroke="#3f4756" stroke-width="1.2"/>
+              <path d="M 382 252 H 488" stroke="#38bdf8" stroke-width="2"/>
+              <path d="M 402 252 C 414 252, 416 276, 430 276 H 478" fill="none" stroke="#ff5a1f" stroke-width="2"/>
+              <path d="M 424 252 C 434 252, 436 236, 448 236 H 484" fill="none" stroke="#4ade80" stroke-width="1.8"/>
+              <circle cx="402" cy="252" r="3.5" fill="#38bdf8"/>
+              <circle cx="430" cy="276" r="3.5" fill="#ff5a1f"/>
+              <circle cx="458" cy="276" r="3.5" fill="#ff5a1f"/>
+              <circle cx="448" cy="236" r="3.5" fill="#4ade80"/>
+              <circle cx="484" cy="252" r="4" fill="#ffffff"/>
+              <text x="382" y="302" fill="#94a3b8" font-family="monospace" font-size="7.8">git branch: infra / ml / core</text>
+              <text x="376" y="324" fill="#cbd5e1" font-family="monospace" font-size="9">05 GIT-СТЕНД КОМАНД</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRUST BAR OF REAL IT CLIENTS -->
+    <section class="trust-strip" aria-label="Заказчики из IT-индустрии">
+      <div class="container trust-inner">
+        <span class="trust-caption">Реальные застройки для инженерных команд:</span>
+        <div class="trust-logos">
+          <div class="client-badge">
+            <span class="client-name">YANDEX</span>
+            <span class="client-meta">/ Клиентский день</span>
+          </div>
+          <div class="client-badge">
+            <span class="client-name">РОСТЕЛЕКОМ</span>
+            <span class="client-meta">/ Техфорум</span>
+          </div>
+          <div class="client-badge">
+            <span class="client-name">К2ТЕХ</span>
+            <span class="client-meta">/ Инженерная конф.</span>
+          </div>
+          <div class="client-badge">
+            <span class="client-name">ORION SOFT</span>
+            <span class="client-meta">/ Digital Race</span>
+          </div>
+          <div class="client-badge">
+            <span class="client-name">TECH2B CONF</span>
+            <span class="client-meta">/ Главная сцена</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE 6-ZONE SCENARIO SWITCHER -->
+    <section class="section" id="zones">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Модульная архитектура IT-события</div>
+            <h2 class="section-title">6 функциональных зон без бутафории и визуального шума</h2>
+          </div>
+          <p class="section-sub">
+            70% ценности офлайн-встречи — спокойный разговор коллег в продуманном зале. Переключайте узлы, чтобы проверить габариты, акустику и конструктив цеха.
+          </p>
+        </div>
+
+        <div class="tabs-bar" focusgroup="tablist nomemory" role="tablist" aria-label="Сценарий IT-события по зонам">
+          <button type="button" class="zone-tab" role="tab" id="tab-z1" aria-selected="true" focusgroupstart>01. Keynote-сцена без бликов</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-z2" aria-selected="false">02. Тихие хабы с досками</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-z3" aria-selected="false">03. Столы с USB-C 65W</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-z4" aria-selected="false">04. Мерч-станция бутик</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-z5" aria-selected="false">05. Физический Git-граф</button>
+          <button type="button" class="zone-tab" role="tab" id="tab-z6" aria-selected="false">06. Аэропортовая навигация</button>
+        </div>
+
+        <div class="panels-stack">
+          <!-- PANEL 01 -->
+          <div class="zone-panel" role="tabpanel" aria-labelledby="tab-z1" tabindex="0">
+            <div class="zone-panel-inner">
+              <div class="zone-diagram-wrap">
+                <svg class="zone-diagram-svg" viewBox="0 0 480 280" role="img" aria-label="Чертёж антибликовой Keynote-сцены">
+                  <rect width="480" height="280" rx="6" fill="#12151a"/>
+                  <!-- Matte Cache Portal -->
+                  <rect x="40" y="34" width="400" height="176" rx="3" fill="#181b20" stroke="#334155" stroke-width="1.2"/>
+                  <!-- LED Screen -->
+                  <rect x="74" y="54" width="332" height="128" fill="#0b0d10" stroke="#ff5a1f" stroke-width="1.5"/>
+                  <text x="94" y="84" fill="#38bdf8" font-family="monospace" font-size="11">fn deploy_cluster(nodes: usize) -&gt; Result&lt;()&gt; {</text>
+                  <text x="108" y="102" fill="#94a3b8" font-family="monospace" font-size="11">let latency_p99 = measure_mesh(0.42); // ms</text>
+                  <text x="108" y="120" fill="#4ade80" font-family="monospace" font-size="11">assert!(contrast_ratio &gt;= 18.5);</text>
+                  <text x="94" y="138" fill="#38bdf8" font-family="monospace" font-size="11">}</text>
+                  <!-- Stage Deck -->
+                  <rect x="24" y="210" width="432" height="24" fill="#1f242d" stroke="#475569"/>
+                  <!-- Speaker Lectern with recessed water cup -->
+                  <rect x="336" y="152" width="48" height="58" rx="2" fill="#252a34" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <rect x="368" y="158" width="10" height="12" fill="#0f172a" stroke="#38bdf8" stroke-width="1"/>
+                  <!-- Floor confidence timer -->
+                  <rect x="210" y="203" width="60" height="7" fill="#ff5a1f"/>
+                  <text x="44" y="256" fill="#94a3b8" font-family="monospace" font-size="10">КАШЕ: ЧЁРНЫЙ СУПЕРМАТ &lt;2 GU · НИША СТАКАНА -80 ММ · ТАЙМЕР В ПОЛУ</text>
+                </svg>
+              </div>
+              <div>
+                <div class="zone-code">МОДУЛЬ 01 // BROADCAST-READY KEYNOTE STAGE</div>
+                <h3 class="zone-heading">Антибликовая сцена с глубоким матовым каше под слайды с кодом</h3>
+                <p class="zone-desc">
+                  Глянцевый пластик вокруг экрана даёт паразитные блики от софитов и убивает контраст тёмных IDE-слайдов. Мы обшиваем портал светопоглощающим графитовым каше с бесшовной ЧПУ-подгонкой и прячем коммутацию внутрь трибуны.
+                </p>
+                <div class="spec-table">
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ПОКРЫТИЕ ПОРТАЛА</div>
+                    <div class="spec-cell-v">Матовый бархат-графит / эмаль &lt; 2 GU</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ТРИБУНА СПИКЕРА</div>
+                    <div class="spec-cell-v">Скрытый HDMI/USB-C + ниша воды −80 мм</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ДОПУСК СТЫКА КАШЕ</div>
+                    <div class="spec-cell-v">±0.4 мм к шагу LED-кабинетов</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ВРЕМЯ СБОРКИ</div>
+                    <div class="spec-cell-v">3.5 часа бригадой из 4 монтажников</div>
+                  </div>
+                </div>
+                <div class="eng-callout">
+                  <div class="eng-callout-title">Забота о докладчике</div>
+                  Стакан воды утоплен в изолированную нижнюю шахту справа от полки ноутбука — спикер физически не может опрокинуть воду на клавиатуру MacBook во время live-демо.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 02 -->
+          <div class="zone-panel" role="tabpanel" aria-labelledby="tab-z2" hidden="until-found">
+            <div class="zone-panel-inner">
+              <div class="zone-diagram-wrap">
+                <svg class="zone-diagram-svg" viewBox="0 0 480 280" role="img" aria-label="Чертёж тихого акустического хаба с маркерной стеной">
+                  <rect width="480" height="280" rx="6" fill="#12151a"/>
+                  <!-- Acoustic CNC slats left & right -->
+                  <g fill="#262b35" stroke="#475569" stroke-width="1">
+                    <rect x="54" y="42" width="14" height="184" rx="2"/>
+                    <rect x="76" y="42" width="14" height="184" rx="2"/>
+                    <rect x="98" y="42" width="14" height="184" rx="2"/>
+                    <rect x="368" y="42" width="14" height="184" rx="2"/>
+                    <rect x="390" y="42" width="14" height="184" rx="2"/>
+                    <rect x="412" y="42" width="14" height="184" rx="2"/>
+                  </g>
+                  <!-- Matte Whiteboard center -->
+                  <rect x="124" y="50" width="232" height="132" rx="4" fill="#1d222b" stroke="#f8fafc" stroke-width="1.5"/>
+                  <rect x="144" y="74" width="64" height="34" rx="3" fill="none" stroke="#38bdf8" stroke-width="1.5"/>
+                  <text x="176" y="95" text-anchor="middle" fill="#38bdf8" font-family="monospace" font-size="10">API GW</text>
+                  <line x1="208" y1="91" x2="256" y2="91" stroke="#ff5a1f" stroke-width="1.5"/>
+                  <rect x="256" y="74" width="76" height="34" rx="3" fill="none" stroke="#4ade80" stroke-width="1.5"/>
+                  <text x="294" y="95" text-anchor="middle" fill="#4ade80" font-family="monospace" font-size="10">ClickHouse</text>
+                  <!-- Coffee shelf -->
+                  <rect x="124" y="192" width="232" height="12" rx="2" fill="#ff5a1f"/>
+                  <text x="54" y="256" fill="#94a3b8" font-family="monospace" font-size="10">АКУСТИЧЕСКИЙ ВОЙЛОК ПЭТ 24 ММ · СНИЖЕНИЕ ГУЛА -12 ДБ · ПОЛКА ПОД КОФЕ</text>
+                </svg>
+              </div>
+              <div>
+                <div class="zone-code">МОДУЛЬ 02 // QUIET ARCHITECTURE WHITEBOARD PODS</div>
+                <h3 class="zone-heading">Тихие акустические хабы со встроенной маркерной стеной</h3>
+                <p class="zone-desc">
+                  В общем фойе на 700 человек невозможно обсуждать архитектуру из-за гула. Полуоткрытые ниши из ЧПУ-ламелей и плотного акустического войлока гасят эхо на 10–12 дБ и дают инженерам чистую матовую стену для схем.
+                </p>
+                <div class="spec-table">
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ШУМОПОДАВЛЕНИЕ</div>
+                    <div class="spec-cell-v">−10…12 дБ внутри контура (NRC 0.85)</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">РАБОЧАЯ ПОВЕРХНОСТЬ</div>
+                    <div class="spec-cell-v">Матовое стекло / эмаль под маркеры</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ГАБАРИТЫ ЯЧЕЙКИ</div>
+                    <div class="spec-cell-v">2400 × 1400 × 2300 мм (до 6 человек)</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">СВЕТ ВНУТРИ НИШИ</div>
+                    <div class="spec-cell-v">Линейный тёплый 3500K CRI 95+ без теней</div>
+                  </div>
+                </div>
+                <div class="eng-callout">
+                  <div class="eng-callout-title">Естественный нетворкинг</div>
+                  Под маркерной плоскостью встроена дубовая полка 180 мм под стаканы с фильтром и магнитный лоток со свежими маркерами — руки свободны для рисования пайплайнов.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 03 -->
+          <div class="zone-panel" role="tabpanel" aria-labelledby="tab-z3" hidden="until-found">
+            <div class="zone-panel-inner">
+              <div class="zone-diagram-wrap">
+                <svg class="zone-diagram-svg" viewBox="0 0 480 280" role="img" aria-label="Чертёж высокого нетворкинг-стола с USB-C 65W">
+                  <rect width="480" height="280" rx="6" fill="#12151a"/>
+                  <!-- Tabletop -->
+                  <rect x="90" y="64" width="300" height="18" rx="3" fill="#2c323d" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <!-- Center Power Hub -->
+                  <rect x="210" y="54" width="60" height="10" rx="2" fill="#ff5a1f"/>
+                  <text x="240" y="45" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="10">4× USB-C PD 65W</text>
+                  <!-- Hooks under tabletop -->
+                  <path d="M 126 82 V 102 Q 126 110 136 106" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                  <path d="M 354 82 V 102 Q 354 110 344 106" fill="none" stroke="#f59e0b" stroke-width="2.5"/>
+                  <text x="150" y="104" fill="#f59e0b" font-family="monospace" font-size="9.5">← КРЮК ПОД РЮКЗАК 15 КГ</text>
+                  <!-- Central steel column with hidden cable -->
+                  <rect x="228" y="82" width="24" height="136" fill="#1e232b" stroke="#64748b"/>
+                  <line x1="240" y1="82" x2="240" y2="218" stroke="#ff5a1f" stroke-dasharray="4 3"/>
+                  <!-- Lower shelf for empty cups -->
+                  <rect x="160" y="156" width="160" height="10" rx="2" fill="#262b35" stroke="#94a3b8"/>
+                  <text x="240" y="148" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="9">НИЖНЯЯ ПОЛКА ПУСТОЙ ПОСУДЫ</text>
+                  <!-- Heavy Steel Base -->
+                  <rect x="140" y="218" width="200" height="12" rx="2" fill="#334155"/>
+                  <text x="64" y="256" fill="#94a3b8" font-family="monospace" font-size="10">ВЫСОТА 1050 ММ · СТАЛЬНАЯ ПЛИТА 28 КГ · ВЫТЯЖНЫЕ КАБЕЛИ 0.9 М</text>
+                </svg>
+              </div>
+              <div>
+                <div class="zone-code">МОДУЛЬ 03 // POWER &amp; COFFEE NETWORKING STATIONS</div>
+                <h3 class="zone-heading">Высокие столы с быстрой зарядкой ноутбуков USB-C 65W и крючками</h3>
+                <p class="zone-desc">
+                  Решает три главные бытовые боли конференции: севший к обеду телефон или ноутбук, тяжёлый рюкзак на плечах и пустые кофейные стаканы, заставляющие всю столешницу.
+                </p>
+                <div class="spec-table">
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ПИТАНИЕ В СТОЛЕШНИЦЕ</div>
+                    <div class="spec-cell-v">GaN-блок 260W: 4× USB-C PD 65W + 2× Lightning</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ЭРГОНОМИКА РУК</div>
+                    <div class="spec-cell-v">4 стальных крюка под рюкзаки + полка посуды</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">УСТОЙЧИВОСТЬ</div>
+                    <div class="spec-cell-v">Нижний стальной блин 28 кг (0 шатания)</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">СТОЛЕШНИЦА</div>
+                    <div class="spec-cell-v">Матовый HPL Fenix (не оставляет отпечатков)</div>
+                  </div>
+                </div>
+                <div class="eng-callout">
+                  <div class="eng-callout-title">Свободные руки для рукопожатий</div>
+                  Инженер вешает рюкзак на крюк под кромкой, подключает кабель на возвратной катушке и разговаривает с коллегами за всегда чистым столом.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 04 -->
+          <div class="zone-panel" role="tabpanel" aria-labelledby="tab-z4" hidden="until-found">
+            <div class="zone-panel-inner">
+              <div class="zone-diagram-wrap">
+                <svg class="zone-diagram-svg" viewBox="0 0 480 280" role="img" aria-label="Чертёж мерч-станции в стиле техно-бутика">
+                  <rect width="480" height="280" rx="6" fill="#12151a"/>
+                  <rect x="48" y="38" width="384" height="190" rx="4" fill="#181c24" stroke="#475569"/>
+                  <!-- Sample Size Rail -->
+                  <line x1="72" y1="74" x2="250" y2="74" stroke="#f8fafc" stroke-width="2"/>
+                  <rect x="82" y="78" width="32" height="44" rx="3" fill="#262b35" stroke="#38bdf8"/>
+                  <text x="98" y="104" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11">S</text>
+                  <rect x="124" y="78" width="34" height="46" rx="3" fill="#262b35" stroke="#38bdf8"/>
+                  <text x="141" y="105" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11">M</text>
+                  <rect x="168" y="78" width="36" height="48" rx="3" fill="#262b35" stroke="#ff5a1f"/>
+                  <text x="186" y="106" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11">L</text>
+                  <rect x="214" y="78" width="38" height="50" rx="3" fill="#262b35" stroke="#38bdf8"/>
+                  <text x="233" y="107" text-anchor="middle" fill="#f8fafc" font-family="monospace" font-size="11">XL</text>
+                  <!-- Modular Cassette Drawers -->
+                  <g fill="#222730" stroke="#64748b">
+                    <rect x="276" y="64" width="134" height="32" rx="2"/>
+                    <rect x="276" y="102" width="134" height="32" rx="2"/>
+                    <rect x="72" y="152" width="338" height="58" rx="3"/>
+                  </g>
+                  <text x="343" y="84" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9.5">КАССЕТЫ ХУДИ L/XL</text>
+                  <text x="343" y="122" text-anchor="middle" fill="#cbd5e1" font-family="monospace" font-size="9.5">ГАДЖЕТЫ И ШОППЕРЫ</text>
+                  <text x="241" y="185" text-anchor="middle" fill="#ff5a1f" font-family="monospace" font-size="10.5">ВЫДАЧА ПАКЕТА ЗА 12 СЕКУНД БЕЗ КОРОБОК НА ПОЛУ</text>
+                  <text x="48" y="256" fill="#94a3b8" font-family="monospace" font-size="10">ОТКРЫТЫЙ РЕЙЛ ПРИМЕРКИ КРОЯ · СКРЫТЫЙ СКЛАД НА 800 КОМПЛЕКТОВ</text>
+                </svg>
+              </div>
+              <div>
+                <div class="zone-code">МОДУЛЬ 04 // CONCEPT-STORE SWAG DROP</div>
+                <h3 class="zone-heading">Станция выдачи мерча в эстетике монобрендового техно-бутика</h3>
+                <p class="zone-desc">
+                  Вместо рваных картонных коробок под скатертью — строгая графитовая витрина с открытым примерочным рейлом S / M / L / XL и сменными задними кассетами быстрой подачи.
+                </p>
+                <div class="spec-table">
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ПРОПУСКНАЯ СПОСОБНОСТЬ</div>
+                    <div class="spec-cell-v">До 280 гостей в час на 1 модуль</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ВЫБОР РАЗМЕРА</div>
+                    <div class="spec-cell-v">Открытый рейл образцов с зеркалом в торце</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ВНУТРЕННИЙ ЗАПАС</div>
+                    <div class="spec-cell-v">Скрытый накопитель на 800 комплектов</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ПОДСВЕТКА ВИТРИНЫ</div>
+                    <div class="spec-cell-v">Скрытый алюминиевый профиль 4000K</div>
+                  </div>
+                </div>
+                <div class="eng-callout">
+                  <div class="eng-callout-title">Ноль заторов на регистрации</div>
+                  Участник оценивает плотность ткани и размер худи на открытом рейле за 3 секунды ещё до подхода к стойке — хостес просто выдаёт готовую ячейку.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 05 -->
+          <div class="zone-panel" role="tabpanel" aria-labelledby="tab-z5" hidden="until-found">
+            <div class="zone-panel-inner">
+              <div class="zone-diagram-wrap">
+                <svg class="zone-diagram-svg" viewBox="0 0 480 280" role="img" aria-label="Чертёж архитектурной стены Физический Git-граф">
+                  <rect width="480" height="280" rx="6" fill="#12151a"/>
+                  <rect x="36" y="34" width="408" height="192" rx="4" fill="#171a21" stroke="#3f4756"/>
+                  <!-- Git branches glowing acrylic inlays -->
+                  <line x1="64" y1="128" x2="416" y2="128" stroke="#38bdf8" stroke-width="3"/>
+                  <path d="M 118 128 C 142 128, 148 78, 178 78 H 336 C 362 78, 368 128, 392 128" fill="none" stroke="#ff5a1f" stroke-width="2.5"/>
+                  <path d="M 156 128 C 180 128, 188 178, 218 178 H 364" fill="none" stroke="#4ade80" stroke-width="2.5"/>
+                  <circle cx="118" cy="128" r="5" fill="#38bdf8"/>
+                  <circle cx="204" cy="78" r="5" fill="#ff5a1f"/>
+                  <circle cx="294" cy="78" r="5" fill="#ff5a1f"/>
+                  <circle cx="242" cy="178" r="5" fill="#4ade80"/>
+                  <circle cx="330" cy="178" r="5" fill="#4ade80"/>
+                  <circle cx="392" cy="128" r="6" fill="#ffffff"/>
+                  <text x="190" y="64" fill="#ff5a1f" font-family="monospace" font-size="9.5">feat/llm-inference-v3</text>
+                  <text x="230" y="198" fill="#4ade80" font-family="monospace" font-size="9.5">infra/k8s-baremetal</text>
+                  <text x="362" y="114" fill="#f8fafc" font-family="monospace" font-size="10" font-weight="600">RELEASE 2026</text>
+                  <text x="48" y="256" fill="#94a3b8" font-family="monospace" font-size="10">ЧПУ-ФРЕЗЕРОВКА МДФ ГРАФИТ · ИНкрустация АКРИЛОМ · МАТОВЫЙ СВЕТ БЕЗ ПЕРЕСВЕТА ЛИЦ</text>
+                </svg>
+              </div>
+              <div>
+                <div class="zone-code">МОДУЛЬ 05 // PHYSICAL GIT-GRAPH PRIDE WALL</div>
+                <h3 class="zone-heading">Архитектурная стена «Физический Git-граф релизов и команд»</h3>
+                <p class="zone-desc">
+                  Разработчики избегают банальных баннерных пресс-воллов с паттерном логотипов. Мы фрезеруем объёмную тёмную стену с реальными ветками продуктов, релизами года и именами всех инженерных команд компании.
+                </p>
+                <div class="spec-table">
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">КОНСТРУКТИВ СТЕНЫ</div>
+                    <div class="spec-cell-v">Бесшовные МДФ-панели 4800 × 2700 мм</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">СВЕТЯЩИЕСЯ ВЕТКИ</div>
+                    <div class="spec-cell-v">Фрезерованный паз + сатиновый акрил заподлицо</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ФОТО-СВЕТ</div>
+                    <div class="spec-cell-v">Выносной мягкий козырёк CRI 96 (без бликов очков)</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ИНТЕРАКТИВ</div>
+                    <div class="spec-cell-v">Магнитные чекпоинты команд и контрибьюторов</div>
+                  </div>
+                </div>
+                <div class="eng-callout">
+                  <div class="eng-callout-title">Органический контент без ведущего</div>
+                  Команды сами подходят найти свою ветку релиза на графе и фотографируются отделом — гордость за свой инженерный вклад вместо натянутого официоза.
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- PANEL 06 -->
+          <div class="zone-panel" role="tabpanel" aria-labelledby="tab-z6" hidden="until-found">
+            <div class="zone-panel-inner">
+              <div class="zone-diagram-wrap">
+                <svg class="zone-diagram-svg" viewBox="0 0 480 280" role="img" aria-label="Чертёж аэропортовой навигационной стелы">
+                  <rect width="480" height="280" rx="6" fill="#12151a"/>
+                  <!-- Dual Totems -->
+                  <rect x="118" y="28" width="96" height="198" rx="3" fill="#1c2028" stroke="#cbd5e1" stroke-width="1.2"/>
+                  <rect x="118" y="28" width="96" height="24" fill="#ff5a1f"/>
+                  <text x="166" y="44" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="10.5" font-weight="700">HALL A · TRACK 1</text>
+                  <text x="130" y="74" fill="#f8fafc" font-family="monospace" font-size="10">↑ Keynote Stage</text>
+                  <text x="130" y="96" fill="#cbd5e1" font-family="monospace" font-size="10">→ Coffee &amp; 65W</text>
+                  <text x="130" y="118" fill="#cbd5e1" font-family="monospace" font-size="10">→ WC (15 m)</text>
+                  <text x="130" y="140" fill="#4ade80" font-family="monospace" font-size="10">← Air Lounge</text>
+                  <rect x="106" y="226" width="120" height="8" fill="#475569"/>
+
+                  <rect x="266" y="68" width="116" height="158" rx="3" fill="#1c2028" stroke="#64748b" stroke-width="1.2"/>
+                  <text x="278" y="94" fill="#f59e0b" font-family="monospace" font-size="9.5">NOW · 14:30</text>
+                  <text x="278" y="114" fill="#f8fafc" font-family="monospace" font-size="9.5">Highload DB</text>
+                  <text x="278" y="142" fill="#94a3b8" font-family="monospace" font-size="9.5">NEXT · 15:15</text>
+                  <text x="278" y="162" fill="#cbd5e1" font-family="monospace" font-size="9.5">Zero-Copy Rust</text>
+                  <rect x="256" y="226" width="136" height="8" fill="#475569"/>
+                  <text x="58" y="256" fill="#94a3b8" font-family="monospace" font-size="10">ВЫСОТА СТЕЛЫ 2200 ММ · ЧИТАЕМОСТЬ С 25 МЕТРОВ OVER-HEAD · КОНТУР 3500K</text>
+                </svg>
+              </div>
+              <div>
+                <div class="zone-code">МОДУЛЬ 06 // ZERO-CONFUSION AIRPORT WAYFINDING</div>
+                <h3 class="zone-heading">Аэропортовая навигация зала, читаемая поверх голов толпы</h3>
+                <p class="zone-desc">
+                  Интроверты не любят спрашивать дорогу у охраны. Строгие тёмные стелы высотой 2.2 м с контрастной типографикой в верхней трети позволяют за 1 секунду увидеть путь к залам, кофе, WC и уличной веранде.
+                </p>
+                <div class="spec-table">
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ЗОНА ЧТЕНИЯ</div>
+                    <div class="spec-cell-v">Верхний регистр 1750–2200 мм (над потоком)</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">ДИСТАНЦИЯ КОНТРАСТА</div>
+                    <div class="spec-cell-v">Уверенное чтение с 25–30 метров</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">СМЕННЫЕ ПЛАШКИ</div>
+                    <div class="spec-cell-v">Магнитные слоты расписания треков</div>
+                  </div>
+                  <div class="spec-cell">
+                    <div class="spec-cell-k">БЕЗОПАСНОСТЬ</div>
+                    <div class="spec-cell-v">Скрытый балласт 45 кг со скруглённой фаской</div>
+                  </div>
+                </div>
+                <div class="eng-callout">
+                  <div class="eng-callout-title">Спокойствие в незнакомой локации</div>
+                  Точный метраж на каждой стрелке («WC — 15 м», «Тихий коворкинг — 20 м») мгновенно снимает фоновую тревогу на большой площадке.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REAL IT CASE STUDIES WITH ENGINEERING METRICS -->
+    <section class="section" id="cases">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Инженерное портфолио</div>
+            <h2 class="section-title">Реальные застройки для IT-лидеров в точных цифрах</h2>
+          </div>
+          <p class="section-sub">
+            Никаких абстрактных штампов — только метраж площадки, жёсткое окно ночного монтажа и решённая задача потока гостей.
+          </p>
+        </div>
+
+        <div class="cases-grid">
+          <article class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-client">YANDEX · Клиентский день</span>
+                <span class="case-venue">МОСКВА · ЛОФТ-ПАВИЛЬОН</span>
+              </div>
+              <h3 class="case-title">Антибликовая главная сцена и 8 продуктовых демо-станций</h3>
+              <p class="case-summary">
+                Застройка зала с жёстким ночным окном заезда: глубокое графитовое каше вокруг широкого LED-экрана для чёткой трансляции интерфейсов, монолитные демо-стойки со 100% скрытой патч-разводкой и просторный лаунж для B2B-переговоров.
+              </p>
+            </div>
+            <div class="case-metrics">
+              <div>
+                <div class="metric-val">1 650 м²</div>
+                <div class="metric-lbl">Площадь зала</div>
+              </div>
+              <div>
+                <div class="metric-val">6 ч 30 м</div>
+                <div class="metric-lbl">Ночной монтаж</div>
+              </div>
+              <div>
+                <div class="metric-val">800 чел.</div>
+                <div class="metric-lbl">Вместимость</div>
+              </div>
+              <div>
+                <div class="metric-val">8 стоек</div>
+                <div class="metric-lbl">Live-демо зон</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-client">К2ТЕХ · Инженерная конференция</span>
+                <span class="case-venue">МОСКВА · МНОГОТРЕКОВЫЙ ХАБ</span>
+              </div>
+              <h3 class="case-title">Архитектура параллельных треков и тихих зон нетворкинга</h3>
+              <p class="case-summary">
+                Разведение звуковых потоков между пленарной сценой и кулуарами: полуоткрытые акустические перегородки из тёмных ЧПУ-ламелей, столы со встроенным питанием для ноутбуков и безошибочная аэропортовая навигация по трекам.
+              </p>
+            </div>
+            <div class="case-metrics">
+              <div>
+                <div class="metric-val">2 100 м²</div>
+                <div class="metric-lbl">Застройка</div>
+              </div>
+              <div>
+                <div class="metric-val">7 ч 15 м</div>
+                <div class="metric-lbl">Ночной монтаж</div>
+              </div>
+              <div>
+                <div class="metric-val">950 инж.</div>
+                <div class="metric-lbl">Участников</div>
+              </div>
+              <div>
+                <div class="metric-val">3 трека</div>
+                <div class="metric-lbl">+ 6 тихих хабов</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-client">ORION SOFT · ORION Digital Race</span>
+                <span class="case-venue">МОСКВА · ТЕХНО-ПРОСТРАНСТВО</span>
+              </div>
+              <h3 class="case-title">Динамичная сценография релизов, мерч-бутик и командный стенд</h3>
+              <p class="case-summary">
+                Сборка технологичного пространства вокруг инженерной культуры разработчика инфраструктурного ПО: геометрические световые порталы 3500K/5000K, быстрая станция выдачи фирменного мерча по размерам и зона живых дискуссий с партнёрами.
+              </p>
+            </div>
+            <div class="case-metrics">
+              <div>
+                <div class="metric-val">1 280 м²</div>
+                <div class="metric-lbl">Площадь</div>
+              </div>
+              <div>
+                <div class="metric-val">5 ч 50 м</div>
+                <div class="metric-lbl">Ночной монтаж</div>
+              </div>
+              <div>
+                <div class="metric-val">600 чел.</div>
+                <div class="metric-lbl">Партнёров и инж.</div>
+              </div>
+              <div>
+                <div class="metric-val">280 / ч</div>
+                <div class="metric-lbl">Темп мерч-дропа</div>
+              </div>
+            </div>
+          </article>
+
+          <article class="case-card">
+            <div>
+              <div class="case-top">
+                <span class="case-client">РОСТЕЛЕКОМ &amp; TECH2B CONF</span>
+                <span class="case-venue">ЭКСПО И КОНФЕРЕНЦ-ЗАЛ</span>
+              </div>
+              <h3 class="case-title">Федеральный телеком-стенд и пленарная сцена под телеэфир</h3>
+              <p class="case-summary">
+                Высотная силовая застройка собственного металлоцеха с сертификацией материалов КМ1, интегрированными экранами высокого разрешения, переговорными контурами с акустическим комфортом и чистой геометрией без видимого крепежа.
+              </p>
+            </div>
+            <div class="case-metrics">
+              <div>
+                <div class="metric-val">2 400 м²</div>
+                <div class="metric-lbl">Общий контур</div>
+              </div>
+              <div>
+                <div class="metric-val">8 ч 00 м</div>
+                <div class="metric-lbl">Сборка в окно</div>
+              </div>
+              <div>
+                <div class="metric-val">1 400+</div>
+                <div class="metric-lbl">Делегатов</div>
+              </div>
+              <div>
+                <div class="metric-val">КМ1</div>
+                <div class="metric-lbl">Пожарный допуск</div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SMART UNOBTRUSIVE CALCULATION FORM -->
+    <section class="section" id="calc">
+      <div class="container calc-layout">
+        <div>
+          <div class="section-kicker">Инженерный расчёт за 24 часа</div>
+          <h2 class="section-title" style="margin-bottom: 14px;">Пришлите план площадки или задачу своими словами</h2>
+          <p class="section-sub" style="margin-bottom: 22px;">
+            Без навязчивых прозвонов менеджеров. Главный инженер цеха проверит габариты грузового лифта, ночное окно монтажа и пришлёт схему расстановки модулей со сметой.
+          </p>
+          <div class="eng-callout" style="margin-bottom: 14px;">
+            <div class="eng-callout-title">Прямая связь с производством</div>
+            Все конструктивные узлы — ЧПУ-раскрой, сварка стальных рам, покраска и предсборка — выполняются в собственном цехе в Москве без цепочки субподрядчиков.
+          </div>
+          <div class="spec-box">
+            <div class="spec-val" style="font-size: 13px;">Быстрый контакт для отправки PDF/DWG плана:</div>
+            <div class="spec-lbl" style="margin-top: 6px;">
+              Telegram: <strong style="color:#f8fafc">@artsdecor_eng</strong> · Почта: <strong style="color:#f8fafc">eng@artsdecor.ru</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="calc-card">
+          <form id="it-calc-form" action="#calc" method="post" aria-labelledby="calc-form-title" novalidate>
+            <h3 id="calc-form-title" class="visually-hidden">Форма расчёта застройки IT-мероприятия</h3>
+
+            <fieldset class="fieldset-clean">
+              <legend>Масштаб события:</legend>
+              <div class="format-radios">
+                <div class="radio-pill">
+                  <input type="radio" id="fmt-1" name="event_format" value="meetup" checked>
+                  <label for="fmt-1"><span>Митап / хакатон</span><span class="mono-tag">100–250</span></label>
+                </div>
+                <div class="radio-pill">
+                  <input type="radio" id="fmt-2" name="event_format" value="conf">
+                  <label for="fmt-2"><span>IT-конференция</span><span class="mono-tag">300–800</span></label>
+                </div>
+                <div class="radio-pill">
+                  <input type="radio" id="fmt-3" name="event_format" value="forum">
+                  <label for="fmt-3"><span>Технофорум</span><span class="mono-tag">1 000+</span></label>
+                </div>
+                <div class="radio-pill">
+                  <input type="radio" id="fmt-4" name="event_format" value="stand">
+                  <label for="fmt-4"><span>Экспо-стенд</span><span class="mono-tag">B2B / IT</span></label>
+                </div>
+              </div>
+            </fieldset>
+
+            <div class="form-row">
+              <div class="field" style="margin-bottom: 0;">
+                <label for="client-name">Имя и компания <span aria-hidden="true" style="color:var(--accent)">*</span></label>
+                <span id="name-hint" class="field-hint">Например: Алексей, DevRel Яндекс</span>
+                <input type="text" id="client-name" name="client_name" class="input-clean" required autocomplete="name" aria-describedby="name-hint" data-error="name-error">
+                <div id="name-error" class="error-msg">Укажите имя или название команды, чтобы мы знали, к кому обращаться.</div>
+              </div>
+
+              <div class="field" style="margin-bottom: 0;">
+                <label for="client-contact">Телефон или Telegram (без жёсткой маски) <span aria-hidden="true" style="color:var(--accent)">*</span></label>
+                <span id="contact-hint" class="field-hint">Любой удобный формат: +7 999..., 8999... или @handle</span>
+                <input type="text" id="client-contact" name="client_contact" class="input-clean" required autocomplete="tel" autocorrect="off" spellcheck="false" aria-describedby="contact-hint" data-error="contact-error">
+                <div id="contact-error" class="error-msg">Оставьте номер телефона или @ник в Telegram для отправки сметы.</div>
+                <div id="contact-polite" class="polite-check" role="status"></div>
+              </div>
+            </div>
+
+            <div class="field" style="margin-top: 16px;">
+              <label for="venue-notes">Площадка, дата и нужные зоны зала</label>
+              <span id="notes-hint" class="field-hint">Клавиша Enter спокойно переносит строку — пишите списком или вставьте ссылку на план зала</span>
+              <textarea id="venue-notes" name="venue_notes" class="textarea-clean" aria-describedby="notes-hint" placeholder="Например: Цифровое деловое пространство, 18 октября, 650 инженеров. Нужна антибликовая сцена, 4 тихих хаба с маркерными досками и станция выдачи мерча..."></textarea>
+            </div>
+
+            <div class="form-footer">
+              <button type="submit" class="btn-primary" id="calc-submit">Получить схему зонирования и расчёт</button>
+              <span id="form-result" class="form-status" role="status" aria-live="polite"></span>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>© АртСтройДекор (`artsdecor.ru`) — Инженерная застройка IT-конференций и технофорумов. Производство в Москве.</div>
+      <div>Частное и свадебное направление студии: <a href="../bmdecor/" style="color:#cbd5e1">bmdecor.ru (Дневная тема Atelier)</a></div>
+    </div>
+  </footer>
+
+  <!-- TOP-LAYER TOAST CONTAINER (modern-web-guidance: persistent-toast-notifications) -->
+  <div class="toast-region" role="region" aria-label="Уведомления буфера обмена">
+    <div id="copy-toast" class="toast-popover" popover="manual">
+      <span id="copy-toast-text">Скопировано</span>
+      <button type="button" class="toast-close" popovertarget="copy-toast" popovertargetaction="hide" aria-label="Закрыть уведомление">✕</button>
+    </div>
+  </div>
+
+  <script>
+    // 1. Instant 1-Click Copy with Top-Layer Popover="manual" Toast + SR Announcement
+    (() => {
+      const toast = document.getElementById('copy-toast');
+      const toastText = document.getElementById('copy-toast-text');
+      const announcer = document.getElementById('sr-announcer');
+      let toastTimer = null;
+
+      const showToast = (msg) => {
+        toastText.textContent = msg;
+        if (typeof document.ariaNotify === 'function') {
+          document.ariaNotify(msg);
+        } else if (announcer) {
+          announcer.textContent = '';
+          setTimeout(() => { announcer.textContent = msg; }, 40);
+        }
+        if (typeof toast.showPopover === 'function') {
+          if (!toast.matches(':popover-open')) toast.showPopover();
+        } else {
+          toast.classList.add(':popover-open');
+        }
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => {
+          if (toast.matches(':focus-within')) return;
+          if (typeof toast.hidePopover === 'function' && toast.matches(':popover-open')) {
+            toast.hidePopover();
+          } else {
+            toast.classList.remove(':popover-open');
+          }
+        }, 2800);
+      };
+
+      document.querySelectorAll('[data-copy]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const val = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-label') || 'Контакт';
+          try {
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              await navigator.clipboard.writeText(val);
+            }
+          } catch (_) { /* file:// fallback still shows confirmation */ }
+
+          btn.classList.add('is-copied');
+          const icon = btn.querySelector('.copy-icon');
+          if (icon) icon.textContent = '✓';
+          showToast(`${label} скопирован: ${val}`);
+
+          setTimeout(() => {
+            btn.classList.remove('is-copied');
+            if (icon) icon.textContent = '⧉';
+          }, 1800);
+        });
+      });
+    })();
+
+    // 2. Accessible 6-Zone Scenario Tabs (selection follows focus + hidden="until-found" + beforematch)
+    (() => {
+      const tabs = Array.from(document.querySelectorAll('.zone-tab'));
+      const panels = Array.from(document.querySelectorAll('.zone-panel'));
+
+      const selectTab = (selected, moveFocus = false) => {
+        tabs.forEach((tab, idx) => {
+          const isMatch = tab === selected;
+          tab.setAttribute('aria-selected', isMatch ? 'true' : 'false');
+          tab.toggleAttribute('focusgroupstart', isMatch);
+          tab.tabIndex = isMatch ? 0 : -1;
+
+          const panel = panels[idx];
+          if (isMatch) {
+            panel.removeAttribute('hidden');
+            panel.tabIndex = 0;
+          } else {
+            panel.setAttribute('hidden', 'until-found');
+            panel.removeAttribute('tabindex');
+          }
+        });
+        if (moveFocus) selected.focus();
+        selected.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+      };
+
+      tabs.forEach((tab, idx) => {
+        tab.tabIndex = idx === 0 ? 0 : -1;
+        tab.addEventListener('click', () => selectTab(tab, false));
+        tab.addEventListener('keydown', (e) => {
+          let nextIdx = null;
+          if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabs.length;
+          if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabs.length) % tabs.length;
+          if (e.key === 'Home') nextIdx = 0;
+          if (e.key === 'End') nextIdx = tabs.length - 1;
+          if (nextIdx !== null) {
+            e.preventDefault();
+            selectTab(tabs[nextIdx], true);
+          }
+        });
+      });
+
+      panels.forEach((panel, idx) => {
+        panel.addEventListener('beforematch', () => selectTab(tabs[idx], false));
+      });
+    })();
+
+    // 3. Smart Unobtrusive Form Validation (:user-invalid ARIA sync + polite digit check without rigid mask)
+    (() => {
+      const form = document.getElementById('it-calc-form');
+      const contactInput = document.getElementById('client-contact');
+      const politeBox = document.getElementById('contact-polite');
+      const resultBox = document.getElementById('form-result');
+
+      const linkError = (el, shown) => {
+        const errorId = el.dataset.error;
+        if (!errorId) return;
+        const ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter((id) => id && id !== errorId);
+        if (shown) ids.push(errorId);
+        if (ids.length) el.setAttribute('aria-describedby', ids.join(' '));
+        else el.removeAttribute('aria-describedby');
+      };
+
+      const syncField = (el) => {
+        if (!el.matches || !el.matches('input, textarea')) return;
+        const invalid = el.matches(':user-invalid') || el.classList.contains('user-invalid-fallback');
+        el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+        linkError(el, invalid);
+      };
+
+      form.querySelectorAll('input, textarea').forEach((el) => {
+        el.setAttribute('aria-invalid', 'false');
+        el.addEventListener('blur', () => syncField(el));
+        el.addEventListener('input', () => {
+          el.classList.remove('user-invalid-fallback');
+          syncField(el);
+          if (el === contactInput) politeBox.classList.remove('is-visible');
+        });
+      });
+
+      // Polite phone digit count helper (allows @telegram or email or phone freely, gently asks if phone looks 1-2 digits short)
+      contactInput.addEventListener('blur', () => {
+        const val = contactInput.value.trim();
+        if (!val || val.startsWith('@') || val.includes('@') || /[a-zA-Zа-яА-Я]/.test(val)) {
+          politeBox.classList.remove('is-visible');
+          return;
+        }
+        const digits = val.replace(/\D/g, '');
+        if (digits.length > 0 && (digits.length < 10 || digits.length > 15)) {
+          politeBox.textContent = `Проверьте, пожалуйста: сейчас в номере ${digits.length} цифр (обычно 10–11). Если это короткий номер — можно отправлять как есть.`;
+          politeBox.classList.add('is-visible');
+        } else {
+          politeBox.classList.remove('is-visible');
+        }
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const requiredFields = [document.getElementById('client-name'), contactInput];
+        let firstInvalid = null;
+        requiredFields.forEach((f) => {
+          if (!f.value.trim()) {
+            f.classList.add('user-invalid-fallback');
+            syncField(f);
+            if (!firstInvalid) firstInvalid = f;
+          }
+        });
+        if (firstInvalid) {
+          firstInvalid.focus();
+          return;
+        }
+        const btn = document.getElementById('calc-submit');
+        btn.disabled = true;
+        resultBox.textContent = '✓ Заявка принята в инженерный отдел. Схема зонирования и расчёт придут в течение 24 часов.';
+        setTimeout(() => { btn.disabled = false; }, 2000);
+      });
+    })();
+  </script>
+</body>
+</html>
