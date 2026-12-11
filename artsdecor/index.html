@@ -260,8 +260,42 @@
     }
 
     /* HERO SECTION */
+    .hero-banner-strip {
+      position: relative;
+      width: 100%;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .hero-banner-wrap {
+      position: relative;
+      max-width: 1440px;
+      margin: 0 auto;
+      height: clamp(190px, 23vw, 295px);
+      overflow: hidden;
+    }
+
+    .hero-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      display: block;
+      filter: contrast(1.03) saturate(1.06);
+    }
+
+    .hero-banner-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, #121417 0%, rgba(18, 20, 23, 0) 20%, rgba(18, 20, 23, 0) 68%, #121417 100%),
+        linear-gradient(90deg, #121417 0%, rgba(18, 20, 23, 0) 14%, rgba(18, 20, 23, 0) 86%, #121417 100%);
+    }
+
     .hero {
-      padding-top: 52px;
+      padding-top: 24px;
       padding-bottom: 40px;
       border-bottom: 1px solid var(--divider);
     }
@@ -997,7 +1031,7 @@
         <a href="#zones" class="btn-ui">6 зон зала</a>
         <a href="#cases" class="btn-ui">IT-кейсы</a>
         <a href="#calc" class="btn-ui">Расчёт по плану</a>
-        <a href="../bmdecor/" class="btn-ui sister-link" title="Перейти на дневную тему частных торжеств">BM Decor · Свадьбы ↗</a>
+        <a href="bmdecor_light_prototype.html" class="btn-ui sister-link" title="Перейти на дневную тему частных торжеств">BM Decor · Свадьбы ↗</a>
       </nav>
 
       <div class="contact-bar" aria-label="Быстрое копирование контактов">
@@ -1018,6 +1052,13 @@
   </header>
 
   <main>
+    <!-- PANORAMIC CONSTRUCTION HERO STRIP -->
+    <section class="hero-banner-strip" aria-label="Процесс застройки и монтажа IT-мероприятия">
+      <div class="hero-banner-wrap">
+        <img src="./assets/artsdecor_hero_banner.jpg" alt="Ночной монтаж и архитектурная застройка сцены для IT-конференции АртСтройДекор" loading="eager">
+      </div>
+    </section>
+
     <!-- HERO -->
     <section class="hero">
       <div class="container hero-grid">
@@ -1774,7 +1815,7 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© АртСтройДекор (`artsdecor.ru`) — Инженерная застройка IT-конференций и технофорумов. Производство в Москве.</div>
-      <div>Частное и свадебное направление студии: <a href="../bmdecor/" style="color:#cbd5e1">bmdecor.ru (Дневная тема Atelier)</a></div>
+      <div>Частное и свадебное направление студии: <a href="bmdecor_light_prototype.html" style="color:#cbd5e1">bmdecor.ru (Дневная тема Atelier)</a></div>
     </div>
   </footer>
 
