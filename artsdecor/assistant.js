@@ -2,56 +2,59 @@
 (function () {
   if (document.getElementById('ad-chat-fab')) return;
 
-  const ASSISTANT_NAME = 'Ассистент АртСтройДекор';
+  const ASSISTANT_NAME = 'Жора на проводе';
+  const ROBOT_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4"/><circle cx="12" cy="2.5" r="1"/><circle cx="9.2" cy="12.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.5" r="1.2" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/><path d="M2 12h2M20 12h2"/></svg>';
   const css = `
     #ad-chat-fab {
       position: fixed; right: 24px; bottom: 24px; z-index: 90;
       display: inline-flex; align-items: center; gap: 9px;
-      height: 46px; padding: 0 18px; border: 1px solid rgba(255,90,31,0.45);
-      border-radius: 999px; background: #181a1f; color: #f8fafc;
+      height: 44px; padding: 0 16px; border: 1px solid #4c3d63;
+      border-radius: 999px; background: #262033; color: #f1f5f9;
       font-family: Inter, -apple-system, sans-serif; font-size: 13.5px; font-weight: 500;
       cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
       transition: transform .16s ease, border-color .16s ease, background .16s ease;
     }
-    #ad-chat-fab:hover { transform: translateY(-2px); border-color: #ff5a1f; background: #1f2229; }
-    #ad-chat-fab .ad-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5a1f; box-shadow: 0 0 0 4px rgba(255,90,31,0.22); }
+    #ad-chat-fab:hover { transform: translateY(-2px); border-color: #6b568a; background: #312842; }
+    #ad-chat-fab svg { color: #c4b5fd; flex: none; }
     #ad-chat-box {
-      position: fixed; right: 24px; bottom: 82px; z-index: 95;
+      position: fixed; right: 24px; bottom: 80px; z-index: 95;
       width: min(370px, calc(100vw - 32px)); height: min(500px, calc(100vh - 110px));
-      background: #16181d; border: 1px solid #2a2f3a; border-radius: 12px;
+      background: #16181d; border: 1px solid #2e293a; border-radius: 12px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: none; flex-direction: column; overflow: hidden;
       font-family: Inter, -apple-system, sans-serif; color: #f1f5f9;
     }
     #ad-chat-box.open { display: flex; }
     .ad-ch-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 13px 16px; background: #1c1f26; border-bottom: 1px solid #262a32;
+      padding: 13px 16px; background: #1e1b26; border-bottom: 1px solid #2e293a;
     }
+    .ad-ch-head-left { display: flex; align-items: center; gap: 9px; }
+    .ad-ch-head-left svg { color: #c4b5fd; flex: none; }
     .ad-ch-title { font-size: 14px; font-weight: 600; color: #f8fafc; }
     .ad-ch-sub { font-size: 11.5px; color: #94a3b8; }
     .ad-ch-close { border: 0; background: transparent; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 5px; }
-    .ad-ch-close:hover { background: #282c34; color: #fff; }
+    .ad-ch-close:hover { background: #2c2738; color: #fff; }
     .ad-ch-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .ad-msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.48; }
-    .ad-msg.bot { align-self: flex-start; background: #20242c; color: #e2e8f0; border: 1px solid #2b303b; }
-    .ad-msg.usr { align-self: flex-end; background: #ff5a1f; color: #fff; }
+    .ad-msg.bot { align-self: flex-start; background: #20222a; color: #e2e8f0; border: 1px solid #2c303b; }
+    .ad-msg.usr { align-self: flex-end; background: #3b2f4f; color: #f8fafc; border: 1px solid #4e3f69; }
     .ad-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
     .ad-chip {
-      border: 1px solid #2e3440; background: #1c1f26; color: #cbd5e1; font-size: 11.5px;
-      padding: 5px 9px; border-radius: 999px; cursor: pointer; transition: border-color .14s, color .14s;
+      border: 1px solid #2e323d; background: #1c1e26; color: #cbd5e1; font-size: 11.5px;
+      padding: 5px 9px; border-radius: 999px; cursor: pointer; transition: border-color .14s, background .14s, color .14s;
     }
-    .ad-chip:hover { border-color: #f59e0b; color: #f59e0b; }
-    .ad-ch-form { display: flex; gap: 8px; padding: 10px 12px; background: #1c1f26; border-top: 1px solid #262a32; }
+    .ad-chip:hover { border-color: #6b568a; background: #282236; color: #f1f5f9; }
+    .ad-ch-form { display: flex; gap: 8px; padding: 10px 12px; background: #1b1d24; border-top: 1px solid #2a2d38; }
     .ad-ch-form input {
-      flex: 1; background: #121417; border: 1px solid #2a2f3a; border-radius: 7px;
+      flex: 1; background: #121417; border: 1px solid #2e323d; border-radius: 7px;
       padding: 8px 11px; color: #f8fafc; font-size: 13px; outline: none;
     }
-    .ad-ch-form input:focus { border-color: #ff5a1f; }
+    .ad-ch-form input:focus { border-color: #6b568a; }
     .ad-ch-form button {
-      border: 0; background: #ff5a1f; color: #fff; font-size: 13px; font-weight: 600;
-      padding: 0 14px; border-radius: 7px; cursor: pointer;
+      border: 0; background: #3b2f4f; color: #f8fafc; font-size: 13px; font-weight: 600;
+      padding: 0 14px; border-radius: 7px; cursor: pointer; transition: background .14s ease;
     }
-    .ad-ch-form button:hover { background: #e64e17; }
+    .ad-ch-form button:hover { background: #4c3d66; }
   `;
   const styleEl = document.createElement('style');
   styleEl.textContent = css;
@@ -60,7 +63,7 @@
   const fab = document.createElement('button');
   fab.id = 'ad-chat-fab';
   fab.type = 'button';
-  fab.innerHTML = `<span class="ad-dot"></span><span>${ASSISTANT_NAME}</span>`;
+  fab.innerHTML = `${ROBOT_SVG}<span>${ASSISTANT_NAME}</span>`;
   document.body.appendChild(fab);
 
   const box = document.createElement('div');
@@ -69,14 +72,17 @@
   box.setAttribute('aria-label', ASSISTANT_NAME);
   box.innerHTML = `
     <div class="ad-ch-head">
-      <div>
-        <div class="ad-ch-title">${ASSISTANT_NAME}</div>
-        <div class="ad-ch-sub">На связи · Расчёт сцен, цех 1 800 м², монтаж</div>
+      <div class="ad-ch-head-left">
+        ${ROBOT_SVG}
+        <div>
+          <div class="ad-ch-title">${ASSISTANT_NAME}</div>
+          <div class="ad-ch-sub">На связи · Расчёт сцен, цех 1 800 м², монтаж</div>
+        </div>
       </div>
       <button type="button" class="ad-ch-close" id="adChClose" aria-label="Закрыть">✕</button>
     </div>
     <div class="ad-ch-log" id="adChLog">
-      <div class="ad-msg bot">Здравствуйте! Я онлайн-помощник АртСтройДекор. Подскажу по срокам, технологиям цеха, стоимости застройки или передам задачу напрямую руководителю проекта.</div>
+      <div class="ad-msg bot">Привет! Я Жора, цифровой агент АртСтройДекор. Подскажу по срокам, технологиям цеха, стоимости застройки или передам задачу напрямую руководителю проекта.</div>
     </div>
     <div class="ad-chips" id="adChChips">
       <button type="button" class="ad-chip">Сроки и ночной монтаж</button>
