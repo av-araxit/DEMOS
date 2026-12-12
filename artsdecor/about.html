@@ -44,29 +44,34 @@
     .btn-ui:hover { background: var(--surface-3-hover); color: var(--text-primary); }
     .btn-ui.active { background: #f8fafc; color: #1e293b; }
 
-    /* Intro (2-col: text left + live stage-build visual right) */
-    .about-intro { padding: 48px 0 44px; border-bottom: 1px solid var(--divider); }
-    .intro-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); gap: 32px; align-items: center; }
-    .intro-visual {
-      position: relative; border-radius: var(--radius-card); overflow: hidden;
-      border: 1px solid var(--divider); background: #0e1015; aspect-ratio: 16 / 10;
+    /* Intro: Seamless panoramic ~3:1 chamber banner dissolving into dark bg, text overlaid */
+    .about-intro { position: relative; overflow: hidden; border-bottom: 1px solid var(--divider); background: var(--surface-1); }
+    .intro-banner-wrap {
+      position: relative; width: 100%; max-width: 1440px; margin-inline: auto;
+      aspect-ratio: 3 / 1; min-height: 320px; max-height: 460px; overflow: hidden;
     }
-    .intro-visual img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .intro-visual::after {
+    .intro-banner-wrap img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
+      display: block; opacity: 0.78;
+    }
+    .intro-banner-wrap::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, transparent 62%, rgba(18, 20, 23, 0.72) 100%);
+      background:
+        linear-gradient(90deg, #121417 0%, rgba(18,20,23,0.88) 28%, rgba(18,20,23,0.42) 58%, rgba(18,20,23,0.22) 82%, #121417 100%),
+        linear-gradient(180deg, rgba(18,20,23,0.55) 0%, transparent 26%, rgba(18,20,23,0.35) 72%, #121417 100%);
     }
-    .intro-visual-cap {
-      position: absolute; left: 14px; bottom: 12px; z-index: 2;
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase;
-      color: #e2e8f0; background: rgba(18, 20, 23, 0.74); padding: 4px 9px; border-radius: 5px; backdrop-filter: blur(6px);
+    .intro-overlay {
+      position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center;
     }
-    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 14px; }
+    .intro-text-col { max-width: 620px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; color: #cbd5e1; text-transform: uppercase; margin-bottom: 12px; }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 14px; }
-    .hero-lead { color: var(--text-secondary); font-size: 15.5px; line-height: 1.6; }
-    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 26px; }
-    .stat-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 14px 16px; }
+    h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 12px; color: #f8fafc; }
+    .hero-lead { color: #cbd5e1; font-size: 15.5px; line-height: 1.55; max-width: 560px; }
+    .stats-wrap { padding: 0 0 38px; margin-top: -12px; position: relative; z-index: 3; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .stat-card { background: rgba(24, 26, 31, 0.92); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 14px 16px; backdrop-filter: blur(8px); }
     .stat-val { font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
     .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.35; }
 
@@ -230,20 +235,21 @@
 
   <main>
     <section class="about-intro">
-      <div class="container">
-        <div class="intro-grid">
-          <div>
-            <div class="eyebrow"><span class="eyebrow-dot"></span><span>О КОМПАНИИ · ЛЮДИ, ИИ-АГЕНТЫ И ПРОИЗВОДСТВО</span></div>
-            <h1>Не просто декор — инженерная команда и собственное производство</h1>
-            <p class="hero-lead">
-              АртСтройДекор объединяет архитекторов, инженеров, светотехников, цех 1 800 м² и собственные ИИ-системы проектирования. Мы не расставляем готовые вазы по углам — мы проектируем, варим, фрезеруем, электрифицируем и собираем технологичные сцены и пространства под ключ.
-            </p>
-          </div>
-          <div class="intro-visual">
-            <img src="./assets/about_hero_build.jpg" alt="Команда АртСтройДекор на монтаже сцены, ферм и световых конструкций" loading="eager">
-            <span class="intro-visual-cap">Ночной монтаж · Сборка сцены и ферм</span>
+      <div class="intro-banner-wrap">
+        <img src="./assets/about_hero_build.jpg" alt="Камерная сборка сцены и пространства АртСтройДекор" loading="eager">
+        <div class="intro-overlay">
+          <div class="container">
+            <div class="intro-text-col">
+              <div class="eyebrow"><span class="eyebrow-dot"></span><span>О КОМПАНИИ · АРТСТРОЙДЕКОР</span></div>
+              <h1>Люди, технологии<br>и собственный цех</h1>
+              <p class="hero-lead">
+                Проектируем и собираем камерные и корпоративные пространства под ключ: от архитектурного эскиза и производства в цехе 1 800 м² до ночного монтажа и IT-поддержки.
+              </p>
+            </div>
           </div>
         </div>
+      </div>
+      <div class="container stats-wrap">
         <div class="stats-row">
           <div class="stat-card"><div class="stat-val">200+</div><div class="stat-lbl">реализованных проектов с 2018 года</div></div>
           <div class="stat-card"><div class="stat-val">1 800 м²</div><div class="stat-lbl">собственный цех и склад в Москве</div></div>
