@@ -77,8 +77,8 @@
     h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
     .section-sub { color: var(--text-secondary); font-size: 15px; }
 
-    /* Team 3x3 Tile Grid (Photo + Caption unified per person/agent) */
-    .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    /* Team 4x2 Tile Grid (8 cards: 4 per row) */
+    .team-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
     .team-tile {
       background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
       overflow: hidden; display: flex; flex-direction: column;
@@ -101,12 +101,12 @@
     }
     .team-tile.ai-tile .team-badge { color: #93c5fd; }
     .team-tile.featured .team-badge { color: #ff8a5c; }
-    .team-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
-    .team-role { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .team-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
+    .team-role { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
     .team-tile.ai-tile .team-role { color: #60a5fa; }
-    .team-name { font-size: 20px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
-    .team-edu { font-size: 12.5px; color: #cbd5e1; padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px solid var(--divider); }
-    .team-bio { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
+    .team-name { font-size: 18px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .team-edu { font-size: 12px; color: #cbd5e1; padding-bottom: 7px; margin-bottom: 2px; border-bottom: 1px solid var(--divider); }
+    .team-bio { font-size: 12.8px; color: var(--text-secondary); line-height: 1.48; }
 
     /* Technologies Compact 2-Column Grid (People stay hero; tech is compact & scannable) */
     .tech-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -247,7 +247,7 @@
         <div class="stats-row">
           <div class="stat-card"><div class="stat-val">200+</div><div class="stat-lbl">реализованных проектов с 2018 года</div></div>
           <div class="stat-card"><div class="stat-val">1 800 м²</div><div class="stat-lbl">собственный цех и склад в Москве</div></div>
-          <div class="stat-card"><div class="stat-val">7 + 2 ИИ</div><div class="stat-lbl">ключевые специалисты и ИИ-агенты</div></div>
+          <div class="stat-card"><div class="stat-val">7 + 1 ИИ</div><div class="stat-lbl">ключевые специалисты и AI-специалист</div></div>
           <div class="stat-card"><div class="stat-val">6–8 ч</div><div class="stat-lbl">ночной монтаж сцены и залов</div></div>
         </div>
       </div>
@@ -361,31 +361,17 @@
             </div>
           </article>
 
-          <!-- 8. AI-агент Конструктор -->
+          <!-- 8. AI-Специалист -->
           <article class="team-tile ai-tile">
             <div class="team-photo-wrap">
-              <span class="team-badge">AI-Агент · 01</span>
-              <img src="./assets/team_ai_constructor.jpg" alt="AI-агент Конструктор — параметрическое 3D-проектирование" loading="lazy">
+              <span class="team-badge">AI-Агент</span>
+              <img src="./assets/team_ai_it.jpg" alt="AI-Специалист — IT-поддержка, программирование и архитектура" loading="lazy">
             </div>
             <div class="team-body">
-              <div class="team-role">Электронный ИИ-конструктор</div>
-              <div class="team-name">AI-Агент «Конструктор»</div>
-              <div class="team-edu">CAD-автоматизация · Расчёт узлов и спецификаций</div>
-              <p class="team-bio">Генерирует параметрические варианты зонирования за минуты, проверяет статические нагрузки, оптимизирует раскрой листов ЧПУ и формирует смету.</p>
-            </div>
-          </article>
-
-          <!-- 9. AI-агент IT-Архитектор -->
-          <article class="team-tile ai-tile">
-            <div class="team-photo-wrap">
-              <span class="team-badge">AI-Агент · 02</span>
-              <img src="./assets/team_ai_it.jpg" alt="AI-агент IT-Архитектор — программист и интерактивные системы" loading="lazy">
-            </div>
-            <div class="team-body">
-              <div class="team-role">Электронный ИИ-программист</div>
-              <div class="team-name">AI-Агент «IT-Архитектор»</div>
-              <div class="team-edu">Web / QR-платформы · Генеративное видео и медиасерверы</div>
-              <p class="team-bio">Разворачивает интерактивные QR-сценарии для гостей, управляет генерацией живых ИИ-мультфильмов на главный экран и синхронизирует медиапотоки.</p>
+              <div class="team-role">IT-поддержка и разработка</div>
+              <div class="team-name">AI-Специалист</div>
+              <div class="team-edu">Программирование · Архитектура · Сопровождение</div>
+              <p class="team-bio">Закрывает всю IT-часть и техподдержку проектов: сайты, QR-платформы, генеративные ИИ-мультфильмы, медиасерверы и автоматизацию событий.</p>
             </div>
           </article>
         </div>
