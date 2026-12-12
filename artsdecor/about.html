@@ -15,8 +15,9 @@
       --text-primary: #f1f5f9;
       --text-secondary: #aaaaaa;
       --text-muted: #78808c;
-      --accent: #f59e0b;
-      --accent-hover: #d97706;
+      --accent: #ff5a1f;
+      --accent-hover: #e64e17;
+      --amber: #f59e0b;
       --divider: #262a32;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
@@ -94,7 +95,7 @@
       transition: transform 0.18s ease, border-color 0.18s ease;
     }
     .team-tile:hover { transform: translateY(-2px); border-color: #3a404c; }
-    .team-tile.featured { border-color: rgba(245, 158, 11, 0.55); }
+    .team-tile.featured { border-color: rgba(255, 90, 31, 0.55); }
     .team-tile.ai-tile { border-color: rgba(96, 165, 250, 0.35); background: linear-gradient(180deg, #151922 0%, var(--surface-2) 100%); }
     .team-photo-wrap { position: relative; aspect-ratio: 1 / 1; background: #14171c; overflow: hidden; }
     .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
@@ -109,9 +110,10 @@
       backdrop-filter: blur(6px);
     }
     .team-tile.ai-tile .team-badge { color: #93c5fd; }
-    .team-tile.featured .team-badge { color: #fbbf24; }
+    .team-tile.featured .team-badge { color: #ff6b35; }
     .team-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
-    .team-role { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .team-role { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber); }
+    .team-tile.featured .team-role { color: var(--accent); }
     .team-tile.ai-tile .team-role { color: #60a5fa; }
     .team-name { font-size: 18px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
     .team-edu { font-size: 12px; color: #cbd5e1; padding-bottom: 7px; margin-bottom: 2px; border-bottom: 1px solid var(--divider); }
@@ -151,7 +153,7 @@
       padding: 18px 16px; text-align: center; cursor: pointer;
       transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(245, 158, 11, 0.06); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(255, 90, 31, 0.06); }
     .dropzone-title { font-size: 14px; color: var(--text-primary); font-weight: 500; margin-bottom: 4px; }
     .dropzone-sub { font-size: 12px; color: var(--text-muted); }
     .file-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
@@ -169,7 +171,7 @@
 
     .btn-primary {
       display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px;
-      border: 0; border-radius: var(--radius-btn); background: var(--accent); color: #111418;
+      border: 0; border-radius: var(--radius-btn); background: var(--accent); color: #ffffff;
       font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background 0.14s ease;
     }
     .btn-primary:hover { background: var(--accent-hover); }
@@ -278,7 +280,7 @@
           <article class="team-tile">
             <div class="team-photo-wrap">
               <span class="team-badge">Архитектура</span>
-              <img src="./assets/team_irina.jpg?v=2" alt="Ирина — Ведущий архитектор-дизайнер АртСтройДекор" loading="eager">
+              <img src="./assets/team_irina.jpg?v=3" alt="Ирина — Ведущий архитектор-дизайнер АртСтройДекор" loading="eager">
             </div>
             <div class="team-body">
               <div class="team-role">Ведущий архитектор-дизайнер</div>
@@ -292,13 +294,13 @@
           <article class="team-tile">
             <div class="team-photo-wrap">
               <span class="team-badge">Арт-дирекшн</span>
-              <img src="./assets/team_lyudmila.jpg?v=2" alt="Людмила — Арт-директор по декору и материалам АртСтройДекор" loading="eager">
+              <img src="./assets/team_lyudmila.jpg?v=3" alt="Людмила — Арт-директор по декору и материалам АртСтройДекор" loading="eager">
             </div>
             <div class="team-body">
               <div class="team-role">Арт-директор по декору и материалам</div>
               <div class="team-name">Людмила</div>
               <div class="team-edu">МГХПА им. С. Г. Строганова · Средовой дизайн</div>
-              <p class="team-bio">Курирует художественный образ, тактильные материалы, антибликовые фактуры для видеосъёмки, архитектурную флористику и световые акценты.</p>
+              <p class="team-bio">Курирует художественный образ, тактильные материалы, брашированный металл, антибликовые фактуры для видеосъёмки и световые акценты.</p>
             </div>
           </article>
 
