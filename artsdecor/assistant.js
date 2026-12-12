@@ -3,19 +3,34 @@
   if (document.getElementById('ad-chat-fab')) return;
 
   const ASSISTANT_NAME = 'Жора на проводе';
-  const ROBOT_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 3v4"/><circle cx="12" cy="2.5" r="1"/><circle cx="9.2" cy="12.5" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.8" cy="12.5" r="1.2" fill="currentColor" stroke="none"/><path d="M9.5 16h5"/><path d="M2 12h2M20 12h2"/></svg>';
+  const WRENCH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-5.5 5.5a1.8 1.8 0 0 0 2.6 2.6l5.5-5.5a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.6-2.6 2.6-2.6z"/></svg>';
+  const FAB_METABALL_SVG = `<svg width="244" height="58" viewBox="0 0 244 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="adMetaBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#263354"/>
+        <stop offset="100%" stop-color="#171e2e"/>
+      </linearGradient>
+      <linearGradient id="adMetaStroke" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.8"/>
+        <stop offset="100%" stop-color="#36466b" stop-opacity="0.45"/>
+      </linearGradient>
+    </defs>
+    <path d="M29 3 C45 3 55 13 69 13 L222 13 C234 13 241 20 241 29 C241 38 234 45 222 45 L69 45 C55 45 45 55 29 55 C13 55 3 44 3 29 C3 14 13 3 29 3 Z" fill="url(#adMetaBg)" stroke="url(#adMetaStroke)" stroke-width="1.3"/>
+    <circle cx="29" cy="29" r="17" fill="#0f1420" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1"/>
+    <g transform="translate(18, 18) scale(0.92)" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-5.5 5.5a1.8 1.8 0 0 0 2.6 2.6l5.5-5.5a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.6-2.6 2.6-2.6z"/>
+    </g>
+    <text x="72" y="34" fill="#f1f5f9" font-family="Inter,-apple-system,sans-serif" font-size="13.5" font-weight="500">Жора на проводе</text>
+  </svg>`;
   const css = `
     #ad-chat-fab {
-      position: fixed; right: 24px; bottom: 24px; z-index: 90;
-      display: inline-flex; align-items: center; gap: 9px;
-      height: 44px; padding: 0 16px; border: 1px solid #36466b;
-      border-radius: 999px; background: #1b2234; color: #f1f5f9;
-      font-family: Inter, -apple-system, sans-serif; font-size: 13.5px; font-weight: 500;
-      cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
-      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+      position: fixed; right: 22px; bottom: 20px; z-index: 90;
+      padding: 0; border: 0; background: transparent; cursor: pointer;
+      filter: drop-shadow(0 10px 26px rgba(0,0,0,0.5));
+      transition: transform .16s ease, filter .16s ease;
     }
-    #ad-chat-fab:hover { transform: translateY(-2px); border-color: #4b6194; background: #232d45; }
-    #ad-chat-fab svg { color: #93c5fd; flex: none; }
+    #ad-chat-fab:hover { transform: translateY(-2px); filter: drop-shadow(0 12px 30px rgba(59,130,246,0.28)); }
+    #ad-chat-fab svg { display: block; }
     #ad-chat-box {
       position: fixed; right: 24px; bottom: 80px; z-index: 95;
       width: min(370px, calc(100vw - 32px)); height: min(500px, calc(100vh - 110px));
@@ -63,7 +78,8 @@
   const fab = document.createElement('button');
   fab.id = 'ad-chat-fab';
   fab.type = 'button';
-  fab.innerHTML = `${ROBOT_SVG}<span>${ASSISTANT_NAME}</span>`;
+  fab.setAttribute('aria-label', ASSISTANT_NAME);
+  fab.innerHTML = FAB_METABALL_SVG;
   document.body.appendChild(fab);
 
   const box = document.createElement('div');
@@ -73,7 +89,7 @@
   box.innerHTML = `
     <div class="ad-ch-head">
       <div class="ad-ch-head-left">
-        ${ROBOT_SVG}
+        ${WRENCH_SVG}
         <div>
           <div class="ad-ch-title">${ASSISTANT_NAME}</div>
           <div class="ad-ch-sub">На связи · Расчёт сцен, цех 1 800 м², монтаж</div>
