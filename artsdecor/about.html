@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>О нас — АртСтройДекор · Команда и технологическая база</title>
+  <title>О нас — АртСтройДекор · Команда, ИИ-агенты и технологии цеха</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
   <style>
     :root {
@@ -25,10 +25,11 @@
       --radius-card: 10px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    html { background: var(--surface-1); color: var(--text-primary); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    html { scroll-behavior: smooth; background: var(--surface-1); color: var(--text-primary); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
     body { background: var(--surface-1); min-height: 100vh; }
     .container { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
 
+    /* Header */
     .site-header { position: sticky; top: 0; z-index: 40; background: rgba(18, 20, 23, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--divider); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
     .brand-link { display: inline-flex; align-items: center; text-decoration: none; }
@@ -43,77 +44,139 @@
     .btn-ui:hover { background: var(--surface-3-hover); color: var(--text-primary); }
     .btn-ui.active { background: #f8fafc; color: #1e293b; }
 
-    /* Hero Collage */
-    .about-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--divider); background: #0a0c10; }
-    .about-hero-media { position: relative; max-width: 1440px; margin-inline: auto; aspect-ratio: 16 / 8.2; max-height: 620px; overflow: hidden; }
-    .about-hero-media img {
-      width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
-      filter: grayscale(100%) contrast(1.06); opacity: 0.72; display: block;
-    }
-    .about-hero-media::after {
-      content: ""; position: absolute; inset: 0;
-      background:
-        linear-gradient(180deg, rgba(10,12,16,0.35) 0%, rgba(10,12,16,0.18) 38%, rgba(18,20,23,0.92) 86%, #121417 100%),
-        linear-gradient(90deg, #121417 0%, transparent 18%, transparent 82%, #121417 100%);
-    }
-    .about-hero-content { position: relative; z-index: 2; margin-top: -155px; padding-bottom: 48px; }
+    /* Intro */
+    .about-intro { padding: 56px 0 44px; border-bottom: 1px solid var(--divider); }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 14px; }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
-    h1 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; max-width: 820px; margin-bottom: 16px; }
-    .hero-lead { max-width: 760px; color: var(--text-secondary); font-size: 17px; line-height: 1.6; }
+    h1 { font-size: clamp(30px, 4vw, 46px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; max-width: 820px; margin-bottom: 14px; }
+    .hero-lead { max-width: 780px; color: var(--text-secondary); font-size: 16.5px; line-height: 1.6; }
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-top: 28px; }
+    .stat-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 18px 20px; }
+    .stat-val { font-size: 26px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+    .stat-lbl { font-size: 13px; color: var(--text-muted); margin-top: 3px; }
 
     /* Sections */
     .section { padding: 64px 0; border-bottom: 1px solid var(--divider); }
-    .section-head { margin-bottom: 32px; max-width: 780px; }
+    .section-head { margin-bottom: 34px; max-width: 780px; }
     .section-kicker { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
     h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
     .section-sub { color: var(--text-secondary); font-size: 15px; }
 
-    /* Stats Strip */
-    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
-    .stat-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 20px; }
-    .stat-val { font-size: 28px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
-    .stat-lbl { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+    /* Team 3x3 Tile Grid (Photo + Caption unified per person/agent) */
+    .team-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .team-tile {
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
+      overflow: hidden; display: flex; flex-direction: column;
+      transition: transform 0.18s ease, border-color 0.18s ease;
+    }
+    .team-tile:hover { transform: translateY(-2px); border-color: #3a404c; }
+    .team-tile.featured { border-color: rgba(255, 90, 31, 0.5); }
+    .team-tile.ai-tile { border-color: rgba(96, 165, 250, 0.35); background: linear-gradient(180deg, #151922 0%, var(--surface-2) 100%); }
+    .team-photo-wrap { position: relative; aspect-ratio: 1 / 1; background: #14171c; overflow: hidden; }
+    .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .team-photo-wrap::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, transparent 58%, rgba(24, 26, 31, 0.94) 100%);
+    }
+    .team-badge {
+      position: absolute; top: 12px; left: 12px; z-index: 2;
+      font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.06em; text-transform: uppercase;
+      padding: 4px 8px; border-radius: 5px; background: rgba(18, 20, 23, 0.78); color: #e2e8f0;
+      backdrop-filter: blur(6px);
+    }
+    .team-tile.ai-tile .team-badge { color: #93c5fd; }
+    .team-tile.featured .team-badge { color: #ff8a5c; }
+    .team-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+    .team-role { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .team-tile.ai-tile .team-role { color: #60a5fa; }
+    .team-name { font-size: 20px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
+    .team-edu { font-size: 12.5px; color: #cbd5e1; padding-bottom: 8px; margin-bottom: 2px; border-bottom: 1px solid var(--divider); }
+    .team-bio { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
 
-    /* Leadership Grid */
-    .leaders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
-    .person-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
-    .person-card.featured { border-color: rgba(255, 90, 31, 0.45); background: linear-gradient(180deg, rgba(255,90,31,0.06) 0%, var(--surface-2) 100%); }
-    .person-role { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
-    .person-name { font-size: 22px; font-weight: 700; color: var(--text-primary); }
-    .person-edu { font-size: 13px; color: #cbd5e1; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
-    .person-bio { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+    /* Technologies Alternating 2-Column Zigzag */
+    .tech-list { display: flex; flex-direction: column; gap: 36px; }
+    .tech-row {
+      display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+      gap: 32px; align-items: center;
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
+      overflow: hidden;
+    }
+    .tech-row.reverse .tech-media { order: 2; }
+    .tech-row.reverse .tech-info { order: 1; }
+    .tech-media { aspect-ratio: 16 / 10; background: #0d0f13; overflow: hidden; height: 100%; }
+    .tech-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .tech-info { padding: 28px 32px; }
+    .tech-num { font-family: var(--font-mono); font-size: 11.5px; color: var(--accent); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .tech-title { font-size: 23px; font-weight: 700; color: var(--text-primary); margin-bottom: 12px; line-height: 1.25; }
+    .tech-desc { font-size: 14.5px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 14px; }
+    .tech-specs { list-style: none; display: flex; flex-direction: column; gap: 6px; }
+    .tech-specs li { font-size: 13.5px; color: #cbd5e1; padding-left: 16px; position: relative; }
+    .tech-specs li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
 
-    /* Engineering & Production Departments */
-    .dept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-    .dept-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 22px 24px; }
-    .dept-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
-    .dept-title { font-size: 18px; font-weight: 600; color: var(--text-primary); }
-    .dept-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
-    .dept-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+    /* Contact & File Upload Form */
+    .form-wrap {
+      display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 36px;
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
+      padding: 36px;
+    }
+    .form-aside h2 { margin-bottom: 12px; }
+    .form-aside p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px; line-height: 1.6; }
+    .formats-hint { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); line-height: 1.7; background: #13161b; border: 1px solid var(--divider); border-radius: 8px; padding: 14px 16px; }
+    .contact-form { display: flex; flex-direction: column; gap: 16px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; font-weight: 500; color: #cbd5e1; }
+    .field input[type="text"], .field input[type="tel"], .field textarea {
+      width: 100%; background: #121417; border: 1px solid var(--divider); border-radius: 8px;
+      padding: 11px 13px; color: var(--text-primary); font-family: inherit; font-size: 14px;
+      outline: none; transition: border-color 0.14s ease;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { min-height: 104px; resize: vertical; }
 
-    /* Tech Base Grid */
-    .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-    .tech-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 22px; }
-    .tech-tag { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
-    .tech-title { font-size: 17px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
-    .tech-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+    /* Dropzone */
+    .dropzone {
+      border: 1px dashed #3b4252; border-radius: 9px; background: #121417;
+      padding: 18px 16px; text-align: center; cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(255, 90, 31, 0.06); }
+    .dropzone-title { font-size: 14px; color: var(--text-primary); font-weight: 500; margin-bottom: 4px; }
+    .dropzone-sub { font-size: 12px; color: var(--text-muted); }
+    .file-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .file-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #1a1d24; border: 1px solid var(--divider); border-radius: 7px;
+      padding: 7px 11px; font-size: 12.5px; color: #e2e8f0;
+    }
+    .file-meta { color: var(--text-muted); font-family: var(--font-mono); font-size: 11.5px; margin-left: auto; }
+    .file-del {
+      border: 0; background: transparent; color: #94a3b8; font-size: 15px; line-height: 1;
+      cursor: pointer; padding: 2px 5px; border-radius: 4px;
+    }
+    .file-del:hover { color: #f87171; background: rgba(248, 113, 113, 0.12); }
 
-    /* CTA & Footer */
-    .cta-box { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
     .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 22px;
-      border: 0; border-radius: var(--radius-btn); background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
-      text-decoration: none; transition: background 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; height: 44px; padding: 0 24px;
+      border: 0; border-radius: var(--radius-btn); background: var(--accent); color: #fff;
+      font-size: 14.5px; font-weight: 600; cursor: pointer; transition: background 0.14s ease;
     }
     .btn-primary:hover { background: var(--accent-hover); }
+    .form-status { font-size: 13.5px; color: #4ade80; min-height: 20px; }
+    .form-status.err { color: #f87171; }
+
     .site-footer { padding: 32px 0; color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
 
-    @media (max-width: 960px) {
-      .leaders-grid, .tech-grid { grid-template-columns: 1fr; }
-      .dept-grid { grid-template-columns: 1fr; }
+    @media (max-width: 980px) {
+      .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .tech-row, .tech-row.reverse { grid-template-columns: 1fr; }
+      .tech-row.reverse .tech-media, .tech-row.reverse .tech-info { order: initial; }
+      .form-wrap { grid-template-columns: 1fr; padding: 24px; }
       .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .about-hero-content { margin-top: -70px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: 18px; }
+      .team-grid, .form-row-2 { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -145,139 +208,312 @@
         <a href="index.html#zones" class="btn-ui">Чертежи узлов</a>
         <a href="index.html#cases" class="btn-ui">IT-кейсы</a>
         <a href="about.html" class="btn-ui active">О нас</a>
-        <a href="index.html#calc" class="btn-ui">Расчёт</a>
+        <a href="#feedback" class="btn-ui">Связаться</a>
       </nav>
     </div>
   </header>
 
   <main>
-    <section class="about-hero">
-      <div class="about-hero-media">
-        <img src="./assets/artsdecor_team_collage_bw.jpg" alt="Команда АртСтройДекор — Наталья, Ирина, Людмила и инженерно-производственное бюро">
-      </div>
-      <div class="container about-hero-content">
-        <div class="eyebrow"><span class="eyebrow-dot"></span><span>О КОМПАНИИ · ИНЖЕНЕРНОЕ БЮРО И ПРОИЗВОДСТВО</span></div>
-        <h1>Не просто декор — собственное производство сцен и пространств</h1>
+    <section class="about-intro">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>О КОМПАНИИ · ЛЮДИ, ИИ-АГЕНТЫ И ПРОИЗВОДСТВО</span></div>
+        <h1>Не просто декор — инженерная команда и собственное производство</h1>
         <p class="hero-lead">
-          АртСтройДекор объединяет архитектурный дизайн, конструкторское бюро, IT-интерактив и собственный производственный цех 1 800 м² в Москве. Мы не расставляем готовые вазы по углам — мы проектируем, варим, фрезеруем, электрифицируем и собираем технологичные пространства под ключ.
+          АртСтройДекор объединяет архитекторов, инженеров, светотехников, цех 1 800 м² и собственные ИИ-системы проектирования. Мы не расставляем готовые вазы по углам — мы проектируем, варим, фрезеруем, электрифицируем и собираем технологичные сцены и пространства под ключ.
         </p>
         <div class="stats-row">
           <div class="stat-card"><div class="stat-val">200+</div><div class="stat-lbl">реализованных проектов с 2018 года</div></div>
           <div class="stat-card"><div class="stat-val">1 800 м²</div><div class="stat-lbl">собственный цех и склад в Москве</div></div>
-          <div class="stat-card"><div class="stat-val">30+</div><div class="stat-lbl">инженеров, дизайнеров и монтажников</div></div>
-          <div class="stat-card"><div class="stat-val">6–8 ч</div><div class="stat-lbl">ночной монтаж сцены и залов под ключ</div></div>
+          <div class="stat-card"><div class="stat-val">7 + 2 ИИ</div><div class="stat-lbl">ключевые специалисты и ИИ-агенты</div></div>
+          <div class="stat-card"><div class="stat-val">6–8 ч</div><div class="stat-lbl">ночной монтаж сцены и залов</div></div>
         </div>
       </div>
     </section>
 
-    <section class="section">
+    <!-- TEAM 3x3 TILES -->
+    <section class="section" id="team">
       <div class="container">
         <div class="section-head">
-          <div class="section-kicker">Руководство и арт-направление</div>
-          <h2>Люди, которые отвечают за результат</h2>
-          <p class="section-sub">Каждым проектом управляет связка из руководителя, архитектора и арт-директора — от первого эскиза до сдачи площадки техническому директору.</p>
+          <div class="section-kicker">Команда и электронные агенты</div>
+          <h2>Люди и ИИ, которые строят ваше событие</h2>
+          <p class="section-sub">Каждая задача закрывается связкой из живых экспертов на площадке и цифровых агентов, ускоряющих проектирование и интерактив.</p>
         </div>
-        <div class="leaders-grid">
-          <article class="person-card">
-            <div class="person-role">Ведущий архитектор-дизайнер</div>
-            <div class="person-name">Ирина</div>
-            <div class="person-edu">МАРХИ — Архитектура общественных пространств · BIM / 3D-визуализация</div>
-            <p class="person-bio">Отвечает за пространственную логику, чертежи сцен, акустические мини-дворики и фотореалистичные 3D-макеты. Превращает бриф в точный конструктив до миллиметра.</p>
+
+        <div class="team-grid">
+          <!-- 1. Ирина -->
+          <article class="team-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">Архитектура</span>
+              <img src="./assets/team_irina.jpg" alt="Ирина — Ведущий архитектор-дизайнер АртСтройДекор" loading="eager">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Ведущий архитектор-дизайнер</div>
+              <div class="team-name">Ирина</div>
+              <div class="team-edu">МАРХИ · Архитектура общественных пространств</div>
+              <p class="team-bio">Проектирует геометрию залов, Keynote-сцены, акустические мини-дворики и 3D-макеты. Переводит идеи заказчика в точные чертежи для цеха.</p>
+            </div>
           </article>
-          <article class="person-card featured">
-            <div class="person-role">Основатель · Руководитель проектов</div>
-            <div class="person-name">Наталья</div>
-            <div class="person-edu">МГСУ — Промышленное и гражданское строительство · Event Production MBA</div>
-            <p class="person-bio">Управляет полным циклом застройки: от сметы и согласования с площадкой до координации цеха, светотехников и ночного монтажа. Лично курирует ключевые форумы и IT-конференции.</p>
+
+          <!-- 2. Наталья (Центр) -->
+          <article class="team-tile featured">
+            <div class="team-photo-wrap">
+              <span class="team-badge">Руководитель</span>
+              <img src="./assets/team_nataliya.jpg" alt="Наталья — Основатель и руководитель проектов АртСтройДекор" loading="eager">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Основатель · Руководитель проектов</div>
+              <div class="team-name">Наталья</div>
+              <div class="team-edu">МГСУ (ПГС) · Event Production MBA</div>
+              <p class="team-bio">Отвечает за полный цикл застройки: смета, согласование с площадкой, координация цеха и ночного монтажа. Лично ведёт ключевые технофорумы.</p>
+            </div>
           </article>
-          <article class="person-card">
-            <div class="person-role">Арт-директор по декору и материалам</div>
-            <div class="person-name">Людмила</div>
-            <div class="person-edu">МГХПА им. С. Г. Строганова — Средовой дизайн и сценография</div>
-            <p class="person-bio">Отвечает за художественный образ, тактильные материалы, антибликовые фактуры для видеосъёмки, текстиль, архитектурную флористику и световую драматургию.</p>
+
+          <!-- 3. Людмила -->
+          <article class="team-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">Арт-дирекшн</span>
+              <img src="./assets/team_lyudmila.jpg" alt="Людмила — Арт-директор по декору и материалам АртСтройДекор" loading="eager">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Арт-директор по декору и материалам</div>
+              <div class="team-name">Людмила</div>
+              <div class="team-edu">МГХПА им. С. Г. Строганова · Средовой дизайн</div>
+              <p class="team-bio">Курирует художественный образ, тактильные материалы, антибликовые фактуры для видеосъёмки, архитектурную флористику и световые акценты.</p>
+            </div>
+          </article>
+
+          <!-- 4. Елена -->
+          <article class="team-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">Площадка</span>
+              <img src="./assets/team_elena.jpg" alt="Елена — Технический продюсер и логистика площадки" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Технический продюсер и логистика</div>
+              <div class="team-name">Елена</div>
+              <div class="team-edu">ГУУ · Управление проектами и логистикой</div>
+              <p class="team-bio">Управляет таймингом заезда, пропусками, разгрузкой, безопасностью и синхронизацией всех подрядчиков на площадке минута в минуту.</p>
+            </div>
+          </article>
+
+          <!-- 5. Алексей -->
+          <article class="team-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">Конструктив</span>
+              <img src="./assets/team_alexey.jpg" alt="Алексей — Инженер-монтажник металлоконструкций" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Инженер-монтажник конструкций</div>
+              <div class="team-name">Алексей</div>
+              <div class="team-edu">МГТУ им. Баумана · Металлоконструкции и риггинг</div>
+              <p class="team-bio">Расчёт нагрузок, выверка геометрии лазерным уровнем, сборка силовых ферм, порталов под LED-экраны и подвесных сцен.</p>
+            </div>
+          </article>
+
+          <!-- 6. Дмитрий -->
+          <article class="team-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">Свет и электрика</span>
+              <img src="./assets/team_dmitry.jpg" alt="Дмитрий — Инженер-электронщик и светотехник" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Инженер-электронщик и светотехник</div>
+              <div class="team-name">Дмитрий</div>
+              <div class="team-edu">МЭИ · Электротехника и сценический свет (DMX)</div>
+              <p class="team-bio">Проектирует электрощиты 220/380 В, скрытую разводку питания столов (USB-C 65W), встроенные LED-профили и DMX-сценарии освещения.</p>
+            </div>
+          </article>
+
+          <!-- 7. Сергей -->
+          <article class="team-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">Цех 1 800 м²</span>
+              <img src="./assets/team_sergey.jpg" alt="Сергей — Руководитель производственного цеха" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Руководитель производственного цеха</div>
+              <div class="team-name">Сергей</div>
+              <div class="team-edu">МГТУ «СТАНКИН» · Технология машиностроения</div>
+              <p class="team-bio">Отвечает за станочный парк, лазерную сварку, ЧПУ-фрезеровку и контрольную предсборку каждого узла перед выездом на площадку.</p>
+            </div>
+          </article>
+
+          <!-- 8. AI-агент Конструктор -->
+          <article class="team-tile ai-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">AI-Агент · 01</span>
+              <img src="./assets/team_ai_constructor.jpg" alt="AI-агент Конструктор — параметрическое 3D-проектирование" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Электронный ИИ-конструктор</div>
+              <div class="team-name">AI-Агент «Конструктор»</div>
+              <div class="team-edu">CAD-автоматизация · Расчёт узлов и спецификаций</div>
+              <p class="team-bio">Генерирует параметрические варианты зонирования за минуты, проверяет статические нагрузки, оптимизирует раскрой листов ЧПУ и формирует смету.</p>
+            </div>
+          </article>
+
+          <!-- 9. AI-агент IT-Архитектор -->
+          <article class="team-tile ai-tile">
+            <div class="team-photo-wrap">
+              <span class="team-badge">AI-Агент · 02</span>
+              <img src="./assets/team_ai_it.jpg" alt="AI-агент IT-Архитектор — программист и интерактивные системы" loading="lazy">
+            </div>
+            <div class="team-body">
+              <div class="team-role">Электронный ИИ-программист</div>
+              <div class="team-name">AI-Агент «IT-Архитектор»</div>
+              <div class="team-edu">Web / QR-платформы · Генеративное видео и медиасерверы</div>
+              <p class="team-bio">Разворачивает интерактивные QR-сценарии для гостей, управляет генерацией живых ИИ-мультфильмов на главный экран и синхронизирует медиапотоки.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="container">
-        <div class="section-head">
-          <div class="section-kicker">Инженерно-производственный блок</div>
-          <h2>Команда за кулисами каждой застройки</h2>
-          <p class="section-sub">За каждым визуальным решением стоит реальный штат инженеров, программистов, электриков и производственников.</p>
-        </div>
-        <div class="dept-grid">
-          <article class="dept-card">
-            <div class="dept-top"><div class="dept-title">Инженеры-конструкторы</div><span class="dept-count">CAD · Сопромат</span></div>
-            <p class="dept-desc">Расчёт статических и динамических нагрузок, проектирование силовых ферм, подвесов под LED-экраны, скрытых замковых узлов и модульных подиумов.</p>
-          </article>
-          <article class="dept-card">
-            <div class="dept-top"><div class="dept-title">Программисты и IT-инженеры</div><span class="dept-count">QR · Медиасерверы · ИИ</span></div>
-            <p class="dept-desc">Разработка интерактивных QR-сценариев, генеративных ИИ-мультфильмов для экранов, синхронизация медиасерверов, датчиков и сетевой инфраструктуры события.</p>
-          </article>
-          <article class="dept-card">
-            <div class="dept-top"><div class="dept-title">Электрики и светотехники</div><span class="dept-count">220/380 В · DMX512</span></div>
-            <p class="dept-desc">Сборка электрощитов, скрытая разводка питания в столы (USB-C 65W / 220 В), интеграция светодиодных профилей, архитектурного и постановочного света.</p>
-          </article>
-          <article class="dept-card">
-            <div class="dept-top"><div class="dept-title">Производственный цех и монтажники</div><span class="dept-count">24/7 · Ночной монтаж</span></div>
-            <p class="dept-desc">Сварщики, операторы станков, маляры и выездные бригады, которые предварительно собирают узлы в цехе и возводят всю площадку за одну ночь.</p>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section class="section">
+    <!-- TECHNOLOGIES ALTERNATING 2-COLUMN PRESENTATION -->
+    <section class="section" id="tech">
       <div class="container">
         <div class="section-head">
           <div class="section-kicker">Технологическая база цеха</div>
           <h2>Оборудование, которое позволяет построить любую сцену</h2>
-          <p class="section-sub">Собственный станочный парк сокращает сроки производства и гарантирует точность стыковки всех элементов на площадке.</p>
+          <p class="section-sub">Собственный станочный парк гарантирует точные стыки, чистые поверхности и независимость от сторонних подрядчиков.</p>
         </div>
-        <div class="tech-grid">
-          <article class="tech-card">
-            <div class="tech-tag">Металл и каркасы</div>
-            <div class="tech-title">Лазерная сварка и гибка</div>
-            <p class="tech-desc">Чистые прочные швы без деформации, тонкостенные стальные и алюминиевые порталы, рамы под экраны и невидимые соединительные узлы.</p>
+
+        <div class="tech-list">
+          <article class="tech-row">
+            <div class="tech-media"><img src="./assets/tech_laser_welding.jpg" alt="Лазерная сварка металлоконструкций в цехе АртСтройДекор" loading="lazy"></div>
+            <div class="tech-info">
+              <div class="tech-num">01 · Металл и силовые каркасы</div>
+              <h3 class="tech-title">Лазерная сварка и металлообработка</h3>
+              <p class="tech-desc">Варим тонкостенные стальные и алюминиевые порталы, рамы под LED-экраны и скрытые силовые замки без деформации металла и грубых швов.</p>
+              <ul class="tech-specs">
+                <li>Прецизионная геометрия каркасов с точностью до 0.5 мм</li>
+                <li>Скрытые соединительные узлы для быстрого ночного монтажа</li>
+                <li>Расчёт несущих конструкций под подвесной свет и экраны</li>
+              </ul>
+            </div>
           </article>
-          <article class="tech-card">
-            <div class="tech-tag">Графика и брендинг</div>
-            <div class="tech-title">Широкоформатная УФ-печать</div>
-            <p class="tech-desc">Прямая печать по стеклу, акрилу, металлу, композиту и дереву. Идеальная цветопередача брендбука без наклеек и пузырей.</p>
+
+          <article class="tech-row reverse">
+            <div class="tech-media"><img src="./assets/tech_uv_print.jpg" alt="Широкоформатная УФ-печать по стеклу и композиту" loading="lazy"></div>
+            <div class="tech-info">
+              <div class="tech-num">02 · Графика и брендинг</div>
+              <h3 class="tech-title">Широкоформатная УФ-печать</h3>
+              <p class="tech-desc">Прямая печать по стеклу, акрилу, металлу, композиту и дереву с белым цветом и выборочным лаком — без плёнок, стыков и бликов под софитами.</p>
+              <ul class="tech-specs">
+                <li>Точное попадание в корпоративный брендбук и Pantone</li>
+                <li>Антибликовая матовая фактура для фото- и видеосъёмки</li>
+                <li>Износостойкость для многодневных форумов и выставок</li>
+              </ul>
+            </div>
           </article>
-          <article class="tech-card">
-            <div class="tech-tag">Геометрия и рельеф</div>
-            <div class="tech-title">Фрезерные станки с ЧПУ</div>
-            <p class="tech-desc">Точный раскрой и 3D-фрезеровка МДФ, фанеры, пластиков и алюминия: параметрические фасады сцен, акустические ламели и логотипы.</p>
+
+          <article class="tech-row">
+            <div class="tech-media"><img src="./assets/tech_cnc.jpg" alt="ЧПУ-фрезеровка параметрических панелей сцены" loading="lazy"></div>
+            <div class="tech-info">
+              <div class="tech-num">03 · Геометрия и рельеф</div>
+              <h3 class="tech-title">Фрезерные станки с ЧПУ</h3>
+              <p class="tech-desc">3- и 5-осевая фрезеровка МДФ, фанеры, пластиков и алюминия: изготавливаем параметрические фасады сцен, объёмные логотипы и акустические ламели.</p>
+              <ul class="tech-specs">
+                <li>Сложные волновые и рельефные 3D-панели любой длины</li>
+                <li>Идеальная повторяемость модульных элементов застройки</li>
+                <li>Быстрый выпуск нестандартных деталей прямо по CAD-файлу</li>
+              </ul>
+            </div>
           </article>
-          <article class="tech-card">
-            <div class="tech-tag">Электроника и свет</div>
-            <div class="tech-title">Монтаж электроники и освещения</div>
-            <p class="tech-desc">Встроенный диммируемый свет, DMX-управление, скрытые кабель-каналы, зарядные модули и бесперебойное питание рабочих зон.</p>
+
+          <article class="tech-row reverse">
+            <div class="tech-media"><img src="./assets/tech_electronics.jpg" alt="Монтаж электроники, DMX-света и систем питания" loading="lazy"></div>
+            <div class="tech-info">
+              <div class="tech-num">04 · Электроника и свет</div>
+              <h3 class="tech-title">Монтаж электроники и осветительных приборов</h3>
+              <p class="tech-desc">Интегрируем электрику и свет прямо внутрь декораций: встроенные диммируемые LED-линии, DMX-контроллеры, зарядные хабы USB-C 65W и скрытые кабель-каналы.</p>
+              <ul class="tech-specs">
+                <li>Полная предсборка и тестирование электрики в цехе</li>
+                <li>Ни одного лишнего провода на виду у гостей и камер</li>
+                <li>Синхронизация декоративного света со сценарным DMX-пультом</li>
+              </ul>
+            </div>
           </article>
-          <article class="tech-card">
-            <div class="tech-tag">Архитектура зала</div>
-            <div class="tech-title">Соединительные пространства</div>
-            <p class="tech-desc">Быстросборные модульные переходы, переговорные мини-дворики, фотозоны и трансформируемые перегородки с шумопоглощением.</p>
+
+          <article class="tech-row">
+            <div class="tech-media"><img src="./assets/tech_modular_spaces.jpg" alt="Модульные соединительные пространства и акустические зоны" loading="lazy"></div>
+            <div class="tech-info">
+              <div class="tech-num">05 · Архитектура зала</div>
+              <h3 class="tech-title">Соединительные пространства и модульные системы</h3>
+              <p class="tech-desc">Строим связанные маршруты площадки: акустические переговорные мини-дворики, лаунж-зоны, галереи, фотозоны и трансформируемые перегородки.</p>
+              <ul class="tech-specs">
+                <li>Шумопоглощающие панели для комфортных переговоров в зале</li>
+                <li>Замковые соединения позволяют собрать зону за 1–2 часа</li>
+                <li>Единый архитектурный код от входа до главной сцены</li>
+              </ul>
+            </div>
           </article>
-          <article class="tech-card">
-            <div class="tech-tag">Финишная отделка</div>
-            <div class="tech-title">Покрасочный и столярный цех</div>
-            <p class="tech-desc">Матовые антибликовые покрытия для камер и трансляций, порошковая окраска металлоконструкций, шпон, текстиль и сложная бутафория.</p>
+
+          <article class="tech-row reverse">
+            <div class="tech-media"><img src="./assets/tech_paint_wood.jpg" alt="Покрасочный и столярный участок АртСтройДекор" loading="lazy"></div>
+            <div class="tech-info">
+              <div class="tech-num">06 · Финишная отделка</div>
+              <h3 class="tech-title">Покрасочный и столярный участок</h3>
+              <p class="tech-desc">Собственная покрасочная камера и столярный цех обеспечивают премиальный финиш: глубокие матовые эмали, порошковая покраска металла, шпон и архитектурный текстиль.</p>
+              <ul class="tech-specs">
+                <li>Антибликовые покрытия, которые дорого выглядят в кадре</li>
+                <li>Работа с массивом, шпоном, камнем, стеклом и тканями</li>
+                <li>Контроль качества каждой поверхности перед упаковкой</li>
+              </ul>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <section class="section" style="border-bottom: 0;">
+    <!-- FEEDBACK FORM WITH MULTI-FORMAT FILE UPLOAD (STUB) -->
+    <section class="section" id="feedback" style="border-bottom: 0;">
       <div class="container">
-        <div class="cta-box">
-          <div>
-            <h2 style="margin-bottom: 6px;">Обсудим застройку вашего события?</h2>
-            <p class="section-sub">Пришлите план площадки — подготовим схему зонирования, конструктив и смету за 24 часа.</p>
+        <div class="form-wrap">
+          <div class="form-aside">
+            <div class="section-kicker">Обратная связь</div>
+            <h2>Пришлите задачу, чертёж или референс</h2>
+            <p>Оставьте контакты и прикрепите план площадки, презентацию, эскиз или ТЗ — наши инженеры и дизайнеры изучат материалы и вернутся с предложением.</p>
+            <div class="formats-hint">
+              <strong>Поддерживаемые форматы файлов:</strong><br>
+              Изображения: JPG, JPEG, PNG, WEBP, SVG, GIF, TIFF, BMP<br>
+              Чертежи и макеты: PDF, DWG, DXF, AI, EPS, PSD, CDR<br>
+              Документы и архивы: DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT, RTF, CSV, ZIP, RAR, 7Z
+            </div>
           </div>
-          <a href="index.html#calc" class="btn-primary">Перейти к расчёту проекта</a>
+
+          <form class="contact-form" id="aboutForm" novalidate>
+            <div class="form-row-2">
+              <div class="field">
+                <label for="fbName">Ваше имя *</label>
+                <input id="fbName" name="name" type="text" placeholder="Например, Александр" required>
+              </div>
+              <div class="field">
+                <label for="fbPhone">Телефон или Telegram *</label>
+                <input id="fbPhone" name="phone" type="tel" placeholder="+7 (999) 000-00-00 или @username" required>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="fbMsg">Описание задачи / сообщение</label>
+              <textarea id="fbMsg" name="message" placeholder="Дата мероприятия, площадка, ориентировочный формат сцены или зон…"></textarea>
+            </div>
+
+            <div class="field">
+              <label>Файлы: чертежи, фото, ТЗ, сметы (можно несколько)</label>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Выбрать или перетащить файлы">
+                <div class="dropzone-title">Перетащите файлы сюда или нажмите, чтобы выбрать</div>
+                <div class="dropzone-sub">JPG, PNG, SVG, PDF, DWG, DXF, DOC/DOCX, XLS/XLSX, PPTX, TXT, ZIP и др.</div>
+                <input id="fbFiles" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.svg,.gif,.bmp,.tif,.tiff,.pdf,.dwg,.dxf,.ai,.eps,.psd,.cdr,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.csv,.zip,.rar,.7z">
+              </div>
+              <div class="file-list" id="fileList"></div>
+            </div>
+
+            <div>
+              <button type="submit" class="btn-primary">Отправить заявку</button>
+            </div>
+            <div class="form-status" id="fbStatus" aria-live="polite"></div>
+          </form>
         </div>
       </div>
     </section>
@@ -287,5 +523,76 @@
     <span>© АртСтройДекор — инженерная застройка и дизайн пространств</span>
     <span>Москва · Собственный цех 1 800 м²</span>
   </footer>
+
+  <script>
+    (() => {
+      const form = document.getElementById('aboutForm');
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('fbFiles');
+      const fileListEl = document.getElementById('fileList');
+      const statusEl = document.getElementById('fbStatus');
+      let attachedFiles = [];
+
+      const formatBytes = (b) => {
+        if (b < 1024) return b + ' Б';
+        if (b < 1048576) return (b / 1024).toFixed(1) + ' КБ';
+        return (b / 1048576).toFixed(1) + ' МБ';
+      };
+
+      const renderFiles = () => {
+        fileListEl.innerHTML = '';
+        attachedFiles.forEach((f, idx) => {
+          const row = document.createElement('div');
+          row.className = 'file-item';
+          row.innerHTML = `<span>${f.name}</span><span class="file-meta">${formatBytes(f.size)}</span>`;
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.className = 'file-del';
+          del.textContent = '×';
+          del.title = 'Удалить файл';
+          del.onclick = () => { attachedFiles.splice(idx, 1); renderFiles(); };
+          row.appendChild(del);
+          fileListEl.appendChild(row);
+        });
+      };
+
+      const addFiles = (files) => {
+        for (const f of files) {
+          if (!attachedFiles.some((x) => x.name === f.name && x.size === f.size)) {
+            attachedFiles.push(f);
+          }
+        }
+        renderFiles();
+      };
+
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+      fileInput.addEventListener('change', () => { addFiles(fileInput.files); fileInput.value = ''; });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        dropzone.classList.remove('dragover');
+        if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files);
+      });
+
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('fbName').value.trim();
+        const phone = document.getElementById('fbPhone').value.trim();
+        if (!name || !phone) {
+          statusEl.className = 'form-status err';
+          statusEl.textContent = 'Пожалуйста, укажите имя и телефон или Telegram.';
+          return;
+        }
+        const filesNote = attachedFiles.length ? ` (прикреплено файлов: ${attachedFiles.length})` : '';
+        statusEl.className = 'form-status';
+        statusEl.textContent = `✓ Заявка принята${filesNote}. Демо-заглушка: отправка на сервер будет подключена на следующем этапе.`;
+        form.reset();
+        attachedFiles = [];
+        renderFiles();
+      });
+    })();
+  </script>
 </body>
 </html>
