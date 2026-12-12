@@ -55,13 +55,13 @@
     }
     .intro-banner-wrap img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
-      display: block; opacity: 0.78;
+      display: block; opacity: 0.94;
     }
     .intro-banner-wrap::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background:
-        linear-gradient(90deg, #121417 0%, rgba(18,20,23,0.92) 22%, rgba(18,20,23,0.52) 42%, rgba(18,20,23,0.08) 66%, rgba(18,20,23,0.18) 88%, #121417 100%),
-        linear-gradient(180deg, rgba(18,20,23,0.45) 0%, transparent 24%, rgba(18,20,23,0.28) 76%, #121417 100%);
+        linear-gradient(90deg, #121417 0%, rgba(18,20,23,0.88) 20%, rgba(18,20,23,0.42) 38%, rgba(18,20,23,0.0) 58%, rgba(18,20,23,0.08) 88%, #121417 100%),
+        linear-gradient(180deg, rgba(18,20,23,0.28) 0%, transparent 20%, rgba(18,20,23,0.18) 80%, #121417 100%);
     }
     .intro-overlay {
       position: absolute; inset: 0; z-index: 2;
@@ -117,14 +117,14 @@
     .team-edu { font-size: 12px; color: #cbd5e1; padding-bottom: 7px; margin-bottom: 2px; border-bottom: 1px solid var(--divider); }
     .team-bio { font-size: 12.8px; color: var(--text-secondary); line-height: 1.48; }
 
-    /* Technologies: Clean 3-column borderless grid (no frames, no card backgrounds, concise text) */
-    .tech-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+    /* Technologies: Clean 4-column borderless grid (smaller than team cards) */
+    .tech-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 22px 16px; }
     .tech-row { display: flex; flex-direction: column; background: transparent; border: 0; border-radius: 0; overflow: visible; }
-    .tech-media { aspect-ratio: 16 / 10; background: #0d0f13; border-radius: 8px; overflow: hidden; margin-bottom: 12px; }
+    .tech-media { aspect-ratio: 16 / 10; background: #0d0f13; border-radius: 7px; overflow: hidden; margin-bottom: 10px; }
     .tech-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .tech-info { padding: 0; }
-    .tech-title { font-size: 16px; font-weight: 600; color: var(--text-primary); margin-bottom: 5px; line-height: 1.3; }
-    .tech-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.5; }
+    .tech-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; line-height: 1.3; }
+    .tech-desc { font-size: 12.2px; color: var(--text-secondary); line-height: 1.45; }
 
     /* Contact & File Upload Form */
     .form-wrap {
@@ -196,7 +196,7 @@
     <div class="container header-inner">
       <a href="index.html" class="brand-link" aria-label="АртСтройДекор — на главную">
         <svg class="brand-svg" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M907.882 161.22L963.139 39.9614H984.847L1040.32 161.22H1016.2L1002.61 130.083H945.158L931.563 161.22H907.882ZM953.71 110.348H994.057L973.884 64.0815L953.71 110.348Z" fill="white"/>
+          <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
           <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
           <path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
           <path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
@@ -358,15 +358,15 @@
             </div>
           </article>
 
-          <!-- 8. AI-Специалист -->
+          <!-- 8. AI-Агент Жора -->
           <article class="team-tile ai-tile">
             <div class="team-photo-wrap">
-              <span class="team-badge">AI-Агент</span>
-              <img src="./assets/team_ai_it.jpg" alt="AI-Специалист — IT-поддержка, программирование и архитектура" loading="lazy">
+              <span class="team-badge">AI-Агент Жора</span>
+              <img src="./assets/team_ai_it.jpg" alt="AI-Агент Жора — IT-поддержка, программирование и архитектура" loading="lazy">
             </div>
             <div class="team-body">
               <div class="team-role">IT-поддержка и разработка</div>
-              <div class="team-name">AI-Специалист</div>
+              <div class="team-name">AI-Агент Жора</div>
               <div class="team-edu">Программирование · Архитектура · Сопровождение</div>
               <p class="team-bio">Закрывает всю IT-часть и техподдержку проектов: сайты, QR-платформы, генеративные ИИ-мультфильмы, медиасерверы и автоматизацию событий.</p>
             </div>
@@ -430,6 +430,22 @@
             <div class="tech-info">
               <h3 class="tech-title">Покрасочный и столярный цех</h3>
               <p class="tech-desc">Антибликовые матовые эмали для камер, порошковая окраска металла, шпон и архитектурный текстиль.</p>
+            </div>
+          </article>
+
+          <article class="tech-row">
+            <div class="tech-media"><img src="./assets/tech_3d_print.jpg" alt="Крупноформатная 3D-печать и прототипирование" loading="lazy"></div>
+            <div class="tech-info">
+              <h3 class="tech-title">3D-печать и прототипы</h3>
+              <p class="tech-desc">Печать сложных соединительных узлов, объёмного брендинга и нестандартных элементов декора.</p>
+            </div>
+          </article>
+
+          <article class="tech-row">
+            <div class="tech-media"><img src="./assets/tech_led_av.jpg" alt="LED-экраны и медиасерверы" loading="lazy"></div>
+            <div class="tech-info">
+              <h3 class="tech-title">LED-экраны и AV-системы</h3>
+              <p class="tech-desc">Бесшовные экраны с мелким шагом пикселя, медиасерверы и синхронизация видео со светом сцены.</p>
             </div>
           </article>
         </div>
