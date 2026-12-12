@@ -105,7 +105,7 @@
     }
     .team-tile:hover { transform: translateY(-2px); border-color: #3a404c; }
     .team-tile.featured { border-color: rgba(59, 130, 246, 0.55); }
-    .team-tile.ai-tile { border-color: rgba(96, 165, 250, 0.35); background: linear-gradient(180deg, #151922 0%, var(--surface-2) 100%); }
+    .team-tile.ai-tile { border-color: rgba(59, 130, 246, 0.55); background: var(--surface-2); }
     .team-photo-wrap { position: relative; aspect-ratio: 1 / 1; background: #14171c; overflow: hidden; }
     .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .team-photo-wrap::after {
@@ -118,12 +118,12 @@
       padding: 4px 8px; border-radius: 5px; background: rgba(18, 20, 23, 0.78); color: #e2e8f0;
       backdrop-filter: blur(6px);
     }
-    .team-tile.ai-tile .team-badge { color: #93c5fd; }
-    .team-tile.featured .team-badge { color: #60a5fa; }
+    .team-tile.ai-tile .team-badge { color: var(--accent); }
+    .team-tile.featured .team-badge { color: var(--accent); }
     .team-body { padding: 14px 16px 18px; display: flex; flex-direction: column; gap: 5px; flex: 1; }
     .team-role { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--amber); }
     .team-tile.featured .team-role { color: var(--accent); }
-    .team-tile.ai-tile .team-role { color: #60a5fa; }
+    .team-tile.ai-tile .team-role { color: var(--accent); }
     .team-name { font-size: 18px; font-weight: 700; color: var(--text-primary); line-height: 1.2; }
     .team-edu { font-size: 12px; color: #cbd5e1; padding-bottom: 7px; margin-bottom: 2px; border-bottom: 1px solid var(--divider); }
     .team-bio { font-size: 12.8px; color: var(--text-secondary); line-height: 1.48; }
