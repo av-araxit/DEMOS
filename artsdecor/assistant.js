@@ -2,9 +2,9 @@
 (function () {
   if (document.getElementById('ad-chat-fab')) return;
 
-  const ASSISTANT_NAME = 'Жора на проводе';
+  const ASSISTANT_NAME = 'Агент';
   const WRENCH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-5.5 5.5a1.8 1.8 0 0 0 2.6 2.6l5.5-5.5a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.6-2.6 2.6-2.6z"/></svg>';
-  const FAB_METABALL_SVG = `<svg width="176" height="46" viewBox="0 0 176 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  const FAB_METABALL_SVG = `<svg width="102" height="46" viewBox="0 0 102 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
       <linearGradient id="adWrenchBg" x1="0" y1="0" x2="1" y2="1">
         <stop offset="0%" stop-color="#354b78"/>
@@ -15,9 +15,9 @@
         <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.65"/>
       </linearGradient>
     </defs>
-    <!-- Компактный тонкий ключ (вариант 4), сдвинутый текст влево и обрезанный хвост без точек -->
-    <path d="M4 9 C9 3 16 2 23 2 C31 2 36 8 42 11 L162 11 C169 11 174 16 174 23 C174 30 169 35 162 35 L42 35 C36 38 31 44 23 44 C16 44 9 43 4 37 L4 33 L21 33 C25 33 27 29 27 23 C27 17 25 13 21 13 L4 13 Z" fill="url(#adWrenchBg)" stroke="url(#adWrenchStroke)" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="44" y="27.5" fill="#ffffff" font-family="Inter,-apple-system,sans-serif" font-size="12.5" font-weight="500">Жора на проводе</text>
+    <!-- Компактный короткий ключ ровно под слово «Агент» без лишнего пустого места -->
+    <path d="M4 9 C9 3 16 2 23 2 C31 2 36 8 42 11 L88 11 C95 11 100 16 100 23 C100 30 95 35 88 35 L42 35 C36 38 31 44 23 44 C16 44 9 43 4 37 L4 33 L21 33 C25 33 27 29 27 23 C27 17 25 13 21 13 L4 13 Z" fill="url(#adWrenchBg)" stroke="url(#adWrenchStroke)" stroke-width="1.4" stroke-linejoin="round"/>
+    <text x="45" y="27.5" fill="#ffffff" font-family="Inter,-apple-system,sans-serif" font-size="12.5" font-weight="500">Агент</text>
   </svg>`;
   const css = `
     #ad-chat-fab {
