@@ -192,11 +192,15 @@
     .file-del:hover { color: #f87171; background: rgba(248, 113, 113, 0.12); }
 
     .btn-primary {
-      display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 24px;
-      border: 0; border-radius: 2px; background: var(--amber); color: #111418;
-      font-size: 14px; font-weight: 400; cursor: pointer; transition: background 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 2px;
+      border: 0; border-bottom: 1.5px solid var(--amber); border-radius: 0;
+      background: transparent; color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 14.5px; font-weight: 400; line-height: 1;
+      cursor: pointer; transition: color 0.14s ease, border-color 0.14s ease;
     }
-    .btn-primary:hover { background: #d97706; }
+    .btn-primary::after { content: "↗"; color: var(--amber); font-size: 13px; line-height: 1; }
+    .btn-primary:hover { color: var(--amber); border-bottom-color: #fbbf24; }
     .form-status { font-size: 13.5px; color: #7db4f8; min-height: 20px; }
     .form-status.err { color: #f87171; }
 
