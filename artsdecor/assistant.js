@@ -4,23 +4,26 @@
 
   const ASSISTANT_NAME = 'Жора на проводе';
   const WRENCH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-5.5 5.5a1.8 1.8 0 0 0 2.6 2.6l5.5-5.5a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.6-2.6 2.6-2.6z"/></svg>';
-  const FAB_METABALL_SVG = `<svg width="244" height="58" viewBox="0 0 244 58" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  const FAB_METABALL_SVG = `<svg width="248" height="62" viewBox="0 0 248 62" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
     <defs>
-      <linearGradient id="adMetaBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#263354"/>
-        <stop offset="100%" stop-color="#171e2e"/>
+      <linearGradient id="adWrenchBg" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#273659"/>
+        <stop offset="100%" stop-color="#161d2e"/>
       </linearGradient>
-      <linearGradient id="adMetaStroke" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.8"/>
-        <stop offset="100%" stop-color="#36466b" stop-opacity="0.45"/>
+      <linearGradient id="adWrenchStroke" x1="0" y1="0" x2="1" y2="0.8">
+        <stop offset="0%" stop-color="#93c5fd" stop-opacity="0.9"/>
+        <stop offset="55%" stop-color="#60a5fa" stop-opacity="0.65"/>
+        <stop offset="100%" stop-color="#3b5280" stop-opacity="0.5"/>
       </linearGradient>
     </defs>
-    <path d="M29 3 C45 3 55 13 69 13 L222 13 C234 13 241 20 241 29 C241 38 234 45 222 45 L69 45 C55 45 45 55 29 55 C13 55 3 44 3 29 C3 14 13 3 29 3 Z" fill="url(#adMetaBg)" stroke="url(#adMetaStroke)" stroke-width="1.3"/>
-    <circle cx="29" cy="29" r="17" fill="#0f1420" stroke="#3b82f6" stroke-opacity="0.45" stroke-width="1"/>
-    <g transform="translate(18, 18) scale(0.92)" stroke="#93c5fd" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
-      <path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-5.5 5.5a1.8 1.8 0 0 0 2.6 2.6l5.5-5.5a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.6-2.6 2.6-2.6z"/>
-    </g>
-    <text x="72" y="34" fill="#f1f5f9" font-family="Inter,-apple-system,sans-serif" font-size="13.5" font-weight="500">Жора на проводе</text>
+    <!-- Сама кнопка в форме открытого рожкового гаечного ключа -->
+    <path d="M8 14 C14 5 24 3 34 3 C46 3 54 11 63 14 L226 14 C237 14 245 21 245 31 C245 41 237 48 226 48 L63 48 C54 51 46 59 34 59 C24 59 14 57 8 48 L8 42 L28 42 C32 42 35 37 35 31 C35 25 32 20 28 20 L8 20 Z" fill="url(#adWrenchBg)" stroke="url(#adWrenchStroke)" stroke-width="1.5" stroke-linejoin="round"/>
+    <!-- Лёгкая внутренняя фаска на ручке ключа -->
+    <line x1="66" y1="19" x2="224" y2="19" stroke="#93c5fd" stroke-opacity="0.16" stroke-width="1" stroke-linecap="round"/>
+    <!-- Надпись прямо на ручке ключа -->
+    <text x="68" y="36" fill="#f1f5f9" font-family="Inter,-apple-system,sans-serif" font-size="14" font-weight="500" letter-spacing="0.01em">Жора на проводе</text>
+    <!-- Тонкий индикатор онлайна на кончике ручки -->
+    <circle cx="228" cy="31" r="3.5" fill="#60a5fa"/>
   </svg>`;
   const css = `
     #ad-chat-fab {
