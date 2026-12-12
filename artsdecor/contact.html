@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Связаться с нами — АртСтройДекор · Контакты, FAQ и производственный хаб</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <style>
+    :root {
+      color-scheme: dark;
+      --surface-1: #121417;
+      --surface-2: #181a1f;
+      --surface-3: #1f1f1f;
+      --surface-3-hover: #282828;
+      --text-primary: #f1f5f9;
+      --text-secondary: #aaaaaa;
+      --text-muted: #78808c;
+      --accent: #ff5a1f;
+      --accent-hover: #e64e17;
+      --amber: #f59e0b;
+      --divider: #262a32;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+      --container: 1240px;
+      --radius-btn: 7px;
+      --radius-card: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--surface-1); color: var(--text-primary); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body { background: var(--surface-1); min-height: 100vh; display: flex; flex-direction: column; }
+    main { flex: 1; }
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
+
+    /* Header — 1-to-1 unified across all pages */
+    .site-header { position: sticky; top: 0; z-index: 40; background-color: rgba(24, 26, 31, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--divider); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+    .brand-svg { height: 30px; width: auto; display: block; flex: none; }
+    .main-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-ui {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 28px; padding: 4px 10px 5px 10px; border: 0; outline: none; box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-2); color: var(--text-secondary);
+      font-family: var(--font-sans); font-size: 13px; font-weight: 400; line-height: 1;
+      white-space: nowrap; text-decoration: none; cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .btn-ui:hover { background-color: var(--surface-3-hover); color: var(--text-primary); }
+    .btn-ui.active { color: var(--text-primary); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 30px; padding: 0 14px; margin-left: 4px;
+      border: 0; border-radius: var(--radius-btn);
+      background: var(--accent); color: #ffffff;
+      font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
+
+    /* Page Head */
+    .contact-hero { padding: 48px 0 36px; border-bottom: 1px solid var(--divider); }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--amber); text-transform: uppercase; margin-bottom: 12px; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { font-size: clamp(28px, 3.6vw, 44px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .page-lead { max-width: 720px; color: var(--text-secondary); font-size: 15.5px; line-height: 1.6; }
+
+    /* Top 2-col: Channels left + FAQ right */
+    .section { padding: 52px 0; border-bottom: 1px solid var(--divider); }
+    .contact-top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+    .col-kicker { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
+    .col-title { font-size: 24px; font-weight: 700; margin-bottom: 20px; letter-spacing: -0.015em; }
+
+    .channels-list { display: flex; flex-direction: column; gap: 12px; }
+    .channel-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
+      padding: 16px 20px; text-decoration: none; color: inherit;
+      transition: border-color 0.16s ease, background 0.16s ease;
+    }
+    .channel-row:hover { background: #1e2128; border-color: #3a404c; }
+    .channel-title { font-size: 17px; font-weight: 600; color: var(--text-primary); line-height: 1.25; }
+    .channel-sub { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
+    .channel-go { font-family: var(--font-mono); font-size: 12px; color: var(--amber); white-space: nowrap; }
+
+    /* FAQ Accordion */
+    .faq-list { display: flex; flex-direction: column; gap: 10px; }
+    .faq-item { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); overflow: hidden; }
+    .faq-q {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      padding: 16px 18px; border: 0; background: transparent; color: var(--text-primary);
+      font-family: inherit; font-size: 15px; font-weight: 500; text-align: left; cursor: pointer;
+    }
+    .faq-q:hover { background: rgba(255,255,255,0.02); }
+    .faq-plus { font-family: var(--font-mono); font-size: 18px; color: var(--accent); line-height: 1; flex: none; }
+    .faq-a { display: none; padding: 0 18px 16px; font-size: 13.8px; color: var(--text-secondary); line-height: 1.6; border-top: 1px solid rgba(255,255,255,0.04); padding-top: 12px; }
+    .faq-item.open .faq-a { display: block; }
+
+    /* Bottom 2-col: Compact Feedback Form left + Hub Map right */
+    .contact-bottom-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: stretch; }
+    .form-card {
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
+      padding: 28px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .form-card p { font-size: 13.8px; color: var(--text-secondary); line-height: 1.55; margin-bottom: 4px; }
+    .field { display: flex; flex-direction: column; gap: 5px; }
+    .field label { font-size: 12.8px; font-weight: 500; color: #cbd5e1; }
+    .field input[type="text"], .field input[type="tel"], .field textarea {
+      width: 100%; background: #121417; border: 1px solid var(--divider); border-radius: 8px;
+      padding: 10px 12px; color: var(--text-primary); font-family: inherit; font-size: 13.8px;
+      outline: none; transition: border-color 0.14s ease;
+    }
+    .field input:focus, .field textarea:focus { border-color: var(--accent); }
+    .field textarea { min-height: 86px; resize: vertical; }
+
+    .dropzone {
+      border: 1px dashed #3b4252; border-radius: 8px; background: #121417;
+      padding: 14px 14px; text-align: center; cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(255, 90, 31, 0.06); }
+    .dropzone-title { font-size: 13.5px; color: var(--text-primary); font-weight: 500; margin-bottom: 3px; }
+    .dropzone-sub { font-size: 11.5px; color: var(--text-muted); }
+    .file-list { display: flex; flex-direction: column; gap: 6px; }
+    .file-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #1a1d24; border: 1px solid var(--divider); border-radius: 7px;
+      padding: 6px 10px; font-size: 12px; color: #e2e8f0;
+    }
+    .file-meta { color: var(--text-muted); font-family: var(--font-mono); font-size: 11px; margin-left: auto; }
+    .file-del { border: 0; background: transparent; color: #94a3b8; font-size: 15px; cursor: pointer; padding: 2px 5px; }
+    .file-del:hover { color: #f87171; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 24px;
+      border: 0; border-radius: var(--radius-btn); background: var(--accent); color: #ffffff;
+      font-size: 14px; font-weight: 600; cursor: pointer; transition: background 0.14s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .form-status { font-size: 13px; color: #4ade80; min-height: 18px; }
+    .form-status.err { color: #f87171; }
+
+    /* Map Card */
+    .map-card {
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
+      overflow: hidden; display: flex; flex-direction: column; min-height: 480px;
+    }
+    .map-head { padding: 18px 22px; border-bottom: 1px solid var(--divider); display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .map-title { font-size: 16px; font-weight: 600; color: var(--text-primary); }
+    .map-addr { font-size: 12.8px; color: var(--text-secondary); margin-top: 2px; }
+    .map-ext { font-family: var(--font-mono); font-size: 12px; color: var(--amber); text-decoration: none; white-space: nowrap; }
+    .map-ext:hover { text-decoration: underline; }
+    #hubMap { flex: 1; width: 100%; min-height: 390px; background: #111318; z-index: 1; }
+    .ad-map-marker { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transform: translate(-7px, -50%); }
+    .ad-map-pin {
+      width: 14px; height: 14px; border-radius: 999px; flex-shrink: 0;
+      background: #ff5a1f; border: 2px solid #fff;
+      box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.55); animation: adPulse 2.2s ease-out infinite;
+    }
+    .ad-map-label {
+      font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 600;
+      color: #f8fafc; background: rgba(18, 20, 23, 0.92); border: 1px solid rgba(255, 90, 31, 0.45);
+      padding: 4px 10px; border-radius: 6px; box-shadow: 0 4px 14px rgba(0,0,0,0.45);
+    }
+    @keyframes adPulse {
+      0% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0.55); }
+      70% { box-shadow: 0 0 0 13px rgba(255, 90, 31, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(255, 90, 31, 0); }
+    }
+
+    /* Full Footer */
+    .site-footer { border-top: 1px solid var(--divider); background: #0e1013; padding: 40px 0 32px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; padding-bottom: 28px; border-bottom: 1px solid var(--divider); }
+    .footer-desc { font-size: 13px; color: var(--text-muted); margin-top: 12px; max-width: 340px; line-height: 1.55; }
+    .footer-col-title { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 12px; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .footer-links a, .footer-links li { font-size: 13.5px; color: var(--text-secondary); text-decoration: none; }
+    .footer-links a:hover { color: var(--text-primary); }
+    .footer-bottom { padding-top: 20px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font-size: 12.5px; color: var(--text-muted); }
+
+    @media (max-width: 960px) {
+      .contact-top-grid, .contact-bottom-grid, .footer-grid { grid-template-columns: 1fr; gap: 28px; }
+    }
+    @media (max-width: 640px) {
+      .container { padding-inline: 18px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="АртСтройДекор — на главную">
+        <svg class="brand-svg" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
+          <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
+          <path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
+          <path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
+          <path d="M1532.88 39.9614H1658.31V60.1346H1606.78V161.22H1584.41V60.1346H1532.88V39.9614Z" fill="white"/>
+          <path d="M1676.47 39.9614H1747.73C1761.91 39.9614 1773.68 44.3469 1783.04 53.1178C1792.39 61.7426 1797.07 72.9986 1797.07 86.8859C1797.07 100.773 1792.39 111.956 1783.04 120.435C1773.68 128.913 1761.91 133.153 1747.73 133.153H1698.84V161.22H1676.47V39.9614ZM1698.84 60.3538V112.76H1746.86C1755.34 112.76 1762.13 110.494 1767.25 105.963C1772.37 101.285 1774.92 94.9259 1774.92 86.8859C1774.92 78.6997 1772.37 72.2677 1767.25 67.5899C1762.13 62.7658 1755.34 60.3538 1746.86 60.3538H1698.84Z" fill="white"/>
+          <path d="M1848.75 68.467C1840.27 76.3608 1836.03 87.1052 1836.03 100.7C1836.03 114.295 1840.27 125.113 1848.75 133.153C1857.38 141.046 1868.27 144.993 1881.42 144.993C1894.58 144.993 1905.47 141.046 1914.1 133.153C1922.72 125.113 1927.03 114.295 1927.03 100.7C1927.03 87.1052 1922.72 76.3608 1914.1 68.467C1905.47 60.4269 1894.58 56.4069 1881.42 56.4069C1868.27 56.4069 1857.38 60.4269 1848.75 68.467ZM1929.66 54.872C1942.67 66.5666 1949.18 81.8426 1949.18 100.7C1949.18 119.558 1942.67 134.907 1929.66 146.748C1916.65 158.442 1900.57 164.289 1881.42 164.289C1862.27 164.289 1846.19 158.442 1833.18 146.748C1820.17 134.907 1813.67 119.558 1813.67 100.7C1813.67 81.8426 1820.17 66.5666 1833.18 54.872C1846.19 43.0312 1862.27 37.1108 1881.42 37.1108C1900.57 37.1108 1916.65 43.0312 1929.66 54.872Z" fill="white"/>
+          <path d="M1970.05 39.9614H1992.19V131.618L2073.11 39.9614H2095.25V161.22H2073.11V70.0019L1992.41 161.22H1970.05V39.9614ZM2055.13 0.492188L2066.53 12.1137C2056.59 22.785 2044.97 28.1206 2031.66 28.1206C2018.36 28.1206 2006.67 22.785 1996.58 12.1137L2007.98 0.492188C2014.56 7.21657 2022.45 10.5788 2031.66 10.5788C2040.73 10.5788 2048.55 7.21657 2055.13 0.492188Z" fill="white"/>
+          <path d="M934.165 258.389H1028.67V359.474H1043.36V403.986H1024.29L1022.31 379.647H918.816L916.842 403.986H897.766V359.474H913.553L934.165 258.389ZM952.145 277.904L937.016 359.474H1006.31V277.904H952.145Z" fill="white"/>
+          <path d="M1062.32 258.389H1170.86V278.562H1084.69V307.725H1162.31V327.679H1084.69V359.254H1174.15V379.647H1062.32V258.389Z" fill="white"/>
+          <path d="M1195.73 258.389H1217.88V305.313H1260.2L1292.21 258.389H1317.86L1279.27 314.523L1320.93 379.647H1294.62L1260.85 325.486H1217.88V379.647H1195.73V258.389Z" fill="white"/>
+          <path d="M1361.37 286.894C1352.89 294.788 1348.66 305.532 1348.66 319.127C1348.66 332.722 1352.89 343.54 1361.37 351.58C1370 359.474 1380.89 363.421 1394.04 363.421C1407.2 363.421 1418.09 359.474 1426.72 351.58C1435.34 343.54 1439.65 332.722 1439.65 319.127C1439.65 305.532 1435.34 294.788 1426.72 286.894C1418.09 278.854 1407.2 274.834 1394.04 274.834C1380.89 274.834 1370 278.854 1361.37 286.894ZM1442.28 273.299C1455.3 284.994 1461.8 300.27 1461.8 319.127C1461.8 337.985 1455.3 353.334 1442.28 365.175C1429.27 376.869 1413.19 382.717 1394.04 382.717C1374.89 382.717 1358.81 376.869 1345.8 365.175C1332.79 353.334 1326.29 337.985 1326.29 319.127C1326.29 300.27 1332.79 284.994 1345.8 273.299C1358.81 261.458 1374.89 255.538 1394.04 255.538C1413.19 255.538 1429.27 261.458 1442.28 273.299Z" fill="white"/>
+          <path d="M1482.67 258.389H1553.93C1568.11 258.389 1579.88 262.774 1589.24 271.545C1598.59 280.17 1603.27 291.426 1603.27 305.313C1603.27 319.201 1598.59 330.383 1589.24 338.862C1579.88 347.341 1568.11 351.58 1553.93 351.58H1505.03V379.647H1482.67V258.389ZM1505.03 278.781V331.187H1553.06C1561.53 331.187 1568.33 328.922 1573.45 324.39C1578.56 319.712 1581.12 313.353 1581.12 305.313C1581.12 297.127 1578.56 290.695 1573.45 286.017C1568.33 281.193 1561.53 278.781 1553.06 278.781H1505.03Z" fill="white"/>
+          <path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
+          <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
+        </svg>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="about.html" class="btn-ui">О нас</a>
+        <a href="index.html#catalog" class="btn-ui">Модули застройки</a>
+        <a href="index.html#qr-interactive" class="btn-ui">QR и ИИ-мультфильм</a>
+        <a href="index.html#zones" class="btn-ui">Чертежи узлов</a>
+        <a href="index.html#cases" class="btn-ui">IT-кейсы</a>
+        <a href="index.html#calc" class="btn-ui">Расчёт</a>
+        <a href="contact.html" class="nav-cta">Связаться с нами</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="contact-hero">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>ПРЯМОЙ КОНТАКТ С ИНЖЕНЕРНЫМ БЮРО</span></div>
+        <h1>Связаться с нами</h1>
+        <p class="page-lead">Позвоните напрямую, напишите в мессенджер или прикрепите план площадки ниже — ответим в течение рабочего дня и подготовим предварительное решение.</p>
+      </div>
+    </section>
+
+    <!-- TOP 2-COL: CHANNELS LEFT + FAQ RIGHT -->
+    <section class="section">
+      <div class="container">
+        <div class="contact-top-grid">
+          <!-- Left: Contact channels (Phones FIRST!) -->
+          <div>
+            <div class="col-kicker">Каналы связи</div>
+            <h2 class="col-title">Выберите удобный способ</h2>
+            <div class="channels-list">
+              <a href="tel:+79197715393" class="channel-row copy-link" data-copy="+7 (919) 771-53-93" title="Нажмите, чтобы скопировать телефон">
+                <div>
+                  <div class="channel-title">Телефон · Руководитель проектов</div>
+                  <div class="channel-sub">+7 (919) 771-53-93 · прямой звонок, срочные запросы</div>
+                </div>
+                <span class="channel-go">Скопировать</span>
+              </a>
+
+              <a href="tel:+74951205393" class="channel-row copy-link" data-copy="+7 (495) 120-53-93" title="Нажмите, чтобы скопировать телефон">
+                <div>
+                  <div class="channel-title">Телефон · Производство и цех</div>
+                  <div class="channel-sub">+7 (495) 120-53-93 · технические вопросы и логистика</div>
+                </div>
+                <span class="channel-go">Скопировать</span>
+              </a>
+
+              <a href="https://wa.me/79197715393" target="_blank" rel="noopener" class="channel-row">
+                <div>
+                  <div class="channel-title">WhatsApp</div>
+                  <div class="channel-sub">Быстрый обмен фото площадки, эскизами и таймингом</div>
+                </div>
+                <span class="channel-go">Написать</span>
+              </a>
+
+              <a href="https://t.me/maposia" target="_blank" rel="noopener" class="channel-row">
+                <div>
+                  <div class="channel-title">Telegram</div>
+                  <div class="channel-sub">@maposia · рабочие чаты, чертежи и файлы без сжатия</div>
+                </div>
+                <span class="channel-go">Открыть</span>
+              </a>
+
+              <a href="mailto:contacts@artsdecor.ru" class="channel-row copy-link" data-copy="contacts@artsdecor.ru" title="Нажмите, чтобы скопировать email">
+                <div>
+                  <div class="channel-title">Электронная почта</div>
+                  <div class="channel-sub">contacts@artsdecor.ru · тендеры, сметы, договоры и B2B</div>
+                </div>
+                <span class="channel-go">Скопировать</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right: FAQ -->
+          <div>
+            <div class="col-kicker">Ответы заранее</div>
+            <h2 class="col-title">Частые вопросы</h2>
+            <div class="faq-list">
+              <div class="faq-item open">
+                <button type="button" class="faq-q">За сколько дней до события лучше обратиться?<span class="faq-plus">−</span></button>
+                <div class="faq-a">Для камерных застроек, переговорных двориков и брендированных зон достаточно 5–7 дней. Для масштабных конференц-сцен с ЧПУ-фрезеровкой, лазерной сваркой и LED-экранами оптимально обращаться за 2–4 недели.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Сколько времени занимает монтаж на площадке?<span class="faq-plus">+</span></button>
+                <div class="faq-a">Все силовые узлы, электрику и LED-подсветку мы заранее собираем и тестируем в нашем цехе 1 800 м² в Химках. На площадке бригада выполняет ночной монтаж под ключ за 6–8 часов.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Вы работаете по договору с НДС и даёте техдокументацию?<span class="faq-plus">+</span></button>
+                <div class="faq-a">Да. Работаем с юрлицами и агентствами, предоставляем полный пакет закрывающих документов, сертификаты пожарной безопасности на материалы и инженерные расчёты нагрузок для техдиректора площадки.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Можно ли приехать в цех и посмотреть образцы материалов?<span class="faq-plus">+</span></button>
+                <div class="faq-a">Конечно. Наш производственный хаб расположен в Химках (пос. Подсобное хозяйство санатория им. Артёма, 15 км от МКАД). Покажем живые образцы УФ-печати, металла, акустических реек и контрольную предсборку.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Вы делаете только декорации или свет, экраны и IT тоже?<span class="faq-plus">+</span></button>
+                <div class="faq-a">Закрываем проект целиком: металлоконструкции, сцена, бесшовные LED-экраны, DMX-свет, встроенное питание столов (USB-C 65W / 220 В), а также интерактивные QR-платформы и генеративные ИИ-мультфильмы.</div>
+              </div>
+              <div class="faq-item">
+                <button type="button" class="faq-q">Выезжаете ли вы на проекты в другие города?<span class="faq-plus">+</span></button>
+                <div class="faq-a">Да, мы реализовали проекты в 8 городах России. Модульные конструкции проектируются под компактную логистику и доставляются на площадку вместе с нашей выездной монтажной бригадой.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM 2-COL: FEEDBACK FORM LEFT + HUB MAP RIGHT -->
+    <section class="section" style="border-bottom: 0;">
+      <div class="container">
+        <div class="contact-bottom-grid">
+          <!-- Left: Compact Feedback Form with File Upload -->
+          <form class="form-card" id="contactForm" novalidate>
+            <div>
+              <div class="col-kicker">Обратная связь</div>
+              <h2 class="col-title" style="margin-bottom: 6px;">Пришлите задачу, чертёж или референс</h2>
+              <p>Прикрепите план площадки, презентацию, эскиз или ТЗ — наши конструкторы и дизайнеры изучат материалы и вернутся с предложением.</p>
+            </div>
+            <div class="field">
+              <label for="cfName">Ваше имя *</label>
+              <input id="cfName" name="name" type="text" placeholder="Например, Александр" required>
+            </div>
+            <div class="field">
+              <label for="cfPhone">Ваш телефон или Telegram *</label>
+              <input id="cfPhone" name="phone" type="tel" placeholder="+7 (999) 000-00-00 или @username" required>
+            </div>
+            <div class="field">
+              <label for="cfMsg">Описание задачи или сообщение</label>
+              <textarea id="cfMsg" name="message" placeholder="Дата мероприятия, площадка, формат сцены или зон…"></textarea>
+            </div>
+            <div>
+              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Перетащите файлы сюда">
+                <div class="dropzone-title">Перетащите файлы сюда (можно несколько)</div>
+                <div class="dropzone-sub">JPG, PNG, SVG, PDF, DWG, DXF, DOC, DOCX, XLS, XLSX, PPTX, TXT, ZIP и др.</div>
+                <input id="cfFiles" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.svg,.gif,.bmp,.tif,.tiff,.pdf,.dwg,.dxf,.ai,.eps,.psd,.cdr,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.csv,.zip,.rar,.7z">
+              </div>
+              <div class="file-list" id="fileList" style="margin-top:8px;"></div>
+            </div>
+            <div>
+              <button type="submit" class="btn-primary">Отправить</button>
+            </div>
+            <div class="form-status" id="cfStatus" aria-live="polite"></div>
+          </form>
+
+          <!-- Right: Moscow Hub Map (Podsobnoye khozyaystvo sanatoriya im. Artyoma, Khimki) -->
+          <div class="map-card">
+            <div class="map-head">
+              <div>
+                <div class="map-title">Производственный цех и Московский хаб</div>
+                <div class="map-addr">г.о. Химки, пос. Подсобное хозяйство санатория им. Артёма · 1 800 м²</div>
+              </div>
+              <a class="map-ext" href="https://yandex.ru/maps/?pt=37.2792,55.9797&z=14&l=map" target="_blank" rel="noopener">Яндекс Карты ↗</a>
+            </div>
+            <div id="hubMap" aria-label="Карта расположения цеха АртСтройДекор в Химках"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <svg class="brand-svg" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="АртСтройДекор">
+            <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
+            <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
+            <path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
+            <path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
+            <path d="M1532.88 39.9614H1658.31V60.1346H1606.78V161.22H1584.41V60.1346H1532.88V39.9614Z" fill="white"/>
+            <path d="M1676.47 39.9614H1747.73C1761.91 39.9614 1773.68 44.3469 1783.04 53.1178C1792.39 61.7426 1797.07 72.9986 1797.07 86.8859C1797.07 100.773 1792.39 111.956 1783.04 120.435C1773.68 128.913 1761.91 133.153 1747.73 133.153H1698.84V161.22H1676.47V39.9614ZM1698.84 60.3538V112.76H1746.86C1755.34 112.76 1762.13 110.494 1767.25 105.963C1772.37 101.285 1774.92 94.9259 1774.92 86.8859C1774.92 78.6997 1772.37 72.2677 1767.25 67.5899C1762.13 62.7658 1755.34 60.3538 1746.86 60.3538H1698.84Z" fill="white"/>
+            <path d="M1848.75 68.467C1840.27 76.3608 1836.03 87.1052 1836.03 100.7C1836.03 114.295 1840.27 125.113 1848.75 133.153C1857.38 141.046 1868.27 144.993 1881.42 144.993C1894.58 144.993 1905.47 141.046 1914.1 133.153C1922.72 125.113 1927.03 114.295 1927.03 100.7C1927.03 87.1052 1922.72 76.3608 1914.1 68.467C1905.47 60.4269 1894.58 56.4069 1881.42 56.4069C1868.27 56.4069 1857.38 60.4269 1848.75 68.467ZM1929.66 54.872C1942.67 66.5666 1949.18 81.8426 1949.18 100.7C1949.18 119.558 1942.67 134.907 1929.66 146.748C1916.65 158.442 1900.57 164.289 1881.42 164.289C1862.27 164.289 1846.19 158.442 1833.18 146.748C1820.17 134.907 1813.67 119.558 1813.67 100.7C1813.67 81.8426 1820.17 66.5666 1833.18 54.872C1846.19 43.0312 1862.27 37.1108 1881.42 37.1108C1900.57 37.1108 1916.65 43.0312 1929.66 54.872Z" fill="white"/>
+            <path d="M1970.05 39.9614H1992.19V131.618L2073.11 39.9614H2095.25V161.22H2073.11V70.0019L1992.41 161.22H1970.05V39.9614ZM2055.13 0.492188L2066.53 12.1137C2056.59 22.785 2044.97 28.1206 2031.66 28.1206C2018.36 28.1206 2006.67 22.785 1996.58 12.1137L2007.98 0.492188C2014.56 7.21657 2022.45 10.5788 2031.66 10.5788C2040.73 10.5788 2048.55 7.21657 2055.13 0.492188Z" fill="white"/>
+            <path d="M934.165 258.389H1028.67V359.474H1043.36V403.986H1024.29L1022.31 379.647H918.816L916.842 403.986H897.766V359.474H913.553L934.165 258.389ZM952.145 277.904L937.016 359.474H1006.31V277.904H952.145Z" fill="white"/>
+            <path d="M1062.32 258.389H1170.86V278.562H1084.69V307.725H1162.31V327.679H1084.69V359.254H1174.15V379.647H1062.32V258.389Z" fill="white"/>
+            <path d="M1195.73 258.389H1217.88V305.313H1260.2L1292.21 258.389H1317.86L1279.27 314.523L1320.93 379.647H1294.62L1260.85 325.486H1217.88V379.647H1195.73V258.389Z" fill="white"/>
+            <path d="M1361.37 286.894C1352.89 294.788 1348.66 305.532 1348.66 319.127C1348.66 332.722 1352.89 343.54 1361.37 351.58C1370 359.474 1380.89 363.421 1394.04 363.421C1407.2 363.421 1418.09 359.474 1426.72 351.58C1435.34 343.54 1439.65 332.722 1439.65 319.127C1439.65 305.532 1435.34 294.788 1426.72 286.894C1418.09 278.854 1407.2 274.834 1394.04 274.834C1380.89 274.834 1370 278.854 1361.37 286.894ZM1442.28 273.299C1455.3 284.994 1461.8 300.27 1461.8 319.127C1461.8 337.985 1455.3 353.334 1442.28 365.175C1429.27 376.869 1413.19 382.717 1394.04 382.717C1374.89 382.717 1358.81 376.869 1345.8 365.175C1332.79 353.334 1326.29 337.985 1326.29 319.127C1326.29 300.27 1332.79 284.994 1345.8 273.299C1358.81 261.458 1374.89 255.538 1394.04 255.538C1413.19 255.538 1429.27 261.458 1442.28 273.299Z" fill="white"/>
+            <path d="M1482.67 258.389H1553.93C1568.11 258.389 1579.88 262.774 1589.24 271.545C1598.59 280.17 1603.27 291.426 1603.27 305.313C1603.27 319.201 1598.59 330.383 1589.24 338.862C1579.88 347.341 1568.11 351.58 1553.93 351.58H1505.03V379.647H1482.67V258.389ZM1505.03 278.781V331.187H1553.06C1561.53 331.187 1568.33 328.922 1573.45 324.39C1578.56 319.712 1581.12 313.353 1581.12 305.313C1581.12 297.127 1578.56 290.695 1573.45 286.017C1568.33 281.193 1561.53 278.781 1553.06 278.781H1505.03Z" fill="white"/>
+            <path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
+            <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
+          </svg>
+          <p class="footer-desc">Инженерная застройка корпоративных и IT-событий, дизайн пространств и собственное производство полного цикла.</p>
+        </div>
+        <div>
+          <div class="footer-col-title">Разделы</div>
+          <ul class="footer-links">
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="index.html#catalog">Модули застройки</a></li>
+            <li><a href="index.html#qr-interactive">QR и ИИ-мультфильм</a></li>
+            <li><a href="index.html#cases">IT-кейсы</a></li>
+            <li><a href="contact.html">Связаться с нами</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">Контакты и цех</div>
+          <ul class="footer-links">
+            <li>+7 (919) 771-53-93</li>
+            <li>+7 (495) 120-53-93</li>
+            <li>contacts@artsdecor.ru</li>
+            <li>Химки, пос. Подсобное хоз-во сан. им. Артёма</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© АртСтройДекор — инженерная застройка и дизайн пространств</span>
+        <span>Москва · Собственный цех 1 800 м²</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script>
+    // FAQ Accordion
+    document.querySelectorAll('.faq-q').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const item = btn.closest('.faq-item');
+        const willOpen = !item.classList.contains('open');
+        item.classList.toggle('open', willOpen);
+        const sign = btn.querySelector('.faq-plus');
+        if (sign) sign.textContent = willOpen ? '−' : '+';
+      });
+    });
+
+    // Click-to-copy phone & email
+    document.querySelectorAll('.copy-link[data-copy]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        const val = el.getAttribute('data-copy');
+        const go = el.querySelector('.channel-go');
+        if (navigator.clipboard?.writeText) navigator.clipboard.writeText(val).catch(() => {});
+        if (go) {
+          const orig = go.dataset.orig || go.textContent;
+          go.dataset.orig = orig;
+          go.textContent = 'Скопировано ✓';
+          setTimeout(() => { go.textContent = orig; }, 1400);
+        }
+      });
+    });
+
+    // Multi-file Feedback Form (stub)
+    (() => {
+      const form = document.getElementById('contactForm');
+      const dropzone = document.getElementById('dropzone');
+      const fileInput = document.getElementById('cfFiles');
+      const fileListEl = document.getElementById('fileList');
+      const statusEl = document.getElementById('cfStatus');
+      let attached = [];
+
+      const fmt = (b) => b < 1024 ? b + ' Б' : b < 1048576 ? (b / 1024).toFixed(1) + ' КБ' : (b / 1048576).toFixed(1) + ' МБ';
+      const render = () => {
+        fileListEl.innerHTML = '';
+        attached.forEach((f, i) => {
+          const row = document.createElement('div');
+          row.className = 'file-item';
+          row.innerHTML = `<span>${f.name}</span><span class="file-meta">${fmt(f.size)}</span>`;
+          const del = document.createElement('button');
+          del.type = 'button'; del.className = 'file-del'; del.textContent = '×';
+          del.onclick = () => { attached.splice(i, 1); render(); };
+          row.appendChild(del);
+          fileListEl.appendChild(row);
+        });
+      };
+      const add = (files) => {
+        for (const f of files) if (!attached.some((x) => x.name === f.name && x.size === f.size)) attached.push(f);
+        render();
+      };
+      dropzone.addEventListener('click', () => fileInput.click());
+      dropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); fileInput.click(); } });
+      fileInput.addEventListener('change', () => { add(fileInput.files); fileInput.value = ''; });
+      dropzone.addEventListener('dragover', (e) => { e.preventDefault(); dropzone.classList.add('dragover'); });
+      dropzone.addEventListener('dragleave', () => dropzone.classList.remove('dragover'));
+      dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); if (e.dataTransfer?.files?.length) add(e.dataTransfer.files); });
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const n = document.getElementById('cfName').value.trim();
+        const p = document.getElementById('cfPhone').value.trim();
+        if (!n || !p) {
+          statusEl.className = 'form-status err';
+          statusEl.textContent = 'Пожалуйста, укажите имя и телефон или Telegram.';
+          return;
+        }
+        statusEl.className = 'form-status';
+        statusEl.textContent = `✓ Сообщение принято${attached.length ? ` (файлов: ${attached.length})` : ''}. Демо-заглушка: отправка на сервер будет подключена далее.`;
+        form.reset(); attached = []; render();
+      });
+    })();
+
+    // Dark Leaflet Map — Podsobnoye khozyaystvo sanatoriya im. Artyoma (Khimki)
+    if (window.L) {
+      const coords = [55.9797, 37.2792];
+      const map = L.map('hubMap', { scrollWheelZoom: false }).setView(coords, 13);
+      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
+        attribution: '&copy; OpenStreetMap &copy; CARTO',
+        maxZoom: 19
+      }).addTo(map);
+      const icon = L.divIcon({
+        className: '',
+        html: '<div class="ad-map-marker"><span class="ad-map-pin"></span><span class="ad-map-label">АртСтройДекор · Цех и хаб 1 800 м²</span></div>',
+        iconSize: [0, 0]
+      });
+      L.marker(coords, { icon }).addTo(map);
+    }
+  </script>
+  <script src="./assistant.js"></script>
+</body>
+</html>

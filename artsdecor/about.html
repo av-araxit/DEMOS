@@ -47,6 +47,15 @@
     }
     .btn-ui:hover { background-color: var(--surface-3-hover); color: var(--text-secondary); }
     .btn-ui.active { color: var(--text-primary); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 30px; padding: 0 14px; margin-left: 4px;
+      border: 0; border-radius: var(--radius-btn);
+      background: var(--accent); color: #ffffff;
+      font-size: 13px; font-weight: 500; text-decoration: none; white-space: nowrap;
+      transition: background 0.14s ease;
+    }
+    .nav-cta:hover { background: var(--accent-hover); }
 
     /* Intro: Seamless panoramic ~3:1 chamber banner dissolving into dark bg, text overlaid */
     .about-intro { position: relative; overflow: hidden; border-bottom: 1px solid var(--divider); background: var(--surface-1); }
@@ -216,12 +225,13 @@
         </svg>
       </a>
       <nav class="main-nav" aria-label="Основная навигация">
+        <a href="about.html" class="btn-ui active">О нас</a>
         <a href="index.html#catalog" class="btn-ui">Модули застройки</a>
         <a href="index.html#qr-interactive" class="btn-ui">QR и ИИ-мультфильм</a>
         <a href="index.html#zones" class="btn-ui">Чертежи узлов</a>
         <a href="index.html#cases" class="btn-ui">IT-кейсы</a>
-        <a href="about.html" class="btn-ui active">О нас</a>
         <a href="index.html#calc" class="btn-ui">Расчёт</a>
+        <a href="contact.html" class="nav-cta">Связаться с нами</a>
       </nav>
     </div>
   </header>
@@ -568,5 +578,6 @@
       });
     })();
   </script>
+  <script src="./assistant.js"></script>
 </body>
 </html>

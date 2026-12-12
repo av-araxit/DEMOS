@@ -1,0 +1,147 @@
+// Интерактивный чат-ассистент АртСтройДекор (тёмный стиль, работает на всех страницах)
+(function () {
+  if (document.getElementById('ad-chat-fab')) return;
+
+  const ASSISTANT_NAME = 'Ассистент АртСтройДекор';
+  const css = `
+    #ad-chat-fab {
+      position: fixed; right: 24px; bottom: 24px; z-index: 90;
+      display: inline-flex; align-items: center; gap: 9px;
+      height: 46px; padding: 0 18px; border: 1px solid rgba(255,90,31,0.45);
+      border-radius: 999px; background: #181a1f; color: #f8fafc;
+      font-family: Inter, -apple-system, sans-serif; font-size: 13.5px; font-weight: 500;
+      cursor: pointer; box-shadow: 0 10px 30px rgba(0,0,0,0.45);
+      transition: transform .16s ease, border-color .16s ease, background .16s ease;
+    }
+    #ad-chat-fab:hover { transform: translateY(-2px); border-color: #ff5a1f; background: #1f2229; }
+    #ad-chat-fab .ad-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5a1f; box-shadow: 0 0 0 4px rgba(255,90,31,0.22); }
+    #ad-chat-box {
+      position: fixed; right: 24px; bottom: 82px; z-index: 95;
+      width: min(370px, calc(100vw - 32px)); height: min(500px, calc(100vh - 110px));
+      background: #16181d; border: 1px solid #2a2f3a; border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: none; flex-direction: column; overflow: hidden;
+      font-family: Inter, -apple-system, sans-serif; color: #f1f5f9;
+    }
+    #ad-chat-box.open { display: flex; }
+    .ad-ch-head {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 16px; background: #1c1f26; border-bottom: 1px solid #262a32;
+    }
+    .ad-ch-title { font-size: 14px; font-weight: 600; color: #f8fafc; }
+    .ad-ch-sub { font-size: 11.5px; color: #94a3b8; }
+    .ad-ch-close { border: 0; background: transparent; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 5px; }
+    .ad-ch-close:hover { background: #282c34; color: #fff; }
+    .ad-ch-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+    .ad-msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.48; }
+    .ad-msg.bot { align-self: flex-start; background: #20242c; color: #e2e8f0; border: 1px solid #2b303b; }
+    .ad-msg.usr { align-self: flex-end; background: #ff5a1f; color: #fff; }
+    .ad-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
+    .ad-chip {
+      border: 1px solid #2e3440; background: #1c1f26; color: #cbd5e1; font-size: 11.5px;
+      padding: 5px 9px; border-radius: 999px; cursor: pointer; transition: border-color .14s, color .14s;
+    }
+    .ad-chip:hover { border-color: #f59e0b; color: #f59e0b; }
+    .ad-ch-form { display: flex; gap: 8px; padding: 10px 12px; background: #1c1f26; border-top: 1px solid #262a32; }
+    .ad-ch-form input {
+      flex: 1; background: #121417; border: 1px solid #2a2f3a; border-radius: 7px;
+      padding: 8px 11px; color: #f8fafc; font-size: 13px; outline: none;
+    }
+    .ad-ch-form input:focus { border-color: #ff5a1f; }
+    .ad-ch-form button {
+      border: 0; background: #ff5a1f; color: #fff; font-size: 13px; font-weight: 600;
+      padding: 0 14px; border-radius: 7px; cursor: pointer;
+    }
+    .ad-ch-form button:hover { background: #e64e17; }
+  `;
+  const styleEl = document.createElement('style');
+  styleEl.textContent = css;
+  document.head.appendChild(styleEl);
+
+  const fab = document.createElement('button');
+  fab.id = 'ad-chat-fab';
+  fab.type = 'button';
+  fab.innerHTML = `<span class="ad-dot"></span><span>${ASSISTANT_NAME}</span>`;
+  document.body.appendChild(fab);
+
+  const box = document.createElement('div');
+  box.id = 'ad-chat-box';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-label', ASSISTANT_NAME);
+  box.innerHTML = `
+    <div class="ad-ch-head">
+      <div>
+        <div class="ad-ch-title">${ASSISTANT_NAME}</div>
+        <div class="ad-ch-sub">На связи · Расчёт сцен, цех 1 800 м², монтаж</div>
+      </div>
+      <button type="button" class="ad-ch-close" id="adChClose" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="ad-ch-log" id="adChLog">
+      <div class="ad-msg bot">Здравствуйте! Я онлайн-помощник АртСтройДекор. Подскажу по срокам, технологиям цеха, стоимости застройки или передам задачу напрямую руководителю проекта.</div>
+    </div>
+    <div class="ad-chips" id="adChChips">
+      <button type="button" class="ad-chip">Сроки и ночной монтаж</button>
+      <button type="button" class="ad-chip">Цех в Химках</button>
+      <button type="button" class="ad-chip">Рассчитать сцену</button>
+      <button type="button" class="ad-chip">Связаться с Натальей</button>
+    </div>
+    <form class="ad-ch-form" id="adChForm">
+      <input id="adChInp" type="text" placeholder="Напишите вопрос или контакт…" autocomplete="off">
+      <button type="submit">→</button>
+    </form>
+  `;
+  document.body.appendChild(box);
+
+  const log = document.getElementById('adChLog');
+  const inp = document.getElementById('adChInp');
+  const form = document.getElementById('adChForm');
+  const closeBtn = document.getElementById('adChClose');
+
+  const addMsg = (text, who) => {
+    const d = document.createElement('div');
+    d.className = 'ad-msg ' + who;
+    d.textContent = text;
+    log.appendChild(d);
+    log.scrollTop = log.scrollHeight;
+  };
+
+  const reply = (q) => {
+    const s = q.toLowerCase();
+    if (/сроки|монтаж|ночн|быстр/.test(s)) {
+      return 'Основную сборку и тестирование узлов мы делаем заранее в цехе 1 800 м², поэтому ночной монтаж на площадке занимает 6–8 часов. Обращаться лучше за 1–3 недели до события.';
+    }
+    if (/химк|цех|адрес|приехать|склад|хаб/.test(s)) {
+      return 'Наш производственный цех и Московский хаб (1 800 м²) находятся в г.о. Химки, пос. Подсобное хозяйство санатория им. Артёма (15 км от МКАД по Ленинградскому ш.). Можем согласовать визит и показать образцы.';
+    }
+    if (/цен|стоим|расч[её]т|смет|бюджет/.test(s)) {
+      return 'Для точной сметы пришлите план площадки, дату и формат (сцена, переговорные дворики, экраны, QR-интерактив). Можно прикрепить файлы на странице «Связаться с нами» или оставить телефон прямо здесь.';
+    }
+    if (/натал|контакт|телефон|позвон|связ|wa|tg|телег/.test(s)) {
+      return 'Прямой телефон: +7 (919) 771-53-93, Telegram: @maposia, почта: contacts@artsdecor.ru. Или оставьте ваш номер здесь — перезвоним в течение рабочего дня.';
+    }
+    if (/\+?\d[\d\s\-()]{8,}|@/.test(s)) {
+      return 'Принял ваш контакт! Передал запрос руководителю проекта — свяжемся с вами в ближайшее рабочее время.';
+    }
+    return 'Спасибо за вопрос! Расскажите чуть подробнее о задаче (дата, площадка, масштаб сцены) или оставьте телефон / Telegram — инженерно-проектная команда вернётся с расчётом.';
+  };
+
+  const send = (txt) => {
+    const v = String(txt || '').trim();
+    if (!v) return;
+    addMsg(v, 'usr');
+    setTimeout(() => addMsg(reply(v), 'bot'), 280);
+  };
+
+  fab.addEventListener('click', () => { box.classList.toggle('open'); if (box.classList.contains('open')) inp.focus(); });
+  closeBtn.addEventListener('click', () => box.classList.remove('open'));
+  document.getElementById('adChChips').addEventListener('click', (e) => {
+    const b = e.target.closest('.ad-chip');
+    if (b) send(b.textContent);
+  });
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const v = inp.value.trim();
+    if (!v) return;
+    inp.value = '';
+    send(v);
+  });
+})();
