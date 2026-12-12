@@ -90,7 +90,7 @@
         ${WRENCH_SVG}
         <div>
           <div class="ad-ch-title">${ASSISTANT_NAME}</div>
-          <div class="ad-ch-sub">На связи · Расчёт сцен, цех 1 800 м², монтаж</div>
+          <div class="ad-ch-sub">На связи · Расчёт цен · Контакты</div>
         </div>
       </div>
       <button type="button" class="ad-ch-close" id="adChClose" aria-label="Закрыть">✕</button>
