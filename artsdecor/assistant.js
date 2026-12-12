@@ -35,44 +35,45 @@
     #ad-chat-fab:hover { transform: translateY(-2px); filter: drop-shadow(0 12px 30px rgba(59,130,246,0.28)); }
     #ad-chat-fab svg { display: block; }
     #ad-chat-box {
-      position: fixed; right: 24px; bottom: 80px; z-index: 95;
-      width: min(370px, calc(100vw - 32px)); height: min(500px, calc(100vh - 110px));
-      background: #16181d; border: 1px solid #283247; border-radius: 12px;
-      box-shadow: 0 20px 50px rgba(0,0,0,0.6); display: none; flex-direction: column; overflow: hidden;
+      position: fixed; right: 24px; bottom: 86px; z-index: 95;
+      width: min(375px, calc(100vw - 32px)); height: min(500px, calc(100vh - 115px));
+      background: #1e2433; border: 1px solid #3c4d73; border-radius: 12px;
+      box-shadow: 0 22px 56px rgba(0,0,0,0.65), 0 0 0 1px rgba(96,165,250,0.14);
+      display: none; flex-direction: column; overflow: hidden;
       font-family: Inter, -apple-system, sans-serif; color: #f1f5f9;
     }
     #ad-chat-box.open { display: flex; }
     .ad-ch-head {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
-      padding: 13px 16px; background: #1a202e; border-bottom: 1px solid #283247;
+      padding: 13px 16px; background: #26314a; border-bottom: 1px solid #3c4d73;
     }
     .ad-ch-head-left { display: flex; align-items: center; gap: 9px; }
     .ad-ch-head-left svg { color: #93c5fd; flex: none; }
-    .ad-ch-title { font-size: 14px; font-weight: 600; color: #f8fafc; }
-    .ad-ch-sub { font-size: 11.5px; color: #94a3b8; }
-    .ad-ch-close { border: 0; background: transparent; color: #94a3b8; font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 5px; }
-    .ad-ch-close:hover { background: #263147; color: #fff; }
+    .ad-ch-title { font-size: 14px; font-weight: 600; color: #ffffff; }
+    .ad-ch-sub { font-size: 11.5px; color: #cbd5e1; }
+    .ad-ch-close { border: 0; background: transparent; color: #cbd5e1; font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 5px; }
+    .ad-ch-close:hover { background: #344466; color: #fff; }
     .ad-ch-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
     .ad-msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.48; }
-    .ad-msg.bot { align-self: flex-start; background: #20232b; color: #e2e8f0; border: 1px solid #2c313d; }
-    .ad-msg.usr { align-self: flex-end; background: #283554; color: #f8fafc; border: 1px solid #3c4f7d; }
+    .ad-msg.bot { align-self: flex-start; background: #283145; color: #f1f5f9; border: 1px solid #394663; }
+    .ad-msg.usr { align-self: flex-end; background: #3b82f6; color: #ffffff; border: 0; }
     .ad-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
     .ad-chip {
-      border: 1px solid #2c3342; background: #1a1e28; color: #cbd5e1; font-size: 11.5px;
-      padding: 5px 9px; border-radius: 999px; cursor: pointer; transition: border-color .14s, background .14s, color .14s;
+      border: 1px solid #3d4d70; background: #252e42; color: #e2e8f0; font-size: 11.5px;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer; transition: border-color .14s, background .14s, color .14s;
     }
-    .ad-chip:hover { border-color: #4b6194; background: #232d45; color: #f1f5f9; }
-    .ad-ch-form { display: flex; gap: 8px; padding: 10px 12px; background: #1a202e; border-top: 1px solid #283247; }
+    .ad-chip:hover { border-color: #60a5fa; background: #313e59; color: #ffffff; }
+    .ad-ch-form { display: flex; gap: 8px; padding: 11px 12px; background: #242d42; border-top: 1px solid #3c4d73; }
     .ad-ch-form input {
-      flex: 1; background: #121417; border: 1px solid #2c3342; border-radius: 7px;
-      padding: 8px 11px; color: #f8fafc; font-size: 13px; outline: none;
+      flex: 1; background: #161b26; border: 1px solid #3f4f73; border-radius: 7px;
+      padding: 9px 11px; color: #ffffff; font-size: 13px; outline: none;
     }
-    .ad-ch-form input:focus { border-color: #4b6194; }
+    .ad-ch-form input:focus { border-color: #60a5fa; }
     .ad-ch-form button {
-      border: 0; background: #283554; color: #f8fafc; font-size: 13px; font-weight: 600;
-      padding: 0 14px; border-radius: 7px; cursor: pointer; transition: background .14s ease;
+      border: 0; background: #3b82f6; color: #ffffff; font-size: 14px; font-weight: 600;
+      padding: 0 15px; border-radius: 7px; cursor: pointer; transition: background .14s ease;
     }
-    .ad-ch-form button:hover { background: #35466e; }
+    .ad-ch-form button:hover { background: #2563eb; }
   `;
   const styleEl = document.createElement('style');
   styleEl.textContent = css;
