@@ -50,14 +50,16 @@
     .btn-ui:hover { background-color: var(--surface-3-hover); color: var(--text-primary); }
     .btn-ui.active { color: var(--text-primary); }
     .nav-cta {
-      display: inline-flex; align-items: center; justify-content: center;
-      height: 28px; padding: 0 13px; margin-left: 4px;
-      border: 0; border-radius: 2px;
-      background: var(--amber); color: #111418;
-      font-size: 13px; font-weight: 400; text-decoration: none; white-space: nowrap;
-      transition: background 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 28px; padding: 0 2px; margin-left: 8px;
+      border: 0; border-bottom: 1.4px solid var(--amber); border-radius: 0;
+      background: transparent; color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 13px; font-weight: 400; line-height: 1;
+      text-decoration: none; white-space: nowrap; cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
     }
-    .nav-cta:hover { background: #d97706; }
+    .nav-cta:hover { color: var(--amber); border-bottom-color: #fbbf24; }
+    .nav-cta .cta-arrow { color: var(--amber); font-size: 12px; line-height: 1; }
 
     /* Page Head */
     .contact-hero { padding: 48px 0 36px; border-bottom: 1px solid var(--divider); }
@@ -215,7 +217,7 @@
         <a href="index.html#zones" class="btn-ui">Чертежи узлов</a>
         <a href="index.html#cases" class="btn-ui">IT-кейсы</a>
         <a href="index.html#calc" class="btn-ui">Расчёт</a>
-        <a href="contact.html" class="nav-cta">Связаться с нами</a>
+        <a href="contact.html" class="nav-cta">Связаться с нами <span class="cta-arrow" aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>

@@ -48,14 +48,16 @@
     .btn-ui:hover { background-color: var(--surface-3-hover); color: var(--text-secondary); }
     .btn-ui.active { color: var(--text-primary); }
     .nav-cta {
-      display: inline-flex; align-items: center; justify-content: center;
-      height: 28px; padding: 0 13px; margin-left: 4px;
-      border: 0; border-radius: 2px;
-      background: var(--amber); color: #111418;
-      font-size: 13px; font-weight: 400; text-decoration: none; white-space: nowrap;
-      transition: background 0.14s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 28px; padding: 0 2px; margin-left: 8px;
+      border: 0; border-bottom: 1.4px solid var(--amber); border-radius: 0;
+      background: transparent; color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 13px; font-weight: 400; line-height: 1;
+      text-decoration: none; white-space: nowrap; cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
     }
-    .nav-cta:hover { background: #d97706; }
+    .nav-cta:hover { color: var(--amber); border-bottom-color: #fbbf24; }
+    .nav-cta .cta-arrow { color: var(--amber); font-size: 12px; line-height: 1; }
 
     /* Intro: Seamless panoramic ~3:1 chamber banner dissolving into dark bg, text overlaid */
     .about-intro { position: relative; overflow: hidden; border-bottom: 1px solid var(--divider); background: var(--surface-1); }
@@ -137,37 +139,46 @@
     .tech-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); margin-bottom: 4px; line-height: 1.3; }
     .tech-desc { font-size: 12.2px; color: var(--text-secondary); line-height: 1.45; }
 
-    /* Contact & File Upload Form — borderless on dark page bg, aligned heights */
+    /* Contact & File Upload Form — borderless on dark page bg, exact Y-aligned dropzone & textarea */
     .form-wrap {
-      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 44px;
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+      column-gap: 44px; row-gap: 0;
       background: transparent; border: 0; border-radius: 0;
       padding: 0; align-items: start;
     }
-    .form-aside { display: flex; flex-direction: column; }
-    .form-aside h2 { margin-bottom: 10px; }
-    .form-aside p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 24px; line-height: 1.6; }
-    .contact-form { display: flex; flex-direction: column; gap: 14px; padding-top: 26px; }
+    .form-top-left { grid-column: 1; grid-row: 1; align-self: end; padding-bottom: 22px; }
+    .form-top-left h2 { margin-bottom: 10px; }
+    .form-top-left p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 0; line-height: 1.6; }
+    .form-top-right {
+      grid-column: 2; grid-row: 1; align-self: end;
+      display: flex; flex-direction: column; gap: 14px; padding-bottom: 6px;
+    }
     .field { display: flex; flex-direction: column; gap: 6px; }
-    .field label { font-size: 13px; font-weight: 500; color: #cbd5e1; }
-    .field input[type="text"], .field input[type="tel"], .field textarea {
-      width: 100%; background: #14171c; border: 1px solid #2b303a; border-radius: 8px;
+    .field label, .msg-label { font-size: 13px; font-weight: 500; color: #cbd5e1; }
+    .field input[type="text"], .field input[type="tel"], .form-textarea {
+      width: 100%; background: var(--surface-1); border: 1px solid #2b303a; border-radius: 8px;
       padding: 10px 13px; color: var(--text-primary); font-family: inherit; font-size: 14px;
       outline: none; transition: border-color 0.14s ease;
     }
-    .field input:focus, .field textarea:focus { border-color: var(--accent); }
-    .field textarea { height: 92px; min-height: 92px; resize: vertical; }
+    .field input:focus, .form-textarea:focus { border-color: var(--accent); }
+    .form-textarea {
+      grid-column: 2; grid-row: 2; align-self: start;
+      height: 92px; min-height: 92px; resize: vertical;
+    }
 
-    /* Dropzone — exact same height as textarea opposite to it */
+    /* Dropzone — exact same Y position and height as textarea opposite to it */
     .dropzone {
+      grid-column: 1; grid-row: 2; align-self: start;
       height: 92px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      border: 1px dashed #3b4252; border-radius: 8px; background: #14171c;
+      border: 1px dashed #3b4252; border-radius: 8px; background: var(--surface-1);
       padding: 12px 16px; text-align: center; cursor: pointer;
       transition: border-color 0.14s ease, background 0.14s ease;
     }
-    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(59, 130, 246, 0.08); }
+    .dropzone:hover, .dropzone.dragover { border-color: var(--accent); background: rgba(59, 130, 246, 0.06); }
     .dropzone-title { font-size: 14px; color: var(--text-primary); font-weight: 500; margin-bottom: 4px; }
     .dropzone-sub { font-size: 12px; color: var(--text-muted); }
-    .file-list { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+    .file-list { grid-column: 1; grid-row: 3; display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+    .form-submit-cell { grid-column: 2; grid-row: 3; display: flex; flex-direction: column; gap: 10px; margin-top: 14px; }
     .file-item {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
       background: #1a1d24; border: 1px solid var(--divider); border-radius: 7px;
@@ -195,7 +206,14 @@
       .intro-grid { grid-template-columns: 1fr; }
       .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tech-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-      .form-wrap { grid-template-columns: 1fr; padding: 24px; }
+      .form-wrap { grid-template-columns: 1fr; padding: 0; }
+      .form-top-left, .form-top-right, .form-textarea, .dropzone, .file-list, .form-submit-cell { grid-column: 1; grid-row: auto; }
+      .form-top-left { order: 1; padding-bottom: 20px; }
+      .form-top-right { order: 2; }
+      .form-textarea { order: 3; margin-bottom: 14px; }
+      .dropzone { order: 4; }
+      .file-list { order: 5; }
+      .form-submit-cell { order: 6; }
       .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 640px) {
@@ -233,7 +251,7 @@
         <a href="index.html#zones" class="btn-ui">Чертежи узлов</a>
         <a href="index.html#cases" class="btn-ui">IT-кейсы</a>
         <a href="index.html#calc" class="btn-ui">Расчёт</a>
-        <a href="contact.html" class="nav-cta">Связаться с нами</a>
+        <a href="contact.html" class="nav-cta">Связаться с нами <span class="cta-arrow" aria-hidden="true">↗</span></a>
       </nav>
     </div>
   </header>
@@ -469,20 +487,14 @@
     <!-- FEEDBACK FORM WITH MULTI-FORMAT FILE UPLOAD (STUB) -->
     <section class="section" id="feedback" style="border-bottom: 0;">
       <div class="container">
-        <div class="form-wrap">
-          <div class="form-aside">
+        <form class="form-wrap" id="aboutForm" novalidate>
+          <div class="form-top-left">
             <div class="section-kicker">Обратная связь</div>
             <h2>Пришлите задачу, чертёж или референс</h2>
             <p>Прикрепите план площадки, презентацию, эскиз или ТЗ — наши конструкторы и дизайнеры изучат материалы и вернутся с предложением.</p>
-            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Перетащите или выберите файлы">
-              <div class="dropzone-title">Перетащите файлы сюда (можно несколько)</div>
-              <div class="dropzone-sub">JPG, JPEG, PNG, WEBP, SVG, PDF, DWG, DXF, AI, EPS, PSD, DOC, DOCX, XLS, XLSX, PPTX, TXT, ZIP и др.</div>
-              <input id="fbFiles" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.svg,.gif,.bmp,.tif,.tiff,.pdf,.dwg,.dxf,.ai,.eps,.psd,.cdr,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.csv,.zip,.rar,.7z">
-            </div>
-            <div class="file-list" id="fileList"></div>
           </div>
 
-          <form class="contact-form" id="aboutForm" novalidate>
+          <div class="form-top-right">
             <div class="field">
               <label for="fbName">Ваше имя *</label>
               <input id="fbName" name="name" type="text" placeholder="Например, Александр" required>
@@ -491,16 +503,26 @@
               <label for="fbPhone">Ваш телефон или Telegram *</label>
               <input id="fbPhone" name="phone" type="tel" placeholder="+7 (999) 000-00-00 или @username" required>
             </div>
-            <div class="field">
-              <label for="fbMsg">Описание задачи или сообщение</label>
-              <textarea id="fbMsg" name="message" placeholder="Дата мероприятия, площадка, ориентировочный формат сцены или зон…"></textarea>
-            </div>
+            <label for="fbMsg" class="msg-label">Описание задачи или сообщение</label>
+          </div>
+
+          <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Перетащите или выберите файлы">
+            <div class="dropzone-title">Перетащите файлы сюда (можно несколько)</div>
+            <div class="dropzone-sub">JPG, JPEG, PNG, WEBP, SVG, PDF, DWG, DXF, AI, EPS, PSD, DOC, DOCX, XLS, XLSX, PPTX, TXT, ZIP и др.</div>
+            <input id="fbFiles" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.svg,.gif,.bmp,.tif,.tiff,.pdf,.dwg,.dxf,.ai,.eps,.psd,.cdr,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.csv,.zip,.rar,.7z">
+          </div>
+
+          <textarea class="form-textarea" id="fbMsg" name="message" placeholder="Дата мероприятия, площадка, ориентировочный формат сцены или зон…"></textarea>
+
+          <div class="file-list" id="fileList"></div>
+
+          <div class="form-submit-cell">
             <div>
               <button type="submit" class="btn-primary">Отправить</button>
             </div>
             <div class="form-status" id="fbStatus" aria-live="polite"></div>
-          </form>
-        </div>
+          </div>
+        </form>
       </div>
     </section>
   </main>
