@@ -133,15 +133,13 @@
 
     /* Contact & File Upload Form */
     .form-wrap {
-      display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 36px;
+      display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr); gap: 36px;
       background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
-      padding: 36px;
+      padding: 36px; align-items: start;
     }
-    .form-aside h2 { margin-bottom: 12px; }
-    .form-aside p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 18px; line-height: 1.6; }
-    .formats-hint { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); line-height: 1.7; background: #13161b; border: 1px solid var(--divider); border-radius: 8px; padding: 14px 16px; }
-    .contact-form { display: flex; flex-direction: column; gap: 16px; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-aside h2 { margin-bottom: 10px; }
+    .form-aside p { color: var(--text-secondary); font-size: 14.5px; margin-bottom: 20px; line-height: 1.6; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
     .field { display: flex; flex-direction: column; gap: 6px; }
     .field label { font-size: 13px; font-weight: 500; color: #cbd5e1; }
     .field input[type="text"], .field input[type="tel"], .field textarea {
@@ -488,44 +486,30 @@
           <div class="form-aside">
             <div class="section-kicker">Обратная связь</div>
             <h2>Пришлите задачу, чертёж или референс</h2>
-            <p>Оставьте контакты и прикрепите план площадки, презентацию, эскиз или ТЗ — наши инженеры и дизайнеры изучат материалы и вернутся с предложением.</p>
-            <div class="formats-hint">
-              <strong>Поддерживаемые форматы файлов:</strong><br>
-              Изображения: JPG, JPEG, PNG, WEBP, SVG, GIF, TIFF, BMP<br>
-              Чертежи и макеты: PDF, DWG, DXF, AI, EPS, PSD, CDR<br>
-              Документы и архивы: DOC, DOCX, XLS, XLSX, PPT, PPTX, TXT, RTF, CSV, ZIP, RAR, 7Z
+            <p>Прикрепите план площадки, презентацию, эскиз или ТЗ — наши конструкторы и дизайнеры изучат материалы и вернутся с предложением.</p>
+            <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Перетащите или выберите файлы">
+              <div class="dropzone-title">Перетащите файлы сюда (можно несколько)</div>
+              <div class="dropzone-sub">JPG, JPEG, PNG, WEBP, SVG, PDF, DWG, DXF, AI, EPS, PSD, DOC, DOCX, XLS, XLSX, PPTX, TXT, ZIP и др.</div>
+              <input id="fbFiles" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.svg,.gif,.bmp,.tif,.tiff,.pdf,.dwg,.dxf,.ai,.eps,.psd,.cdr,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.csv,.zip,.rar,.7z">
             </div>
+            <div class="file-list" id="fileList"></div>
           </div>
 
           <form class="contact-form" id="aboutForm" novalidate>
-            <div class="form-row-2">
-              <div class="field">
-                <label for="fbName">Ваше имя *</label>
-                <input id="fbName" name="name" type="text" placeholder="Например, Александр" required>
-              </div>
-              <div class="field">
-                <label for="fbPhone">Телефон или Telegram *</label>
-                <input id="fbPhone" name="phone" type="tel" placeholder="+7 (999) 000-00-00 или @username" required>
-              </div>
-            </div>
-
             <div class="field">
-              <label for="fbMsg">Описание задачи / сообщение</label>
+              <label for="fbName">Ваше имя *</label>
+              <input id="fbName" name="name" type="text" placeholder="Например, Александр" required>
+            </div>
+            <div class="field">
+              <label for="fbPhone">Ваш телефон или Telegram *</label>
+              <input id="fbPhone" name="phone" type="tel" placeholder="+7 (999) 000-00-00 или @username" required>
+            </div>
+            <div class="field">
+              <label for="fbMsg">Описание задачи или сообщение</label>
               <textarea id="fbMsg" name="message" placeholder="Дата мероприятия, площадка, ориентировочный формат сцены или зон…"></textarea>
             </div>
-
-            <div class="field">
-              <label>Файлы: чертежи, фото, ТЗ, сметы (можно несколько)</label>
-              <div class="dropzone" id="dropzone" tabindex="0" role="button" aria-label="Выбрать или перетащить файлы">
-                <div class="dropzone-title">Перетащите файлы сюда или нажмите, чтобы выбрать</div>
-                <div class="dropzone-sub">JPG, PNG, SVG, PDF, DWG, DXF, DOC/DOCX, XLS/XLSX, PPTX, TXT, ZIP и др.</div>
-                <input id="fbFiles" type="file" multiple hidden accept=".jpg,.jpeg,.png,.webp,.svg,.gif,.bmp,.tif,.tiff,.pdf,.dwg,.dxf,.ai,.eps,.psd,.cdr,.doc,.docx,.xls,.xlsx,.ppt,.pptx,.txt,.rtf,.csv,.zip,.rar,.7z">
-              </div>
-              <div class="file-list" id="fileList"></div>
-            </div>
-
             <div>
-              <button type="submit" class="btn-primary">Отправить заявку</button>
+              <button type="submit" class="btn-primary">Отправить</button>
             </div>
             <div class="form-status" id="fbStatus" aria-live="polite"></div>
           </form>
