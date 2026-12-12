@@ -987,11 +987,234 @@
       background-color: #383838;
     }
 
+    /* CLEAN HEADER & DARK STAGE HERO */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--divider);
+      overflow: hidden;
+    }
+
+    .hero-stage-media {
+      position: relative;
+      max-width: 1480px;
+      margin: 0 auto;
+      height: clamp(320px, 34vw, 460px);
+      overflow: hidden;
+    }
+
+    .hero-stage-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      display: block;
+      filter: contrast(1.04) saturate(1.05);
+    }
+
+    .hero-stage-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, #121417 0%, rgba(18, 20, 23, 0.12) 18%, rgba(18, 20, 23, 0.25) 50%, rgba(18, 20, 23, 0.92) 84%, #121417 100%),
+        linear-gradient(90deg, #121417 0%, rgba(18, 20, 23, 0) 14%, rgba(18, 20, 23, 0) 86%, #121417 100%);
+    }
+
+    .hero-stage-overlay {
+      position: relative;
+      z-index: 2;
+      margin-top: clamp(-150px, -13vw, -95px);
+      padding-bottom: 34px;
+    }
+
+    .hero-stage-card {
+      max-width: 820px;
+    }
+
+    .hero-stage-card h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 650;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    /* DARK MODULES CATALOG & QR CARTOON SHOWCASE */
+    .cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .cat-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 0;
+      background: var(--bg-interactive);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .cat-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .cat-btn.active {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mod-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .mod-card[hidden] {
+      display: none;
+    }
+
+    .mod-card:hover {
+      border-color: #3f4756;
+      transform: translateY(-2px);
+    }
+
+    .mod-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0e1014;
+      overflow: hidden;
+    }
+
+    .mod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mod-zone-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(18, 20, 23, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+    }
+
+    .mod-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .mod-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .qr-dark-section {
+      background: linear-gradient(180deg, #121417 0%, #161920 50%, #121417 100%);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .qr-card {
+      background: #1a1d24;
+      border: 1px solid #2a303c;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+    }
+
+    .qr-card-media {
+      position: relative;
+      background: #0d0f13;
+      min-height: 160px;
+    }
+
+    .qr-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92) contrast(1.04);
+    }
+
+    .qr-card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .qr-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
     @media (max-width: 980px) {
       .hero-grid,
       .zone-panel-inner,
       .cases-grid,
-      .calc-layout {
+      .calc-layout,
+      .cat-grid,
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+      .qr-card {
         grid-template-columns: 1fr;
       }
     }
@@ -1003,10 +1226,10 @@
   <p class="visually-hidden">Системные уведомления страницы</p>
   <div id="sr-announcer" class="visually-hidden" aria-live="polite"></div>
 
-  <!-- HEADER -->
+  <!-- HEADER (Clean navigation without phone/service clutter) -->
   <header class="site-header">
     <div class="container header-inner">
-      <div class="brand-group" style="flex-direction:column;align-items:flex-start;gap:3px;">
+      <div class="brand-group">
         <svg class="brand-logo-svg" role="img" aria-label="АРТСТРОЙДЕКОР" width="2096" height="404" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
 <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
@@ -1024,57 +1247,52 @@
 <path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
 <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
 </svg>
-        <span class="brand-hint">ARTSDECOR.RU · ЦЕХ И ЗАСТРОЙКА IT-СОБЫТИЙ</span>
       </div>
 
       <nav class="main-nav" aria-label="Основная навигация">
-        <a href="#zones" class="btn-ui">6 зон зала</a>
+        <a href="#catalog" class="btn-ui">Модули застройки</a>
+        <a href="#qr-interactive" class="btn-ui">QR и ИИ-мультфильм</a>
+        <a href="#zones" class="btn-ui">Чертежи узлов</a>
         <a href="#cases" class="btn-ui">IT-кейсы</a>
-        <a href="#calc" class="btn-ui">Расчёт по плану</a>
-        <a href="bmdecor_light_prototype.html" class="btn-ui sister-link" title="Перейти на дневную тему частных торжеств">BM Decor · Свадьбы ↗</a>
+        <a href="#calc" class="btn-ui">Расчёт</a>
+        <a href="../bmdecor/" class="btn-ui sister-link" title="Перейти на дневную тему частных торжеств">BM Decor · Свадьбы ↗</a>
       </nav>
-
-      <div class="contact-bar" aria-label="Быстрое копирование контактов">
-        <button type="button" class="btn-ui mono-tag" data-copy="+7 (495) 128-44-90" data-label="Телефон">
-          <span>+7 (495) 128-44-90</span>
-          <span class="copy-icon" aria-hidden="true">⧉</span>
-        </button>
-        <button type="button" class="btn-ui mono-tag" data-copy="eng@artsdecor.ru" data-label="Почта">
-          <span>eng@artsdecor.ru</span>
-          <span class="copy-icon" aria-hidden="true">⧉</span>
-        </button>
-        <button type="button" class="btn-ui mono-tag" data-copy="@artsdecor_eng" data-label="Telegram">
-          <span>@artsdecor_eng</span>
-          <span class="copy-icon" aria-hidden="true">⧉</span>
-        </button>
-      </div>
     </div>
   </header>
 
   <main>
-    <!-- PANORAMIC CONSTRUCTION HERO STRIP -->
-    <section class="hero-banner-strip" aria-label="Процесс застройки и монтажа IT-мероприятия">
-      <div class="hero-banner-wrap">
-        <img src="./assets/artsdecor_hero_banner_v3.jpg" alt="Ночной монтаж и архитектурная застройка сцены для IT-конференции АртСтройДекор" loading="eager">
+    <!-- MAIN HERO SLIDE (Stone-loft construction showcase + slogan) -->
+    <section class="hero-stage" aria-label="Главный слайд застройки IT-мероприятий">
+      <div class="hero-stage-media">
+        <img src="./assets/artsdecor_hero_banner_v3.jpg" alt="Камерный монтаж сцены, экранов и световых конструкций АртСтройДекор" loading="eager">
+      </div>
+      <div class="container hero-stage-overlay">
+        <div class="hero-stage-card">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>ЗАСТРОЙКА IT-СОБЫТИЙ · СОБСТВЕННЫЙ ЦЕХ В МОСКВЕ 1 800 М²</span>
+          </div>
+          <h1>Строим пространства, где рождаются смыслы и живой диалог</h1>
+          <p class="hero-lead">
+            Камерные и масштабные застройки для IT-конференций, клиентских дней и технофорумов: антибликовые Keynote-сцены, тихие акустические мини-дворики, столы с USB-C 65W и ночной монтаж за 6–8 часов.
+          </p>
+          <div class="hero-actions">
+            <a href="#calc" class="btn-primary">Рассчитать застройку по плану</a>
+            <a href="#catalog" class="btn-secondary">Каталог модулей застройки</a>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- HERO -->
+    <!-- ENGINEERING SPECS + CAD HALL BLUEPRINT -->
     <section class="hero">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>ПРОИЗВОДСТВО В МОСКВЕ 1 800 М² · ЧПУ · МЕТАЛЛ · АКУСТИКА</span>
-          </div>
-          <h1>Инженерная застройка пространств для IT-конференций, клиентских дней и технофорумов</h1>
+          <div class="section-kicker">Инженерный подход без воды</div>
+          <h2 class="section-title" style="margin-bottom: 14px;">Продуманная эргономика зала для разработчиков и партнёров</h2>
           <p class="hero-lead">
-            Проектируем и строим среду, в которой разработчикам и партнёрам удобно слушать доклады и общаться часами: антибликовые Keynote-сцены под 4K-трансляцию кода, тихие акустические хабы с маркерными стенами и столы с питанием USB-C 65W.
+            70% ценности офлайн-встречи — спокойный разговор коллег в удобном пространстве. Никаких случайных проводов, слепящих бликов и очередей за кофе.
           </p>
-          <div class="hero-actions">
-            <a href="#calc" class="btn-primary">Рассчитать застройку по плану зала</a>
-            <a href="#zones" class="btn-secondary">Конструктив 6 зон зала</a>
-          </div>
           <div class="hero-specs">
             <div class="spec-box">
               <div class="spec-val">6–8 часов</div>
@@ -1215,6 +1433,167 @@
             <span class="client-name">TECH2B CONF</span>
             <span class="client-meta">/ Главная сцена</span>
           </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- STRUCTURED 5-ZONE PHOTO CATALOG (18 IT MODULES) -->
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Каталог готовых решений</div>
+            <h2 class="section-title">5 зон мероприятия × конструктивы разного масштаба</h2>
+          </div>
+          <p class="section-sub">
+            Собранная библиотека модулей АртСтройДекор — от камерных мини-двориков 3×3 м до больших Keynote-сцен. Фильтруйте по нужной зоне зала.
+          </p>
+        </div>
+
+        <div class="cat-filters" role="group" aria-label="Фильтр модулей по зонам">
+          <button type="button" class="cat-btn active" data-cat="all">Все 18 модулей</button>
+          <button type="button" class="cat-btn" data-cat="stage">01. Сцены и демо</button>
+          <button type="button" class="cat-btn" data-cat="pods">02. Мини-дворики и хабы</button>
+          <button type="button" class="cat-btn" data-cat="coffee">03. Кофе и USB-C 65W</button>
+          <button type="button" class="cat-btn" data-cat="nav">04. Навигация и Air Lounge</button>
+          <button type="button" class="cat-btn" data-cat="merch">05. Мерч, флешки и Git-стенд</button>
+        </div>
+
+        <div class="cat-grid" id="modules-grid">
+          <!-- 01. Сцены и демо -->
+          <article class="mod-card" data-cat="stage">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_01.jpg" alt="Антибликовая сцена Keynote" loading="lazy"><span class="mod-zone-tag">01 · СЦЕНА</span></div>
+            <div class="mod-body"><div class="mod-title">Антибликовая сцена Keynote</div><div class="mod-desc">Суперматовое графитовое каше без бликов софитов, таймер доклада в полу и скрытые провода.</div></div>
+          </article>
+          <article class="mod-card" data-cat="stage">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_01.jpg" alt="Сборный ЧПУ-амфитеатр под проектор" loading="lazy"><span class="mod-zone-tag">01 · АМФИТЕАТР</span></div>
+            <div class="mod-body"><div class="mod-title">Камерный ЧПУ-амфитеатр</div><div class="mod-desc">Быстросборные деревянные ступени с полками под ноутбуки для митапов и секций.</div></div>
+          </article>
+          <article class="mod-card" data-cat="stage">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_07.jpg" alt="Монолитные демо-стойки продуктов" loading="lazy"><span class="mod-zone-tag">01 · ДЕМО</span></div>
+            <div class="mod-body"><div class="mod-title">Демо-стойки софта без проводов</div><div class="mod-desc">Экраны 55", встроенная беспроводная зарядка и 100% скрытая силовая разводка внутри.</div></div>
+          </article>
+
+          <!-- 02. Мини-дворики и хабы -->
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_02.jpg" alt="Каркасные мини-дворики 3 на 3 метра" loading="lazy"><span class="mod-zone-tag">02 · ДВОРИК 3×3 М</span></div>
+            <div class="mod-body"><div class="mod-title">Камерные мини-дворики 3×3 м</div><div class="mod-desc">Уютные островки из тёмного дуба и металла с диванами и розетками прямо внутри холла.</div></div>
+          </article>
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_02.jpg" alt="Акустический хаб с маркерной стеной" loading="lazy"><span class="mod-zone-tag">02 · ХАБ −12 ДБ</span></div>
+            <div class="mod-body"><div class="mod-title">Акустический хаб с Whiteboard</div><div class="mod-desc">Ламели и войлок гасят шум зала, внутри — матовая доска для архитектуры на лету.</div></div>
+          </article>
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_03.jpg" alt="Полукруглый акустический купол" loading="lazy"><span class="mod-zone-tag">02 · КУПОЛ</span></div>
+            <div class="mod-body"><div class="mod-title">Полукруглый переговорный купол</div><div class="mod-desc">Секция на 6 человек без острых углов для спокойной встречи соседних отделов.</div></div>
+          </article>
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_08.jpg" alt="Тихий Chill-дворик перезагрузки" loading="lazy"><span class="mod-zone-tag">02 · CHILL</span></div>
+            <div class="mod-body"><div class="mod-title">Тихий Chill-дворик перезагрузки</div><div class="mod-desc">Полутёмная акустическая зона с лежаками, чтобы передохнуть от плотных докладов.</div></div>
+          </article>
+
+          <!-- 03. Кофе и USB-C 65W -->
+          <article class="mod-card" data-cat="coffee">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_04.jpg" alt="Круговой кофе-остров 360 градусов" loading="lazy"><span class="mod-zone-tag">03 · КОФЕ 360°</span></div>
+            <div class="mod-body"><div class="mod-title">Круговой спешелти кофе-остров 360°</div><div class="mod-desc">Раздельные потоки заказа и выдачи убирают очереди на кофе-брейке за 3 минуты.</div></div>
+          </article>
+          <article class="mod-card" data-cat="coffee">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_06.jpg" alt="Столы нетворкинга с USB-C 65W" loading="lazy"><span class="mod-zone-tag">03 · USB-C 65W</span></div>
+            <div class="mod-body"><div class="mod-title">Столы-опоры с зарядкой 65W</div><div class="mod-desc">Вытяжные кабели под ноутбук и телефон, крючки под рюкзаки и полка для стаканов.</div></div>
+          </article>
+          <article class="mod-card" data-cat="coffee">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_05.jpg" alt="Сидячий коворкинг-стол змейка" loading="lazy"><span class="mod-zone-tag">03 · КОВОРКИНГ</span></div>
+            <div class="mod-body"><div class="mod-title">Сидячий стол-змейка с шиной</div><div class="mod-desc">Непрерывная линия розеток и USB-C вдоль столешницы для работы с MacBook.</div></div>
+          </article>
+
+          <!-- 04. Навигация и Air Lounge -->
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_03.jpg" alt="Аэропортовая навигация" loading="lazy"><span class="mod-zone-tag">04 · НАВИГАЦИЯ</span></div>
+            <div class="mod-body"><div class="mod-title">Аэропортовые стелы 2.2 м</div><div class="mod-desc">Залы, кофе, WC и курилка считываются за 1 секунду без вопросов охране.</div></div>
+          </article>
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_06.jpg" alt="Подвесные кубы-маяки" loading="lazy"><span class="mod-zone-tag">04 · МАЯКИ</span></div>
+            <div class="mod-body"><div class="mod-title">Подвесные потолочные кубы</div><div class="mod-desc">Навигация над головами, которую видно поверх любой толпы из другого конца холла.</div></div>
+          </article>
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_09.jpg" alt="Терминалы чек-ина за 10 секунд" loading="lazy"><span class="mod-zone-tag">04 · CHECK-IN</span></div>
+            <div class="mod-body"><div class="mod-title">Терминалы чек-ина за 10 сек</div><div class="mod-desc">Моментальная печать бейджа по QR на входе — никаких толп на регистрации.</div></div>
+          </article>
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_08.jpg" alt="Уличный Air Lounge с обогревом" loading="lazy"><span class="mod-zone-tag">04 · AIR LOUNGE</span></div>
+            <div class="mod-body"><div class="mod-title">Уличный Air Lounge с ИК-обогревом</div><div class="mod-desc">Архитектурный тёплый навес и полки под кофе для главных кулуарных разговоров.</div></div>
+          </article>
+
+          <!-- 05. Мерч, флешки и Git-стенд -->
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_05.jpg" alt="Мерч-бутик без очередей" loading="lazy"><span class="mod-zone-tag">05 · МЕРЧ-БУТИК</span></div>
+            <div class="mod-body"><div class="mod-title">Станция мерча в стиле бутика</div><div class="mod-desc">Открытый рейл размеров S–XL вместо коробок под столом — выбор худи за 3 секунды.</div></div>
+          </article>
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_07.jpg" alt="Сотовая стена флешек и подарков" loading="lazy"><span class="mod-zone-tag">05 · СОТЫ ФЛЕШЕК</span></div>
+            <div class="mod-body"><div class="mod-title">Сотовая стена флешек и гаджетов</div><div class="mod-desc">Индивидуальные подсвеченные ячейки с памятными техно-подарками для команды.</div></div>
+          </article>
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_04.jpg" alt="Физический Git-граф команд" loading="lazy"><span class="mod-zone-tag">05 · GIT-ГРАФ</span></div>
+            <div class="mod-body"><div class="mod-title">Физический Git-граф релизов</div><div class="mod-desc">Ветка каждого отдела и продукта на тёмной стене — точка гордости для фото команды.</div></div>
+          </article>
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_10.jpg" alt="Скульптурный тотем живых метрик" loading="lazy"><span class="mod-zone-tag">05 · ТОТЕМ МЕТРИК</span></div>
+            <div class="mod-body"><div class="mod-title">Скульптурный тотем системного пульса</div><div class="mod-desc">Объёмная арт-стойка с живой телеметрией платформы вместо банального пресс-волла.</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK INTERACTIVE SHOWCASE: PERSONAL QR + LIVE AI CARTOON -->
+    <section class="section qr-dark-section" id="qr-interactive">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Цифровой слой в тёмной теме</div>
+            <h2 class="section-title">Персональные QR-коды и живой ИИ-мультфильм команды</h2>
+          </div>
+          <p class="section-sub">
+            Работает прямо в браузере по скану QR с бейджа или подставки — без установки приложений и с приватным режимом для непубличных гостей.
+          </p>
+        </div>
+
+        <div class="qr-grid">
+          <article class="qr-card">
+            <div class="qr-card-media"><img src="./assets/modules/sc_01_ai_cartoon_stage.jpg" alt="Живой ИИ-мультфильм на главном экране" loading="lazy"></div>
+            <div class="qr-card-body">
+              <div class="qr-card-kicker">ГЛАВНЫЙ ЭКРАН · REAL-TIME AI</div>
+              <h3 style="font-size: 15px; font-weight: 600;">Единый ИИ-мультфильм гостей и команд</h3>
+              <p style="font-size: 13px; color: var(--text-secondary);">Реплики и поздравления участников по QR превращаются в общую мультяшную сцену на проекторе в едином стиле — без ведущего и неловких конкурсов.</p>
+            </div>
+          </article>
+
+          <article class="qr-card">
+            <div class="qr-card-media"><img src="./assets/modules/mode_vip_qr_coaster.jpg" alt="Персональный выжженный QR на дереве" loading="lazy"></div>
+            <div class="qr-card-body">
+              <div class="qr-card-kicker">ZERO-INSTALL · VIP-ПРИВАТНОСТЬ</div>
+              <h3 style="font-size: 15px; font-weight: 600;">Персональный QR на дереве и бейдже</h3>
+              <p style="font-size: 13px; color: var(--text-secondary);">Лазерная гравировка именного QR на дубовом костере или подставке. Вход в веб-страницу за 2 секунды, а для VIP-гостей доступен анонимный аватар или планшет хостес.</p>
+            </div>
+          </article>
+
+          <article class="qr-card">
+            <div class="qr-card-media"><img src="./assets/modules/sc_04_smart_icebreaker.jpg" alt="Умный нетворкинг отделов по QR" loading="lazy"></div>
+            <div class="qr-card-body">
+              <div class="qr-card-kicker">НЕТВОРКИНГ ОТДЕЛОВ</div>
+              <h3 style="font-size: 15px; font-weight: 600;">Умный айсбрейкер соседних команд</h3>
+              <p style="font-size: 13px; color: var(--text-secondary);">Помогает распределённым разработчикам из разных филиалов найти общие проекты и темы для разговора за кофе-островом.</p>
+            </div>
+          </article>
+
+          <article class="qr-card">
+            <div class="qr-card-media"><img src="./assets/modules/sc_09_oscar_ai_posters.jpg" alt="ИИ-постеры и премия команд" loading="lazy"></div>
+            <div class="qr-card-body">
+              <div class="qr-card-kicker">ИТОГИ ВЕЧЕРА</div>
+              <h3 style="font-size: 15px; font-weight: 600;">Персональные ИИ-постеры и награды</h3>
+              <p style="font-size: 13px; color: var(--text-secondary);">К финалу форума система собирает памятные стилизованные постеры по реальным цитатам и моментам дня — гости уносят их в Telegram.</p>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -1815,7 +2194,21 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <div>© АртСтройДекор (`artsdecor.ru`) — Инженерная застройка IT-конференций и технофорумов. Производство в Москве.</div>
-      <div>Частное и свадебное направление студии: <a href="bmdecor_light_prototype.html" style="color:#cbd5e1">bmdecor.ru (Дневная тема Atelier)</a></div>
+      <div class="footer-contacts" aria-label="Быстрое копирование контактов">
+        <button type="button" class="btn-ui mono-tag" data-copy="+7 (495) 128-44-90" data-label="Телефон">
+          <span>+7 (495) 128-44-90</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+        <button type="button" class="btn-ui mono-tag" data-copy="eng@artsdecor.ru" data-label="Почта">
+          <span>eng@artsdecor.ru</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+        <button type="button" class="btn-ui mono-tag" data-copy="@artsdecor_eng" data-label="Telegram">
+          <span>@artsdecor_eng</span>
+          <span class="copy-icon" aria-hidden="true">⧉</span>
+        </button>
+        <a href="../bmdecor/" class="btn-ui sister-link">BM Decor · Свадьбы ↗</a>
+      </div>
     </div>
   </footer>
 
@@ -1996,6 +2389,21 @@
         btn.disabled = true;
         resultBox.textContent = '✓ Заявка принята в инженерный отдел. Схема зонирования и расчёт придут в течение 24 часов.';
         setTimeout(() => { btn.disabled = false; }, 2000);
+      });
+    })();
+
+    // 4. Catalog 5-Zone Filter
+    (() => {
+      const btns = [...document.querySelectorAll('.cat-btn')];
+      const cards = [...document.querySelectorAll('#modules-grid .mod-card')];
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.cat;
+          btns.forEach((b) => b.classList.toggle('active', b === btn));
+          cards.forEach((c) => {
+            c.hidden = cat !== 'all' && c.dataset.cat !== cat;
+          });
+        });
       });
     })();
   </script>
