@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>О нас — АртСтройДекор · Команда и технологическая база</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --surface-1: #121417;
+      --surface-2: #181a1f;
+      --surface-3: #1f1f1f;
+      --surface-3-hover: #282828;
+      --text-primary: #f1f5f9;
+      --text-secondary: #aaaaaa;
+      --text-muted: #78808c;
+      --accent: #ff5a1f;
+      --accent-hover: #e64e17;
+      --divider: #262a32;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+      --container: 1240px;
+      --radius-btn: 7px;
+      --radius-card: 10px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { background: var(--surface-1); color: var(--text-primary); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    body { background: var(--surface-1); min-height: 100vh; }
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
+
+    .site-header { position: sticky; top: 0; z-index: 40; background: rgba(18, 20, 23, 0.88); backdrop-filter: blur(12px); border-bottom: 1px solid var(--divider); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; height: 68px; }
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; }
+    .brand-svg { height: 34px; width: auto; display: block; }
+    .main-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-ui {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 28px; padding: 4px 11px 5px; border: 0; border-radius: var(--radius-btn);
+      background: var(--surface-3); color: var(--text-secondary); font-size: 13px; font-weight: 500;
+      text-decoration: none; transition: background 0.14s ease, color 0.14s ease; cursor: pointer;
+    }
+    .btn-ui:hover { background: var(--surface-3-hover); color: var(--text-primary); }
+    .btn-ui.active { background: #f8fafc; color: #1e293b; }
+
+    /* Hero Collage */
+    .about-hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--divider); background: #0a0c10; }
+    .about-hero-media { position: relative; max-width: 1440px; margin-inline: auto; aspect-ratio: 16 / 8.2; max-height: 620px; overflow: hidden; }
+    .about-hero-media img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 22%;
+      filter: grayscale(100%) contrast(1.06); opacity: 0.72; display: block;
+    }
+    .about-hero-media::after {
+      content: ""; position: absolute; inset: 0;
+      background:
+        linear-gradient(180deg, rgba(10,12,16,0.35) 0%, rgba(10,12,16,0.18) 38%, rgba(18,20,23,0.92) 86%, #121417 100%),
+        linear-gradient(90deg, #121417 0%, transparent 18%, transparent 82%, #121417 100%);
+    }
+    .about-hero-content { position: relative; z-index: 2; margin-top: -155px; padding-bottom: 48px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.08em; color: var(--text-secondary); text-transform: uppercase; margin-bottom: 14px; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+    h1 { font-size: clamp(30px, 4.2vw, 48px); line-height: 1.1; font-weight: 700; letter-spacing: -0.025em; max-width: 820px; margin-bottom: 16px; }
+    .hero-lead { max-width: 760px; color: var(--text-secondary); font-size: 17px; line-height: 1.6; }
+
+    /* Sections */
+    .section { padding: 64px 0; border-bottom: 1px solid var(--divider); }
+    .section-head { margin-bottom: 32px; max-width: 780px; }
+    .section-kicker { font-family: var(--font-mono); font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--accent); margin-bottom: 8px; }
+    h2 { font-size: clamp(24px, 2.8vw, 34px); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .section-sub { color: var(--text-secondary); font-size: 15px; }
+
+    /* Stats Strip */
+    .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; margin-top: 32px; }
+    .stat-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 20px; }
+    .stat-val { font-size: 28px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
+    .stat-lbl { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+
+    /* Leadership Grid */
+    .leaders-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .person-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 24px; display: flex; flex-direction: column; gap: 10px; }
+    .person-card.featured { border-color: rgba(255, 90, 31, 0.45); background: linear-gradient(180deg, rgba(255,90,31,0.06) 0%, var(--surface-2) 100%); }
+    .person-role { font-family: var(--font-mono); font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); }
+    .person-name { font-size: 22px; font-weight: 700; color: var(--text-primary); }
+    .person-edu { font-size: 13px; color: #cbd5e1; padding-bottom: 10px; border-bottom: 1px solid var(--divider); }
+    .person-bio { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+
+    /* Engineering & Production Departments */
+    .dept-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+    .dept-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 22px 24px; }
+    .dept-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+    .dept-title { font-size: 18px; font-weight: 600; color: var(--text-primary); }
+    .dept-count { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+    .dept-desc { font-size: 14px; color: var(--text-secondary); line-height: 1.55; }
+
+    /* Tech Base Grid */
+    .tech-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .tech-card { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 22px; }
+    .tech-tag { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 8px; }
+    .tech-title { font-size: 17px; font-weight: 600; color: var(--text-primary); margin-bottom: 8px; }
+    .tech-desc { font-size: 13.5px; color: var(--text-secondary); line-height: 1.55; }
+
+    /* CTA & Footer */
+    .cta-box { background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 32px; display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 22px;
+      border: 0; border-radius: var(--radius-btn); background: var(--accent); color: #fff; font-size: 14px; font-weight: 600;
+      text-decoration: none; transition: background 0.14s ease;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .site-footer { padding: 32px 0; color: var(--text-muted); font-size: 13px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+
+    @media (max-width: 960px) {
+      .leaders-grid, .tech-grid { grid-template-columns: 1fr; }
+      .dept-grid { grid-template-columns: 1fr; }
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .about-hero-content { margin-top: -70px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="АртСтройДекор — на главную">
+        <svg class="brand-svg" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M907.882 161.22L963.139 39.9614H984.847L1040.32 161.22H1016.2L1002.61 130.083H945.158L931.563 161.22H907.882ZM953.71 110.348H994.057L973.884 64.0815L953.71 110.348Z" fill="white"/>
+          <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
+          <path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
+          <path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
+          <path d="M1532.88 39.9614H1658.31V60.1346H1606.78V161.22H1584.41V60.1346H1532.88V39.9614Z" fill="white"/>
+          <path d="M1676.47 39.9614H1747.73C1761.91 39.9614 1773.68 44.3469 1783.04 53.1178C1792.39 61.7426 1797.07 72.9986 1797.07 86.8859C1797.07 100.773 1792.39 111.956 1783.04 120.435C1773.68 128.913 1761.91 133.153 1747.73 133.153H1698.84V161.22H1676.47V39.9614ZM1698.84 60.3538V112.76H1746.86C1755.34 112.76 1762.13 110.494 1767.25 105.963C1772.37 101.285 1774.92 94.9259 1774.92 86.8859C1774.92 78.6997 1772.37 72.2677 1767.25 67.5899C1762.13 62.7658 1755.34 60.3538 1746.86 60.3538H1698.84Z" fill="white"/>
+          <path d="M1848.75 68.467C1840.27 76.3608 1836.03 87.1052 1836.03 100.7C1836.03 114.295 1840.27 125.113 1848.75 133.153C1857.38 141.046 1868.27 144.993 1881.42 144.993C1894.58 144.993 1905.47 141.046 1914.1 133.153C1922.72 125.113 1927.03 114.295 1927.03 100.7C1927.03 87.1052 1922.72 76.3608 1914.1 68.467C1905.47 60.4269 1894.58 56.4069 1881.42 56.4069C1868.27 56.4069 1857.38 60.4269 1848.75 68.467ZM1929.66 54.872C1942.67 66.5666 1949.18 81.8426 1949.18 100.7C1949.18 119.558 1942.67 134.907 1929.66 146.748C1916.65 158.442 1900.57 164.289 1881.42 164.289C1862.27 164.289 1846.19 158.442 1833.18 146.748C1820.17 134.907 1813.67 119.558 1813.67 100.7C1813.67 81.8426 1820.17 66.5666 1833.18 54.872C1846.19 43.0312 1862.27 37.1108 1881.42 37.1108C1900.57 37.1108 1916.65 43.0312 1929.66 54.872Z" fill="white"/>
+          <path d="M1970.05 39.9614H1992.19V131.618L2073.11 39.9614H2095.25V161.22H2073.11V70.0019L1992.41 161.22H1970.05V39.9614ZM2055.13 0.492188L2066.53 12.1137C2056.59 22.785 2044.97 28.1206 2031.66 28.1206C2018.36 28.1206 2006.67 22.785 1996.58 12.1137L2007.98 0.492188C2014.56 7.21657 2022.45 10.5788 2031.66 10.5788C2040.73 10.5788 2048.55 7.21657 2055.13 0.492188Z" fill="white"/>
+          <path d="M934.165 258.389H1028.67V359.474H1043.36V403.986H1024.29L1022.31 379.647H918.816L916.842 403.986H897.766V359.474H913.553L934.165 258.389ZM952.145 277.904L937.016 359.474H1006.31V277.904H952.145Z" fill="white"/>
+          <path d="M1062.32 258.389H1170.86V278.562H1084.69V307.725H1162.31V327.679H1084.69V359.254H1174.15V379.647H1062.32V258.389Z" fill="white"/>
+          <path d="M1195.73 258.389H1217.88V305.313H1260.2L1292.21 258.389H1317.86L1279.27 314.523L1320.93 379.647H1294.62L1260.85 325.486H1217.88V379.647H1195.73V258.389Z" fill="white"/>
+          <path d="M1361.37 286.894C1352.89 294.788 1348.66 305.532 1348.66 319.127C1348.66 332.722 1352.89 343.54 1361.37 351.58C1370 359.474 1380.89 363.421 1394.04 363.421C1407.2 363.421 1418.09 359.474 1426.72 351.58C1435.34 343.54 1439.65 332.722 1439.65 319.127C1439.65 305.532 1435.34 294.788 1426.72 286.894C1418.09 278.854 1407.2 274.834 1394.04 274.834C1380.89 274.834 1370 278.854 1361.37 286.894ZM1442.28 273.299C1455.3 284.994 1461.8 300.27 1461.8 319.127C1461.8 337.985 1455.3 353.334 1442.28 365.175C1429.27 376.869 1413.19 382.717 1394.04 382.717C1374.89 382.717 1358.81 376.869 1345.8 365.175C1332.79 353.334 1326.29 337.985 1326.29 319.127C1326.29 300.27 1332.79 284.994 1345.8 273.299C1358.81 261.458 1374.89 255.538 1394.04 255.538C1413.19 255.538 1429.27 261.458 1442.28 273.299Z" fill="white"/>
+          <path d="M1482.67 258.389H1553.93C1568.11 258.389 1579.88 262.774 1589.24 271.545C1598.59 280.17 1603.27 291.426 1603.27 305.313C1603.27 319.201 1598.59 330.383 1589.24 338.862C1579.88 347.341 1568.11 351.58 1553.93 351.58H1505.03V379.647H1482.67V258.389ZM1505.03 278.781V331.187H1553.06C1561.53 331.187 1568.33 328.922 1573.45 324.39C1578.56 319.712 1581.12 313.353 1581.12 305.313C1581.12 297.127 1578.56 290.695 1573.45 286.017C1568.33 281.193 1561.53 278.781 1553.06 278.781H1505.03Z" fill="white"/>
+          <path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
+          <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
+        </svg>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="index.html#catalog" class="btn-ui">Модули застройки</a>
+        <a href="index.html#qr-interactive" class="btn-ui">QR и ИИ-мультфильм</a>
+        <a href="index.html#zones" class="btn-ui">Чертежи узлов</a>
+        <a href="index.html#cases" class="btn-ui">IT-кейсы</a>
+        <a href="about.html" class="btn-ui active">О нас</a>
+        <a href="index.html#calc" class="btn-ui">Расчёт</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="about-hero">
+      <div class="about-hero-media">
+        <img src="./assets/artsdecor_team_collage_bw.jpg" alt="Команда АртСтройДекор — Наталья, Ирина, Людмила и инженерно-производственное бюро">
+      </div>
+      <div class="container about-hero-content">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>О КОМПАНИИ · ИНЖЕНЕРНОЕ БЮРО И ПРОИЗВОДСТВО</span></div>
+        <h1>Не просто декор — собственное производство сцен и пространств</h1>
+        <p class="hero-lead">
+          АртСтройДекор объединяет архитектурный дизайн, конструкторское бюро, IT-интерактив и собственный производственный цех 1 800 м² в Москве. Мы не расставляем готовые вазы по углам — мы проектируем, варим, фрезеруем, электрифицируем и собираем технологичные пространства под ключ.
+        </p>
+        <div class="stats-row">
+          <div class="stat-card"><div class="stat-val">200+</div><div class="stat-lbl">реализованных проектов с 2018 года</div></div>
+          <div class="stat-card"><div class="stat-val">1 800 м²</div><div class="stat-lbl">собственный цех и склад в Москве</div></div>
+          <div class="stat-card"><div class="stat-val">30+</div><div class="stat-lbl">инженеров, дизайнеров и монтажников</div></div>
+          <div class="stat-card"><div class="stat-val">6–8 ч</div><div class="stat-lbl">ночной монтаж сцены и залов под ключ</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Руководство и арт-направление</div>
+          <h2>Люди, которые отвечают за результат</h2>
+          <p class="section-sub">Каждым проектом управляет связка из руководителя, архитектора и арт-директора — от первого эскиза до сдачи площадки техническому директору.</p>
+        </div>
+        <div class="leaders-grid">
+          <article class="person-card">
+            <div class="person-role">Ведущий архитектор-дизайнер</div>
+            <div class="person-name">Ирина</div>
+            <div class="person-edu">МАРХИ — Архитектура общественных пространств · BIM / 3D-визуализация</div>
+            <p class="person-bio">Отвечает за пространственную логику, чертежи сцен, акустические мини-дворики и фотореалистичные 3D-макеты. Превращает бриф в точный конструктив до миллиметра.</p>
+          </article>
+          <article class="person-card featured">
+            <div class="person-role">Основатель · Руководитель проектов</div>
+            <div class="person-name">Наталья</div>
+            <div class="person-edu">МГСУ — Промышленное и гражданское строительство · Event Production MBA</div>
+            <p class="person-bio">Управляет полным циклом застройки: от сметы и согласования с площадкой до координации цеха, светотехников и ночного монтажа. Лично курирует ключевые форумы и IT-конференции.</p>
+          </article>
+          <article class="person-card">
+            <div class="person-role">Арт-директор по декору и материалам</div>
+            <div class="person-name">Людмила</div>
+            <div class="person-edu">МГХПА им. С. Г. Строганова — Средовой дизайн и сценография</div>
+            <p class="person-bio">Отвечает за художественный образ, тактильные материалы, антибликовые фактуры для видеосъёмки, текстиль, архитектурную флористику и световую драматургию.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Инженерно-производственный блок</div>
+          <h2>Команда за кулисами каждой застройки</h2>
+          <p class="section-sub">За каждым визуальным решением стоит реальный штат инженеров, программистов, электриков и производственников.</p>
+        </div>
+        <div class="dept-grid">
+          <article class="dept-card">
+            <div class="dept-top"><div class="dept-title">Инженеры-конструкторы</div><span class="dept-count">CAD · Сопромат</span></div>
+            <p class="dept-desc">Расчёт статических и динамических нагрузок, проектирование силовых ферм, подвесов под LED-экраны, скрытых замковых узлов и модульных подиумов.</p>
+          </article>
+          <article class="dept-card">
+            <div class="dept-top"><div class="dept-title">Программисты и IT-инженеры</div><span class="dept-count">QR · Медиасерверы · ИИ</span></div>
+            <p class="dept-desc">Разработка интерактивных QR-сценариев, генеративных ИИ-мультфильмов для экранов, синхронизация медиасерверов, датчиков и сетевой инфраструктуры события.</p>
+          </article>
+          <article class="dept-card">
+            <div class="dept-top"><div class="dept-title">Электрики и светотехники</div><span class="dept-count">220/380 В · DMX512</span></div>
+            <p class="dept-desc">Сборка электрощитов, скрытая разводка питания в столы (USB-C 65W / 220 В), интеграция светодиодных профилей, архитектурного и постановочного света.</p>
+          </article>
+          <article class="dept-card">
+            <div class="dept-top"><div class="dept-title">Производственный цех и монтажники</div><span class="dept-count">24/7 · Ночной монтаж</span></div>
+            <p class="dept-desc">Сварщики, операторы станков, маляры и выездные бригады, которые предварительно собирают узлы в цехе и возводят всю площадку за одну ночь.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="section-kicker">Технологическая база цеха</div>
+          <h2>Оборудование, которое позволяет построить любую сцену</h2>
+          <p class="section-sub">Собственный станочный парк сокращает сроки производства и гарантирует точность стыковки всех элементов на площадке.</p>
+        </div>
+        <div class="tech-grid">
+          <article class="tech-card">
+            <div class="tech-tag">Металл и каркасы</div>
+            <div class="tech-title">Лазерная сварка и гибка</div>
+            <p class="tech-desc">Чистые прочные швы без деформации, тонкостенные стальные и алюминиевые порталы, рамы под экраны и невидимые соединительные узлы.</p>
+          </article>
+          <article class="tech-card">
+            <div class="tech-tag">Графика и брендинг</div>
+            <div class="tech-title">Широкоформатная УФ-печать</div>
+            <p class="tech-desc">Прямая печать по стеклу, акрилу, металлу, композиту и дереву. Идеальная цветопередача брендбука без наклеек и пузырей.</p>
+          </article>
+          <article class="tech-card">
+            <div class="tech-tag">Геометрия и рельеф</div>
+            <div class="tech-title">Фрезерные станки с ЧПУ</div>
+            <p class="tech-desc">Точный раскрой и 3D-фрезеровка МДФ, фанеры, пластиков и алюминия: параметрические фасады сцен, акустические ламели и логотипы.</p>
+          </article>
+          <article class="tech-card">
+            <div class="tech-tag">Электроника и свет</div>
+            <div class="tech-title">Монтаж электроники и освещения</div>
+            <p class="tech-desc">Встроенный диммируемый свет, DMX-управление, скрытые кабель-каналы, зарядные модули и бесперебойное питание рабочих зон.</p>
+          </article>
+          <article class="tech-card">
+            <div class="tech-tag">Архитектура зала</div>
+            <div class="tech-title">Соединительные пространства</div>
+            <p class="tech-desc">Быстросборные модульные переходы, переговорные мини-дворики, фотозоны и трансформируемые перегородки с шумопоглощением.</p>
+          </article>
+          <article class="tech-card">
+            <div class="tech-tag">Финишная отделка</div>
+            <div class="tech-title">Покрасочный и столярный цех</div>
+            <p class="tech-desc">Матовые антибликовые покрытия для камер и трансляций, порошковая окраска металлоконструкций, шпон, текстиль и сложная бутафория.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" style="border-bottom: 0;">
+      <div class="container">
+        <div class="cta-box">
+          <div>
+            <h2 style="margin-bottom: 6px;">Обсудим застройку вашего события?</h2>
+            <p class="section-sub">Пришлите план площадки — подготовим схему зонирования, конструктив и смету за 24 часа.</p>
+          </div>
+          <a href="index.html#calc" class="btn-primary">Перейти к расчёту проекта</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="container site-footer">
+    <span>© АртСтройДекор — инженерная застройка и дизайн пространств</span>
+    <span>Москва · Собственный цех 1 800 м²</span>
+  </footer>
+</body>
+</html>
