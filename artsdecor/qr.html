@@ -444,8 +444,15 @@
       text-wrap: pretty;
     }
 
+    #qr-how .qr-section-head {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 20px;
+      align-items: end;
+    }
+
     #qr-how .qr-section-sub {
-      max-width: 440px;
+      max-width: none;
       text-wrap: balance;
     }
 
@@ -888,6 +895,10 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
+      }
+      #qr-how .qr-section-head {
+        grid-template-columns: minmax(0, 1fr);
+        align-items: start;
       }
     }
 
