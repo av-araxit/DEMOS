@@ -1455,14 +1455,29 @@
     .studio-gen-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      justify-content: flex-start;
+      gap: 16px;
       flex-wrap: wrap;
       padding-top: 4px;
     }
     .studio-mode-note {
-      font-family: var(--font-mono);
-      font-size: 11px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .studio-mode-note.warn {
+      color: var(--amber);
+    }
+    .studio-mode-note.exhausted {
+      color: var(--text-muted);
+    }
+    .studio-gen-row .btn-primary:disabled {
+      color: var(--text-muted);
+      border-bottom-color: var(--divider);
+      opacity: 0.45;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+    .studio-gen-row .btn-primary:disabled::after {
       color: var(--text-muted);
     }
 
@@ -2050,7 +2065,7 @@
 
             <div class="studio-gen-row">
               <button type="button" class="btn-primary" id="studioGenBtn">Сгенерировать</button>
-              <span class="studio-mode-note" id="studioModeNote">Google Nano Banana · живая генерация</span>
+              <span class="studio-mode-note" id="studioModeNote" aria-live="polite"></span>
             </div>
           </div>
 
@@ -2287,6 +2302,42 @@
       let activeIdx = -1;
       let genCounter = 0;
       let isGenerating = false;
+      let limitExhausted = false;
+
+      const applyQuotaState = (remaining) => {
+        if (typeof remaining !== 'number') {
+          if (modeNoteEl && !limitExhausted) {
+            modeNoteEl.className = 'studio-mode-note';
+            modeNoteEl.textContent = '';
+          }
+          return;
+        }
+        if (remaining <= 0) {
+          limitExhausted = true;
+          genBtn.disabled = true;
+          regenBtn.disabled = true;
+          editToggle.disabled = true;
+          editApply.disabled = true;
+          editBar.classList.remove('open');
+          editToggle.classList.remove('active');
+          if (modeNoteEl) {
+            modeNoteEl.className = 'studio-mode-note exhausted';
+            modeNoteEl.textContent = 'Лимит генераций исчерпан';
+          }
+        } else if (remaining === 1) {
+          limitExhausted = false;
+          if (modeNoteEl) {
+            modeNoteEl.className = 'studio-mode-note warn';
+            modeNoteEl.textContent = 'Осталась одна генерация';
+          }
+        } else {
+          limitExhausted = false;
+          if (modeNoteEl) {
+            modeNoteEl.className = 'studio-mode-note';
+            modeNoteEl.textContent = '';
+          }
+        }
+      };
 
       const loadContact = () => {
         try { return JSON.parse(localStorage.getItem(CONTACT_KEY) || 'null'); } catch { return null; }
@@ -2501,7 +2552,6 @@
         regenBtn.disabled = true;
         saveBtn.disabled = true;
         calcBtn.disabled = true;
-        genBtn.textContent = 'Сгенерировать';
         renderThumbs();
       };
 
@@ -2516,11 +2566,10 @@
         badgeEl.classList.add('visible');
         // Крестик удаления доступен ТОЛЬКО пока вариант ещё не отправлен в расчёт
         delBtn.classList.toggle('visible', !v.sent);
-        editToggle.disabled = false;
-        regenBtn.disabled = false;
+        editToggle.disabled = limitExhausted;
+        regenBtn.disabled = limitExhausted;
         saveBtn.disabled = false;
         calcBtn.disabled = false;
-        genBtn.textContent = 'Сгенерировать снова';
         renderThumbs();
       };
 
@@ -2536,7 +2585,7 @@
       });
 
       const generateConcept = async (editNote = '') => {
-        if (isGenerating) return;
+        if (isGenerating || limitExhausted) return;
         const basePrompt = promptEl.value.trim();
         if (!basePrompt && !refDataUrl) {
           promptEl.focus();
@@ -2575,15 +2624,14 @@
               });
               const data = await resp.json().catch(() => ({}));
               if (resp.status === 429) {
-                sentSummaryEl.textContent = data.error || 'Достигнут временный лимит генераций. Попробуйте позже.';
+                applyQuotaState(0);
                 return;
               }
               if (resp.ok && (data.dataUrl || data.imageUrl)) {
                 generated = { dataUrl: data.dataUrl || data.imageUrl, srcFallback: data.imageUrl || '' };
                 usedLive = true;
-                if (modeNoteEl) {
-                  const rem = typeof data.remaining === 'number' ? ` · осталось ${data.remaining}/ч` : '';
-                  modeNoteEl.textContent = `Google Nano Banana · живая генерация${rem}`;
+                if (typeof data.remaining === 'number') {
+                  applyQuotaState(data.remaining);
                 }
               }
             } catch {}
@@ -2592,7 +2640,7 @@
           if (!generated) {
             await new Promise((r) => setTimeout(r, 650));
             generated = await renderDemoConcept(fullPrompt, genCounter);
-            if (modeNoteEl) modeNoteEl.textContent = 'Демо-режим · подключите воркер artsdecor-studio';
+            applyQuotaState(null);
           }
 
           genCounter += 1;
