@@ -473,6 +473,17 @@
       top: 4px;
     }
 
+    #qr-scenarios .qr-section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
+      gap: 16px 46px;
+      align-items: end;
+    }
+
+    #qr-scenarios .qr-section-sub {
+      max-width: none;
+    }
+
     .br-desk {
       display: inline;
     }
@@ -726,6 +737,12 @@
       }
     }
 
+    .story-callout-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
     .story-callout {
       padding: 20px 24px;
       background: var(--surface-2);
@@ -757,115 +774,200 @@
       font-size: 14px;
       line-height: 1.6;
       color: #cbd5e1;
+      text-wrap: pretty;
     }
 
-    /* LIVE SCANNABLE QR VIDEO RESULT + TRADITION CLOSING */
-    .qr-demo-section {
-      padding: 52px 0 64px;
-    }
-
-    .qr-demo-strip {
-      padding: 28px 32px;
-      border-radius: 12px;
-      border: 1px solid var(--divider);
-      background: var(--surface-2);
+    /* TECHNICAL DETAILS: 50% ACCORDION FAQ + 50% 2x2 SQUARE PHOTO GRID */
+    .tech-split {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 28px 36px;
-      align-items: center;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px 40px;
+      align-items: start;
     }
 
-    .qr-demo-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--amber);
-      margin-bottom: 8px;
+    .tech-faq-head {
+      margin-bottom: 18px;
     }
 
-    .qr-demo-title {
-      font-size: 22px;
+    .tech-faq-title {
+      font-size: clamp(20px, 2vw, 24px);
       font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-      margin-bottom: 10px;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      line-height: 1.24;
     }
 
-    .qr-demo-desc {
-      font-size: 14.2px;
-      color: var(--text-secondary);
-      line-height: 1.58;
-      max-width: 58ch;
-      margin-bottom: 20px;
+    .tech-faq-list {
+      border-top: 1px solid var(--divider);
     }
 
-    .qr-demo-actions {
+    .faq-item {
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .faq-q {
+      list-style: none;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
-      gap: 14px 26px;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 2px;
+      font-size: 15px;
+      font-weight: 600;
+      color: #f1f5f9;
+      line-height: 1.35;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.16s ease;
     }
 
-    .qr-code-box {
+    .faq-q::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q:hover {
+      color: #fbbf24;
+    }
+
+    .faq-plus {
+      flex: none;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--amber);
+      font-size: 21px;
+      font-weight: 400;
+      line-height: 1;
+      transition: transform 0.22s ease;
+    }
+
+    .faq-item[open] .faq-plus {
+      transform: rotate(45deg);
+    }
+
+    .faq-a {
+      padding: 0 28px 18px 2px;
+      font-size: 13.8px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .tech-gallery-2x2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px 18px;
+    }
+
+    .tech-tile {
+      min-width: 0;
       display: flex;
       flex-direction: column;
-      align-items: center;
-      gap: 8px;
+      gap: 9px;
     }
 
-    .qr-code-frame {
-      width: 164px;
-      height: 164px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #ffffff;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-      display: block;
+    .tech-tile-img {
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: #101318;
     }
 
-    .qr-code-frame img {
+    .tech-tile-img img {
       width: 100%;
       height: 100%;
+      object-fit: cover;
       display: block;
+      transition: transform 0.35s ease;
     }
 
-    .qr-code-cap {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      text-align: center;
+    .tech-tile:hover .tech-tile-img img {
+      transform: scale(1.025);
     }
 
-    .tradition-closing {
-      margin-top: 38px;
-      padding-top: 32px;
-      border-top: 1px solid var(--divider);
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 20px 40px;
-      flex-wrap: wrap;
+    .tech-tile-cap {
+      font-size: 13px;
+      line-height: 1.4;
+      color: var(--text-secondary);
     }
 
-    .tradition-closing > div {
-      max-width: 68ch;
+    /* LIVE VIDEO RESULT DEMO + TRADITION CLOSING */
+    .qr-demo-section {
+      padding: 56px 0 68px;
+    }
+
+    .result-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.14fr) minmax(0, 0.86fr);
+      gap: 32px 44px;
+      align-items: center;
+    }
+
+    .result-video-col {
       min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .result-video-frame {
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #0e1117;
+      border: 1px solid var(--divider);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+    }
+
+    .result-video-frame video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      background: #0e1117;
+    }
+
+    .result-video-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 20px;
+    }
+
+    .result-video-note {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .tradition-col {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 14px;
     }
 
     .tradition-title {
-      font-size: clamp(20px, 2vw, 25px);
+      font-size: clamp(22px, 2.2vw, 28px);
       font-weight: 700;
       color: #f8fafc;
-      line-height: 1.24;
-      margin-bottom: 8px;
-      letter-spacing: -0.015em;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
+      text-wrap: balance;
     }
 
     .tradition-text {
       font-size: 14.4px;
-      line-height: 1.6;
+      line-height: 1.62;
       color: var(--text-secondary);
+      text-wrap: pretty;
+    }
+
+    .tradition-cta {
+      margin-top: 6px;
     }
 
     /* FOOTER */
@@ -877,12 +979,14 @@
       color: var(--text-muted);
     }
     .footer-compact {
-      display: grid;
-      grid-template-columns: auto 1fr auto;
-      gap: 16px 40px;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
+      justify-content: flex-start;
+      gap: 16px 38px;
+      padding-right: 150px;
     }
-    .footer-left { display: flex; flex-direction: column; gap: 8px; }
+    .footer-left { display: flex; flex-direction: column; gap: 7px; }
     .footer-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
     .footer-logo-svg { height: 22px; width: auto; display: block; opacity: 0.92; }
     .footer-lab-link {
@@ -892,6 +996,21 @@
       transition: color 0.14s ease;
     }
     .footer-lab-link:hover { color: var(--text-primary); }
+    .footer-col-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .footer-col-stack a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+    .footer-col-stack a:hover { color: #f8fafc; }
+    .footer-addr {
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
 
     /* RESPONSIVE */
     @media (max-width: 1020px) {
@@ -908,8 +1027,13 @@
       .qr-pillars-grid,
       .entry-showcase,
       .format-row,
-      .modes-grid {
+      .modes-grid,
+      .tech-split,
+      .result-grid {
         grid-template-columns: minmax(0, 1fr);
+      }
+      .footer-compact {
+        padding-right: 0;
       }
       .qr-trend-callout {
         padding: 18px 20px;
@@ -929,7 +1053,8 @@
         align-items: flex-start;
         gap: 12px;
       }
-      #qr-how .qr-section-head {
+      #qr-how .qr-section-head,
+      #qr-scenarios .qr-section-head {
         grid-template-columns: minmax(0, 1fr);
         align-items: start;
       }
@@ -1144,103 +1269,127 @@
           </article>
         </div>
 
-        <div class="story-callout">
-          <div>
-            <div class="story-callout-kicker">Ядро движка</div>
-            <div class="story-callout-title">Почему сценарий — самая важная и глубокая часть работы</div>
+        <div class="story-callout-stack">
+          <div class="story-callout">
+            <div>
+              <div class="story-callout-kicker">Сценарий</div>
+              <div class="story-callout-title">Почему сценарий — самая важная и&nbsp;глубокая часть работы</div>
+            </div>
+            <p class="story-callout-text">
+              Такие механики не&nbsp;работают «в&nbsp;отрыве от&nbsp;жизни». Перед событием мы глубоко погружаемся в&nbsp;контекст компании, тему встречи и&nbsp;внутренние смысловые «якори» — проекты, термины, тонкий деловой юмор коллектива — а&nbsp;для музыкального формата ещё и&nbsp;прописываем мелодию, такты и&nbsp;рифму. Именно эта подготовка превращает разрозненные ответы гостей в&nbsp;цельную, узнаваемую историю про вашу команду без неловких клише.
+            </p>
           </div>
-          <p class="story-callout-text">
-            Такие механики не работают «в отрыве от жизни». Перед событием мы глубоко погружаемся в контекст компании, тему встречи и внутренние смысловые «якори» — проекты, термины, тонкий деловой юмор коллектива — а для музыкального формата ещё и прописываем мелодию, такты и рифму. Именно эта подготовка превращает разрозненные ответы гостей в цельную, узнаваемую историю про вашу команду без неловких клише.
-          </p>
+
+          <div class="story-callout">
+            <div>
+              <div class="story-callout-kicker">Ядро движка</div>
+              <div class="story-callout-title">Уникальное ПО, написанное под сценарий вашего события</div>
+            </div>
+            <p class="story-callout-text">
+              В&nbsp;основе движка лежит проверенный набор готовых модулей, однако логика каждого корпоратива или форума уникальна. Под каждое событие мы отдельно собираем и&nbsp;дописываем программное обеспечение — роли участников, последовательность сцен, правила модерации и&nbsp;синхронной премьеры создаются именно под ваш сценарий, а&nbsp;не&nbsp;подгоняются под тесный шаблон.
+            </p>
+          </div>
         </div>
 
         <div class="how-tech-block" id="qr-mechanics">
-          <div class="tech-stack">
-            <div>
-              <div class="tech-axis-label">Точка входа · Два способа выдать QR-код</div>
-              <div class="entry-showcase">
-                <div class="entry-modes-col">
-                  <article class="mode-col is-accent">
-                    <div class="mode-meta">
-                      <span>Персональный QR заранее</span>
-                      <span class="mode-scale">Бейджи · Настольные таблички</span>
-                    </div>
-                    <h3 class="mode-title">Система сразу узнаёт гостя и его отдел</h3>
-                    <p class="mode-lead">
-                      Именной код печатается на бейдже или деревянном флажке стола ещё до начала события. При сканировании сразу открывается персональная страница участника с его отделом, ролью и адресными заданиями.
-                    </p>
-                  </article>
+          <div class="tech-split">
+            <div class="tech-faq">
+              <div class="tech-faq-head">
+                <div class="qr-kicker">Технические тонкости</div>
+                <h3 class="tech-faq-title">Как устроена механика на&nbsp;площадке</h3>
+              </div>
 
-                  <article class="mode-col">
-                    <div class="mode-meta">
-                      <span>Общий QR-код события</span>
-                      <span class="mode-scale">Стойка в зале · Главный экран</span>
-                    </div>
-                    <h3 class="mode-title">Один код на зал + мгновенная персонализация</h3>
-                    <p class="mode-lead">
-                      Участники сканируют общий QR на стойке у входа или экране, за пару секунд указывают имя и отдел — и тут же попадают в приложение или веб-сервис события.
-                    </p>
-                  </article>
-                </div>
+              <div class="tech-faq-list">
+                <details class="faq-item" open>
+                  <summary class="faq-q">
+                    <span>Как гости входят в&nbsp;механику: персональный или общий QR&#8209;код?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="faq-a">
+                    Поддерживаем оба сценария входа. Именной QR&#8209;код печатается заранее на&nbsp;бейдже или деревянной настольной табличке — при сканировании система сразу узнаёт гостя, его отдел и&nbsp;выдаёт адресные сцены. Если списки формируются в&nbsp;последний момент, работает общий QR на&nbsp;стойке у&nbsp;входа или главном экране: за&nbsp;пару секунд участник указывает имя и&nbsp;отдел и&nbsp;сразу включается в&nbsp;игру.
+                  </div>
+                </details>
 
-                <div class="entry-photo">
-                  <img src="./assets/qr/qr_hero_stand.jpg" alt="Гости мероприятия с деревянными бейджами сканируют QR-код у стойки в зале" loading="lazy">
-                </div>
+                <details class="faq-item">
+                  <summary class="faq-q">
+                    <span>В&nbsp;чём разница между индивидуальным и&nbsp;групповым участием?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="faq-a">
+                    В&nbsp;камерных залах до&nbsp;150&nbsp;человек каждый участник соавторствует от&nbsp;своего имени — создаёт личного аватара, отправляет реплики или строки в&nbsp;такт мелодии и&nbsp;видит собственный вклад в&nbsp;финале. На&nbsp;крупных форумах от&nbsp;150 до&nbsp;500+ гостей зал объединяется в&nbsp;команды и&nbsp;столы по&nbsp;10–25 человек: от&nbsp;группы выступает представитель или стол голосует за&nbsp;лучшую идею, чтобы люди знакомились в&nbsp;живом обсуждении, а&nbsp;премьера шла в&nbsp;динамичном темпе.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-q">
+                    <span>Что делать, если в&nbsp;зале нет большого экрана и&nbsp;колонок?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="faq-a">
+                    Большой экран усиливает масштаб, но&nbsp;не&nbsp;является обязательным условием. В&nbsp;камерных залах без проектора и&nbsp;акустики движок запускает готовый мультфильм или музыкальный трек синхронно на&nbsp;всех смартфонах участников без рассинхронизации — десятки телефонов звучат в&nbsp;унисон и&nbsp;создают объёмное звучание прямо в&nbsp;руках гостей.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-q">
+                    <span>Как проходит общая премьера, если на&nbsp;площадке есть LED&#8209;экран?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="faq-a">
+                    Как только собраны все реплики, готовый мультфильм, командный клип&#8209;гимн, итоги стратегического кворума или турнирная таблица Брейн&#8209;квеста мгновенно выводятся на&nbsp;штатный экран и&nbsp;звук зала. Сразу после показа каждый участник сохраняет ролик в&nbsp;память своего телефона.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-q">
+                    <span>Нужно ли гостям устанавливать отдельное приложение?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="faq-a">
+                    Никаких скачиваний и&nbsp;регистраций. Сервис мгновенно открывается в&nbsp;браузере любого iPhone или Android по&nbsp;наведению камеры на&nbsp;QR&#8209;код — весь путь от&nbsp;скана до&nbsp;первой реплики занимает меньше минуты.
+                  </div>
+                </details>
+
+                <details class="faq-item">
+                  <summary class="faq-q">
+                    <span>Как контролируется тон юмора и&nbsp;качество реплик из&nbsp;зала?</span>
+                    <span class="faq-plus" aria-hidden="true">+</span>
+                  </summary>
+                  <div class="faq-a">
+                    Чёткая сценарная канва и&nbsp;умная модерация бережно направляют креатив гостей в&nbsp;нужное русло: случайный шум отсеивается, а&nbsp;живые шутки и&nbsp;удачные идеи зала органично вплетаются в&nbsp;единый корпоративный сюжет.
+                  </div>
+                </details>
               </div>
             </div>
 
-            <div>
-              <div class="tech-axis-label">Формат участия в результате · От 30 до 500+ гостей</div>
-              <div class="modes-grid">
-                <article class="mode-col is-accent">
-                  <div class="mode-meta">
-                    <span>Индивидуальное участие</span>
-                    <span class="mode-scale">До ~150 гостей · Личный вклад</span>
-                  </div>
-                  <h3 class="mode-title">Каждый участник соавторствует от своего имени</h3>
-                  <p class="mode-lead">
-                    В камерных залах каждый гость действует самостоятельно: вносит свои реплики, строки в такт мелодии или ответы в кворум и видит свой прямой вклад в общий финал.
-                  </p>
-                </article>
+            <div class="tech-gallery-2x2" aria-label="Иллюстрации технической реализации">
+              <figure class="tech-tile">
+                <div class="tech-tile-img">
+                  <img src="./assets/qr/qr_tech_badge.jpg" alt="Сканирование персонального QR-кода на бейдже и настольной деревянной табличке" loading="lazy">
+                </div>
+                <figcaption class="tech-tile-cap">Персональный QR на&nbsp;бейдже и&nbsp;столе</figcaption>
+              </figure>
 
-                <article class="mode-col">
-                  <div class="mode-meta">
-                    <span>Групповое участие</span>
-                    <span class="mode-scale">150–500+ гостей · Отделы и столы</span>
-                  </div>
-                  <h3 class="mode-title">Командное сплочение без перегрузки и хаоса</h3>
-                  <p class="mode-lead">
-                    На больших форумах зал объединяется в команды по 10–25 человек: от отдела выступает выбранный представитель либо стол голосует за лучшую идею. Люди знакомятся за обсуждением, а финальный ролик держит чёткий темп.
-                  </p>
-                </article>
-              </div>
-            </div>
+              <figure class="tech-tile">
+                <div class="tech-tile-img">
+                  <img src="./assets/qr/qr_hero_stand.jpg" alt="Участники мероприятия сканируют общий QR-код у стойки в зале" loading="lazy">
+                </div>
+                <figcaption class="tech-tile-cap">Общий QR на&nbsp;стойке у&nbsp;входа в&nbsp;зал</figcaption>
+              </figure>
 
-            <div>
-              <div class="tech-axis-label">Показ результата · С большим экраном или полностью автономно</div>
-              <div class="modes-grid">
-                <article class="mode-col">
-                  <div class="mode-meta">
-                    <span>Главный экран и звук зала</span>
-                    <span class="mode-scale">LED-экран · Проектор</span>
-                  </div>
-                  <h3 class="mode-title">Общая премьера на сцене площадки</h3>
-                  <p class="mode-lead">
-                    Готовый мультфильм, музыкальный клип, итоги кворума или таблица Брейн-квеста мгновенно выводятся на штатный проектор или LED-экран, после чего каждый участник сохраняет файл себе.
-                  </p>
-                </article>
+              <figure class="tech-tile">
+                <div class="tech-tile-img">
+                  <img src="./assets/qr/qr_tech_sync.jpg" alt="Синхронный просмотр мультфильма одновременно на смартфонах гостей в зале без проектора" loading="lazy">
+                </div>
+                <figcaption class="tech-tile-cap">Синхронный показ на&nbsp;телефонах без проектора</figcaption>
+              </figure>
 
-                <article class="mode-col is-accent">
-                  <div class="mode-meta">
-                    <span>Синхронный запуск на телефонах</span>
-                    <span class="mode-scale">Даже без проектора и колонок</span>
-                  </div>
-                  <h3 class="mode-title">Десятки смартфонов звучат как единый зал</h3>
-                  <p class="mode-lead">
-                    Если на площадке нет экрана и акустики, движок запускает видео или музыкальный трек синхронно на всех смартфонах участников без рассинхронизации — сто телефонов создают единое объёмное звучание прямо в руках гостей.
-                  </p>
-                </article>
-              </div>
+              <figure class="tech-tile">
+                <div class="tech-tile-img">
+                  <img src="./assets/qr/qr_out_sound.jpg" alt="Команда улыбается на премьере общего гимна на главном экране площадки" loading="lazy">
+                </div>
+                <figcaption class="tech-tile-cap">Премьера и&nbsp;саунд&#8209;код на&nbsp;главном экране</figcaption>
+              </figure>
             </div>
           </div>
         </div>
@@ -1253,10 +1402,10 @@
         <div class="qr-section-head">
           <div>
             <div class="qr-kicker">02 · Три живых сценария</div>
-            <h2 class="qr-section-title">Три формата сценария на одном движке</h2>
+            <h2 class="qr-section-title">Три формата сценария на&nbsp;одном движке</h2>
           </div>
           <p class="qr-section-sub">
-            Один технологический движок закрывает три сильных сценария — от анимации и командного гимна до стратегического кворума и кросс-квеста.
+            Один технологический движок закрывает три сильных сценария — от&nbsp;сюжетного мультфильма и&nbsp;командного клипа&#8209;гимна до&nbsp;стратегического кворума и&nbsp;кросс&#8209;квеста.
           </p>
         </div>
 
@@ -1265,27 +1414,27 @@
           <article class="format-row">
             <div class="format-media">
               <div class="format-img">
-                <img src="./assets/modules/sc_09_oscar_ai_posters.jpg" alt="Аватар-синема и Муз-синема — команда смеётся, наблюдая живых 3D-аватаров на большом экране" loading="lazy">
+                <img src="./assets/qr/qr_scenario_01_cinema.jpg" alt="Аватар-синема и Муз-синема — коллеги смеются и аплодируют, наблюдая живой 3D-мультфильм и клип со своими аватарами на большом экране" loading="lazy">
               </div>
             </div>
             <div class="format-body">
               <div class="format-kicker">01 · Аватар-синема и Муз-синема</div>
-              <h3 class="format-title">Живой ИИ-мультфильм команды — сюжетный или музыкальный</h3>
+              <h3 class="format-title">Живой мультфильм и&nbsp;музыкальный ролик команды</h3>
               <p class="format-lead">
-                Два выразительных сценария на одном видеодвижке: участники оживляют своих узнаваемых аватаров на экране, а готовый ролик или клип-гимн остаётся у компании и в телефоне каждого гостя.
+                Два самых эмоциональных формата на&nbsp;нашем видеодвижке: каждый гость узнаёт себя в&nbsp;харизматичном 3D&#8209;аватаре прямо на&nbsp;экране, а&nbsp;совместная история или песня рождается прямо во&nbsp;время события и&nbsp;остаётся у&nbsp;компании и&nbsp;в&nbsp;телефоне каждого участника.
               </p>
               <div class="format-subcols">
                 <div>
                   <div class="format-sub-h">Сюжетный мультфильм</div>
-                  <div class="format-sub-p">Аватары действуют в прописанной истории, общаются, шутят и взаимодействуют с предметами внутри контекста вашей компании.</div>
+                  <div class="format-sub-p">Аватары действуют внутри заранее продуманной истории про вашу команду: обмениваются остроумными репликами из&nbsp;зала, обыгрывают реальные проекты, рабочие шутки и&nbsp;знаковые детали компании.</div>
                 </div>
                 <div>
-                  <div class="format-sub-h">Музыкальный клип и гимн</div>
-                  <div class="format-sub-p">Мы заранее создаём мелодию и ритмический рисунок: гости придумывают строки в такт и рифму, а их аватары поют общую песню.</div>
+                  <div class="format-sub-h">Музыкальный ролик и&nbsp;гимн</div>
+                  <div class="format-sub-p">Заранее создаём авторскую мелодию, аранжировку и&nbsp;ритмический рисунок: участники дописывают строки и&nbsp;припев в&nbsp;такт, а&nbsp;их&nbsp;аватары на&nbsp;экране исполняют живой командный клип&#8209;гимн.</div>
                 </div>
               </div>
               <div class="format-takeaway">
-                Результат: премьера на проекторе или синхронный запуск на телефонах всех гостей одновременно — плюс готовый ролик в память смартфона.
+                Результат: живая премьера на&nbsp;главном экране или синхронный запуск на&nbsp;смартфонах всего зала — и&nbsp;готовый ролик в&nbsp;галерее каждого гостя.
               </div>
             </div>
           </article>
@@ -1301,20 +1450,20 @@
               <div class="format-kicker">02 · Страт-пульс</div>
               <h3 class="format-title">Интерактивный стратегический кворум зала</h3>
               <p class="format-lead">
-                Точечный сбор мнений по реальным вопросам развития, продукта и командных приоритетов — с мгновенной раскладкой в цифрах (например, 51% «за», 36% «против», 13% воздержались).
+                Глубокий и&nbsp;честный сбор мнений всей аудитории по&nbsp;ключевым вопросам стратегии, продукта и&nbsp;приоритетов развития — с&nbsp;мгновенной визуализацией кворума в&nbsp;процентах (например, 51%&nbsp;«за», 36%&nbsp;«против», 13%&nbsp;воздержались) прямо на&nbsp;глазах у&nbsp;зала.
               </p>
               <div class="format-subcols">
                 <div>
-                  <div class="format-sub-h">Сильнее в связке с мультфильмом</div>
-                  <div class="format-sub-p">Сухие опросы быстро утомляют, а совмещение кворума с Аватар-синема держит зал в тонусе и превращает аналитику в живое событие.</div>
+                  <div class="format-sub-h">Сильнее в&nbsp;связке с&nbsp;мультфильмом</div>
+                  <div class="format-sub-p">Обычные опросы быстро утомляют, а&nbsp;сочетание стратегического кворума с&nbsp;Аватар&#8209;синема удерживает живой тонус зала и&nbsp;превращает серьёзное обсуждение в&nbsp;яркое общее действие.</div>
                 </div>
                 <div>
-                  <div class="format-sub-h">Работает даже без экрана</div>
-                  <div class="format-sub-p">Итоги голосования приходят прямо на экраны смартфонов каждого участника и сохраняются как зафиксированный ориентир решений.</div>
+                  <div class="format-sub-h">Прозрачно и&nbsp;без проектора</div>
+                  <div class="format-sub-p">Раскладка голосов по&nbsp;отделам и&nbsp;всему залу приходит прямо на&nbsp;экраны смартфонов каждого участника и&nbsp;фиксируется как реальный ориентир дальнейших решений.</div>
                 </div>
               </div>
               <div class="format-takeaway">
-                Результат: честный коллективный итог в процентах, который руководство и команда забирают с собой в работу.
+                Результат: честный коллективный срез мнений в&nbsp;цифрах, который руководство и&nbsp;команда забирают в&nbsp;реальную работу сразу после встречи.
               </div>
             </div>
           </article>
@@ -1328,22 +1477,22 @@
             </div>
             <div class="format-body">
               <div class="format-kicker">03 · Брейн-квест</div>
-              <h3 class="format-title">Командный кросс-квест с мультяшным ИИ-ведущим</h3>
+              <h3 class="format-title">Командный кросс-квест с&nbsp;мультяшным ИИ&#8209;ведущим</h3>
               <p class="format-lead">
-                Не абстрактная викторина с банальными вопросами, а живое командное состязание по реальной повестке компании, которое в реальном времени ведёт анимированный персонаж-ведущий.
+                Не&nbsp;абстрактная викторина с&nbsp;шаблонными вопросами, а&nbsp;азартное командное состязание по&nbsp;реальной повестке компании, которое в&nbsp;реальном времени ведёт харизматичный анимированный персонаж&#8209;ведущий.
               </p>
               <div class="format-subcols">
                 <div>
-                  <div class="format-sub-h">Кросс-задания на злобу дня</div>
-                  <div class="format-sub-p">Сложить точную рифму, дописать фрагмент кода или найти остроумный выход из рабочей дилеммы — тонко, уместно и по существу бизнеса.</div>
+                  <div class="format-sub-h">Кросс-задания на&nbsp;злобу дня</div>
+                  <div class="format-sub-p">Сложить точную рифму, дописать фрагмент кода или найти остроумный выход из&nbsp;рабочей дилеммы — тонко, уместно и&nbsp;по&nbsp;существу бизнеса.</div>
                 </div>
                 <div>
-                  <div class="format-sub-h">Азарт на глазах всего зала</div>
-                  <div class="format-sub-p">Ведущий выдаёт задания и реагирует на ответы команд в реальном времени, удерживая интригу счёта до самого финала вечера.</div>
+                  <div class="format-sub-h">Азарт на&nbsp;глазах всего зала</div>
+                  <div class="format-sub-p">Ведущий выдаёт задания и&nbsp;реагирует на&nbsp;ответы команд в&nbsp;прямом эфире, удерживая интригу счёта до&nbsp;самого финала вечера.</div>
                 </div>
               </div>
               <div class="format-takeaway">
-                Результат: живой командный счёт, сильные идеи из зала и яркое объединение отделов вокруг общих задач.
+                Результат: живой командный счёт, сильные идеи из&nbsp;зала и&nbsp;яркое объединение отделов вокруг общих задач.
               </div>
             </div>
           </article>
@@ -1354,40 +1503,36 @@
     <!-- 03. LIVE RESULT DEMO & TRADITION CLOSING -->
     <section class="qr-demo-section" id="qr-result">
       <div class="container">
-        <div class="qr-demo-strip">
-          <div>
-            <div class="qr-demo-kicker">03 · Готовый результат · Живой пример</div>
-            <h2 class="qr-demo-title">Посмотрите, какой мультфильм рождается в финале</h2>
-            <p class="qr-demo-desc">
-              Наведите камеру смартфона на QR-код справа — откроется короткий видеопример реальной механики. Его можно сразу посмотреть на телефоне или скачать в галерею, чтобы показать команде и обсудить формат под ваше мероприятие.
-            </p>
-            <div class="qr-demo-actions">
-              <a href="./assets/qr_cartoon_demo.mp4" download="ArtStroyDecor_QR_Cartoon_Demo.mp4" class="qr-link">
-                Скачать пример видео (MP4) <span aria-hidden="true">↓</span>
-              </a>
-              <a href="./qr-demo.html" target="_blank" rel="noopener" class="qr-link qr-link-subtle">
-                Открыть видео в браузере <span aria-hidden="true">↗</span>
+        <div class="result-grid">
+          <div class="result-video-col">
+            <div>
+              <div class="qr-kicker">03 · Готовый результат · Пример мультфильма</div>
+              <h2 class="qr-section-title">Посмотрите, какой мультфильм рождается в&nbsp;финале</h2>
+            </div>
+
+            <div class="result-video-frame">
+              <video controls playsinline preload="metadata" poster="./assets/qr/qr_cartoon_poster.jpg">
+                <source src="./assets/qr_cartoon_demo.mp4?v=2" type="video/mp4">
+                Ваш браузер не поддерживает встроенное видео. Вы можете скачать пример ниже.
+              </video>
+            </div>
+
+            <div class="result-video-bar">
+              <span class="result-video-note">Демо&#8209;референс с&nbsp;виртуальными аватарами — запускается по&nbsp;клику</span>
+              <a href="./assets/qr_cartoon_demo.mp4?v=2" download="ArtStroyDecor_QR_Cartoon_Demo.mp4" class="qr-link qr-link-subtle">
+                Скачать образец (MP4) <span aria-hidden="true">↓</span>
               </a>
             </div>
           </div>
 
-          <div class="qr-code-box">
-            <a href="./qr-demo.html" target="_blank" rel="noopener" class="qr-code-frame" title="Открыть страницу с примером видео">
-              <img src="./assets/qr_demo_video.svg" alt="QR-код для скачивания примера видео QR-механики Арт Строй Декор" loading="lazy">
-            </a>
-            <div class="qr-code-cap">Наведите камеру телефона</div>
-          </div>
-        </div>
-
-        <div class="tradition-closing">
-          <div>
-            <div class="qr-kicker">Эффект в долгую</div>
+          <div class="tradition-col">
+            <div class="qr-kicker">Эффект в&nbsp;долгую</div>
             <h2 class="tradition-title">Механика, которая может стать фирменной традицией</h2>
             <p class="tradition-text">
-              Любое событие создаётся ради одного — объединить людей и усилить их взаимодействие. Когда каждый форум или корпоратив оставляет общий мультфильм, командную песню или честный стратегический кворум, участники ждут нового выпуска заранее, а технология становится частью живой культуры компании.
+              Любое событие создаётся ради одного — объединить людей и&nbsp;усилить их&nbsp;живое взаимодействие. Когда каждый форум или корпоратив оставляет общий мультфильм, командную песню или честный стратегический кворум, участники ждут нового выпуска заранее, а&nbsp;технология становится частью живой культуры компании.
             </p>
+            <a href="contact.html" class="qr-hero-btn tradition-cta">Обсудить сценарий под ваше событие <span aria-hidden="true">↗</span></a>
           </div>
-          <a href="contact.html" class="qr-link">Обсудить сценарий под ваше событие <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
@@ -1418,7 +1563,6 @@
           </a>
           <a href="../it-lab/index.html" class="footer-lab-link">IT-лаборатория Андрея Завьялова</a>
         </div>
-        <a href="privacy.html" class="footer-policy-col">Политика обработки<br>персональных данных</a>
         <div class="footer-col-stack">
           <a href="tel:+79197715393">+7 (919) 771-53-93</a>
           <a href="tel:+74951205393">+7 (495) 120-53-93</a>
