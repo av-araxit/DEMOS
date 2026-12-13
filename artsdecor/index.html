@@ -1317,23 +1317,159 @@
       align-items: center;
     }
 
+    /* 4 CHECKERBOARD CORE DIRECTIONS ON HOMEPAGE */
+    .home-directions {
+      padding: 12px 0 44px;
+    }
+    .svc-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 48px;
+      align-items: center;
+      padding: 50px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+    .svc-row:last-child {
+      border-bottom: 0;
+    }
+    .svc-row.rev .svc-media {
+      order: 2;
+    }
+    .svc-row.rev .svc-body {
+      order: 1;
+    }
+    .svc-media {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      width: 100%;
+      max-width: 100%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      min-width: 0;
+    }
+    .svc-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .svc-row:hover .svc-media img {
+      transform: scale(1.02);
+    }
+    .svc-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+    }
+    .svc-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 10px;
+    }
+    .svc-title {
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 700;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      margin-bottom: 12px;
+    }
+    .svc-lead {
+      font-size: 14.8px;
+      line-height: 1.58;
+      color: #cbd5e1;
+      margin-bottom: 22px;
+    }
+    .svc-cols {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--divider);
+      margin-bottom: 22px;
+    }
+    .svc-col {
+      min-width: 0;
+    }
+    .svc-col-head {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 5px;
+      line-height: 1.3;
+    }
+    .svc-col-text {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+    .svc-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 32px;
+      padding: 0 2px;
+      border: 0;
+      border-bottom: 1.5px solid var(--amber);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      text-decoration: none;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .svc-link::after {
+      content: "↗";
+      color: var(--amber);
+      font-size: 13px;
+      line-height: 1;
+    }
+    .svc-link:hover {
+      color: var(--amber);
+      border-bottom-color: #fbbf24;
+    }
+
     @media (max-width: 980px) {
       .hero-grid,
       .zone-panel-inner,
       .cases-grid,
       .calc-layout,
       .cat-grid,
-      .qr-grid {
-        grid-template-columns: 1fr;
+      .qr-grid,
+      .svc-row {
+        grid-template-columns: minmax(0, 1fr);
       }
       .qr-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .svc-row {
+        gap: 24px;
+        padding: 36px 0;
+      }
+      .svc-row.rev .svc-media {
+        order: -1;
+      }
+      .svc-row.rev .svc-body {
+        order: 1;
       }
     }
 
     @media (max-width: 768px) {
       .container {
-        padding-inline: 18px;
+        padding-inline: 14px;
+      }
+      .svc-cols {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 14px;
       }
       .hero-stage-media {
         height: auto;
@@ -1439,7 +1575,110 @@
       </div>
     </section>
 
-    <!-- ENGINEERING SPECS + CAD HALL BLUEPRINT -->
+    <!-- 4 CORE DIRECTIONS IN CHECKERBOARD 3:2 LAYOUT -->
+    <section class="home-directions" aria-label="Ключевые направления Арт Строй Декор">
+      <div class="container">
+        <!-- 01. Фото слева, описание справа -->
+        <article class="svc-row">
+          <div class="svc-media">
+            <img src="./assets/portfolio/konferenciya-k2teh/01.jpg" alt="Оформление корпоративов и мероприятий — конференция К2тех" loading="eager">
+          </div>
+          <div class="svc-body">
+            <div class="svc-kicker">01 · Мероприятия и форумы</div>
+            <h2 class="svc-title">Оформление корпоративов и мероприятий</h2>
+            <p class="svc-lead">
+              Декорации, фотозоны, брендирование и тематические пространства — создаём живую атмосферу, в которой гостям удобно общаться, работать и запоминать событие.
+            </p>
+            <div class="svc-cols">
+              <div class="svc-col">
+                <div class="svc-col-head">Среда и навигация</div>
+                <div class="svc-col-text">Зоны нетворкинга, акустические мини-дворики, арт-инсталляции и понятная навигация по залу без визуального шума.</div>
+              </div>
+              <div class="svc-col">
+                <div class="svc-col-head">Ночной монтаж 6–8 часов</div>
+                <div class="svc-col-text">Предварительная сборка модулей в цехе 1 800 м² позволяет развернуть весь зал за одну ночь точно к открытию.</div>
+              </div>
+            </div>
+            <a href="portfolio.html" class="svc-link">Смотреть реализованные проекты</a>
+          </div>
+        </article>
+
+        <!-- 02. Описание слева, фото справа -->
+        <article class="svc-row rev">
+          <div class="svc-media">
+            <img src="./assets/portfolio/stend-slz/01.jpg" alt="Проектирование и строительство выставочных стендов — стенд СЛЗ" loading="eager">
+          </div>
+          <div class="svc-body">
+            <div class="svc-kicker">02 · Выставочная архитектура</div>
+            <h2 class="svc-title">Проектирование и строительство выставочных стендов</h2>
+            <p class="svc-lead">
+              От первой идеи и конструктива до монтажа в экспоцентре. Индивидуальные решения, продуманные под потоки посетителей, переговорные задачи и статус бренда.
+            </p>
+            <div class="svc-cols">
+              <div class="svc-col">
+                <div class="svc-col-head">Конструктив и инженерия</div>
+                <div class="svc-col-text">Островные и двухэтажные стенды, подвесные конструкции, расчёт нагрузок и полностью скрытая электрика внутри каркаса.</div>
+              </div>
+              <div class="svc-col">
+                <div class="svc-col-head">Собственный цех в Химках</div>
+                <div class="svc-col-text">ЧПУ-фрезеровка, лазерная сварка, покрасочная камера и контрольная предсборка узлов до выезда на выставку.</div>
+              </div>
+            </div>
+            <a href="modules.html" class="svc-link">Открыть примеры модулей</a>
+          </div>
+        </article>
+
+        <!-- 03. Фото слева, описание справа -->
+        <article class="svc-row">
+          <div class="svc-media">
+            <img src="./assets/portfolio/tech2b-conf/01.webp" alt="Монтаж сцен — конференция Tech2b Conf" loading="lazy">
+          </div>
+          <div class="svc-body">
+            <div class="svc-kicker">03 · Сценические конструкции</div>
+            <h2 class="svc-title">Монтаж сцен</h2>
+            <p class="svc-lead">
+              Конструкции любой сложности для конференций, презентаций и технофорумов: подиумы, силовые фермы, порталы под LED-экраны и сценический свет.
+            </p>
+            <div class="svc-cols">
+              <div class="svc-col">
+                <div class="svc-col-head">Жёсткость и геометрия</div>
+                <div class="svc-col-text">Выверка уровней лазером, монолитные подиумы без скрипа и вибраций, аккуратные ступени, пандусы и задники.</div>
+              </div>
+              <div class="svc-col">
+                <div class="svc-col-head">Интеграция света и экранов</div>
+                <div class="svc-col-text">Подвесной риггинг, скрытые кабельные трассы и таймеры докладчика без единого провода на сцене.</div>
+              </div>
+            </div>
+            <a href="contact.html" class="svc-link">Рассчитать сцену по плану зала</a>
+          </div>
+        </article>
+
+        <!-- 04. Описание слева, фото справа -->
+        <article class="svc-row rev">
+          <div class="svc-media">
+            <img src="./assets/modules/it_mod_01.jpg?v=2" alt="Каше — антибликовое архитектурное обрамление LED-экрана и сцены" loading="lazy">
+          </div>
+          <div class="svc-body">
+            <div class="svc-kicker">04 · Чистая эстетика сцены</div>
+            <h2 class="svc-title">Каше</h2>
+            <p class="svc-lead">
+              Архитектурное обрамление LED-экранов, ферм и подиумов, которое наглухо скрывает каркас, провода и тыльную технику — безупречное впечатление от каждого стыка.
+            </p>
+            <div class="svc-cols">
+              <div class="svc-col">
+                <div class="svc-col-head">Глубокий антиблик для камер</div>
+                <div class="svc-col-text">Суперматовые панели не ловят блики софитов и дают ровный благородный кадр в зале и на 4K-трансляции.</div>
+              </div>
+              <div class="svc-col">
+                <div class="svc-col-head">Точность ЧПУ ±0.4 мм</div>
+                <div class="svc-col-text">Скрытые замки и чистовая подгонка в цехе убирают щели, кривые углы и видимый крепёж по всему периметру экрана.</div>
+              </div>
+            </div>
+            <a href="modules.html#design-studio" class="svc-link">Сгенерировать эскиз вашей зоны</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
