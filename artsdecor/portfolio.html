@@ -152,11 +152,37 @@
     }
     .case-close:hover { border-color: var(--amber); color: var(--amber); }
 
-    .case-wrap { max-width: var(--container); margin: 0 auto; padding: 48px 32px 72px; }
-    .case-header { padding-bottom: 28px; border-bottom: 1px solid var(--divider); margin-bottom: 30px; padding-right: 54px; }
+    .case-wrap { max-width: var(--container); margin: 0 auto; padding: 44px 32px 72px; }
+    .case-header { padding-bottom: 26px; border-bottom: 1px solid var(--divider); margin-bottom: 30px; }
+    .case-header-top {
+      display: flex; align-items: flex-start; justify-content: space-between; gap: 32px;
+      padding-right: 48px;
+    }
+    .case-header-info { flex: 1; min-width: 0; max-width: 560px; }
     .case-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
-    .case-title { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 12px; color: var(--text-primary); }
-    .case-sub { font-size: 15.2px; color: var(--text-secondary); max-width: 780px; line-height: 1.6; }
+    .case-title { font-size: clamp(26px, 3.2vw, 38px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 12px; color: var(--text-primary); }
+    .case-sub { font-size: 14.8px; color: var(--text-secondary); max-width: 540px; line-height: 1.58; }
+
+    /* Tabletop scattered miniature photo collage in top-right of case header */
+    .case-scatter {
+      position: relative; width: 520px; height: 126px; flex: none; margin-top: 4px;
+      user-select: none;
+    }
+    .scatter-photo {
+      position: absolute; width: 98px; height: 65px; border-radius: 4px; overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      background: #12151a;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
+      opacity: 0.86; cursor: zoom-in;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.24s ease;
+    }
+    .scatter-photo img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+    .scatter-photo:hover {
+      z-index: 30 !important; opacity: 1;
+      border-color: var(--amber);
+      transform: scale(1.22) rotate(0deg) !important;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.72);
+    }
 
     /* Parametric Project Facts Row */
     .case-params {
@@ -237,6 +263,10 @@
     .footer-contacts-col a:hover { color: var(--text-primary); }
     .footer-addr { font-size: 13px; color: var(--text-secondary); line-height: 1.45; text-align: right; }
 
+    @media (max-width: 1120px) {
+      .case-scatter { display: none; }
+      .case-header-info { max-width: 780px; }
+    }
     @media (max-width: 960px) {
       .pf-grid, .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .case-params { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -308,9 +338,14 @@
 
     <div class="case-wrap">
       <div class="case-header">
-        <div class="case-kicker" id="caseKicker"></div>
-        <h2 class="case-title" id="caseTitle"></h2>
-        <p class="case-sub" id="caseSub"></p>
+        <div class="case-header-top">
+          <div class="case-header-info">
+            <div class="case-kicker" id="caseKicker"></div>
+            <h2 class="case-title" id="caseTitle"></h2>
+            <p class="case-sub" id="caseSub"></p>
+          </div>
+          <div class="case-scatter" id="caseScatter" aria-hidden="true"></div>
+        </div>
         <div class="case-params" id="caseParams"></div>
       </div>
 
@@ -453,7 +488,7 @@
         items: [
           { src: './assets/portfolio/orion-digital-race/cover.webp', title: 'Главная 5-метровая фотозона с болидом', desc: 'Объёмный макет спорткара закреплён вертикально на силовой раме с расчётом центра тяжести и неоновым подиумом.' },
           { src: './assets/portfolio/orion-digital-race/01.jpg', title: 'Демо-бокс Nova Starvault', desc: 'Бетонная фактура, циановая LED-линия, объёмная световая вывеска и тематический щит с инструментами.' },
-          { src: './assets/portfolio/orion-digital-race/02.webp', title: 'Пит-стоп архитектура лофта', desc: 'Серия гоночных боксов, переосмысленных под технические стенды продуктов ORION.' },
+          { src: './assets/portfolio/orion-digital-race/02.webp', title: 'Уличный арт-периметр и знаки', desc: 'Фирменные дорожные знаки «Don’t Stop Me Now» и брендированная лента встречают гостей уже на подходе к лофту.' },
           { src: './assets/portfolio/orion-digital-race/03.webp', title: 'Световая вывеска и брендинг зала', desc: 'Яркие неоновые акценты и подвесные флаги под сводами индустриального пространства.' },
           { src: './assets/portfolio/orion-digital-race/04.webp', title: 'Стойка сим-рейсинга и активации', desc: 'Интеграция игровых симуляторов в брендированный подиум со скрытыми кабель-каналами.' },
           { src: './assets/portfolio/orion-digital-race/05.webp', title: 'Арт-бочки и уличная графика', desc: 'Индивидуальная художественная роспись и дорожные маркеры, поддерживающие гоночный драйв.' },
@@ -621,7 +656,19 @@
     const caseTitle = document.getElementById('caseTitle');
     const caseSub = document.getElementById('caseSub');
     const caseParams = document.getElementById('caseParams');
+    const caseScatter = document.getElementById('caseScatter');
     const caseGrid = document.getElementById('caseGrid');
+
+    const SCATTER_SLOTS = [
+      { left: 0,   top: 26, rot: -10, z: 2 },
+      { left: 62,  top: 6,  rot: 7,   z: 4 },
+      { left: 118, top: 42, rot: -8,  z: 5 },
+      { left: 180, top: 8,  rot: 5,   z: 3 },
+      { left: 242, top: 28, rot: -6,  z: 6 },
+      { left: 304, top: 46, rot: 9,   z: 4 },
+      { left: 362, top: 6,  rot: -7,  z: 7 },
+      { left: 420, top: 30, rot: 6,   z: 5 },
+    ];
 
     const lbOverlay = document.getElementById('lbOverlay');
     const lbImg = document.getElementById('lbImg');
@@ -671,6 +718,17 @@
       `).join('');
 
       lbItems = p.items;
+
+      // Render tabletop scatter of 8 miniature photos in top-right of case header
+      const scatterPicks = p.items.slice(0, SCATTER_SLOTS.length);
+      caseScatter.innerHTML = scatterPicks.map((it, i) => {
+        const s = SCATTER_SLOTS[i];
+        return `<div class="scatter-photo" data-lb="${i}" style="left:${s.left}px;top:${s.top}px;z-index:${s.z};transform:rotate(${s.rot}deg);"><img src="${it.src}" alt="" loading="lazy"></div>`;
+      }).join('');
+      caseScatter.querySelectorAll('.scatter-photo').forEach((el) => {
+        el.addEventListener('click', () => openLightbox(Number(el.dataset.lb)));
+      });
+
       caseGrid.innerHTML = p.items.map((it, i) => `
         <article class="shot-card" data-lb="${i}">
           <div class="shot-thumb">
