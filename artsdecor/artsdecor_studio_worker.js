@@ -236,9 +236,9 @@ export default {
       }
 
       // 2. Генерация и редактирование картинок (Nano Banana)
-      // Временный тестовый лимит 2 картинки для проверки UI-состояний (перед боевым запуском выставить 10)
+      // На этапе обкатки лимит 50 картинок в час (перед боевым запуском выставить 10 в MAX_PER_HOUR)
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 2;
+      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 50;
       const rate = maxPerHour > 0 ? checkRateLimit(ip, maxPerHour) : { allowed: true, remaining: null };
       if (!rate.allowed) {
         return new Response(JSON.stringify({
