@@ -2572,7 +2572,6 @@
 
       const imageUrlToDataUrl = (url) => new Promise((resolve) => {
         if (!url) return resolve(null);
-        if (/^data:image\//.test(url)) return resolve(url);
         const im = new Image();
         im.crossOrigin = 'anonymous';
         im.onload = () => {
@@ -2586,10 +2585,10 @@
             const c = document.createElement('canvas');
             c.width = w; c.height = h;
             c.getContext('2d').drawImage(im, 0, 0, w, h);
-            resolve(c.toDataURL('image/jpeg', 0.88));
-          } catch { resolve(null); }
+            resolve(c.toDataURL('image/jpeg', 0.86));
+          } catch { resolve(/^data:image\//.test(url) ? url : null); }
         };
-        im.onerror = () => resolve(null);
+        im.onerror = () => resolve(/^data:image\//.test(url) ? url : null);
         im.src = url;
       });
 
@@ -2951,53 +2950,59 @@
         }
       });
 
-      const generateConcept = async (editNote = '') => {
+      const generateConcept = async (editNoteArg = '') => {
         if (isGenerating || limitExhausted) return;
         const basePrompt = promptEl.value.trim();
-        if (!basePrompt && !refDataUrl) {
+        const typedEdit = (editNoteArg || editInp.value || '').trim();
+        const prev = getCurrentItem();
+        const hasSelectionDrawing = Boolean(prev && prev.dataUrl && drawStrokes.length > 0);
+        // Если пользователь обвёл область на фото — всегда считаем это точечной правкой,
+        // даже если он нажал «Сгенерировать» вместо «Применить» или написал текст в основном поле
+        const editNote = typedEdit || (hasSelectionDrawing ? (basePrompt || 'Удалить или переработать выделенный объект') : '');
+
+        if (!basePrompt && !refDataUrl && !editNote) {
           promptEl.focus();
           promptEl.placeholder = 'Напишите хотя бы пару слов о сцене, зоне или прикрепите фото-референс…';
           return;
         }
-          const prev = getCurrentItem();
-          const hasSelectionDrawing = Boolean(editNote && drawStrokes.length > 0);
-          const edits = editNote && prev ? [...(prev.edits || []), editNote] : [];
-          const fullPrompt = [basePrompt || 'Концепт на основе загруженного фото-референса', ...edits.map((e, i) => `Правка ${i + 1}: ${e}`)].join('\n');
+        const edits = editNote && prev ? [...(prev.edits || []), editNote] : [];
+        const fullPrompt = [basePrompt || 'Концепт на основе загруженного фото-референса', ...edits.map((e, i) => `Правка ${i + 1}: ${e}`)].join('\n');
 
-          isGenerating = true;
-          loaderEl.classList.add('active');
-          loaderText.textContent = hasSelectionDrawing
-            ? 'Обрабатываем выделенную вами область…'
-            : (editNote ? 'Применяем ваши правки к концепту…' : 'Анализируем описание и референс…');
+        isGenerating = true;
+        loaderEl.classList.add('active');
+        loaderText.textContent = hasSelectionDrawing
+          ? 'Обрабатываем выделенную вами область…'
+          : (editNote ? 'Применяем ваши правки к концепту…' : 'Анализируем описание и референс…');
 
-          const stepTimer = setTimeout(() => {
-            loaderText.textContent = 'Нейросеть строит архитектуру, материалы и свет…';
-          }, 1200);
+        const stepTimer = setTimeout(() => {
+          loaderText.textContent = 'Нейросеть строит архитектуру, материалы и свет…';
+        }, 1200);
 
-          try {
-            let generated = null;
-            let usedLive = false;
+        try {
+          let generated = null;
+          let usedLive = false;
+          let liveErrorMsg = '';
 
-            if (window.ARTSDECOR_GEN_ENDPOINT) {
-              try {
-                const prevDataUrl = (editNote && prev && prev.dataUrl)
-                  ? await imageUrlToDataUrl(prev.dataUrl)
-                  : null;
-                const markedDataUrl = (hasSelectionDrawing && prevDataUrl)
-                  ? await buildMarkedImageDataUrl(prevDataUrl)
-                  : null;
-                const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    prompt: fullPrompt,
-                    editNote,
-                    referenceDataUrl: refDataUrl || null,
-                    previousImageDataUrl: prevDataUrl,
-                    markedImageDataUrl: markedDataUrl,
-                    seed: Date.now()
-                  })
-                });
+          if (window.ARTSDECOR_GEN_ENDPOINT) {
+            try {
+              const prevDataUrl = ((editNote || hasSelectionDrawing) && prev && prev.dataUrl)
+                ? await imageUrlToDataUrl(prev.dataUrl)
+                : null;
+              const markedDataUrl = (hasSelectionDrawing && prevDataUrl)
+                ? await buildMarkedImageDataUrl(prevDataUrl)
+                : null;
+              const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  prompt: fullPrompt,
+                  editNote,
+                  referenceDataUrl: refDataUrl || null,
+                  previousImageDataUrl: prevDataUrl,
+                  markedImageDataUrl: markedDataUrl,
+                  seed: Date.now()
+                })
+              });
               const data = await resp.json().catch(() => ({}));
               if (resp.status === 429) {
                 applyQuotaState(0);
@@ -3009,11 +3014,20 @@
                 if (typeof data.remaining === 'number') {
                   applyQuotaState(data.remaining);
                 }
+              } else if (data && data.error) {
+                liveErrorMsg = data.error;
               }
-            } catch {}
+            } catch (err) {
+              liveErrorMsg = String(err?.message || '');
+            }
           }
 
           if (!generated) {
+            if (liveErrorMsg && modeNoteEl && !limitExhausted) {
+              modeNoteEl.className = 'studio-mode-note warn';
+              modeNoteEl.textContent = 'Сервер временно не вернул картинку — попробуйте ещё раз';
+              return;
+            }
             await new Promise((r) => setTimeout(r, 650));
             generated = await renderDemoConcept(fullPrompt, genCounter);
             applyQuotaState(null);
@@ -3035,6 +3049,11 @@
           editBar.classList.remove('open');
           editToggle.classList.remove('active');
           editInp.value = '';
+        } catch (err) {
+          if (modeNoteEl && !limitExhausted) {
+            modeNoteEl.className = 'studio-mode-note warn';
+            modeNoteEl.textContent = 'Ошибка при обновлении картинки — попробуйте ещё раз';
+          }
         } finally {
           clearTimeout(stepTimer);
           loaderEl.classList.remove('active');
@@ -3042,8 +3061,8 @@
         }
       };
 
-      genBtn.addEventListener('click', () => generateConcept(''));
-      regenBtn.addEventListener('click', () => generateConcept(''));
+      genBtn.addEventListener('click', () => generateConcept(editInp.value.trim()));
+      regenBtn.addEventListener('click', () => generateConcept(editInp.value.trim()));
 
       editToggle.addEventListener('click', () => {
         const willOpen = !editBar.classList.contains('open');

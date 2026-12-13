@@ -237,7 +237,7 @@ export default {
 
       // 2. Генерация и редактирование картинок (Nano Banana) с лимитом
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 15;
+      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 30;
       const rate = checkRateLimit(ip, maxPerHour);
       if (!rate.allowed) {
         return new Response(JSON.stringify({
