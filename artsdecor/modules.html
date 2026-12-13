@@ -1604,7 +1604,7 @@
       touch-action: none;
     }
     .studio-stage.drawing-mode {
-      border-color: rgba(56, 189, 248, 0.55);
+      border-color: rgba(245, 158, 11, 0.55);
     }
     .studio-edit-wrap {
       display: none;
@@ -2462,11 +2462,11 @@
           ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
           ctx.lineWidth = 7;
           ctx.stroke();
-          // Crisp cyan marker stroke
+          // Crisp bright yellow marker stroke matching cursor center dot
           ctx.beginPath();
           pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x * W, pt.y * H) : ctx.lineTo(pt.x * W, pt.y * H)));
-          ctx.strokeStyle = '#38bdf8';
-          ctx.lineWidth = 3.6;
+          ctx.strokeStyle = '#facc15';
+          ctx.lineWidth = 4.2;
           ctx.stroke();
         });
       };
@@ -2558,7 +2558,7 @@
             ctx.stroke();
             ctx.beginPath();
             pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x * w, pt.y * h) : ctx.lineTo(pt.x * w, pt.y * h)));
-            ctx.strokeStyle = '#38bdf8';
+            ctx.strokeStyle = '#facc15';
             ctx.lineWidth = lw;
             ctx.stroke();
           });

@@ -268,13 +268,13 @@ export default {
         const regionEditInstruction =
           `You are a senior architectural event stage and space designer at ArtStroyDecor (Moscow).\n` +
           `IMAGE 1 is the clean original photograph.\n` +
-          `IMAGE 2 is the exact same photograph where the client drew a bright cyan outline/mark pointing to a specific object or area.\n` +
+          `IMAGE 2 is the exact same photograph where the client drew a bright yellow outline/mark pointing to a specific object or area.\n` +
           `CLIENT EDIT REQUEST FOR THE MARKED AREA: "${editNote}".\n` +
           `Original project context: "${userPrompt}".\n` +
           `CRITICAL RULES:\n` +
-          `1) Apply the requested change STRICTLY to the object/region highlighted by the cyan outline in IMAGE 2. If the client asks to remove/delete the marked object, cleanly remove it and realistically reconstruct the hall ceiling, walls, trusses, or background behind it.\n` +
+          `1) Apply the requested change STRICTLY to the object/region highlighted by the bright yellow outline in IMAGE 2. If the client asks to remove/delete the marked object, cleanly remove it and realistically reconstruct the hall ceiling, walls, trusses, or background behind it.\n` +
           `2) Keep EVERY OTHER PART of the photograph outside the marked area 100% identical to IMAGE 1 (same people, furniture, framing, perspective, lighting).\n` +
-          `3) COMPLETELY REMOVE the cyan drawn line/outline itself — the final output MUST be a spotless photorealistic photograph with ZERO cyan markings or strokes.`;
+          `3) COMPLETELY REMOVE the yellow drawn line/outline itself — the final output MUST be a spotless photorealistic photograph with ZERO yellow markings or strokes.`;
         parts.push({ text: regionEditInstruction });
         parts.push({ inline_data: { mime_type: prevImg.mimeType, data: prevImg.base64 } });
         parts.push({ inline_data: { mime_type: markedImg.mimeType, data: markedImg.base64 } });
