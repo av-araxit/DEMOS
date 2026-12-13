@@ -8,17 +8,17 @@
   <style>
     :root {
       color-scheme: dark;
-      --surface-1: #121417;
-      --surface-2: #181a1f;
-      --surface-3: #1f1f1f;
-      --surface-3-hover: #282828;
+      --surface-1: #181b21;
+      --surface-2: #20242c;
+      --surface-3: #252a34;
+      --surface-3-hover: #2d3340;
       --text-primary: #f1f5f9;
-      --text-secondary: #aaaaaa;
-      --text-muted: #78808c;
+      --text-secondary: #b6bfcc;
+      --text-muted: #8a94a6;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --amber: #f59e0b;
-      --divider: #262a32;
+      --divider: #2e3440;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
       --container: 1240px;
@@ -33,7 +33,7 @@
     .container { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
 
     /* Header — 1-to-1 match with index.html */
-    .site-header { position: sticky; top: 0; z-index: 40; background-color: rgba(24, 26, 31, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--divider); }
+    .site-header { position: sticky; top: 0; z-index: 40; background-color: rgba(24, 27, 33, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--divider); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
     .brand-link { display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
     .brand-svg { height: 30px; width: auto; display: block; flex: none; }
@@ -74,8 +74,8 @@
     .intro-banner-wrap::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
       background:
-        linear-gradient(90deg, #121417 0%, rgba(18,20,23,0.92) 24%, rgba(18,20,23,0.45) 42%, rgba(18,20,23,0.0) 58%, rgba(18,20,23,0.08) 90%, #121417 100%),
-        linear-gradient(180deg, rgba(18,20,23,0.28) 0%, transparent 20%, rgba(18,20,23,0.18) 80%, #121417 100%);
+        linear-gradient(90deg, #181b21 0%, rgba(24,27,33,0.92) 24%, rgba(24,27,33,0.45) 42%, rgba(24,27,33,0.0) 58%, rgba(24,27,33,0.08) 90%, #181b21 100%),
+        linear-gradient(180deg, rgba(24,27,33,0.28) 0%, transparent 20%, rgba(24,27,33,0.18) 80%, #181b21 100%);
     }
     .intro-overlay {
       position: absolute; inset: 0; z-index: 2;
@@ -89,7 +89,7 @@
     .hero-lead { color: #cbd5e1; font-size: 14.5px; line-height: 1.55; max-width: 480px; }
     .stats-wrap { padding: 0 0 38px; margin-top: -12px; position: relative; z-index: 3; }
     .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-    .stat-card { background: rgba(24, 26, 31, 0.92); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 14px 16px; backdrop-filter: blur(8px); }
+    .stat-card { background: rgba(32, 36, 44, 0.92); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 14px 16px; backdrop-filter: blur(8px); }
     .stat-val { font-size: 22px; font-weight: 700; color: var(--text-primary); letter-spacing: -0.02em; }
     .stat-lbl { font-size: 12px; color: var(--text-muted); margin-top: 3px; line-height: 1.35; }
 
@@ -114,7 +114,7 @@
     .team-photo-wrap img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
     .team-photo-wrap::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, transparent 58%, rgba(24, 26, 31, 0.94) 100%);
+      background: linear-gradient(180deg, transparent 58%, rgba(32, 36, 44, 0.95) 100%);
     }
     .team-badge {
       position: absolute; top: 12px; left: 12px; z-index: 2;
@@ -206,7 +206,7 @@
     .form-status { font-size: 13.5px; color: var(--amber); min-height: 20px; }
     .form-status.err { color: #ef4444; }
 
-    .site-footer { border-top: 1px solid var(--divider); background: #0e1013; padding: 24px 0 20px; }
+    .site-footer { border-top: 1px solid var(--divider); background: #14171d; padding: 24px 0 20px; }
     .footer-compact {
       display: grid; grid-template-columns: 1fr auto; gap: 16px 40px; align-items: start;
       padding-bottom: 16px; border-bottom: 1px solid var(--divider);
