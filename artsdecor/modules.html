@@ -1346,11 +1346,15 @@
       display: flex;
       flex-direction: column;
       gap: 16px;
+      min-width: 0;
+      max-width: 100%;
     }
     .studio-field {
       display: flex;
       flex-direction: column;
       gap: 7px;
+      min-width: 0;
+      max-width: 100%;
     }
     .studio-label {
       font-size: 13px;
@@ -1359,7 +1363,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      flex-wrap: wrap;
+      gap: 4px 8px;
     }
     .studio-label-hint {
       font-size: 11.5px;
@@ -1516,11 +1521,14 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
+      min-width: 0;
+      max-width: 100%;
     }
     .studio-stage {
       position: relative;
       aspect-ratio: 3 / 2;
       width: 100%;
+      max-width: 100%;
       border-radius: 10px;
       border: 1px solid var(--divider);
       background:
@@ -1676,9 +1684,13 @@
       display: flex;
       gap: 8px;
       align-items: center;
+      min-width: 0;
+      max-width: 100%;
     }
     .studio-edit-bar input {
       flex: 1;
+      min-width: 0;
+      width: 100%;
       height: 34px;
       padding: 0 12px;
       border-radius: 7px;
@@ -1963,10 +1975,97 @@
       .calc-preview-row,
       .calc-form-grid,
       .qr-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
       .qr-card {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 640px) {
+      .container {
+        padding-inline: 14px;
+      }
+      .section {
+        padding: 40px 0;
+      }
+      .studio-section {
+        padding: 40px 0 56px;
+      }
+      .section-head {
+        margin-bottom: 24px;
+      }
+      .section-head-row {
+        gap: 12px;
+      }
+      .catalog-jump-btn {
+        margin-top: 2px;
+      }
+      .ref-dropzone {
+        padding: 10px 12px;
+        gap: 10px;
+        max-width: 100%;
+      }
+      .ref-thumb-box {
+        width: 56px;
+        height: 40px;
+      }
+      .ref-sub {
+        white-space: normal;
+        line-height: 1.35;
+      }
+      .studio-edit-hint-row {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .studio-edit-bar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 8px;
+      }
+      .studio-edit-bar input {
+        height: 42px;
+        padding: 0 12px;
+      }
+      .studio-apply-btn {
+        width: 100%;
+        height: 40px;
+      }
+      .studio-toolbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+      .studio-actions-left {
+        width: 100%;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .studio-act-btn {
+        width: 100%;
+        height: 36px;
+        padding: 0 8px;
+        font-size: 12.5px;
+      }
+      .studio-calc-btn {
+        align-self: flex-start;
+        height: 36px;
+        font-size: 15px;
+      }
+      .studio-gen-row {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      .studio-thumbs {
+        max-width: 100%;
+      }
+      .calc-modal-backdrop {
+        padding: 12px;
+      }
+      .calc-modal {
+        padding: 20px 16px;
       }
     }
   </style>
