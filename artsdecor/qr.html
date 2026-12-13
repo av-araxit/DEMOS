@@ -346,8 +346,38 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 14px 26px;
-      padding-top: 8px;
+      gap: 14px 18px;
+      padding-top: 14px;
+    }
+
+    .qr-hero-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 24px;
+      background: rgba(23, 26, 33, 0.92);
+      border: 1.5px solid #f59e0b;
+      border-radius: 6px;
+      color: #f59e0b;
+      font-size: 14.5px;
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      text-decoration: none;
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .qr-hero-btn:hover {
+      background: rgba(245, 158, 11, 0.12);
+      border-color: #fbbf24;
+      color: #fbbf24;
+      box-shadow: 0 0 18px rgba(245, 158, 11, 0.16);
+    }
+
+    .how-tech-block {
+      margin-top: 48px;
+      padding-top: 42px;
+      border-top: 1px solid var(--divider);
     }
 
     .entry-showcase {
@@ -994,232 +1024,23 @@
         </div>
 
         <div class="qr-hero-actions">
-          <a href="#qr-outcomes" class="qr-link">Три формата результата <span aria-hidden="true">↓</span></a>
-          <a href="#qr-mechanics" class="qr-link qr-link-subtle">Техническая реализация <span aria-hidden="true">↓</span></a>
-          <a href="#qr-steps" class="qr-link qr-link-subtle">Как создаётся мультфильм <span aria-hidden="true">↓</span></a>
-          <a href="#qr-video-demo" class="qr-link qr-link-subtle">Смотреть видеорезультат <span aria-hidden="true">↓</span></a>
+          <a href="#qr-how" class="qr-hero-btn">Как это работает <span aria-hidden="true">↓</span></a>
+          <a href="#qr-scenarios" class="qr-hero-btn">Три живых сценария <span aria-hidden="true">↓</span></a>
+          <a href="#qr-result" class="qr-hero-btn">Готовый результат <span aria-hidden="true">↓</span></a>
         </div>
       </div>
     </section>
 
-    <!-- 01. THREE FUNDAMENTAL CORPORATE FORMATS -->
-    <section class="qr-section" id="qr-outcomes">
+    <!-- 01. HOW IT WORKS: STEP-BY-STEP + TECHNICAL IMPLEMENTATION -->
+    <section class="qr-section" id="qr-how">
       <div class="container">
         <div class="qr-section-head">
           <div>
-            <div class="qr-kicker">01 · Что получает событие</div>
-            <h2 class="qr-section-title">Три формата живого соавторства и результата</h2>
+            <div class="qr-kicker">01 · Как это работает</div>
+            <h2 class="qr-section-title">От первого скана QR до живой премьеры в зале</h2>
           </div>
           <p class="qr-section-sub">
-            Один технологический движок закрывает три сильных сценария — от анимации и командного гимна до стратегического кворума и кросс-квеста.
-          </p>
-        </div>
-
-        <div class="format-list">
-          <!-- FORMAT 1: AVATAR CINEMA + MUSIC CINEMA -->
-          <article class="format-row">
-            <div class="format-media">
-              <div class="format-img">
-                <img src="./assets/modules/sc_09_oscar_ai_posters.jpg" alt="Аватар-синема и Муз-синема — команда смеётся, наблюдая живых 3D-аватаров на большом экране" loading="eager">
-              </div>
-            </div>
-            <div class="format-body">
-              <div class="format-kicker">01 · Аватар-синема и Муз-синема</div>
-              <h3 class="format-title">Живой ИИ-мультфильм команды — сюжетный или музыкальный</h3>
-              <p class="format-lead">
-                Два выразительных сценария на одном видеодвижке: участники оживляют своих узнаваемых аватаров на экране, а готовый ролик или клип-гимн остаётся у компании и в телефоне каждого гостя.
-              </p>
-              <div class="format-subcols">
-                <div>
-                  <div class="format-sub-h">Сюжетный мультфильм</div>
-                  <div class="format-sub-p">Аватары действуют в прописанной истории, общаются, шутят и взаимодействуют с предметами внутри контекста вашей компании.</div>
-                </div>
-                <div>
-                  <div class="format-sub-h">Музыкальный клип и гимн</div>
-                  <div class="format-sub-p">Мы заранее создаём мелодию и ритмический рисунок: гости придумывают строки в такт и рифму, а их аватары поют общую песню.</div>
-                </div>
-              </div>
-              <div class="format-takeaway">
-                Результат: премьера на проекторе или синхронный запуск на телефонах всех гостей одновременно — плюс готовый ролик в память смартфона.
-              </div>
-            </div>
-          </article>
-
-          <!-- FORMAT 2: STRAT-PULSE -->
-          <article class="format-row rev">
-            <div class="format-media">
-              <div class="format-img">
-                <img src="./assets/qr/qr_out_pulse.jpg" alt="Страт-пульс — на экране зала живые итоги стратегического кворума в процентах" loading="eager">
-              </div>
-            </div>
-            <div class="format-body">
-              <div class="format-kicker">02 · Страт-пульс</div>
-              <h3 class="format-title">Интерактивный стратегический кворум зала</h3>
-              <p class="format-lead">
-                Точечный сбор мнений по реальным вопросам развития, продукта и командных приоритетов — с мгновенной раскладкой в цифрах (например, 51% «за», 36% «против», 13% воздержались).
-              </p>
-              <div class="format-subcols">
-                <div>
-                  <div class="format-sub-h">Сильнее в связке с мультфильмом</div>
-                  <div class="format-sub-p">Сухие опросы быстро утомляют, а совмещение кворума с Аватар-синема держит зал в тонусе и превращает аналитику в живое событие.</div>
-                </div>
-                <div>
-                  <div class="format-sub-h">Работает даже без экрана</div>
-                  <div class="format-sub-p">Итоги голосования приходят прямо на экраны смартфонов каждого участника и сохраняются как зафиксированный ориентир решений.</div>
-                </div>
-              </div>
-              <div class="format-takeaway">
-                Результат: честный коллективный итог в процентах, который руководство и команда забирают с собой в работу.
-              </div>
-            </div>
-          </article>
-
-          <!-- FORMAT 3: BRAIN-QUEST -->
-          <article class="format-row">
-            <div class="format-media">
-              <div class="format-img">
-                <img src="./assets/qr/qr_out_battle.jpg" alt="Брейн-квест — команды обсуждают кросс-задание, а на экране идёт живой счёт турнира" loading="lazy">
-              </div>
-            </div>
-            <div class="format-body">
-              <div class="format-kicker">03 · Брейн-квест</div>
-              <h3 class="format-title">Командный кросс-квест с мультяшным ИИ-ведущим</h3>
-              <p class="format-lead">
-                Не абстрактная викторина с банальными вопросами, а живое командное состязание по реальной повестке компании, которое в реальном времени ведёт анимированный персонаж-ведущий.
-              </p>
-              <div class="format-subcols">
-                <div>
-                  <div class="format-sub-h">Кросс-задания на злобу дня</div>
-                  <div class="format-sub-p">Сложить точную рифму, дописать фрагмент кода или найти остроумный выход из рабочей дилеммы — тонко, уместно и по существу бизнеса.</div>
-                </div>
-                <div>
-                  <div class="format-sub-h">Азарт на глазах всего зала</div>
-                  <div class="format-sub-p">Ведущий выдаёт задания и реагирует на ответы команд в реальном времени, удерживая интригу счёта до самого финала вечера.</div>
-                </div>
-              </div>
-              <div class="format-takeaway">
-                Результат: живой командный счёт, сильные идеи из зала и яркое объединение отделов вокруг общих задач.
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 02. TECHNICAL IMPLEMENTATION: ENTRY, SCALE & PLAYBACK -->
-    <section class="qr-section" id="qr-mechanics">
-      <div class="container">
-        <div class="qr-section-head">
-          <div>
-            <div class="qr-kicker">02 · Техническая реализация</div>
-            <h2 class="qr-section-title">Как гости подключаются, участвуют и видят итог</h2>
-          </div>
-          <p class="qr-section-sub">
-            Архитектура подстраивается под масштаб площадки — от камерного зала без проектора до корпоративного форума на 500+ человек.
-          </p>
-        </div>
-
-        <div class="tech-stack">
-          <div>
-            <div class="tech-axis-label">Точка входа · Два способа выдать QR-код</div>
-            <div class="entry-showcase">
-              <div class="entry-modes-col">
-                <article class="mode-col is-accent">
-                  <div class="mode-meta">
-                    <span>Персональный QR заранее</span>
-                    <span class="mode-scale">Бейджи · Настольные таблички</span>
-                  </div>
-                  <h3 class="mode-title">Система сразу узнаёт гостя и его отдел</h3>
-                  <p class="mode-lead">
-                    Именной код печатается на бейдже или деревянном флажке стола ещё до начала события. При сканировании сразу открывается персональная страница участника с его отделом, ролью и адресными заданиями.
-                  </p>
-                </article>
-
-                <article class="mode-col">
-                  <div class="mode-meta">
-                    <span>Общий QR-код события</span>
-                    <span class="mode-scale">Стойка в зале · Главный экран</span>
-                  </div>
-                  <h3 class="mode-title">Один код на зал + мгновенная персонализация</h3>
-                  <p class="mode-lead">
-                    Участники сканируют общий QR на стойке у входа или экране, за пару секунд указывают имя и отдел — и тут же попадают в приложение или веб-сервис события.
-                  </p>
-                </article>
-              </div>
-
-              <div class="entry-photo">
-                <img src="./assets/qr/qr_hero_stand.jpg" alt="Гости мероприятия с деревянными бейджами сканируют QR-код у стойки в зале" loading="lazy">
-              </div>
-            </div>
-          </div>
-
-          <div>
-            <div class="tech-axis-label">Формат участия в результате · От 30 до 500+ гостей</div>
-            <div class="modes-grid">
-              <article class="mode-col is-accent">
-                <div class="mode-meta">
-                  <span>Индивидуальное участие</span>
-                  <span class="mode-scale">До ~150 гостей · Личный вклад</span>
-                </div>
-                <h3 class="mode-title">Каждый участник соавторствует от своего имени</h3>
-                <p class="mode-lead">
-                  В камерных залах каждый гость действует самостоятельно: вносит свои реплики, строки в такт мелодии или ответы в кворум и видит свой прямой вклад в общий финал.
-                </p>
-              </article>
-
-              <article class="mode-col">
-                <div class="mode-meta">
-                  <span>Групповое участие</span>
-                  <span class="mode-scale">150–500+ гостей · Отделы и столы</span>
-                </div>
-                <h3 class="mode-title">Командное сплочение без перегрузки и хаоса</h3>
-                <p class="mode-lead">
-                  На больших форумах зал объединяется в команды по 10–25 человек: от отдела выступает выбранный представитель либо стол голосует за лучшую идею. Люди знакомятся за обсуждением, а финальный ролик держит чёткий темп.
-                </p>
-              </article>
-            </div>
-          </div>
-
-          <div>
-            <div class="tech-axis-label">Показ результата · С большим экраном или полностью автономно</div>
-            <div class="modes-grid">
-              <article class="mode-col">
-                <div class="mode-meta">
-                  <span>Главный экран и звук зала</span>
-                  <span class="mode-scale">LED-экран · Проектор</span>
-                </div>
-                <h3 class="mode-title">Общая премьера на сцене площадки</h3>
-                <p class="mode-lead">
-                  Готовый мультфильм, музыкальный клип, итоги кворума или таблица Брейн-квеста мгновенно выводятся на штатный проектор или LED-экран, после чего каждый участник сохраняет файл себе.
-                </p>
-              </article>
-
-              <article class="mode-col is-accent">
-                <div class="mode-meta">
-                  <span>Синхронный запуск на телефонах</span>
-                  <span class="mode-scale">Даже без проектора и колонок</span>
-                </div>
-                <h3 class="mode-title">Десятки смартфонов звучат как единый зал</h3>
-                <p class="mode-lead">
-                  Если на площадке нет экрана и акустики, движок запускает видео или музыкальный трек синхронно на всех смартфонах участников без рассинхронизации — сто телефонов создают единое объёмное звучание прямо в руках гостей.
-                </p>
-              </article>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 03. STEP-BY-STEP CARTOON EXAMPLE -->
-    <section class="qr-section" id="qr-steps">
-      <div class="container">
-        <div class="qr-section-head">
-          <div>
-            <div class="qr-kicker">03 · Разбор на примере «Аватар-синема»</div>
-            <h2 class="qr-section-title">Как рождается мультфильм события — шаг за шагом</h2>
-          </div>
-          <p class="qr-section-sub">
-            От первого наведения камеры до живой премьеры на главном экране или синхронного старта на телефонах зала.
+            Четыре простых шага для гостей и гибкая техническая архитектура — от камерного зала без проектора до форума на 500+ человек.
           </p>
         </div>
 
@@ -1278,15 +1099,210 @@
             Такие механики не работают «в отрыве от жизни». Перед событием мы глубоко погружаемся в контекст компании, тему встречи и внутренние смысловые «якори» — проекты, термины, тонкий деловой юмор коллектива — а для музыкального формата ещё и прописываем мелодию, такты и рифму. Именно эта подготовка превращает разрозненные ответы гостей в цельную, узнаваемую историю про вашу команду без неловких клише.
           </p>
         </div>
+
+        <div class="how-tech-block" id="qr-mechanics">
+          <div class="tech-stack">
+            <div>
+              <div class="tech-axis-label">Точка входа · Два способа выдать QR-код</div>
+              <div class="entry-showcase">
+                <div class="entry-modes-col">
+                  <article class="mode-col is-accent">
+                    <div class="mode-meta">
+                      <span>Персональный QR заранее</span>
+                      <span class="mode-scale">Бейджи · Настольные таблички</span>
+                    </div>
+                    <h3 class="mode-title">Система сразу узнаёт гостя и его отдел</h3>
+                    <p class="mode-lead">
+                      Именной код печатается на бейдже или деревянном флажке стола ещё до начала события. При сканировании сразу открывается персональная страница участника с его отделом, ролью и адресными заданиями.
+                    </p>
+                  </article>
+
+                  <article class="mode-col">
+                    <div class="mode-meta">
+                      <span>Общий QR-код события</span>
+                      <span class="mode-scale">Стойка в зале · Главный экран</span>
+                    </div>
+                    <h3 class="mode-title">Один код на зал + мгновенная персонализация</h3>
+                    <p class="mode-lead">
+                      Участники сканируют общий QR на стойке у входа или экране, за пару секунд указывают имя и отдел — и тут же попадают в приложение или веб-сервис события.
+                    </p>
+                  </article>
+                </div>
+
+                <div class="entry-photo">
+                  <img src="./assets/qr/qr_hero_stand.jpg" alt="Гости мероприятия с деревянными бейджами сканируют QR-код у стойки в зале" loading="lazy">
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <div class="tech-axis-label">Формат участия в результате · От 30 до 500+ гостей</div>
+              <div class="modes-grid">
+                <article class="mode-col is-accent">
+                  <div class="mode-meta">
+                    <span>Индивидуальное участие</span>
+                    <span class="mode-scale">До ~150 гостей · Личный вклад</span>
+                  </div>
+                  <h3 class="mode-title">Каждый участник соавторствует от своего имени</h3>
+                  <p class="mode-lead">
+                    В камерных залах каждый гость действует самостоятельно: вносит свои реплики, строки в такт мелодии или ответы в кворум и видит свой прямой вклад в общий финал.
+                  </p>
+                </article>
+
+                <article class="mode-col">
+                  <div class="mode-meta">
+                    <span>Групповое участие</span>
+                    <span class="mode-scale">150–500+ гостей · Отделы и столы</span>
+                  </div>
+                  <h3 class="mode-title">Командное сплочение без перегрузки и хаоса</h3>
+                  <p class="mode-lead">
+                    На больших форумах зал объединяется в команды по 10–25 человек: от отдела выступает выбранный представитель либо стол голосует за лучшую идею. Люди знакомятся за обсуждением, а финальный ролик держит чёткий темп.
+                  </p>
+                </article>
+              </div>
+            </div>
+
+            <div>
+              <div class="tech-axis-label">Показ результата · С большим экраном или полностью автономно</div>
+              <div class="modes-grid">
+                <article class="mode-col">
+                  <div class="mode-meta">
+                    <span>Главный экран и звук зала</span>
+                    <span class="mode-scale">LED-экран · Проектор</span>
+                  </div>
+                  <h3 class="mode-title">Общая премьера на сцене площадки</h3>
+                  <p class="mode-lead">
+                    Готовый мультфильм, музыкальный клип, итоги кворума или таблица Брейн-квеста мгновенно выводятся на штатный проектор или LED-экран, после чего каждый участник сохраняет файл себе.
+                  </p>
+                </article>
+
+                <article class="mode-col is-accent">
+                  <div class="mode-meta">
+                    <span>Синхронный запуск на телефонах</span>
+                    <span class="mode-scale">Даже без проектора и колонок</span>
+                  </div>
+                  <h3 class="mode-title">Десятки смартфонов звучат как единый зал</h3>
+                  <p class="mode-lead">
+                    Если на площадке нет экрана и акустики, движок запускает видео или музыкальный трек синхронно на всех смартфонах участников без рассинхронизации — сто телефонов создают единое объёмное звучание прямо в руках гостей.
+                  </p>
+                </article>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- 04. LIVE RESULT DEMO & TRADITION CLOSING -->
-    <section class="qr-demo-section" id="qr-video-demo">
+    <!-- 02. THREE LIVE SCENARIOS -->
+    <section class="qr-section" id="qr-scenarios">
+      <div class="container">
+        <div class="qr-section-head">
+          <div>
+            <div class="qr-kicker">02 · Три живых сценария</div>
+            <h2 class="qr-section-title">Три формата сценария на одном движке</h2>
+          </div>
+          <p class="qr-section-sub">
+            Один технологический движок закрывает три сильных сценария — от анимации и командного гимна до стратегического кворума и кросс-квеста.
+          </p>
+        </div>
+
+        <div class="format-list">
+          <!-- FORMAT 1: AVATAR CINEMA + MUSIC CINEMA -->
+          <article class="format-row">
+            <div class="format-media">
+              <div class="format-img">
+                <img src="./assets/modules/sc_09_oscar_ai_posters.jpg" alt="Аватар-синема и Муз-синема — команда смеётся, наблюдая живых 3D-аватаров на большом экране" loading="lazy">
+              </div>
+            </div>
+            <div class="format-body">
+              <div class="format-kicker">01 · Аватар-синема и Муз-синема</div>
+              <h3 class="format-title">Живой ИИ-мультфильм команды — сюжетный или музыкальный</h3>
+              <p class="format-lead">
+                Два выразительных сценария на одном видеодвижке: участники оживляют своих узнаваемых аватаров на экране, а готовый ролик или клип-гимн остаётся у компании и в телефоне каждого гостя.
+              </p>
+              <div class="format-subcols">
+                <div>
+                  <div class="format-sub-h">Сюжетный мультфильм</div>
+                  <div class="format-sub-p">Аватары действуют в прописанной истории, общаются, шутят и взаимодействуют с предметами внутри контекста вашей компании.</div>
+                </div>
+                <div>
+                  <div class="format-sub-h">Музыкальный клип и гимн</div>
+                  <div class="format-sub-p">Мы заранее создаём мелодию и ритмический рисунок: гости придумывают строки в такт и рифму, а их аватары поют общую песню.</div>
+                </div>
+              </div>
+              <div class="format-takeaway">
+                Результат: премьера на проекторе или синхронный запуск на телефонах всех гостей одновременно — плюс готовый ролик в память смартфона.
+              </div>
+            </div>
+          </article>
+
+          <!-- FORMAT 2: STRAT-PULSE -->
+          <article class="format-row rev">
+            <div class="format-media">
+              <div class="format-img">
+                <img src="./assets/qr/qr_out_pulse.jpg" alt="Страт-пульс — на экране зала живые итоги стратегического кворума в процентах" loading="lazy">
+              </div>
+            </div>
+            <div class="format-body">
+              <div class="format-kicker">02 · Страт-пульс</div>
+              <h3 class="format-title">Интерактивный стратегический кворум зала</h3>
+              <p class="format-lead">
+                Точечный сбор мнений по реальным вопросам развития, продукта и командных приоритетов — с мгновенной раскладкой в цифрах (например, 51% «за», 36% «против», 13% воздержались).
+              </p>
+              <div class="format-subcols">
+                <div>
+                  <div class="format-sub-h">Сильнее в связке с мультфильмом</div>
+                  <div class="format-sub-p">Сухие опросы быстро утомляют, а совмещение кворума с Аватар-синема держит зал в тонусе и превращает аналитику в живое событие.</div>
+                </div>
+                <div>
+                  <div class="format-sub-h">Работает даже без экрана</div>
+                  <div class="format-sub-p">Итоги голосования приходят прямо на экраны смартфонов каждого участника и сохраняются как зафиксированный ориентир решений.</div>
+                </div>
+              </div>
+              <div class="format-takeaway">
+                Результат: честный коллективный итог в процентах, который руководство и команда забирают с собой в работу.
+              </div>
+            </div>
+          </article>
+
+          <!-- FORMAT 3: BRAIN-QUEST -->
+          <article class="format-row">
+            <div class="format-media">
+              <div class="format-img">
+                <img src="./assets/qr/qr_out_battle.jpg" alt="Брейн-квест — команды обсуждают кросс-задание, а на экране идёт живой счёт турнира" loading="lazy">
+              </div>
+            </div>
+            <div class="format-body">
+              <div class="format-kicker">03 · Брейн-квест</div>
+              <h3 class="format-title">Командный кросс-квест с мультяшным ИИ-ведущим</h3>
+              <p class="format-lead">
+                Не абстрактная викторина с банальными вопросами, а живое командное состязание по реальной повестке компании, которое в реальном времени ведёт анимированный персонаж-ведущий.
+              </p>
+              <div class="format-subcols">
+                <div>
+                  <div class="format-sub-h">Кросс-задания на злобу дня</div>
+                  <div class="format-sub-p">Сложить точную рифму, дописать фрагмент кода или найти остроумный выход из рабочей дилеммы — тонко, уместно и по существу бизнеса.</div>
+                </div>
+                <div>
+                  <div class="format-sub-h">Азарт на глазах всего зала</div>
+                  <div class="format-sub-p">Ведущий выдаёт задания и реагирует на ответы команд в реальном времени, удерживая интригу счёта до самого финала вечера.</div>
+                </div>
+              </div>
+              <div class="format-takeaway">
+                Результат: живой командный счёт, сильные идеи из зала и яркое объединение отделов вокруг общих задач.
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03. LIVE RESULT DEMO & TRADITION CLOSING -->
+    <section class="qr-demo-section" id="qr-result">
       <div class="container">
         <div class="qr-demo-strip">
           <div>
-            <div class="qr-demo-kicker">Итоговый результат · Живой пример</div>
+            <div class="qr-demo-kicker">03 · Готовый результат · Живой пример</div>
             <h2 class="qr-demo-title">Посмотрите, какой мультфильм рождается в финале</h2>
             <p class="qr-demo-desc">
               Наведите камеру смартфона на QR-код справа — откроется короткий видеопример реальной механики. Его можно сразу посмотреть на телефоне или скачать в галерею, чтобы показать команде и обсудить формат под ваше мероприятие.
