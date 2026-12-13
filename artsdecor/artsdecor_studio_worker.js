@@ -235,10 +235,11 @@ export default {
         });
       }
 
-      // 2. Генерация и редактирование картинок (Nano Banana) с лимитом
+      // 2. Генерация и редактирование картинок (Nano Banana)
+      // На этапе обкатки лимит отключён по умолчанию. Перед боевым запуском задать в Cloudflare переменную MAX_PER_HOUR = 10
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 30;
-      const rate = checkRateLimit(ip, maxPerHour);
+      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 0;
+      const rate = maxPerHour > 0 ? checkRateLimit(ip, maxPerHour) : { allowed: true, remaining: null };
       if (!rate.allowed) {
         return new Response(JSON.stringify({
           error: 'Лимит генераций исчерпан.'
