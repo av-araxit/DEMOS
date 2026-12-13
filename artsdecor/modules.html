@@ -1432,24 +1432,30 @@
     .studio-chips {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 2px;
+      gap: 5px;
+      margin-top: 4px;
     }
     .studio-chip {
-      height: 26px;
-      padding: 0 10px;
+      height: 24px;
+      padding: 0 8px;
       border: 0;
-      border-radius: 7px;
+      border-radius: 6px;
       background: var(--surface-2);
       color: var(--text-secondary);
       font-family: inherit;
-      font-size: 11.8px;
+      font-size: 11px;
+      line-height: 1;
+      white-space: nowrap;
       cursor: pointer;
       transition: background-color 0.14s ease, color 0.14s ease;
     }
     .studio-chip:hover {
       background: var(--surface-3-hover);
       color: var(--text-primary);
+    }
+    .studio-chip.active {
+      background: #f8fafc;
+      color: #1e293b;
     }
 
     .studio-gen-row {
@@ -2026,7 +2032,7 @@
             <h2 class="section-title">Сгенерируйте эскиз вашей сцены или зоны</h2>
           </div>
           <p class="section-sub">
-            Прикрепите фото площадки или референс и опишите идею словами — планшет соберёт черновой визуал, который можно доработать, сохранить на компьютер или сразу отправить нам на расчёт.
+            Выберите готовый модуль за основу или прикрепите своё фото площадки и опишите идею словами — планшет соберёт визуал, который можно доработать или сразу отправить нам на расчёт.
           </p>
         </div>
 
@@ -2055,11 +2061,25 @@
                 <span class="studio-label-hint">Масштаб, материалы, свет, настроение</span>
               </label>
               <textarea class="studio-textarea" id="studioPrompt" placeholder="Например: камерная сцена на 60 гостей, тёмное дерево, мягкий тёплый свет, экран без бликов и зона нетворкинга с кофе…"></textarea>
-              <div class="studio-chips" id="studioChips">
-                <button type="button" class="studio-chip" data-prompt="Камерная сцена на 60 гостей, тёмный графит, тёплое дерево, антибликовый экран и мягкий свет">Камерная сцена 60 гостей</button>
-                <button type="button" class="studio-chip" data-prompt="Тихие переговорные мини-дворики 3×3 м из дуба и металла с диванами и розетками внутри холла">Мини-дворики 3×3 м</button>
-                <button type="button" class="studio-chip" data-prompt="Круговой кофе-остров 360° и столы нетворкинга с зарядкой USB-C 65W в тёмном инженерном стиле">Кофе-остров и зарядка</button>
-                <button type="button" class="studio-chip" data-prompt="Выставочный стенд с объёмным светом, демо-стойками без видимых проводов и зоной общения">Выставочный стенд LED</button>
+              <div class="studio-chips" id="studioChips" aria-label="Готовые модули для быстрого старта">
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_01.jpg" data-prompt="Антибликовая сцена Keynote: суперматовое графитовое каше экрана, строгая архитектура портала, тёплый акцентный свет, встроенный таймер в полу и полностью скрытые провода">Keynote-сцена</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_01.jpg" data-prompt="Камерный сборный ЧПУ-амфитеатр из тёмного дерева со ступенями и полками под ноутбуки, проекционный экран и мягкий тёплый свет для митапа на 40–60 гостей">Амфитеатр</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_07.jpg" data-prompt="Монолитные демо-стойки для IT-продуктов в тёмном графите со встроенными экранами 55 дюймов, беспроводной зарядкой и 100% скрытой разводкой кабелей">Демо-стойки</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_02.jpg" data-prompt="Камерный переговорный мини-дворик 3×3 м из тёмного дуба и чёрного металла с мягкими диванами, тёплой подсветкой и встроенными розетками внутри холла">Мини-дворик</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_02.jpg" data-prompt="Акустический переговорный хаб с деревянными ламелями, войлочным шумопоглощением и матовой маркерной стеной Whiteboard для рабочих сессий">Хаб с доской</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_03.jpg" data-prompt="Полукруглый акустический переговорный купол на 6 человек без острых углов, тёплая деревянная рейка, мягкий диван и камерный рассеянный свет">Купол</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_08.jpg" data-prompt="Тихий Chill-дворик перезагрузки в полутёмной акустической зоне с мягкими лежаками, приглушённым тёплым светом и деревянными экранами">Chill-зона</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_04.jpg" data-prompt="Круговой спешелти кофе-остров 360° из тёмного металла и дерева с раздельными потоками заказа и выдачи, встроенной подсветкой и полками для стаканов">Кофе 360°</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_06.jpg" data-prompt="Высокие столы-опоры для нетворкинга в тёмном графите с вытяжными кабелями USB-C 65W, крючками под рюкзаки и полкой для кофе">Столы 65W</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_05.jpg" data-prompt="Сидячий коворкинг-стол плавной формы змейка с непрерывной линией розеток и USB-C вдоль столешницы и мягким светом для работы с ноутбуками">Стол-змейка</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_03.jpg" data-prompt="Аэропортовые навигационные стелы высотой 2.2 м в чёрном матовом металле с крупной контрастной типографикой и мягкой торцевой подсветкой">Стелы 2.2 м</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_06.jpg" data-prompt="Подвесные потолочные навигационные кубы-маяки с мягкой внутренней подсветкой, хорошо читаемые из любого конца конференц-холла">Кубы-маяки</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_09.jpg" data-prompt="Минималистичные терминалы быстрого чек-ина в графитовом корпусе с QR-сканером, встроенным принтером бейджей и тёплой подсветкой стойки">Чек-ин</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_08.jpg" data-prompt="Уличный архитектурный Air Lounge навес из тёмного металла и дерева с инфракрасным обогревом, тёплым светом и полками под кофе">Air Lounge</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_05.jpg" data-prompt="Станция выдачи мерча в стиле минималистичного бутика с открытым стальным рейлом, подсветкой полок и аккуратной выкладкой размеров S–XL">Мерч-бутик</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_07.jpg" data-prompt="Сотовая стена подарков и флешек из тёмного графита с индивидуальными подсвеченными ячейками в тёплом янтарном свете">Соты флешек</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_mod_04.jpg" data-prompt="Объёмный физический Git-граф релизов на тёмной матовой стене с цветными светящимися ветками отделов — стильная фотозона для IT-команды">Git-граф</button>
+                <button type="button" class="studio-chip" data-img="./assets/modules/it_v2_10.jpg" data-prompt="Скульптурный арт-тотем системного пульса с вертикальными LED-экранами живых метрик в матовом металлическом корпусе вместо пресс-волла">Тотем метрик</button>
               </div>
             </div>
 
@@ -2095,7 +2115,6 @@
               <div class="studio-actions-left">
                 <button type="button" class="studio-act-btn" id="studioEditToggle" disabled>Что-то изменить</button>
                 <button type="button" class="studio-act-btn" id="studioRegenBtn" disabled>Сгенерировать снова</button>
-                <button type="button" class="studio-act-btn" id="studioSaveBtn" disabled>Сохранить</button>
               </div>
               <button type="button" class="studio-calc-btn" id="studioCalcBtn" disabled>Отправить на расчёт</button>
             </div>
@@ -2241,7 +2260,6 @@
       const editApply = document.getElementById('studioEditApply');
       const editToggle = document.getElementById('studioEditToggle');
       const regenBtn = document.getElementById('studioRegenBtn');
-      const saveBtn = document.getElementById('studioSaveBtn');
       const calcBtn = document.getElementById('studioCalcBtn');
       const thumbsEl = document.getElementById('studioThumbs');
       const sentSummaryEl = document.getElementById('studioSentSummary');
@@ -2300,9 +2318,35 @@
       let refFileName = '';
       let variants = []; // { id, dataUrl, srcFallback, prompt, edits[], hasRef, sent }
       let activeIdx = -1;
+      let activePreset = null; // { label, dataUrl, prompt, fullPrompt, edits, hasRef, isPreset }
       let genCounter = 0;
       let isGenerating = false;
       let limitExhausted = false;
+
+      const getCurrentItem = () => (activeIdx >= 0 ? variants[activeIdx] : activePreset);
+
+      const imageUrlToDataUrl = (url) => new Promise((resolve) => {
+        if (!url) return resolve(null);
+        if (/^data:image\//.test(url)) return resolve(url);
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => {
+          try {
+            const maxSide = 1280;
+            let w = im.width, h = im.height;
+            if (w > maxSide || h > maxSide) {
+              const r = Math.min(maxSide / w, maxSide / h);
+              w = Math.round(w * r); h = Math.round(h * r);
+            }
+            const c = document.createElement('canvas');
+            c.width = w; c.height = h;
+            c.getContext('2d').drawImage(im, 0, 0, w, h);
+            resolve(c.toDataURL('image/jpeg', 0.88));
+          } catch { resolve(null); }
+        };
+        im.onerror = () => resolve(null);
+        im.src = url;
+      });
 
       const applyQuotaState = (remaining) => {
         if (typeof remaining !== 'number') {
@@ -2431,8 +2475,40 @@
       chipsWrap.addEventListener('click', (e) => {
         const btn = e.target.closest('.studio-chip');
         if (!btn) return;
-        promptEl.value = btn.dataset.prompt || btn.textContent;
-        promptEl.focus();
+        const promptText = btn.dataset.prompt || btn.textContent;
+        const imgSrc = btn.dataset.img || '';
+        const label = btn.textContent.trim();
+
+        chipsWrap.querySelectorAll('.studio-chip').forEach((b) => b.classList.toggle('active', b === btn));
+        promptEl.value = promptText;
+
+        if (imgSrc) {
+          activeIdx = -1;
+          activePreset = {
+            id: label,
+            label,
+            dataUrl: imgSrc,
+            srcFallback: imgSrc,
+            prompt: promptText,
+            fullPrompt: promptText,
+            edits: [],
+            hasRef: false,
+            isPreset: true,
+            sent: false
+          };
+          emptyEl.style.display = 'none';
+          resultImg.src = imgSrc;
+          resultImg.classList.add('visible');
+          badgeEl.textContent = `Образец · ${label}`;
+          badgeEl.classList.add('visible');
+          delBtn.classList.remove('visible');
+          editToggle.disabled = limitExhausted;
+          regenBtn.disabled = limitExhausted;
+          calcBtn.disabled = false;
+          renderThumbs();
+        } else {
+          promptEl.focus();
+        }
       });
 
       const pickPool = (text) => {
@@ -2541,6 +2617,8 @@
 
       const resetStageEmpty = () => {
         activeIdx = -1;
+        activePreset = null;
+        chipsWrap.querySelectorAll('.studio-chip').forEach((b) => b.classList.remove('active'));
         emptyEl.style.display = '';
         resultImg.removeAttribute('src');
         resultImg.classList.remove('visible');
@@ -2550,7 +2628,6 @@
         editToggle.classList.remove('active');
         editToggle.disabled = true;
         regenBtn.disabled = true;
-        saveBtn.disabled = true;
         calcBtn.disabled = true;
         renderThumbs();
       };
@@ -2559,6 +2636,8 @@
         const v = variants[idx];
         if (!v) { resetStageEmpty(); return; }
         activeIdx = idx;
+        activePreset = null;
+        chipsWrap.querySelectorAll('.studio-chip').forEach((b) => b.classList.remove('active'));
         emptyEl.style.display = 'none';
         resultImg.src = v.dataUrl;
         resultImg.classList.add('visible');
@@ -2568,7 +2647,6 @@
         delBtn.classList.toggle('visible', !v.sent);
         editToggle.disabled = limitExhausted;
         regenBtn.disabled = limitExhausted;
-        saveBtn.disabled = false;
         calcBtn.disabled = false;
         renderThumbs();
       };
@@ -2592,8 +2670,8 @@
           promptEl.placeholder = 'Напишите хотя бы пару слов о сцене, зоне или прикрепите фото-референс…';
           return;
         }
-        const prev = activeIdx >= 0 ? variants[activeIdx] : null;
-        const edits = editNote && prev ? [...prev.edits, editNote] : [];
+        const prev = getCurrentItem();
+        const edits = editNote && prev ? [...(prev.edits || []), editNote] : [];
         const fullPrompt = [basePrompt || 'Концепт на основе загруженного фото-референса', ...edits.map((e, i) => `Правка ${i + 1}: ${e}`)].join('\n');
 
         isGenerating = true;
@@ -2610,7 +2688,9 @@
 
           if (window.ARTSDECOR_GEN_ENDPOINT) {
             try {
-              const prevDataUrl = (editNote && prev && /^data:image\//.test(prev.dataUrl)) ? prev.dataUrl : null;
+              const prevDataUrl = (editNote && prev && prev.dataUrl)
+                ? await imageUrlToDataUrl(prev.dataUrl)
+                : null;
               const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
@@ -2684,25 +2764,15 @@
         if (e.key === 'Enter') { e.preventDefault(); editApply.click(); }
       });
 
-      // Real download to user's computer
-      saveBtn.addEventListener('click', () => {
-        const v = variants[activeIdx];
-        if (!v) return;
-        const a = document.createElement('a');
-        a.href = v.dataUrl;
-        a.download = `artsdecor-concept-${v.id}.jpg`;
-        document.body.appendChild(a);
-        a.click();
-        a.remove();
-      });
-
-      // Open Calculation Modal with current image + prompt + remembered contact
+      // Open Calculation Modal with current image (generated or ready module) + prompt + remembered contact
       const openCalcModal = () => {
-        const v = variants[activeIdx];
+        const v = getCurrentItem();
         if (!v) return;
         calcPreviewImg.src = v.dataUrl;
-        calcPreviewTag.textContent = `Вариант #${v.id}${v.hasRef ? ' + ваш референс' : ''} · прикреплён автоматически`;
-        calcDesc.value = v.fullPrompt;
+        calcPreviewTag.textContent = v.isPreset
+          ? `Готовый модуль «${v.label}» · прикреплён автоматически`
+          : `Вариант #${v.id}${v.hasRef ? ' + ваш референс' : ''} · прикреплён автоматически`;
+        calcDesc.value = v.fullPrompt || promptEl.value.trim();
         calcStatus.textContent = '';
         calcStatus.className = 'calc-status';
 
@@ -2750,15 +2820,32 @@
           return;
         }
         saveContact(name, phone);
-        const v = variants[activeIdx];
-        if (v) {
+        let v = activeIdx >= 0 ? variants[activeIdx] : null;
+        if (!v && activePreset) {
+          genCounter += 1;
+          v = {
+            id: genCounter,
+            dataUrl: activePreset.dataUrl,
+            srcFallback: activePreset.srcFallback,
+            prompt: activePreset.prompt,
+            edits: [],
+            fullPrompt: desc || activePreset.fullPrompt,
+            hasRef: false,
+            live: false,
+            sent: true
+          };
+          variants.push(v);
+          selectVariant(variants.length - 1);
+        } else if (v) {
           v.sent = true;
-          pushSentRecord({ id: v.id, name, phone, desc, ts: Date.now() });
           selectVariant(activeIdx);
+        }
+        if (v) {
+          pushSentRecord({ id: v.id, name, phone, desc, ts: Date.now() });
         }
         updateSentSummary();
         calcStatus.className = 'calc-status';
-        calcStatus.textContent = `✓ Вариант #${v ? v.id : ''} и описание переданы в расчёт для ${name}. Можете закрыть окно и сгенерировать ещё один вариант — ваши контакты уже сохранены.`;
+        calcStatus.textContent = `✓ Вариант #${v ? v.id : ''} и описание переданы в расчёт для ${name}. Можете закрыть окно и выбрать или сгенерировать ещё один вариант — ваши контакты уже сохранены.`;
       });
 
       // Public API for Agent Zhora & ?prompt= deep-link
