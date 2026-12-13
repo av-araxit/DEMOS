@@ -106,28 +106,32 @@
     }
     .ad-ch-form button:hover { background: #2563eb; }
 
-    /* Mobile Hamburger Menu (all pages <= 960px) */
+    /* Mobile Hamburger Menu (all pages <= 960px, exact New Look 28x28 style, zero background box) */
     .ad-nav-toggle {
       display: none;
       align-items: center;
       justify-content: center;
-      width: 40px;
-      height: 40px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
       margin-right: 6px;
-      border: 0;
-      border-radius: 8px;
-      background: transparent;
+      border: 0 !important;
+      outline: none !important;
+      box-shadow: none !important;
+      background: transparent !important;
+      -webkit-tap-highlight-color: transparent;
       color: #f1f5f9;
       cursor: pointer;
       flex: none;
-      transition: background-color 0.14s ease, color 0.14s ease;
+      transition: opacity 0.14s ease;
     }
     .ad-nav-toggle:hover,
-    .ad-nav-toggle:active {
-      background: #2d3340;
-      color: #ffffff;
+    .ad-nav-toggle:active,
+    .ad-nav-toggle:focus {
+      background: transparent !important;
+      opacity: 0.72;
     }
-    .ad-nav-toggle svg { display: block; }
+    .ad-nav-toggle svg { display: block; width: 28px; height: 28px; }
     @media (max-width: 960px) {
       .site-header {
         position: sticky;
@@ -194,8 +198,8 @@
     const nav = header?.querySelector('.main-nav');
     if (!header || !headerInner || !nav || header.querySelector('.ad-nav-toggle')) return;
 
-    const BURGER_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6.5" x2="21" y2="6.5"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17.5" x2="21" y2="17.5"/></svg>';
-    const CLOSE_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+    const BURGER_SVG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>';
+    const CLOSE_SVG = '<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
 
     const btn = document.createElement('button');
     btn.type = 'button';
