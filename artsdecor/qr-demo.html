@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Пример видео: QR-механика и живой ИИ-мультфильм — АртСтройДекор</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --surface-1: #181b21;
+      --surface-2: #20242c;
+      --text-primary: #f1f5f9;
+      --text-secondary: #b6bfcc;
+      --text-muted: #8a94a6;
+      --amber: #f59e0b;
+      --divider: #2e3440;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--surface-1);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+    .card {
+      width: min(760px, 100%);
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      border-radius: 14px;
+      padding: 24px;
+    }
+    .kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+    h1 {
+      font-size: clamp(20px, 3vw, 28px);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+    .lead {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+      margin-bottom: 18px;
+    }
+    .video-wrap {
+      border-radius: 10px;
+      overflow: hidden;
+      border: 1px solid var(--divider);
+      background: #0d0f13;
+      margin-bottom: 18px;
+    }
+    video {
+      width: 100%;
+      display: block;
+      aspect-ratio: 16 / 9;
+      background: #0d0f13;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .btn-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 2px 5px;
+      border: 0;
+      border-bottom: 1.5px solid var(--amber);
+      color: var(--text-primary);
+      font-size: 14.5px;
+      text-decoration: none;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-link span { color: var(--amber); font-size: 13px; }
+    .btn-link:hover { color: var(--amber); border-bottom-color: #fbbf24; }
+    .back-link {
+      font-size: 13px;
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+    .back-link:hover { color: var(--text-primary); }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="kicker">АртСтройДекор · Пример QR-механики</div>
+    <h1>Персональные QR-коды и живой ИИ-мультфильм</h1>
+    <p class="lead">Короткий видеопример сценария для конференций и корпоративных форумов — можно посмотреть прямо сейчас или скачать на телефон, чтобы показать коллегам.</p>
+    <div class="video-wrap">
+      <video controls playsinline autoplay muted loop preload="metadata" poster="./assets/modules/sc_01_ai_cartoon_stage.jpg">
+        <source src="./assets/qr_cartoon_demo.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="actions">
+      <a href="./assets/qr_cartoon_demo.mp4" download="ArtStroyDecor_QR_Cartoon_Demo.mp4" class="btn-link">
+        Скачать пример видео (MP4) <span>↓</span>
+      </a>
+      <a href="./qr.html" class="back-link">← Вернуться в раздел QR механики</a>
+    </div>
+  </div>
+</body>
+</html>

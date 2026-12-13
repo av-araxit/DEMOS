@@ -67,7 +67,7 @@
     .about-intro { position: relative; overflow: hidden; padding-top: 12px; border-bottom: 1px solid var(--divider); background: var(--surface-1); }
     .intro-banner-wrap {
       position: relative; width: 100%; max-width: 1440px; margin-inline: auto;
-      aspect-ratio: 3 / 1; min-height: 320px; max-height: 460px; overflow: hidden;
+      aspect-ratio: 3 / 1; min-height: 370px; max-height: 490px; overflow: hidden;
     }
     .intro-banner-wrap img {
       width: 100%; height: 100%; object-fit: cover; object-position: center 45%;
@@ -84,12 +84,45 @@
       display: flex; align-items: center;
     }
     .intro-overlay .container { width: 100%; }
-    .intro-text-col { max-width: 540px; }
+    .intro-text-col { max-width: 580px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; color: #cbd5e1; text-transform: uppercase; margin-bottom: 12px; }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
     h1 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; color: #f8fafc; }
     .intro-title { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; color: #f8fafc; }
-    .hero-lead { color: #cbd5e1; font-size: 14.5px; line-height: 1.55; max-width: 480px; }
+    .hero-lead { color: #cbd5e1; font-size: 14.5px; line-height: 1.55; max-width: 500px; }
+    .intro-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 26px;
+      margin-top: 20px;
+    }
+    .intro-action-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 2px 5px;
+      border: 0;
+      border-bottom: 1.5px solid var(--amber);
+      background: transparent;
+      color: #f8fafc;
+      font-family: var(--font-sans);
+      font-size: 14px;
+      font-weight: 400;
+      line-height: 1.15;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .intro-action-link .arr { color: var(--amber); font-size: 13px; line-height: 1; }
+    .intro-action-link:hover { color: var(--amber); border-bottom-color: #fbbf24; }
+    .intro-action-note {
+      margin-top: 10px;
+      font-size: 12.2px;
+      color: #94a3b8;
+      max-width: 520px;
+      line-height: 1.45;
+    }
     .stats-wrap { padding: 0 0 38px; margin-top: -12px; position: relative; z-index: 3; }
     .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
     .stat-card { background: rgba(32, 36, 44, 0.92); border: 1px solid var(--divider); border-radius: var(--radius-card); padding: 14px 16px; backdrop-filter: blur(8px); }
@@ -430,6 +463,17 @@
               <p class="hero-lead">
                 Объединяем проектирование, собственное производство 1 800 м² и выездной монтаж — строим сцены и пространства для конференций, презентаций и форумов.
               </p>
+              <div class="intro-actions">
+                <a href="./assets/artsdecor_night_montage_checklist.pdf" download="ArtStroyDecor_Checklist_Night_Montage.pdf" target="_blank" rel="noopener" class="intro-action-link">
+                  Инженерная шпаргалка: ночной монтаж (PDF) <span class="arr" aria-hidden="true">↓</span>
+                </a>
+                <button type="button" class="intro-action-link" id="auditScrollBtn">
+                  Бесплатный аудит ТЗ или сметы за 24 ч <span class="arr" aria-hidden="true">↗</span>
+                </button>
+              </div>
+              <div class="intro-action-note">
+                Чек-лист скачивается сразу без регистрации. Для аудита прикрепите ниже план зала или чужую смету — подскажем, как упростить конструктив и сэкономить без потери вида.
+              </div>
             </div>
           </div>
         </div>
@@ -617,6 +661,17 @@
       const fileInput = document.getElementById('fbFiles');
       const fileListEl = document.getElementById('fileList');
       const statusEl = document.getElementById('fbStatus');
+      const auditScrollBtn = document.getElementById('auditScrollBtn');
+      if (auditScrollBtn) {
+        auditScrollBtn.addEventListener('click', () => {
+          const msgEl = document.getElementById('fbMsg');
+          if (msgEl && !msgEl.value.trim()) {
+            msgEl.value = 'Бесплатный инженерный аудит ТЗ / сметы за 24 часа: ';
+          }
+          document.getElementById('feedback')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => { msgEl?.focus(); }, 450);
+        });
+      }
       let attachedFiles = [];
 
       const formatBytes = (b) => {
