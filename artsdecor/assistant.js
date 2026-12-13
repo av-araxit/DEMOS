@@ -2,32 +2,26 @@
 (function () {
   if (document.getElementById('ad-chat-fab')) return;
 
-  const ASSISTANT_NAME = 'Агент';
-  const WRENCH_SVG = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4.5 4.5 0 0 0-5.9 5.9l-5.5 5.5a1.8 1.8 0 0 0 2.6 2.6l5.5-5.5a4.5 4.5 0 0 0 5.9-5.9l-2.6 2.6-2.6-2.6 2.6-2.6z"/></svg>';
-  const FAB_METABALL_SVG = `<svg width="102" height="46" viewBox="0 0 102 46" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <defs>
-      <linearGradient id="adWrenchBg" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#354b78"/>
-        <stop offset="100%" stop-color="#223050"/>
-      </linearGradient>
-      <linearGradient id="adWrenchStroke" x1="0" y1="0" x2="1" y2="0.8">
-        <stop offset="0%" stop-color="#bfdbfe" stop-opacity="0.95"/>
-        <stop offset="100%" stop-color="#60a5fa" stop-opacity="0.65"/>
-      </linearGradient>
-    </defs>
-    <!-- Компактный короткий ключ ровно под слово «Агент» без лишнего пустого места -->
-    <path d="M4 9 C9 3 16 2 23 2 C31 2 36 8 42 11 L88 11 C95 11 100 16 100 23 C100 30 95 35 88 35 L42 35 C36 38 31 44 23 44 C16 44 9 43 4 37 L4 33 L21 33 C25 33 27 29 27 23 C27 17 25 13 21 13 L4 13 Z" fill="url(#adWrenchBg)" stroke="url(#adWrenchStroke)" stroke-width="1.4" stroke-linejoin="round"/>
-    <text x="45" y="27.5" fill="#ffffff" font-family="Inter,-apple-system,sans-serif" font-size="12.5" font-weight="500">Агент</text>
-  </svg>`;
+  const ASSISTANT_NAME = 'Агент Жора';
+  const DOT_SVG = '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;flex:none;" aria-hidden="true"></span>';
   const css = `
     #ad-chat-fab {
       position: fixed; right: 22px; bottom: 20px; z-index: 90;
-      padding: 0; border: 0; background: transparent; cursor: pointer;
-      filter: drop-shadow(0 10px 26px rgba(0,0,0,0.5));
-      transition: transform .16s ease, filter .16s ease;
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      height: 44px; padding: 0 22px;
+      border: 0; border-radius: 999px;
+      background: linear-gradient(135deg, #354b78, #223050);
+      color: #ffffff;
+      font-family: Inter, -apple-system, sans-serif; font-size: 14.5px; font-weight: 400; line-height: 1;
+      white-space: nowrap; cursor: pointer;
+      box-shadow: 0 10px 26px rgba(0,0,0,0.48);
+      transition: transform .16s ease, background .16s ease, box-shadow .16s ease;
     }
-    #ad-chat-fab:hover { transform: translateY(-2px); filter: drop-shadow(0 12px 30px rgba(59,130,246,0.28)); }
-    #ad-chat-fab svg { display: block; }
+    #ad-chat-fab:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(135deg, #3e588c, #28395e);
+      box-shadow: 0 12px 30px rgba(59,130,246,0.28);
+    }
     #ad-chat-box {
       position: fixed; right: 24px; bottom: 86px; z-index: 95;
       width: min(375px, calc(100vw - 32px)); height: min(500px, calc(100vh - 115px));
@@ -77,7 +71,7 @@
   fab.id = 'ad-chat-fab';
   fab.type = 'button';
   fab.setAttribute('aria-label', ASSISTANT_NAME);
-  fab.innerHTML = FAB_METABALL_SVG;
+  fab.textContent = ASSISTANT_NAME;
   document.body.appendChild(fab);
 
   const box = document.createElement('div');
@@ -87,7 +81,7 @@
   box.innerHTML = `
     <div class="ad-ch-head">
       <div class="ad-ch-head-left">
-        ${WRENCH_SVG}
+        ${DOT_SVG}
         <div>
           <div class="ad-ch-title">${ASSISTANT_NAME}</div>
           <div class="ad-ch-sub">На связи · Расчёт цен · Контакты</div>
