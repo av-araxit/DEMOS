@@ -3,9 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR механики — Арт Строй Декор · Живое вовлечение и интерактив событий</title>
+  <title>QR механики — Арт Строй Декор · Живое соавторство на событиях</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <meta name="description" content="Персональные и групповые QR-механики для конференций, корпоративов, свадеб и ивент-агентств: живой ИИ-мультфильм, стратегический пульс команды, совместный трек и памятные артефакты.">
+  <meta name="description" content="QR-механики для корпоративных событий и форумов: Аватар-синема, Страт-пульс, Саунд-код события и Кейс-арена. Живое объединяющее действие с осязаемым результатом, который гости забирают с собой.">
   <style>
     :root {
       color-scheme: dark;
@@ -204,7 +204,7 @@
       border-bottom-color: var(--amber);
     }
 
-    /* SECTION 1: HERO */
+    /* HERO: VALUE & IMPACT FIRST */
     .qr-hero {
       padding: 52px 0 56px;
       border-bottom: 1px solid var(--divider);
@@ -248,7 +248,29 @@
       line-height: 1.6;
       color: var(--text-secondary);
       max-width: 58ch;
-      margin-bottom: 26px;
+      margin-bottom: 24px;
+    }
+
+    .qr-value-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px 20px;
+      padding: 16px 0 22px;
+      border-top: 1px solid var(--divider);
+      margin-bottom: 4px;
+    }
+
+    .qr-value-h {
+      font-size: 13.4px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .qr-value-p {
+      font-size: 12.6px;
+      line-height: 1.45;
+      color: var(--text-muted);
     }
 
     .qr-hero-actions {
@@ -274,7 +296,7 @@
       display: block;
     }
 
-    /* SHARED SECTION STRUCTURE */
+    /* SHARED SECTIONS */
     .qr-section {
       padding: 56px 0;
       border-bottom: 1px solid var(--divider);
@@ -304,11 +326,98 @@
       font-size: 14.2px;
       line-height: 1.56;
       color: var(--text-secondary);
-      max-width: 48ch;
+      max-width: 50ch;
       min-width: 0;
     }
 
-    /* SECTION 2: ENTRY MODES (PERSONAL vs GROUP) */
+    /* 4 ILLUSTRATED OUTCOME FORMATS */
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 26px 28px;
+    }
+
+    .outcome-card {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .outcome-media {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      border-radius: var(--radius-card);
+      overflow: hidden;
+      background: #101318;
+    }
+
+    .outcome-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+
+    .outcome-card:hover .outcome-media img {
+      transform: scale(1.02);
+    }
+
+    .outcome-body {
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .outcome-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    .outcome-title {
+      font-size: 20px;
+      font-weight: 700;
+      line-height: 1.24;
+      color: #f8fafc;
+      letter-spacing: -0.015em;
+    }
+
+    .outcome-desc {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text-secondary);
+    }
+
+    .outcome-takeaway {
+      margin-top: 2px;
+      font-size: 13px;
+      line-height: 1.48;
+      color: #e2e8f0;
+      padding-left: 11px;
+      border-left: 2px solid rgba(245, 158, 11, 0.7);
+    }
+
+    /* TECHNICAL IMPLEMENTATION: 2 AXES (QR ENTRY + PARTICIPATION SCALE) */
+    .tech-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    .tech-axis-label {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
     .modes-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -317,15 +426,15 @@
 
     .mode-col {
       min-width: 0;
-      padding-top: 22px;
+      padding-top: 20px;
       border-top: 1px solid var(--divider);
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 10px;
     }
 
     .mode-col.is-accent {
-      border-top-color: rgba(245, 158, 11, 0.55);
+      border-top-color: rgba(245, 158, 11, 0.6);
     }
 
     .mode-meta {
@@ -348,65 +457,49 @@
     }
 
     .mode-title {
-      font-size: 21px;
+      font-size: 19px;
       font-weight: 600;
       color: #f8fafc;
-      line-height: 1.25;
-      letter-spacing: -0.015em;
+      line-height: 1.26;
+      letter-spacing: -0.012em;
     }
 
     .mode-lead {
-      font-size: 14.4px;
+      font-size: 14px;
       line-height: 1.58;
-      color: #cbd5e1;
+      color: var(--text-secondary);
     }
 
-    .mode-points {
+    /* 4 ILLUSTRATED CARTOON STEPS + ENGINE STORYLINE CALLOUT */
+    .steps-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 14px 22px;
-      padding-top: 12px;
-      border-top: 1px solid rgba(46, 52, 64, 0.65);
-    }
-
-    .mode-point-h {
-      font-size: 13.2px;
-      font-weight: 600;
-      color: #f1f5f9;
-      margin-bottom: 4px;
-    }
-
-    .mode-point-p {
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-muted);
-    }
-
-    /* SECTION 3: 6 OUTCOME FORMATS */
-    .outcomes-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 20px;
+      margin-bottom: 28px;
     }
 
-    .outcome-item {
+    .step-card {
       min-width: 0;
-      background: var(--surface-2);
-      border-radius: var(--radius-card);
-      padding: 22px 22px 24px;
       display: flex;
       flex-direction: column;
-      gap: 10px;
-      border-top: 2px solid transparent;
-      transition: background-color 0.16s ease, border-color 0.16s ease;
+      gap: 12px;
     }
 
-    .outcome-item:hover {
-      background: #232833;
-      border-top-color: var(--amber);
+    .step-media {
+      aspect-ratio: 3 / 2;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #101318;
     }
 
-    .outcome-num {
+    .step-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .step-num {
       font-family: var(--font-mono);
       font-size: 11px;
       letter-spacing: 0.08em;
@@ -414,55 +507,53 @@
       text-transform: uppercase;
     }
 
-    .outcome-title {
-      font-size: 16.5px;
+    .step-title {
+      font-size: 15.5px;
       font-weight: 600;
-      line-height: 1.3;
       color: #f8fafc;
+      line-height: 1.3;
     }
 
-    .outcome-desc {
-      font-size: 13.6px;
-      line-height: 1.56;
+    .step-desc {
+      font-size: 13.3px;
+      line-height: 1.54;
       color: var(--text-secondary);
     }
 
-    /* SECTION 4: UNIVERSAL ENGINE (BUSINESS vs PRIVATE & AGENCIES) */
-    .audience-grid {
+    .story-callout {
+      padding: 20px 24px;
+      background: var(--surface-2);
+      border-left: 3px solid var(--amber);
+      border-radius: 0 var(--radius-card) var(--radius-card) 0;
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 28px 48px;
+      grid-template-columns: minmax(0, 0.36fr) minmax(0, 0.64fr);
+      gap: 14px 32px;
+      align-items: start;
     }
 
-    .audience-col {
-      min-width: 0;
-      padding-top: 20px;
-      border-top: 1px solid var(--divider);
-    }
-
-    .audience-title {
-      font-size: 19px;
+    .story-callout-title {
+      font-size: 16px;
       font-weight: 600;
       color: #f8fafc;
-      margin-bottom: 10px;
-      line-height: 1.3;
+      line-height: 1.35;
     }
 
-    .audience-text {
-      font-size: 14.2px;
-      line-height: 1.6;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
-    }
-
-    .audience-tags {
+    .story-callout-kicker {
       font-family: var(--font-mono);
-      font-size: 11.5px;
-      color: var(--text-muted);
-      line-height: 1.6;
+      font-size: 11px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 6px;
     }
 
-    /* SECTION 5: LIVE SCANNABLE QR VIDEO DEMO */
+    .story-callout-text {
+      font-size: 14px;
+      line-height: 1.6;
+      color: #cbd5e1;
+    }
+
+    /* LIVE SCANNABLE QR VIDEO RESULT + TRADITION CLOSING */
     .qr-demo-section {
       padding: 52px 0 64px;
     }
@@ -540,6 +631,37 @@
       text-align: center;
     }
 
+    .tradition-closing {
+      margin-top: 38px;
+      padding-top: 32px;
+      border-top: 1px solid var(--divider);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px 40px;
+      flex-wrap: wrap;
+    }
+
+    .tradition-closing > div {
+      max-width: 68ch;
+      min-width: 0;
+    }
+
+    .tradition-title {
+      font-size: clamp(20px, 2vw, 25px);
+      font-weight: 700;
+      color: #f8fafc;
+      line-height: 1.24;
+      margin-bottom: 8px;
+      letter-spacing: -0.015em;
+    }
+
+    .tradition-text {
+      font-size: 14.4px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+    }
+
     /* FOOTER */
     .site-footer {
       border-top: 1px solid var(--divider);
@@ -566,10 +688,19 @@
     .footer-lab-link:hover { color: var(--text-primary); }
 
     /* RESPONSIVE */
-    @media (max-width: 980px) {
+    @media (max-width: 1020px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .story-callout {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (max-width: 920px) {
       .qr-hero-grid,
-      .modes-grid,
-      .audience-grid {
+      .outcomes-grid,
+      .modes-grid {
         grid-template-columns: minmax(0, 1fr);
       }
       .qr-hero-grid {
@@ -579,9 +710,6 @@
         flex-direction: column;
         align-items: flex-start;
         gap: 12px;
-      }
-      .outcomes-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -595,13 +723,16 @@
       .qr-hero-media {
         order: -1;
       }
+      .qr-value-row,
+      .steps-grid,
+      .qr-demo-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
       .qr-section {
         padding: 40px 0;
       }
-      .mode-points,
-      .outcomes-grid,
-      .qr-demo-strip {
-        grid-template-columns: minmax(0, 1fr);
+      .story-callout {
+        padding: 18px 16px;
       }
       .qr-demo-strip {
         padding: 22px 18px;
@@ -651,198 +782,273 @@
   </header>
 
   <main>
-    <!-- HERO -->
-    <section class="qr-hero" aria-label="Суть QR-механик">
+    <!-- HERO: CLEAR BENEFIT & EFFECT FIRST -->
+    <section class="qr-hero" aria-label="Ценность и суть QR-механик">
       <div class="container">
         <div class="qr-hero-grid">
           <div>
-            <div class="qr-kicker">QR механики · Живое вовлечение</div>
-            <h1>Один QR-код — и каждый гость становится соавтором события</h1>
+            <div class="qr-kicker">QR-механики · Объединяющее действие</div>
+            <h1>QR-механики, где каждый гость становится соавтором события</h1>
             <p class="qr-hero-lead">
-              Участники сканируют QR-код с бейджа, настольного флажка или стойки в зале и без установки приложений попадают на специальную веб-страницу именно этого события.
+              Это не разрозненные конкурсы ради галочки, а цельное объединяющее взаимодействие с ясной целью: зал мягко включается в общее дело и удерживает живой интерес до самого финала.
             </p>
             <p class="qr-hero-sub">
-              Внутри запускается продуманная механика, которая мягко вовлекает гостей проявить смекалку, юмор и креативность. На выходе рождается не абстрактная активность, а живой результат — ИИ-мультфильм с аватарами на большом экране, командный музыкальный трек, стратегическое решение или памятный цифровой артефакт.
+              В результате рождается осязаемый медиаконтент или управленческий итог, который гости уносят с собой — и который со временем превращается в ожидаемую традицию ваших событий.
             </p>
+
+            <div class="qr-value-row">
+              <div>
+                <div class="qr-value-h">Вовлечение всего зала</div>
+                <div class="qr-value-p">Включает даже сдержанную деловую аудиторию без неловкости.</div>
+              </div>
+              <div>
+                <div class="qr-value-h">Живой результат</div>
+                <div class="qr-value-p">Мультфильм, итоги кворума, трек или таблица счёта на экране.</div>
+              </div>
+              <div>
+                <div class="qr-value-h">Остаётся на память</div>
+                <div class="qr-value-p">Каждый участник забирает результат прямо в свой смартфон.</div>
+              </div>
+            </div>
+
             <div class="qr-hero-actions">
-              <a href="#qr-outcomes" class="qr-link">Что рождается в финале <span aria-hidden="true">↓</span></a>
-              <a href="#qr-video-demo" class="qr-link qr-link-subtle">Посмотреть видеопример <span aria-hidden="true">↓</span></a>
+              <a href="#qr-outcomes" class="qr-link">Четыре формата результата <span aria-hidden="true">↓</span></a>
+              <a href="#qr-steps" class="qr-link qr-link-subtle">Как создаётся мультфильм <span aria-hidden="true">↓</span></a>
+              <a href="#qr-video-demo" class="qr-link qr-link-subtle">Смотреть видеорезультат <span aria-hidden="true">↓</span></a>
             </div>
           </div>
 
           <div class="qr-hero-media">
-            <img src="./assets/qr/qr_hero_stand.jpg" alt="Гости мероприятия сканируют QR-код у стойки в зале" loading="eager">
+            <img src="./assets/qr/qr_hero_stand.jpg" alt="Гости мероприятия сканируют QR-код на стойке и открывают страницу события" loading="eager">
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TWO ENTRY MECHANICS -->
-    <section class="qr-section" id="entry-modes">
-      <div class="container">
-        <div class="qr-section-head">
-          <div>
-            <div class="qr-kicker">01 · Форматы входа и масштаб</div>
-            <h2 class="qr-section-title">Персональная и групповая механика</h2>
-          </div>
-          <p class="qr-section-sub">
-            Даже общая QR-стойка в зале после короткой регистрации становится персональной для каждого гостя — поэтому на практике сценарии делятся на индивидуальный и командный.
-          </p>
-        </div>
-
-        <div class="modes-grid">
-          <article class="mode-col is-accent">
-            <div class="mode-meta">
-              <span>Персональная механика</span>
-              <span class="mode-scale">До 150 гостей · Индивидуальный вклад</span>
-            </div>
-            <h3 class="mode-title">Каждый гость играет и создаёт от своего имени</h3>
-            <p class="mode-lead">
-              Участник сканирует именной QR на бейдже, деревянном флажке на столе или на общей стойке у входа с быстрой авторизацией — и сразу получает личную карточку, героя или набор вопросов.
-            </p>
-            <div class="mode-points">
-              <div>
-                <div class="mode-point-h">Без барьера входа</div>
-                <div class="mode-point-p">Работает прямо в браузере телефона за две секунды — никаких скачиваний и сложных паролей.</div>
-              </div>
-              <div>
-                <div class="mode-point-h">Адресный сценарий</div>
-                <div class="mode-point-p">Вопросы и роли могут отличаться от гостя к гостю, чтобы каждый почувствовал личное участие.</div>
-              </div>
-            </div>
-          </article>
-
-          <article class="mode-col">
-            <div class="mode-meta">
-              <span>Групповая механика</span>
-              <span class="mode-scale">150–500+ гостей · Отделы и столы</span>
-            </div>
-            <h3 class="mode-title">Один голос от отдела или команды — без хаоса на экране</h3>
-            <p class="mode-lead">
-              На больших форумах и корпоративах зал делится на отделы или столы по 10–25 человек: решения отправляет выбранный капитан либо команда голосует внутри группы за лучшую идею.
-            </p>
-            <div class="mode-points">
-              <div>
-                <div class="mode-point-h">Живой тимбилдинг</div>
-                <div class="mode-point-p">Люди обсуждают реплики и ответы за столом — механика естественно знакомит и сплачивает отдел.</div>
-              </div>
-              <div>
-                <div class="mode-point-h">Чистая динамика экрана</div>
-                <div class="mode-point-p">На главной сцене действуют 5–8 ярких командных героев вместо сотни разрозненных сообщений.</div>
-              </div>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 6 FINAL OUTCOMES -->
+    <!-- 01. 4 ILLUSTRATED CORPORATE OUTCOMES -->
     <section class="qr-section" id="qr-outcomes">
       <div class="container">
         <div class="qr-section-head">
           <div>
-            <div class="qr-kicker">02 · Осязаемый результат</div>
-            <h2 class="qr-section-title">Шесть форматов живого медиаконтента и решений</h2>
+            <div class="qr-kicker">01 · Что получает событие</div>
+            <h2 class="qr-section-title">Четыре формата живого результата</h2>
           </div>
           <p class="qr-section-sub">
-            Сценарий всегда заканчивается готовым продуктом — на большом экране зала и в телефоне каждого участника.
+            Каждое направление решает свою задачу — объединяет зал, фиксирует мнение команды и оставляет конкретный результат, который уносят с собой.
           </p>
         </div>
 
         <div class="outcomes-grid">
-          <article class="outcome-item">
-            <div class="outcome-num">01 · ИИ-анимация</div>
-            <h3 class="outcome-title">Живой ИИ-мультфильм с аватарами участников</h3>
-            <p class="outcome-desc">
-              Сюжетная канва и ситуации прописаны заранее, чтобы история держала темп, а герои общались осмысленно. Гости вживую придумывают точные реплики, шутки и действия своих персонажей — и смотрят общий мультфильм на экране, забирая ролик себе.
-            </p>
+          <article class="outcome-card">
+            <div class="outcome-media">
+              <img src="./assets/modules/sc_09_oscar_ai_posters.jpg" alt="Аватар-синема — команда смеётся, наблюдая живых 3D-персонажей на экране" loading="eager">
+            </div>
+            <div class="outcome-body">
+              <div class="outcome-kicker">01 · Аватар-синема</div>
+              <h3 class="outcome-title">Живой ИИ-мультфильм с аватарами команды</h3>
+              <p class="outcome-desc">
+                Участники направляют действия и реплики своих узнаваемых персонажей внутри заранее выстроенного сюжета. История собирается в реальном времени и превращается в общую премьеру на главном экране зала.
+              </p>
+              <div class="outcome-takeaway">Что уносят гости: готовый мультфильм события, который сразу сохраняется на смартфон.</div>
+            </div>
           </article>
 
-          <article class="outcome-item">
-            <div class="outcome-num">02 · Аналитика и стратегия</div>
-            <h3 class="outcome-title">Интерактивный стратегический опрос</h3>
-            <p class="outcome-desc">
-              Живой пульс команды с точечными вопросами для разных ролей и отделов. Ответы собираются и визуализируются в реальном времени, превращаясь в реальную опору для управленческих решений и стратегии компании.
-            </p>
+          <article class="outcome-card">
+            <div class="outcome-media">
+              <img src="./assets/qr/qr_out_pulse.jpg" alt="Страт-пульс — на экране зала живые итоги стратегического кворума в процентах" loading="eager">
+            </div>
+            <div class="outcome-body">
+              <div class="outcome-kicker">02 · Страт-пульс</div>
+              <h3 class="outcome-title">Интерактивный стратегический кворум зала</h3>
+              <p class="outcome-desc">
+                Адресные вопросы по ролям и отделам собирают честный срез мнений компании прямо во время форума. На экран мгновенно выходит ясная раскладка — например, 51% «за», 36% «против», 13% воздержались.
+              </p>
+              <div class="outcome-takeaway">Что уносят гости: зафиксированный итог голосования и реальную опору для управленческих решений.</div>
+            </div>
           </article>
 
-          <article class="outcome-item">
-            <div class="outcome-num">03 · Аудиоартефакт</div>
-            <h3 class="outcome-title">Совместный гимн или музыкальный трек события</h3>
-            <p class="outcome-desc">
-              Участники отправляют через QR ключевые слова, внутренние мемы команды, пожелания и настроение вечера. Система собирает цельный текст и прямо на мероприятии создаёт готовую песню про компанию, проект или виновников торжества.
-            </p>
+          <article class="outcome-card">
+            <div class="outcome-media">
+              <img src="./assets/qr/qr_out_sound.jpg" alt="Саунд-код события — на экране звуковая волна совместного гимна команды" loading="lazy">
+            </div>
+            <div class="outcome-body">
+              <div class="outcome-kicker">03 · Саунд-код события</div>
+              <h3 class="outcome-title">Совместный гимн или музыкальный трек команды</h3>
+              <p class="outcome-desc">
+                Гости отправляют ключевые слова, внутренние мемы и настроение вечера. Движок складывает их в цельную песню о компании и проекте, которая звучит в финале как живая музыкальная точка события.
+              </p>
+              <div class="outcome-takeaway">Что уносят гости: авторский трек мероприятия, который остаётся в телефоне и в памяти коллектива.</div>
+            </div>
           </article>
 
-          <article class="outcome-item">
-            <div class="outcome-num">04 · Командный азарт</div>
-            <h3 class="outcome-title">Интеллектуальная викторина и кейс-баттл</h3>
-            <p class="outcome-desc">
-              Быстрый интерактивный турнир, где вопросы могут быть общими для зала или индивидуальными для каждого участника. Живой рейтинг, разбор нестандартных ходов и награждение проходят прямо на главном экране.
-            </p>
-          </article>
-
-          <article class="outcome-item">
-            <div class="outcome-num">05 · Памятный архив</div>
-            <h3 class="outcome-title">Цифровая книга воспоминаний, тостов и предсказаний</h3>
-            <p class="outcome-desc">
-              Каждый гость делится короткой историей, тёплым пожеланием, снимком или прогнозом на будущее. К финалу вечера все записи автоматически собираются в цельную памятную страницу, которую можно сохранить в один клик.
-            </p>
-          </article>
-
-          <article class="outcome-item">
-            <div class="outcome-num">06 · Персональная графика</div>
-            <h3 class="outcome-title">Галерея именных арт-постеров «Премия вечера»</h3>
-            <p class="outcome-desc">
-              Гости номинируют коллег или друзей в авторских категориях и добавляют короткую подпись. Движок мгновенно оформляет серию стильных именных постеров для показа на сцене и сохранения в галерею смартфона.
-            </p>
+          <article class="outcome-card">
+            <div class="outcome-media">
+              <img src="./assets/qr/qr_out_battle.jpg" alt="Кейс-арена — команды обсуждают решение, а на экране идёт живой счёт турнира" loading="lazy">
+            </div>
+            <div class="outcome-body">
+              <div class="outcome-kicker">04 · Кейс-арена</div>
+              <h3 class="outcome-title">Интеллектуальный командный кейс-баттл</h3>
+              <p class="outcome-desc">
+                Динамичное состязание умов, где задания могут быть общими для зала или индивидуально подобранными под отдел. Открытый подсчёт баллов на большом экране удерживает интригу и живой драйв до самого финала.
+              </p>
+              <div class="outcome-takeaway">Что уносят гости: командный счёт, разбор сильных решений и честное определение победителей.</div>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- UNIVERSAL ENGINE: BUSINESS + PRIVATE & AGENCIES -->
-    <section class="qr-section" id="qr-universal">
+    <!-- 02. TECHNICAL IMPLEMENTATION: ENTRY OPTIONS + PARTICIPATION SCALE -->
+    <section class="qr-section" id="qr-mechanics">
       <div class="container">
         <div class="qr-section-head">
           <div>
-            <div class="qr-kicker">03 · Универсальный движок</div>
-            <h2 class="qr-section-title">Работает и в деловой среде, и на частных торжествах</h2>
+            <div class="qr-kicker">02 · Техническая реализация</div>
+            <h2 class="qr-section-title">Как гости подключаются и участвуют в результате</h2>
           </div>
           <p class="qr-section-sub">
-            Один технологический контур легко меняет тональность, визуальный стиль и сценарий под аудиторию конкретного события.
+            Схема входа и формат участия подбираются под размер зала — без установки приложений и сложных регистраций.
           </p>
         </div>
 
-        <div class="audience-grid">
-          <article class="audience-col">
-            <h3 class="audience-title">Корпоративы, конференции и технофорумы</h3>
-            <p class="audience-text">
-              Вовлекает даже сдержанную инженерную и управленческую аудиторию без неловких конкурсов. Помогает собрать живую обратную связь для руководства, перезнакомить отделы и создать собственный медиаконтент прямо во время форума.
-            </p>
-            <div class="audience-tags">IT-конференции · Стратсессии · Клиентские дни · Юбилеи компаний</div>
-          </article>
+        <div class="tech-stack">
+          <div>
+            <div class="tech-axis-label">Точка входа · Два способа выдать QR-код</div>
+            <div class="modes-grid">
+              <article class="mode-col is-accent">
+                <div class="mode-meta">
+                  <span>Персональный QR заранее</span>
+                  <span class="mode-scale">Бейджи · Настольные таблички</span>
+                </div>
+                <h3 class="mode-title">Система сразу узнаёт гостя и его отдел</h3>
+                <p class="mode-lead">
+                  Уникальный код печатается на именном бейдже или деревянном флажке стола ещё до начала события. При сканировании сразу открывается персональная страница участника с его ролью, отделом и индивидуальным блоком заданий.
+                </p>
+              </article>
 
-          <article class="audience-col">
-            <h3 class="audience-title">Свадьбы, юбилеи и сервис под ключ для ивент-агентств</h3>
-            <p class="audience-text">
-              На частных праздниках QR-механика превращает гостей в авторов живого мультфильма про пару, совместной песни или книги тостов. Для ивент-агентств мы подключаем решение под ключ — с брендингом заказчика, сценарием и полным сопровождением на площадке.
-            </p>
-            <div class="audience-tags">Свадьбы · Дни рождения · Частные приёмы · White-label для агентств</div>
-          </article>
+              <article class="mode-col">
+                <div class="mode-meta">
+                  <span>Общий QR-код события</span>
+                  <span class="mode-scale">Стойка в зале · Главный экран</span>
+                </div>
+                <h3 class="mode-title">Один код на зал + быстрая персонализация</h3>
+                <p class="mode-lead">
+                  Гости сканируют общий QR на стойке у входа или со сцены, за пару секунд указывают имя и отдел — и тут же попадают в свой личный кабинет события прямо в браузере смартфона.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div>
+            <div class="tech-axis-label">Формат участия в конечном результате · От 30 до 500+ гостей</div>
+            <div class="modes-grid">
+              <article class="mode-col is-accent">
+                <div class="mode-meta">
+                  <span>Индивидуальное участие</span>
+                  <span class="mode-scale">До ~150 гостей · Личный вклад</span>
+                </div>
+                <h3 class="mode-title">Каждый участник соавторствует от своего имени</h3>
+                <p class="mode-lead">
+                  В камерных и средних залах каждый гость действует самостоятельно: вносит собственные реплики, отвечает на персональные вопросы и видит свой прямой вклад в итоговый результат на экране.
+                </p>
+              </article>
+
+              <article class="mode-col">
+                <div class="mode-meta">
+                  <span>Групповое участие</span>
+                  <span class="mode-scale">150–500+ гостей · Отделы и столы</span>
+                </div>
+                <h3 class="mode-title">Командное сплочение без хаоса на большом экране</h3>
+                <p class="mode-lead">
+                  На масштабных форумах зал объединяется в группы по 10–25 человек: от отдела выступает выбранный представитель либо команда голосует внутри стола за лучшую идею. В итоге люди знакомятся за обсуждением, а экран остаётся чистым и динамичным.
+                </p>
+              </article>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- LIVE SCANNABLE QR VIDEO DEMO -->
+    <!-- 03. STEP-BY-STEP CARTOON EXAMPLE -->
+    <section class="qr-section" id="qr-steps">
+      <div class="container">
+        <div class="qr-section-head">
+          <div>
+            <div class="qr-kicker">03 · Разбор на примере «Аватар-синема»</div>
+            <h2 class="qr-section-title">Как рождается мультфильм события — шаг за шагом</h2>
+          </div>
+          <p class="qr-section-sub">
+            От первого наведения камеры до живой премьеры на главном экране проходит всего несколько минут синхронной работы зала.
+          </p>
+        </div>
+
+        <div class="steps-grid">
+          <article class="step-card">
+            <div class="step-media">
+              <img src="./assets/qr/qr_step_01_scan.jpg" alt="Шаг 1 — сканирование QR-кода камерой смартфона" loading="lazy">
+            </div>
+            <div class="step-num">Шаг 01 · Вход</div>
+            <h3 class="step-title">Сканирование QR-кода</h3>
+            <p class="step-desc">
+              Участник наводит камеру смартфона на персональный бейдж или QR-стойку и мгновенно открывает страницу события в браузере.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-media">
+              <img src="./assets/modules/mode_vip_qr_coaster.jpg" alt="Шаг 2 — создание узнаваемого аватара участника на экране телефона" loading="lazy">
+            </div>
+            <div class="step-num">Шаг 02 · Образ</div>
+            <h3 class="step-title">Создание аватара</h3>
+            <p class="step-desc">
+              Система формирует узнаваемого мультяшного персонажа, похожего на автора или представляющего его команду на экране.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-media">
+              <img src="./assets/qr/qr_step_03_text.jpg" alt="Шаг 3 — ввод реплики персонажа на смартфоне по сюжетной линии" loading="lazy">
+            </div>
+            <div class="step-num">Шаг 03 · Сценарий</div>
+            <h3 class="step-title">Реплика в линии сюжета</h3>
+            <p class="step-desc">
+              На экране смартфона открывается конкретная сцена — гость вписывает реплику или решение своего героя внутри заданного сюжета.
+            </p>
+          </article>
+
+          <article class="step-card">
+            <div class="step-media">
+              <img src="./assets/modules/sc_01_ai_cartoon_stage.jpg" alt="Шаг 4 — генерация и показ готового мультфильма на большом экране зала" loading="lazy">
+            </div>
+            <div class="step-num">Шаг 04 · Результат</div>
+            <h3 class="step-title">Генерация видео и премьера</h3>
+            <p class="step-desc">
+              Реплики всех героев собираются в единый мультфильм: зал смотрит показ на главном экране и тут же скачивает ролик себе.
+            </p>
+          </article>
+        </div>
+
+        <div class="story-callout">
+          <div>
+            <div class="story-callout-kicker">Ядро движка</div>
+            <div class="story-callout-title">Почему авторский сюжет — обязательная часть механики</div>
+          </div>
+          <p class="story-callout-text">
+            Такие механики не работают «в отрыве от жизни». Перед событием мы глубоко разбираем специфику компании, тему форума и внутренние смысловые «якори» — проекты, привычки, термины и живые шутки команды — и вшиваем их в строгую сюжетную линию. Благодаря этому реплики участников не рассыпаются в хаос, а складываются в цельную, узнаваемую историю именно про ваш коллектив.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04. LIVE RESULT DEMO & TRADITION CLOSING -->
     <section class="qr-demo-section" id="qr-video-demo">
       <div class="container">
         <div class="qr-demo-strip">
           <div>
-            <div class="qr-demo-kicker">Живой тест для показа коллегам и заказчику</div>
-            <h2 class="qr-demo-title">Скачайте короткий видеопример по QR-коду</h2>
+            <div class="qr-demo-kicker">Итоговый результат · Живой пример</div>
+            <h2 class="qr-demo-title">Посмотрите, какой мультфильм рождается в финале</h2>
             <p class="qr-demo-desc">
-              Наведите камеру смартфона на QR-код справа — откроется страница с видеопримером QR-механики, который можно сразу посмотреть на телефоне или скачать в галерею, чтобы показать команде и обсудить формат под ваше событие.
+              Наведите камеру смартфона на QR-код справа — откроется короткий видеопример реальной механики. Его можно сразу посмотреть на телефоне или скачать в галерею, чтобы показать команде и обсудить формат под ваше мероприятие.
             </p>
             <div class="qr-demo-actions">
               <a href="./assets/qr_cartoon_demo.mp4" download="ArtStroyDecor_QR_Cartoon_Demo.mp4" class="qr-link">
@@ -850,9 +1056,6 @@
               </a>
               <a href="./qr-demo.html" target="_blank" rel="noopener" class="qr-link qr-link-subtle">
                 Открыть видео в браузере <span aria-hidden="true">↗</span>
-              </a>
-              <a href="contact.html" class="qr-link qr-link-subtle">
-                Обсудить механику под событие <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
@@ -863,6 +1066,17 @@
             </a>
             <div class="qr-code-cap">Наведите камеру телефона</div>
           </div>
+        </div>
+
+        <div class="tradition-closing">
+          <div>
+            <div class="qr-kicker">Эффект в долгую</div>
+            <h2 class="tradition-title">Механика, которая может стать фирменной традицией</h2>
+            <p class="tradition-text">
+              Когда каждый корпоратив или форум оставляет свой мультфильм, общий трек или зафиксированный стратегический пульс, участники начинают ждать следующего выпуска заранее. Так разовая активность превращается в живую культуру компании, которую хочется продолжать из года в год.
+            </p>
+          </div>
+          <a href="contact.html" class="qr-link">Обсудить сценарий под ваше событие <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </section>
