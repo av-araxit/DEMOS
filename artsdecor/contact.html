@@ -377,7 +377,7 @@
                 <div class="map-title">Производственный цех и Московский хаб</div>
                 <div class="map-addr">г.о. Химки, пос. Подсобное хозяйство санатория им. Артёма · 1 800 м²</div>
               </div>
-              <a class="map-ext" href="https://yandex.ru/maps/?pt=37.2792,55.9797&z=14&l=map" target="_blank" rel="noopener">Яндекс Карты ↗</a>
+              <a class="map-ext" href="https://yandex.ru/maps/?pt=37.278619,55.978992&z=16&l=map" target="_blank" rel="noopener">Яндекс Карты ↗</a>
             </div>
             <div id="hubMap" aria-label="Карта расположения цеха АртСтройДекор в Химках"></div>
           </div>
@@ -488,7 +488,7 @@
     (function () {
       var el = document.getElementById('hubMap');
       if (!el || typeof L === 'undefined') return;
-      var coords = [55.9797, 37.2792];
+      var coords = [55.978992, 37.278619];
       var map = L.map(el, { scrollWheelZoom: false, attributionControl: false, zoomSnap: 0.25 }).setView([55.92, 37.38], 10.5);
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19
@@ -505,11 +505,11 @@
           '<strong style="font-weight:600;">АртСтройДекор</strong><br>' +
           'Химки, пос. Подсобное хозяйство санатория им. Артёма<br>' +
           '+7 (919) 771-53-93<br>' +
-          '<a href="https://yandex.ru/maps/?pt=37.2792,55.9797&z=15&l=map" target="_blank" rel="noopener" style="color:#b45309; text-decoration:none; display:inline-block; margin-top:4px;">Построить маршрут →</a>' +
+          '<a href="https://yandex.ru/maps/?pt=37.278619,55.978992&z=16&l=map" target="_blank" rel="noopener" style="color:#b45309; text-decoration:none; display:inline-block; margin-top:4px;">Построить маршрут →</a>' +
         '</div>'
       );
       marker.on('click', function () {
-        map.flyTo(coords, 14, { duration: 0.65 });
+        map.flyTo(coords, 16, { duration: 0.65 });
       });
     })();
   </script>
