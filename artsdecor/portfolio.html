@@ -212,14 +212,8 @@
 
     .case-foot {
       margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--divider);
-      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: flex-start; gap: 20px; flex-wrap: wrap;
     }
-    .case-back-btn {
-      background: transparent; border: 0; border-bottom: 1.4px solid #475569; padding: 0 2px 6px;
-      color: var(--text-secondary); font-family: var(--font-sans); font-size: 14px; font-weight: 400;
-      cursor: pointer; transition: color 0.14s ease, border-color 0.14s ease;
-    }
-    .case-back-btn:hover { color: var(--text-primary); border-bottom-color: var(--amber); }
 
     /* Fullscreen Lightbox Carousel */
     .lb-overlay {
@@ -356,7 +350,6 @@
 
       <div class="case-foot">
         <a href="contact.html" class="btn-primary">Обсудить похожую застройку</a>
-        <button type="button" class="case-back-btn" id="caseBackBtn">← Закрыть и вернуться к списку</button>
       </div>
     </div>
   </div>
@@ -776,7 +769,6 @@
     }
 
     document.getElementById('storyClose').addEventListener('click', closeStory);
-    document.getElementById('caseBackBtn').addEventListener('click', closeStory);
 
     document.getElementById('lbClose').addEventListener('click', closeLightbox);
     document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIdx - 1));
