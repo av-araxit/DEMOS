@@ -1206,36 +1206,6 @@
     }
 
     /* DARK MODULES CATALOG & QR CARTOON SHOWCASE */
-    .cat-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .cat-btn {
-      height: 30px;
-      padding: 0 12px;
-      border-radius: 7px;
-      border: 0;
-      background: var(--surface-2);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-
-    .cat-btn:hover {
-      background: var(--surface-3-hover);
-      color: var(--text-primary);
-    }
-
-    .cat-btn.active {
-      background: #f8fafc;
-      color: #1e293b;
-    }
-
     .cat-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -2049,15 +2019,6 @@
           <a href="#design-studio" class="catalog-jump-btn" id="jumpToStudioBtn">Сгенерировать эскиз вашей зоны</a>
         </div>
 
-        <div class="cat-filters" role="group" aria-label="Фильтр модулей по зонам">
-          <button type="button" class="cat-btn active" data-cat="all">Все 18 модулей</button>
-          <button type="button" class="cat-btn" data-cat="stage">01. Сцены и демо</button>
-          <button type="button" class="cat-btn" data-cat="pods">02. Мини-дворики и хабы</button>
-          <button type="button" class="cat-btn" data-cat="coffee">03. Кофе и USB-C 65W</button>
-          <button type="button" class="cat-btn" data-cat="nav">04. Навигация и Air Lounge</button>
-          <button type="button" class="cat-btn" data-cat="merch">05. Мерч, флешки и Git-стенд</button>
-        </div>
-
         <div class="cat-grid" id="modules-grid">
           <!-- 01. Сцены и демо -->
           <article class="mod-card" data-cat="stage">
@@ -2334,27 +2295,6 @@
   </footer>
 
   <script>
-    // Filter catalog by zone
-    (() => {
-      const catBtns = document.querySelectorAll('.cat-btn');
-      const modCards = document.querySelectorAll('.mod-card');
-      catBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const cat = btn.dataset.cat;
-          catBtns.forEach((b) => {
-            const isActive = b === btn;
-            b.classList.toggle('active', isActive);
-            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
-          });
-          modCards.forEach((c) => {
-            const shouldHide = cat !== 'all' && c.dataset.cat !== cat;
-            c.hidden = shouldHide;
-            c.classList.toggle('is-hidden', shouldHide);
-          });
-        });
-      });
-    })();
-
     // AI Concept Generator Tablet + Calculation Modal + Integration with Agent Zhora
     (() => {
       // URL вашего Cloudflare Worker (Google Nano Banana)
