@@ -7,7 +7,109 @@
   const ASSISTANT_NAME = 'Агент Жора';
   const DOT_SVG = '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;flex:none;" aria-hidden="true"></span>';
 
+  // Единая строгая валидация имени и контакта (телефон / Telegram / email) для всех форм сайта
+  const validateName = (raw) => {
+    const text = String(raw || '').replace(/\s+/g, ' ').trim();
+    if (!text) return { ok: false, msg: 'Пожалуйста, укажите ваше имя.' };
+    if (text.length < 2 || text.length > 60) {
+      return { ok: false, msg: 'Имя должно содержать от 2 до 60 символов.' };
+    }
+    if (!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\s.'’\-]*$/.test(text)) {
+      return { ok: false, msg: 'Укажите корректное имя — только буквы, без цифр и посторонних символов.' };
+    }
+    const letters = (text.match(/[А-Яа-яЁёA-Za-z]/g) || []).join('');
+    if (letters.length < 2 || /^([А-Яа-яЁёA-Za-z])\1{2,}$/i.test(letters)) {
+      return { ok: false, msg: 'Похоже, имя заполнено некорректно — укажите настоящее имя.' };
+    }
+    return { ok: true, value: text };
+  };
+
+  const validateContact = (raw) => {
+    const text = String(raw || '').trim();
+    if (!text) return { ok: false, msg: 'Пожалуйста, укажите номер телефона или Telegram.' };
+
+    // 1. Telegram (@username или t.me/username)
+    if (text.startsWith('@') || /(?:^|\s)(?:https?:\/\/)?t\.me\//i.test(text)) {
+      const m = text.match(/^(?:@|(?:https?:\/\/)?t\.me\/)([A-Za-z][A-Za-z0-9_]{3,31})$/i);
+      if (m) return { ok: true, type: 'telegram', value: '@' + m[1] };
+      return {
+        ok: false,
+        msg: 'Ник в Telegram должен начинаться с @ и содержать от 4 латинских букв, цифр или «_».'
+      };
+    }
+
+    // 2. Email (если указан символ @ в середине)
+    if (text.includes('@')) {
+      if (/^[^\s@]+@[^\s@]+\.[A-Za-zА-Яа-яЁё]{2,}$/.test(text)) {
+        return { ok: true, type: 'email', value: text };
+      }
+      return {
+        ok: false,
+        msg: 'Проверьте адрес электронной почты (например, name@company.ru) или укажите телефон.'
+      };
+    }
+
+    // 3. Телефон в свободном формате (только допустимые символы номера, реальное число цифр)
+    if (!/^[+\d\s()\-]+$/.test(text)) {
+      return {
+        ok: false,
+        msg: 'Номер телефона не должен содержать букв и посторонних символов. Введите номер (например, +7 999 000-00-00) или @username в Telegram.'
+      };
+    }
+    const digits = text.replace(/\D/g, '');
+    const hasPlus = text.startsWith('+');
+    const isSameDigits = /^(\d)\1+$/.test(digits);
+    const isFakeSeq = /^(?:0123456789|1234567890|9876543210|71234567890|81234567890|70000000000|80000000000)$/.test(digits);
+    const isValidRu11 = digits.length === 11 && (digits[0] === '7' || digits[0] === '8');
+    const isValidRu10 = digits.length === 10 && /^[3489]/.test(digits[0]);
+    const isValidIntl = hasPlus && digits.length >= 10 && digits.length <= 15 && digits[0] !== '7' && digits[0] !== '8';
+
+    if ((isValidRu11 || isValidRu10 || isValidIntl) && !isSameDigits && !isFakeSeq) {
+      return { ok: true, type: 'phone', value: text };
+    }
+    if (digits.length < 10) {
+      return {
+        ok: false,
+        msg: 'В номере телефона не хватает цифр — укажите номер целиком (например, +7 999 000-00-00).'
+      };
+    }
+    return {
+      ok: false,
+      msg: 'Похоже, номер телефона указан с ошибкой — проверьте цифры или укажите @username в Telegram.'
+    };
+  };
+
+  const validateLeadForm = (nameEl, phoneEl, consentEl) => {
+    [nameEl, phoneEl].forEach((el) => el && el.classList.remove('ad-field-err'));
+    const nRes = validateName(nameEl ? nameEl.value : '');
+    if (!nRes.ok) {
+      if (nameEl) { nameEl.classList.add('ad-field-err'); nameEl.focus(); }
+      return nRes;
+    }
+    const cRes = validateContact(phoneEl ? phoneEl.value : '');
+    if (!cRes.ok) {
+      if (phoneEl) { phoneEl.classList.add('ad-field-err'); phoneEl.focus(); }
+      return cRes;
+    }
+    if (consentEl && !consentEl.checked) {
+      consentEl.focus();
+      return { ok: false, msg: 'Пожалуйста, подтвердите согласие на обработку персональных данных.' };
+    }
+    return { ok: true, name: nRes.value, contact: cRes.value, contactType: cRes.type };
+  };
+
+  window.ArtsDecorValidate = { validateName, validateContact, validateLeadForm };
+  document.addEventListener('input', (e) => {
+    if (e.target && e.target.classList && e.target.classList.contains('ad-field-err')) {
+      e.target.classList.remove('ad-field-err');
+    }
+  });
+
   const css = `
+    .ad-field-err {
+      border-color: #ef4444 !important;
+      box-shadow: 0 0 0 1px rgba(239, 68, 68, 0.35) !important;
+    }
     #ad-chat-box, #ad-chat-box *, #ad-chat-box *::before, #ad-chat-box *::after {
       box-sizing: border-box;
     }

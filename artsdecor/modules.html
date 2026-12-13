@@ -3331,20 +3331,18 @@
 
       calcForm.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = calcName.value.trim();
-        const phone = calcPhone.value.trim();
+        const consentEl = document.getElementById('calcConsent');
+        const check = window.ArtsDecorValidate
+          ? window.ArtsDecorValidate.validateLeadForm(calcName, calcPhone, consentEl)
+          : { ok: Boolean(calcName.value.trim() && calcPhone.value.trim() && consentEl.checked), msg: 'Проверьте заполнение полей.' };
+        if (!check.ok) {
+          calcStatus.className = 'calc-status err';
+          calcStatus.textContent = check.msg;
+          return;
+        }
+        const name = check.name;
+        const phone = check.contact;
         const desc = calcDesc.value.trim();
-        const consent = document.getElementById('calcConsent').checked;
-        if (!name || !phone) {
-          calcStatus.className = 'calc-status err';
-          calcStatus.textContent = 'Пожалуйста, укажите имя и телефон или Telegram.';
-          return;
-        }
-        if (!consent) {
-          calcStatus.className = 'calc-status err';
-          calcStatus.textContent = 'Пожалуйста, подтвердите согласие на обработку персональных данных.';
-          return;
-        }
         saveContact(name, phone);
         let v = activeIdx >= 0 ? variants[activeIdx] : null;
         if (!v && activePreset) {
@@ -3395,6 +3393,6 @@
       updateSentSummary();
     })();
   </script>
-  <script src="./assistant.js?v=7"></script>
+  <script src="./assistant.js?v=8"></script>
 </body>
 </html>

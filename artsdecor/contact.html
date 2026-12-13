@@ -514,17 +514,15 @@
       dropzone.addEventListener('drop', (e) => { e.preventDefault(); dropzone.classList.remove('dragover'); if (e.dataTransfer?.files?.length) add(e.dataTransfer.files); });
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const n = document.getElementById('cfName').value.trim();
-        const p = document.getElementById('cfPhone').value.trim();
-        const consent = document.getElementById('cfConsent').checked;
-        if (!n || !p) {
+        const nameEl = document.getElementById('cfName');
+        const phoneEl = document.getElementById('cfPhone');
+        const consentEl = document.getElementById('cfConsent');
+        const v = window.ArtsDecorValidate
+          ? window.ArtsDecorValidate.validateLeadForm(nameEl, phoneEl, consentEl)
+          : { ok: Boolean(nameEl.value.trim() && phoneEl.value.trim() && consentEl.checked), msg: 'Проверьте заполнение полей.' };
+        if (!v.ok) {
           statusEl.className = 'form-status err';
-          statusEl.textContent = 'Пожалуйста, укажите имя и телефон или Telegram.';
-          return;
-        }
-        if (!consent) {
-          statusEl.className = 'form-status err';
-          statusEl.textContent = 'Пожалуйста, подтвердите согласие на обработку персональных данных.';
+          statusEl.textContent = v.msg;
           return;
         }
         statusEl.className = 'form-status';
@@ -591,6 +589,6 @@
       }
     })();
   </script>
-  <script src="./assistant.js?v=7"></script>
+  <script src="./assistant.js?v=8"></script>
 </body>
 </html>

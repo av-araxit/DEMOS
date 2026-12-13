@@ -776,17 +776,15 @@
 
       form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const name = document.getElementById('fbName').value.trim();
-        const phone = document.getElementById('fbPhone').value.trim();
-        const consent = document.getElementById('fbConsent').checked;
-        if (!name || !phone) {
+        const nameEl = document.getElementById('fbName');
+        const phoneEl = document.getElementById('fbPhone');
+        const consentEl = document.getElementById('fbConsent');
+        const v = window.ArtsDecorValidate
+          ? window.ArtsDecorValidate.validateLeadForm(nameEl, phoneEl, consentEl)
+          : { ok: Boolean(nameEl.value.trim() && phoneEl.value.trim() && consentEl.checked), msg: 'Проверьте заполнение полей.' };
+        if (!v.ok) {
           statusEl.className = 'form-status err';
-          statusEl.textContent = 'Пожалуйста, укажите имя и телефон или Telegram.';
-          return;
-        }
-        if (!consent) {
-          statusEl.className = 'form-status err';
-          statusEl.textContent = 'Пожалуйста, подтвердите согласие на обработку персональных данных.';
+          statusEl.textContent = v.msg;
           return;
         }
         const filesNote = attachedFiles.length ? ` (прикреплено файлов: ${attachedFiles.length})` : '';
@@ -798,6 +796,6 @@
       });
     })();
   </script>
-  <script src="./assistant.js?v=7"></script>
+  <script src="./assistant.js?v=8"></script>
 </body>
 </html>
