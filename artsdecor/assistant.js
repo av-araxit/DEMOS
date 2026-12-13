@@ -106,7 +106,7 @@
     }
     .ad-ch-form button:hover { background: #2563eb; }
 
-    /* Mobile Hamburger Menu (all pages <= 860px) */
+    /* Mobile Hamburger Menu (all pages <= 960px) */
     .ad-nav-toggle {
       display: none;
       align-items: center;
@@ -128,7 +128,7 @@
       color: #ffffff;
     }
     .ad-nav-toggle svg { display: block; }
-    @media (max-width: 860px) {
+    @media (max-width: 960px) {
       .site-header {
         position: sticky;
         top: 0;
