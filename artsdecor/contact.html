@@ -149,6 +149,16 @@
     .btn-primary:hover { color: var(--amber); border-bottom-color: #fbbf24; }
     .form-status { font-size: 13px; color: var(--amber); min-height: 18px; }
     .form-status.err { color: #ef4444; }
+    .consent-row {
+      display: flex; align-items: flex-start; gap: 9px;
+      font-size: 12.2px; line-height: 1.45; color: var(--text-muted); cursor: pointer;
+    }
+    .consent-row input[type="checkbox"] {
+      width: 15px; height: 15px; margin-top: 2px; flex: none;
+      accent-color: var(--amber); cursor: pointer;
+    }
+    .consent-row a { color: var(--text-secondary); text-decoration: none; border-bottom: 1px solid rgba(245, 158, 11, 0.45); transition: color 0.14s ease, border-color 0.14s ease; }
+    .consent-row a:hover { color: var(--amber); border-bottom-color: var(--amber); }
 
     /* Map Card */
     .map-card {
@@ -194,8 +204,10 @@
     .footer-left { display: flex; flex-direction: column; gap: 8px; }
     .footer-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
     .footer-logo-svg { height: 22px; width: auto; display: block; opacity: 0.92; }
+    .footer-meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
     .footer-lab-link { font-size: 12.5px; color: var(--text-muted); text-decoration: none; transition: color 0.14s ease; }
     .footer-lab-link:hover { color: var(--text-primary); }
+    .footer-dot { color: var(--text-muted); opacity: 0.5; font-size: 12px; }
     .footer-contacts-col { display: grid; grid-template-columns: auto auto; gap: 5px 24px; justify-content: end; }
     .footer-contacts-col a { font-size: 13px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; transition: color 0.14s ease; }
     .footer-contacts-col a:hover { color: var(--text-primary); }
@@ -370,6 +382,10 @@
               </div>
               <div class="file-list" id="fileList" style="margin-top:8px;"></div>
             </div>
+            <label class="consent-row">
+              <input type="checkbox" id="cfConsent" required>
+              <span>Я даю согласие на обработку персональных данных в соответствии с <a href="privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span>
+            </label>
             <div>
               <button type="submit" class="btn-primary">Отправить</button>
             </div>
@@ -415,7 +431,11 @@
               <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
             </svg>
           </a>
-          <a href="../it-lab/index.html" class="footer-lab-link">IT-лаборатория Андрея Завьялова</a>
+          <div class="footer-meta-links">
+            <a href="../it-lab/index.html" class="footer-lab-link">IT-лаборатория Андрея Завьялова</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <a href="privacy.html" class="footer-lab-link">Политика обработки персональных данных</a>
+          </div>
         </div>
         <div class="footer-contacts-col">
           <a href="tel:+79197715393">+7 (919) 771-53-93</a>
@@ -496,9 +516,15 @@
         e.preventDefault();
         const n = document.getElementById('cfName').value.trim();
         const p = document.getElementById('cfPhone').value.trim();
+        const consent = document.getElementById('cfConsent').checked;
         if (!n || !p) {
           statusEl.className = 'form-status err';
           statusEl.textContent = 'Пожалуйста, укажите имя и телефон или Telegram.';
+          return;
+        }
+        if (!consent) {
+          statusEl.className = 'form-status err';
+          statusEl.textContent = 'Пожалуйста, подтвердите согласие на обработку персональных данных.';
           return;
         }
         statusEl.className = 'form-status';
