@@ -1084,7 +1084,8 @@
       position: relative;
       max-width: 1480px;
       margin: 0 auto;
-      height: clamp(320px, 34vw, 460px);
+      min-height: 440px;
+      height: clamp(440px, 38vw, 540px);
       overflow: hidden;
     }
 
@@ -1092,9 +1093,9 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      object-position: center 42%;
+      object-position: center 46%;
       display: block;
-      filter: contrast(1.04) saturate(1.05);
+      filter: brightness(1.06) contrast(1.04) saturate(1.06);
     }
 
     .hero-stage-media::after {
@@ -1103,19 +1104,28 @@
       inset: 0;
       pointer-events: none;
       background:
-        linear-gradient(180deg, #121417 0%, rgba(18, 20, 23, 0.12) 18%, rgba(18, 20, 23, 0.25) 50%, rgba(18, 20, 23, 0.92) 84%, #121417 100%),
-        linear-gradient(90deg, #121417 0%, rgba(18, 20, 23, 0) 14%, rgba(18, 20, 23, 0) 86%, #121417 100%);
+        linear-gradient(90deg, #121417 0%, rgba(18, 20, 23, 0.86) 24%, rgba(18, 20, 23, 0.42) 40%, rgba(18, 20, 23, 0) 52%, rgba(18, 20, 23, 0) 92%, #121417 100%),
+        linear-gradient(180deg, rgba(18, 20, 23, 0.22) 0%, transparent 14%, transparent 86%, #121417 100%);
     }
 
     .hero-stage-overlay {
-      position: relative;
+      position: absolute;
+      inset: 0;
       z-index: 2;
-      margin-top: clamp(-150px, -13vw, -95px);
-      padding-bottom: 34px;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-stage-overlay .container {
+      width: 100%;
     }
 
     .hero-stage-card {
-      max-width: 820px;
+      max-width: 520px;
+    }
+
+    .hero-stage-card .hero-actions {
+      margin-bottom: 0;
     }
 
     .hero-stage-card h1 {
@@ -1349,21 +1359,23 @@
     <!-- MAIN HERO SLIDE (Stone-loft construction showcase + slogan) -->
     <section class="hero-stage" aria-label="Главный слайд застройки IT-мероприятий">
       <div class="hero-stage-media">
-        <img src="./assets/artsdecor_hero_banner_v3.jpg" alt="Камерный монтаж сцены, экранов и световых конструкций АртСтройДекор" loading="eager">
-      </div>
-      <div class="container hero-stage-overlay">
-        <div class="hero-stage-card">
-          <div class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            <span>ЗАСТРОЙКА IT-СОБЫТИЙ · СОБСТВЕННЫЙ ЦЕХ В МОСКВЕ 1 800 М²</span>
-          </div>
-          <h1>Строим пространства<br>где рождаются смыслы</h1>
-          <p class="hero-lead">
-            Камерные и масштабные застройки для IT-конференций, клиентских дней и технофорумов: антибликовые Keynote-сцены, тихие акустические мини-дворики, столы с USB-C 65W и ночной монтаж за 6–8 часов.
-          </p>
-          <div class="hero-actions">
-            <a href="#calc" class="btn-primary">Рассчитать застройку по плану</a>
-            <a href="#catalog" class="btn-secondary">Каталог модулей застройки</a>
+        <img src="./assets/artsdecor_hero_banner_v4.jpg" alt="Камерный монтаж сцены, экранов и световых конструкций АртСтройДекор" loading="eager">
+        <div class="hero-stage-overlay">
+          <div class="container">
+            <div class="hero-stage-card">
+              <div class="eyebrow">
+                <span class="eyebrow-dot" aria-hidden="true"></span>
+                <span>ЗАСТРОЙКА IT-СОБЫТИЙ · СОБСТВЕННЫЙ ЦЕХ В МОСКВЕ 1 800 М²</span>
+              </div>
+              <h1>Строим пространства<br>где рождаются смыслы</h1>
+              <p class="hero-lead">
+                Камерные и масштабные застройки для IT-конференций, клиентских дней и технофорумов: антибликовые Keynote-сцены, тихие акустические мини-дворики, столы с USB-C 65W и ночной монтаж за 6–8 часов.
+              </p>
+              <div class="hero-actions">
+                <a href="#calc" class="btn-primary">Рассчитать застройку по плану</a>
+                <a href="#catalog" class="btn-secondary">Каталог модулей застройки</a>
+              </div>
+            </div>
           </div>
         </div>
       </div>
