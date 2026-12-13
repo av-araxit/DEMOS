@@ -549,14 +549,15 @@
       });
       var marker = L.marker(coords, { icon: icon }).addTo(map);
       marker.bindPopup(
-        '<div style="font-family:Inter,sans-serif; font-size:12.5px; line-height:1.48; color:#374151;">' +
+        '<div style="font-family:Inter,sans-serif; font-size:12.5px; line-height:1.45; color:#374151;">' +
           '<strong style="font-weight:600; color:#1f2937;">Арт Строй Декор</strong><br>' +
-          'г.о. Химки, пос. Подсобное хозяйство<br>' +
-          'санатория им. Артёма<br>' +
+          'г.о. Химки, пос. Подсобное<br>' +
+          'хозяйство санатория<br>' +
+          'им. Артёма<br>' +
           '+7 (919) 771-53-93<br>' +
           '<a href="https://yandex.ru/maps/?pt=37.278619,55.978992&z=16&l=map" target="_blank" rel="noopener" style="color:#374151; text-decoration:none; border-bottom:1px solid #f59e0b; display:inline-block; margin-top:4px;">Построить маршрут →</a>' +
         '</div>',
-        { maxWidth: 245, minWidth: 190 }
+        { maxWidth: 195, minWidth: 155 }
       );
       var isFlyingToMarker = false;
       var lastZoom = map.getZoom();
