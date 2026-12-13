@@ -1,4 +1,4 @@
-// Интерактивный чат-ассистент АртСтройДекор («Агент Жора», подключён к Gemini через Cloudflare Worker)
+// Интерактивный чат-ассистент Арт Строй Декор («Агент Жора», подключён к Gemini через Cloudflare Worker)
 (function () {
   if (document.getElementById('ad-chat-fab')) return;
 
@@ -407,7 +407,7 @@
       <button type="button" class="ad-ch-close" id="adChClose" aria-label="Закрыть">✕</button>
     </div>
     <div class="ad-ch-log" id="adChLog">
-      <div class="ad-msg bot">Привет! Я Жора, цифровой помощник АртСтройДекор. Опишите своими словами, какую зону, сцену или мебель вы хотите — помогу уточнить детали и собрать точный эскиз.</div>
+      <div class="ad-msg bot">Привет! Я Жора, цифровой помощник Арт Строй Декор. Опишите своими словами, какую зону, сцену или мебель вы хотите — помогу уточнить детали и собрать точный эскиз.</div>
     </div>
     <div class="ad-menu-bar">
       <button type="button" class="ad-menu-toggle" id="adMenuToggle" aria-expanded="false">☰ Быстрые вопросы ▴</button>
