@@ -1093,7 +1093,7 @@
     .hero-stage {
       position: relative;
       width: 100%;
-      background: var(--bg-canvas);
+      background: var(--surface-1);
       border-bottom: 1px solid var(--divider);
       overflow: hidden;
     }
@@ -1328,6 +1328,58 @@
       }
       .qr-card {
         grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        padding-inline: 18px;
+      }
+      .hero-stage-media {
+        height: auto;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        background: var(--surface-1);
+      }
+      .hero-stage-media img {
+        width: 100%;
+        height: 230px;
+        object-fit: cover;
+        object-position: 78% 45%;
+      }
+      .hero-stage-media::after {
+        inset: 0 0 auto 0;
+        height: 230px;
+        background: linear-gradient(180deg, rgba(24, 27, 33, 0.22) 0%, rgba(24, 27, 33, 0) 45%, #181b21 100%);
+      }
+      .hero-stage-overlay {
+        position: relative;
+        inset: auto;
+        padding: 16px 0 34px;
+        background: var(--surface-1);
+      }
+      .hero-stage-card {
+        max-width: 100%;
+      }
+      .hero-stage-card .eyebrow {
+        font-size: 11px;
+        line-height: 1.4;
+        margin-bottom: 12px;
+      }
+      .hero-stage-card h1 {
+        font-size: 28px;
+        line-height: 1.15;
+        text-shadow: none;
+      }
+      .hero-stage-card .hero-lead {
+        font-size: 14.5px;
+        line-height: 1.55;
+        margin-bottom: 22px;
+        color: #cbd5e1;
+      }
+      .hero-stage-card .hero-actions {
+        gap: 14px 22px;
       }
     }
   </style>
