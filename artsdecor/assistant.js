@@ -8,6 +8,9 @@
   const DOT_SVG = '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;flex:none;" aria-hidden="true"></span>';
 
   const css = `
+    #ad-chat-box, #ad-chat-box *, #ad-chat-box *::before, #ad-chat-box *::after {
+      box-sizing: border-box;
+    }
     #ad-chat-fab {
       position: fixed; right: 22px; bottom: 20px; z-index: 90;
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -44,7 +47,7 @@
     .ad-ch-close { border: 0; background: transparent; color: #cbd5e1; font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 5px; }
     .ad-ch-close:hover { background: #344466; color: #fff; }
     .ad-ch-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .ad-msg { max-width: 88%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; }
+    .ad-msg { max-width: 88%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
     .ad-msg.bot { align-self: flex-start; background: #283145; color: #f1f5f9; border: 1px solid #394663; }
     .ad-msg.bot.typing { color: #94a3b8; font-style: italic; }
     .ad-msg.usr { align-self: flex-end; background: #3b82f6; color: #ffffff; border: 0; }
@@ -94,15 +97,19 @@
     .ad-menu-item:hover { background: #334366; color: #ffffff; }
     .ad-menu-hint { font-size: 11px; color: #8a99b5; }
 
-    .ad-ch-form { display: flex; gap: 8px; padding: 10px 12px; background: #242d42; border-top: 1px solid #334263; }
-    .ad-ch-form input {
-      flex: 1; background: #161b26; border: 1px solid #3f4f73; border-radius: 7px;
-      padding: 9px 11px; color: #ffffff; font-size: 13px; outline: none;
+    .ad-ch-form { display: flex; align-items: flex-end; gap: 8px; padding: 10px 12px; background: #242d42; border-top: 1px solid #334263; }
+    .ad-ch-form textarea {
+      flex: 1; min-width: 0; min-height: 38px; max-height: 92px;
+      background: #161b26; border: 1px solid #3f4f73; border-radius: 7px;
+      padding: 9px 11px; color: #ffffff;
+      font-family: inherit; font-size: 13px; line-height: 1.35;
+      outline: none; resize: none; overflow-y: auto;
     }
-    .ad-ch-form input:focus { border-color: #60a5fa; }
+    .ad-ch-form textarea:focus { border-color: #60a5fa; }
     .ad-ch-form button {
-      border: 0; background: #3b82f6; color: #ffffff; font-size: 14px; font-weight: 600;
-      padding: 0 15px; border-radius: 7px; cursor: pointer; transition: background .14s ease;
+      flex: none; height: 38px; min-width: 44px;
+      border: 0; background: #3b82f6; color: #ffffff; font-size: 15px; font-weight: 600;
+      padding: 0 14px; border-radius: 7px; cursor: pointer; transition: background .14s ease;
     }
     .ad-ch-form button:hover { background: #2563eb; }
 
@@ -133,6 +140,14 @@
     }
     .ad-nav-toggle svg { display: block; width: 28px; height: 28px; }
     @media (max-width: 960px) {
+      html, body {
+        overflow-x: clip !important;
+        max-width: 100% !important;
+      }
+      /* Prevent iOS Safari auto-zoom when focusing any text field (<16px triggers page zoom) */
+      .ad-ch-form textarea {
+        font-size: 16px !important;
+      }
       .site-header {
         position: sticky;
         top: 0;
@@ -185,6 +200,44 @@
         height: 36px;
         font-size: 16px;
       }
+    }
+    @media (max-width: 640px) {
+      input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]),
+      textarea,
+      select {
+        font-size: 16px !important;
+      }
+      #ad-chat-fab {
+        right: 14px;
+        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 28px);
+      }
+      body.ad-chat-open #ad-chat-fab {
+        display: none !important;
+      }
+      #ad-chat-box {
+        left: 8px;
+        right: 8px;
+        width: auto;
+        max-width: calc(100vw - 16px);
+        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
+        height: min(76dvh, 540px);
+        max-height: calc(100dvh - 16px);
+        border-radius: 14px;
+        overscroll-behavior: contain;
+      }
+      .ad-ch-head { padding: 11px 13px; }
+      .ad-ch-log {
+        padding: 12px;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+      }
+      .ad-msg { max-width: 90%; font-size: 14px; }
+      .ad-menu-bar { padding: 6px 10px; }
+      .ad-menu-hint { display: none; }
+      .ad-ch-form { padding: 8px 10px; gap: 8px; }
+      .ad-ch-form textarea { min-height: 40px; padding: 9px 11px; }
+      .ad-ch-form button { height: 40px; min-width: 46px; }
     }
   `;
   const styleEl = document.createElement('style');
@@ -264,19 +317,75 @@
         <button type="button" class="ad-menu-item" data-q="Как связаться с руководителем проекта Натальей?">Контакты Натальи</button>
       </div>
     </div>
-    <form class="ad-ch-form" id="adChForm">
-      <input id="adChInp" type="text" placeholder="Опишите идею или задайте вопрос…" autocomplete="off">
-      <button type="submit">→</button>
-    </form>
+    <div class="ad-ch-form" id="adChForm">
+      <textarea id="adChInp" rows="1" placeholder="Опишите идею или задайте вопрос…" autocomplete="off" autocorrect="on" autocapitalize="sentences" spellcheck="true" enterkeyhint="send" data-form-type="other" data-lpignore="true"></textarea>
+      <button type="button" id="adChSend" aria-label="Отправить">→</button>
+    </div>
   `;
   document.body.appendChild(box);
 
   const log = document.getElementById('adChLog');
   const inp = document.getElementById('adChInp');
-  const form = document.getElementById('adChForm');
+  const sendBtn = document.getElementById('adChSend');
   const closeBtn = document.getElementById('adChClose');
   const menuToggle = document.getElementById('adMenuToggle');
   const menuPopup = document.getElementById('adMenuPopup');
+
+  const isMobileChat = () => window.matchMedia('(max-width: 640px)').matches;
+  const resetBoxViewport = () => {
+    box.style.top = '';
+    box.style.bottom = '';
+    box.style.left = '';
+    box.style.right = '';
+    box.style.width = '';
+    box.style.height = '';
+    box.style.maxHeight = '';
+  };
+  const syncMobileViewport = () => {
+    if (!box.classList.contains('open') || !isMobileChat()) {
+      resetBoxViewport();
+      return;
+    }
+    const vv = window.visualViewport;
+    if (!vv) {
+      resetBoxViewport();
+      return;
+    }
+    const pad = 8;
+    const availW = Math.max(260, Math.floor(vv.width - pad * 2));
+    const availH = Math.max(220, Math.floor(vv.height - pad * 2));
+    const keyboardOpen = vv.height < window.innerHeight - 100;
+    if (keyboardOpen) {
+      box.style.left = Math.round(vv.offsetLeft + pad) + 'px';
+      box.style.right = 'auto';
+      box.style.width = availW + 'px';
+      box.style.top = Math.round(vv.offsetTop + pad) + 'px';
+      box.style.bottom = 'auto';
+      box.style.height = availH + 'px';
+      box.style.maxHeight = availH + 'px';
+      log.scrollTop = log.scrollHeight;
+    } else {
+      resetBoxViewport();
+    }
+  };
+  const setChatOpen = (open) => {
+    box.classList.toggle('open', open);
+    document.body.classList.toggle('ad-chat-open', open);
+    if (!open) {
+      setMenuOpen(false);
+      inp.blur();
+      resetBoxViewport();
+    } else {
+      syncMobileViewport();
+      if (!isMobileChat() && !window.matchMedia('(pointer: coarse)').matches) {
+        inp.focus();
+      }
+    }
+  };
+  const autoResizeInput = () => {
+    inp.style.height = 'auto';
+    inp.style.height = Math.min(92, Math.max(38, inp.scrollHeight)) + 'px';
+  };
 
   const chatHistory = [];
   let isWaiting = false;
@@ -326,7 +435,7 @@
         btn.textContent = 'Нажмите сюда для генерации картинки';
         btn.addEventListener('click', () => {
           if (window.ArtsDecorStudio && typeof window.ArtsDecorStudio.openWithPrompt === 'function') {
-            box.classList.remove('open');
+            setChatOpen(false);
             window.ArtsDecorStudio.openWithPrompt(payload.studioPrompt);
           } else {
             window.location.href = './modules.html?prompt=' + encodeURIComponent(payload.studioPrompt) + '#design-studio';
@@ -415,19 +524,40 @@
     addMsg(botPayload, 'bot');
   };
 
-  fab.addEventListener('click', () => {
-    box.classList.toggle('open');
-    if (box.classList.contains('open')) inp.focus();
-  });
-  closeBtn.addEventListener('click', () => {
-    setMenuOpen(false);
-    box.classList.remove('open');
-  });
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
+  const submitInput = () => {
     const v = inp.value.trim();
     if (!v) return;
     inp.value = '';
+    autoResizeInput();
     send(v);
+  };
+
+  fab.addEventListener('click', () => {
+    setChatOpen(!box.classList.contains('open'));
   });
+  closeBtn.addEventListener('click', () => {
+    setChatOpen(false);
+  });
+  sendBtn.addEventListener('click', submitInput);
+  inp.addEventListener('input', autoResizeInput);
+  inp.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      submitInput();
+    }
+  });
+  inp.addEventListener('focus', () => {
+    if (isMobileChat()) {
+      setTimeout(syncMobileViewport, 60);
+      setTimeout(syncMobileViewport, 280);
+    }
+  });
+  inp.addEventListener('blur', () => {
+    if (isMobileChat()) setTimeout(syncMobileViewport, 120);
+  });
+  if (window.visualViewport) {
+    window.visualViewport.addEventListener('resize', syncMobileViewport);
+    window.visualViewport.addEventListener('scroll', syncMobileViewport);
+  }
+  window.addEventListener('resize', syncMobileViewport);
 })();
