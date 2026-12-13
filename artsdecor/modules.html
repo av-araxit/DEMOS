@@ -1479,7 +1479,7 @@
       outline: none;
       transition: border-color 0.14s ease;
     }
-    .studio-textarea { min-height: 112px; resize: vertical; }
+    .studio-textarea { min-height: 112px; max-height: 440px; resize: vertical; overflow-y: auto; transition: border-color 0.14s ease, height 0.12s ease; }
     .studio-textarea:focus,
     .studio-input:focus { border-color: var(--accent); }
 
@@ -2373,6 +2373,16 @@
       const refClear = document.getElementById('refClear');
 
       const promptEl = document.getElementById('studioPrompt');
+      const autoSizePrompt = () => {
+        if (!promptEl) return;
+        promptEl.style.height = 'auto';
+        const contentH = promptEl.scrollHeight;
+        // Всегда оставляем ~2 свободные строчки запаса (+36px), чтобы было видно, что дописывается
+        const targetH = Math.min(Math.max(112, contentH + 36), 440);
+        promptEl.style.height = targetH + 'px';
+      };
+      promptEl.addEventListener('input', autoSizePrompt);
+      window.addEventListener('resize', autoSizePrompt);
       const chipsWrap = document.getElementById('studioChips');
       const genBtn = document.getElementById('studioGenBtn');
       const emptyEl = document.getElementById('studioEmpty');
@@ -2800,12 +2810,14 @@
 
           // Автоматически генерируем описание загруженного фото и вставляем в «Опишите проект или идею»
           promptEl.value = '';
+          autoSizePrompt();
           promptEl.placeholder = 'Анализируем загруженное фото и составляем описание…';
           const autoDesc = await describeUploadedPhoto(refDataUrl);
           if (mySeq !== refUploadSeq) return;
           promptEl.placeholder = 'Например: камерная сцена на 60 гостей, тёмное дерево, мягкий тёплый свет, экран без бликов и зона нетворкинга с кофе…';
           if (autoDesc) {
             promptEl.value = autoDesc;
+            autoSizePrompt();
             if (activePreset && activePreset.isUserRef) {
               activePreset.prompt = autoDesc;
               activePreset.displayPrompt = autoDesc;
@@ -2864,6 +2876,7 @@
 
         chipsWrap.querySelectorAll('.studio-chip').forEach((b) => b.classList.toggle('active', b === chipBtn));
         promptEl.value = promptText;
+        autoSizePrompt();
 
         if (imgSrc) {
           activeIdx = -1;
@@ -3068,6 +3081,7 @@
         resultImg.classList.add('visible');
         // Синхронизируем поле описания с конкретной выбранной генерацией и её правками
         promptEl.value = v.displayPrompt || v.fullPrompt || v.prompt || '';
+        autoSizePrompt();
         badgeEl.textContent = `Вариант #${v.id}${v.edits.length ? ` · правок: ${v.edits.length}` : ''}${v.sent ? ' · ✓ в расчёте' : ''}`;
         badgeEl.classList.add('visible');
         // Крестик удаления доступен ТОЛЬКО пока вариант ещё не отправлен в расчёт
@@ -3321,7 +3335,10 @@
       window.ArtsDecorStudio = {
         openWithPrompt(text) {
           const clean = String(text || '').trim();
-          if (clean) promptEl.value = clean;
+          if (clean) {
+            promptEl.value = clean;
+            autoSizePrompt();
+          }
           document.getElementById('design-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
           setTimeout(() => generateConcept(''), 320);
         }
