@@ -2024,7 +2024,7 @@
 
             <div class="studio-gen-row">
               <button type="button" class="btn-primary" id="studioGenBtn">Сгенерировать</button>
-              <span class="studio-mode-note" id="studioModeNote">Интерактивный прототип · готов к FLUX API</span>
+              <span class="studio-mode-note" id="studioModeNote">Google Nano Banana · живая генерация</span>
             </div>
           </div>
 
@@ -2170,8 +2170,12 @@
 
     // AI Concept Generator Tablet + Calculation Modal + Integration with Agent Zhora
     (() => {
+      // URL вашего Cloudflare Worker (Google Nano Banana)
+      window.ARTSDECOR_GEN_ENDPOINT = window.ARTSDECOR_GEN_ENDPOINT || 'https://artsdecor-studio.av-araxit.workers.dev';
+
       const CONTACT_KEY = 'artsdecor_client_contact_v1';
       const SENT_KEY = 'artsdecor_sent_concepts_v1';
+      const modeNoteEl = document.getElementById('studioModeNote');
 
       const refDropzone = document.getElementById('refDropzone');
       const refFileInput = document.getElementById('refFileInput');
@@ -2282,12 +2286,28 @@
         }
       };
 
-      // Reference image handling (file input, drag-drop, Ctrl+V paste)
+      // Reference image handling (file input, drag-drop, Ctrl+V paste) with gentle resize to <=1280px
+      const downscaleDataUrl = (rawUrl) => new Promise((resolve) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxSide = 1280;
+          let w = img.width, h = img.height;
+          if (w <= maxSide && h <= maxSide) return resolve(rawUrl);
+          const ratio = Math.min(maxSide / w, maxSide / h);
+          w = Math.round(w * ratio); h = Math.round(h * ratio);
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          try { resolve(c.toDataURL('image/jpeg', 0.86)); } catch { resolve(rawUrl); }
+        };
+        img.onerror = () => resolve(rawUrl);
+        img.src = rawUrl;
+      });
       const setRefImage = (file) => {
         if (!file || !file.type.startsWith('image/')) return;
         const reader = new FileReader();
-        reader.onload = () => {
-          refDataUrl = String(reader.result || '');
+        reader.onload = async () => {
+          refDataUrl = await downscaleDataUrl(String(reader.result || ''));
           refFileName = file.name || 'Вставлено из буфера';
           refThumbBox.innerHTML = `<img src="${refDataUrl}" alt="Референс">`;
           refTitle.textContent = refFileName;
@@ -2474,29 +2494,47 @@
         loaderText.textContent = editNote ? 'Применяем ваши правки к концепту…' : 'Анализируем описание и референс…';
 
         const stepTimer = setTimeout(() => {
-          loaderText.textContent = 'Выстраиваем геометрию, материалы и свет…';
-        }, 450);
+          loaderText.textContent = 'Нейросеть строит архитектуру, материалы и свет…';
+        }, 1200);
 
         try {
-          let generated;
-          // Production hook: if backend proxy endpoint (FLUX / Gemini Image) is configured, call it directly
+          let generated = null;
+          let usedLive = false;
+
           if (window.ARTSDECOR_GEN_ENDPOINT) {
-            const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                prompt: fullPrompt,
-                editNote,
-                referenceDataUrl: refDataUrl || null,
-                seed: Date.now()
-              })
-            });
-            if (!resp.ok) throw new Error('API ' + resp.status);
-            const data = await resp.json();
-            generated = { dataUrl: data.imageUrl || data.dataUrl, srcFallback: data.imageUrl || '' };
-          } else {
-            await new Promise((r) => setTimeout(r, 850));
+            try {
+              const prevDataUrl = (editNote && prev && /^data:image\//.test(prev.dataUrl)) ? prev.dataUrl : null;
+              const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  prompt: fullPrompt,
+                  editNote,
+                  referenceDataUrl: refDataUrl || null,
+                  previousImageDataUrl: prevDataUrl,
+                  seed: Date.now()
+                })
+              });
+              const data = await resp.json().catch(() => ({}));
+              if (resp.status === 429) {
+                sentSummaryEl.textContent = data.error || 'Достигнут временный лимит генераций. Попробуйте позже.';
+                return;
+              }
+              if (resp.ok && (data.dataUrl || data.imageUrl)) {
+                generated = { dataUrl: data.dataUrl || data.imageUrl, srcFallback: data.imageUrl || '' };
+                usedLive = true;
+                if (modeNoteEl) {
+                  const rem = typeof data.remaining === 'number' ? ` · осталось ${data.remaining}/ч` : '';
+                  modeNoteEl.textContent = `Google Nano Banana · живая генерация${rem}`;
+                }
+              }
+            } catch {}
+          }
+
+          if (!generated) {
+            await new Promise((r) => setTimeout(r, 650));
             generated = await renderDemoConcept(fullPrompt, genCounter);
+            if (modeNoteEl) modeNoteEl.textContent = 'Демо-режим · подключите воркер artsdecor-studio';
           }
 
           genCounter += 1;
@@ -2508,6 +2546,7 @@
             edits,
             fullPrompt,
             hasRef: Boolean(refDataUrl),
+            live: usedLive,
             sent: false
           });
           selectVariant(variants.length - 1);
