@@ -2667,7 +2667,7 @@
           editApply.disabled = false;
           if (modeNoteEl) {
             modeNoteEl.className = 'studio-mode-note warn';
-            modeNoteEl.textContent = 'Осталась одна генерация';
+            modeNoteEl.textContent = 'Осталась 1 генерация';
           }
         } else {
           limitExhausted = false;
@@ -2675,7 +2675,7 @@
           editApply.disabled = false;
           if (modeNoteEl) {
             modeNoteEl.className = 'studio-mode-note';
-            modeNoteEl.textContent = '';
+            modeNoteEl.textContent = `Осталось генераций: ${remaining}`;
           }
         }
       };
