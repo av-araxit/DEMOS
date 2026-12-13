@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Портфолио — АртСтройДекор · 8 реализованных проектов</title>
+  <meta name="description" content="Портфолио АртСтройДекор: реальные застройки для YANDEX, К2тех, ORION Digital Race, Tech2b Conf, СЛЗ, Ростелеком, Клиентский день и Слияние технологий.">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <style>
+    :root {
+      color-scheme: dark;
+      --surface-1: #181b21;
+      --surface-2: #20242c;
+      --surface-3: #252a34;
+      --surface-3-hover: #2d3340;
+      --text-primary: #f1f5f9;
+      --text-secondary: #b6bfcc;
+      --text-muted: #8a94a6;
+      --accent: #3b82f6;
+      --amber: #f59e0b;
+      --divider: #2e3440;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
+      --container: 1240px;
+      --radius-btn: 7px;
+      --radius-card: 8px;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: var(--surface-1); color: var(--text-primary); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+    @media (min-width: 1400px) { html { zoom: 1.2; } }
+    @media (min-width: 1180px) and (max-width: 1399px) { html { zoom: 1.12; } }
+    body { background: var(--surface-1); min-height: 100vh; display: flex; flex-direction: column; }
+    body.modal-open { overflow: hidden; }
+    main { flex: 1; }
+    .container { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
+
+    /* Unified Header */
+    .site-header { position: sticky; top: 0; z-index: 40; background-color: rgba(24, 27, 33, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--divider); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+    .brand-link { display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
+    .brand-svg { height: 30px; width: auto; display: block; flex: none; }
+    .main-nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .btn-ui {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 28px; padding: 4px 10px 5px 10px; border: 0; outline: none; box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: transparent; color: var(--text-secondary);
+      font-family: var(--font-sans); font-size: 14.5px; font-weight: 400; line-height: 1;
+      white-space: nowrap; text-decoration: none; cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .btn-ui:hover { background-color: var(--surface-3-hover); color: var(--text-primary); }
+    .btn-ui.active { color: var(--text-primary); }
+    .nav-cta {
+      display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+      height: 28px; padding: 0 2px; margin-left: 8px;
+      border: 0; border-bottom: 1.4px solid var(--amber); border-radius: 0;
+      background: transparent; color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 14.5px; font-weight: 400; line-height: 1;
+      text-decoration: none; white-space: nowrap; cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .nav-cta:hover { color: var(--amber); border-bottom-color: #fbbf24; }
+    .nav-cta .cta-arrow { color: var(--amber); font-size: 12px; line-height: 1; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      height: 36px; padding: 0 2px;
+      border: 0; border-bottom: 1.5px solid var(--amber); border-radius: 0;
+      background: transparent; color: var(--text-primary);
+      font-family: var(--font-sans); font-size: 14.5px; font-weight: 400; line-height: 1;
+      text-decoration: none; cursor: pointer; transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .btn-primary::after { content: "↗"; color: var(--amber); font-size: 13px; line-height: 1; }
+    .btn-primary:hover { color: var(--amber); border-bottom-color: #fbbf24; }
+
+    /* Portfolio Intro & Minimal Filter Bar */
+    .pf-head { padding: 50px 0 32px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; color: var(--amber); text-transform: uppercase; margin-bottom: 12px; }
+    .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
+    h1 { font-size: clamp(28px, 3.4vw, 42px); line-height: 1.12; font-weight: 700; letter-spacing: -0.025em; margin-bottom: 12px; }
+    .pf-lead { max-width: 700px; color: var(--text-secondary); font-size: 15.2px; line-height: 1.6; }
+
+    .pf-filters {
+      display: flex; gap: 24px; flex-wrap: wrap; margin-top: 28px;
+      border-bottom: 1px solid var(--divider);
+    }
+    .pf-tab {
+      position: relative; background: transparent; border: 0; padding: 0 0 12px;
+      color: var(--text-muted); font-family: var(--font-sans); font-size: 14px; font-weight: 400;
+      cursor: pointer; transition: color 0.14s ease;
+    }
+    .pf-tab:hover { color: var(--text-primary); }
+    .pf-tab.active { color: var(--text-primary); }
+    .pf-tab.active::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--amber);
+    }
+
+    /* Editorial 2-Column Borderless Showcase Grid */
+    .pf-section { padding: 36px 0 80px; }
+    .pf-grid {
+      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px 30px;
+    }
+    .pf-card {
+      cursor: pointer; display: flex; flex-direction: column;
+      transition: opacity 0.2s ease;
+    }
+    .pf-card.is-hidden { display: none; }
+
+    .pf-visual {
+      position: relative; border-radius: 6px; overflow: hidden;
+      background: #12151a;
+    }
+    .pf-cover-wrap { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+    .pf-cover {
+      width: 100%; height: 100%; object-fit: cover; display: block;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .pf-card:hover .pf-cover { transform: scale(1.035); }
+    .pf-cover-scrim {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, transparent 58%, rgba(16, 19, 24, 0.72) 100%);
+      opacity: 0.55; transition: opacity 0.25s ease;
+    }
+    .pf-card:hover .pf-cover-scrim { opacity: 0.85; }
+    .pf-count {
+      position: absolute; right: 14px; bottom: 12px; z-index: 2;
+      font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em;
+      color: #f8fafc; opacity: 0.92;
+    }
+    .pf-count span { color: var(--amber); margin-left: 4px; }
+
+    /* Signature 3-frame micro-strip below cover (New Look spirit, dark minimalism) */
+    .pf-strip {
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 3px;
+      padding-top: 3px; background: var(--surface-1);
+    }
+    .pf-strip img {
+      width: 100%; height: 68px; object-fit: cover; display: block;
+      opacity: 0.82; transition: opacity 0.2s ease;
+    }
+    .pf-card:hover .pf-strip img { opacity: 1; }
+
+    .pf-meta { padding-top: 14px; }
+    .pf-cat { font-family: var(--font-mono); font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 5px; }
+    .pf-title-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 6px; }
+    .pf-title { font-size: 21px; font-weight: 600; color: var(--text-primary); letter-spacing: -0.015em; transition: color 0.14s ease; }
+    .pf-card:hover .pf-title { color: #ffffff; }
+    .pf-open-hint { font-size: 13px; color: var(--text-muted); white-space: nowrap; transition: color 0.14s ease; }
+    .pf-card:hover .pf-open-hint { color: var(--amber); }
+    .pf-desc { font-size: 13.8px; color: var(--text-secondary); line-height: 1.5; max-width: 96%; }
+
+    /* ============================================================
+       FULL-SCREEN EDITORIAL STORY MODAL (Dark Architectural Style)
+       ============================================================ */
+    .story-modal {
+      display: none; position: fixed; inset: 0; z-index: 70;
+      background: var(--surface-1); overflow-y: auto;
+    }
+    .story-modal.open { display: block; }
+
+    .story-rail {
+      position: fixed; right: 24px; top: 20px; z-index: 80;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .rail-btn {
+      width: 40px; height: 40px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(20, 23, 29, 0.78); backdrop-filter: blur(8px);
+      color: #f8fafc; font-size: 18px; line-height: 1;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+    }
+    .rail-btn:hover { border-color: var(--amber); color: var(--amber); transform: scale(1.06); }
+
+    .story-hero {
+      position: sticky; top: 0; height: 74vh; min-height: 440px; z-index: 1;
+      overflow: hidden; background: #101318;
+    }
+    .story-hero-bg {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center;
+      transition: transform 0.15s ease-out;
+    }
+    .story-hero-scrim {
+      position: absolute; inset: 0; z-index: 1;
+      background: linear-gradient(180deg, rgba(18, 21, 27, 0.22) 0%, rgba(18, 21, 27, 0.48) 52%, rgba(24, 27, 33, 0.96) 100%);
+    }
+
+    .story-moving { position: relative; z-index: 3; margin-top: -230px; }
+    .story-hero-inner {
+      max-width: var(--container); margin: 0 auto; padding: 0 32px 34px;
+      color: #ffffff;
+    }
+    .story-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+    .story-title { font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 12px; }
+    .story-sub { font-size: 16px; color: #e2e8f0; max-width: 680px; line-height: 1.55; }
+    .story-specs {
+      display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.16);
+      font-size: 13px; color: #cbd5e1;
+    }
+    .story-specs span strong { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); font-weight: 400; margin-bottom: 2px; }
+
+    .story-sheet { position: relative; z-index: 3; background: var(--surface-1); padding: 28px 0 72px; }
+    .story-wrap { max-width: var(--container); margin: 0 auto; padding-inline: 32px; }
+
+    /* 3-Column Editorial Masonry Feed */
+    .story-feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
+    .story-col { display: flex; flex-direction: column; gap: 10px; }
+    .story-shot {
+      position: relative; overflow: hidden; border-radius: 5px;
+      background: #12151a; cursor: zoom-in;
+    }
+    .story-shot img { width: 100%; height: auto; display: block; transition: transform 0.35s ease; }
+    .story-shot:hover img { transform: scale(1.03); }
+
+    .story-note {
+      padding: 26px 22px; border-radius: 5px;
+      background: var(--surface-2); border-left: 2px solid var(--amber);
+      color: var(--text-primary); font-size: 14.5px; line-height: 1.55;
+    }
+    .story-note-kicker { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 8px; }
+
+    .story-foot-nav {
+      margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--divider);
+      display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
+    }
+    .story-next-btn {
+      background: transparent; border: 0; border-bottom: 1.4px solid #475569; padding: 0 2px 6px;
+      color: var(--text-secondary); font-family: var(--font-sans); font-size: 14.5px; font-weight: 400;
+      cursor: pointer; transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .story-next-btn:hover { color: var(--text-primary); border-bottom-color: var(--amber); }
+    .story-next-btn span { color: var(--amber); margin-left: 5px; }
+
+    /* Fullscreen Lightbox Carousel */
+    .lb-overlay {
+      display: none; position: fixed; inset: 0; z-index: 95;
+      background: rgba(10, 12, 16, 0.96); backdrop-filter: blur(8px);
+      align-items: center; justify-content: center;
+    }
+    .lb-overlay.open { display: flex; }
+    .lb-img { max-width: 88vw; max-height: 84vh; object-fit: contain; display: block; border-radius: 4px; }
+    .lb-btn {
+      position: fixed; top: 50%; transform: translateY(-50%);
+      width: 44px; height: 44px; border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18); background: rgba(24, 27, 33, 0.8);
+      color: #fff; font-size: 20px; cursor: pointer; transition: border-color 0.15s, color 0.15s;
+    }
+    .lb-btn:hover { border-color: var(--amber); color: var(--amber); }
+    .lb-prev { left: 20px; }
+    .lb-next { right: 20px; }
+    .lb-close {
+      position: fixed; top: 18px; right: 22px; background: transparent; border: 0;
+      color: #e2e8f0; font-size: 32px; line-height: 1; cursor: pointer;
+    }
+    .lb-close:hover { color: var(--amber); }
+    .lb-cap {
+      position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+      font-family: var(--font-mono); font-size: 12px; color: #cbd5e1;
+      background: rgba(20, 23, 29, 0.88); padding: 6px 14px; border-radius: 999px;
+      border: 1px solid var(--divider);
+    }
+
+    /* Unified Single-Row Footer */
+    .site-footer { border-top: 1px solid var(--divider); background: #14171d; padding: 22px 0; }
+    .footer-compact { display: grid; grid-template-columns: auto 1fr auto; gap: 16px 40px; align-items: center; }
+    .footer-left { display: flex; flex-direction: column; gap: 8px; }
+    .footer-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
+    .footer-logo-svg { height: 22px; width: auto; display: block; opacity: 0.92; }
+    .footer-lab-link { font-size: 12.5px; color: var(--text-muted); text-decoration: none; transition: color 0.14s ease; }
+    .footer-lab-link:hover { color: var(--text-primary); }
+    .footer-contacts-col { display: grid; grid-template-columns: auto auto; gap: 5px 24px; justify-content: end; }
+    .footer-contacts-col a { font-size: 13px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; transition: color 0.14s ease; }
+    .footer-contacts-col a:hover { color: var(--text-primary); }
+    .footer-addr { font-size: 13px; color: var(--text-secondary); line-height: 1.45; text-align: right; }
+
+    @media (max-width: 960px) {
+      .pf-grid, .footer-compact { grid-template-columns: 1fr; gap: 36px; }
+      .story-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .footer-contacts-col { justify-content: start; grid-template-columns: 1fr; }
+      .footer-addr { text-align: left; }
+    }
+    @media (max-width: 640px) {
+      .container, .story-hero-inner, .story-wrap { padding-inline: 18px; }
+      .story-feed { grid-template-columns: 1fr; }
+      .story-rail { right: 12px; top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-link" aria-label="АртСтройДекор — на главную">
+        <svg class="brand-svg" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
+          <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
+          <path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
+          <path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
+          <path d="M1532.88 39.9614H1658.31V60.1346H1606.78V161.22H1584.41V60.1346H1532.88V39.9614Z" fill="white"/>
+          <path d="M1676.47 39.9614H1747.73C1761.91 39.9614 1773.68 44.3469 1783.04 53.1178C1792.39 61.7426 1797.07 72.9986 1797.07 86.8859C1797.07 100.773 1792.39 111.956 1783.04 120.435C1773.68 128.913 1761.91 133.153 1747.73 133.153H1698.84V161.22H1676.47V39.9614ZM1698.84 60.3538V112.76H1746.86C1755.34 112.76 1762.13 110.494 1767.25 105.963C1772.37 101.285 1774.92 94.9259 1774.92 86.8859C1774.92 78.6997 1772.37 72.2677 1767.25 67.5899C1762.13 62.7658 1755.34 60.3538 1746.86 60.3538H1698.84Z" fill="white"/>
+          <path d="M1848.75 68.467C1840.27 76.3608 1836.03 87.1052 1836.03 100.7C1836.03 114.295 1840.27 125.113 1848.75 133.153C1857.38 141.046 1868.27 144.993 1881.42 144.993C1894.58 144.993 1905.47 141.046 1914.1 133.153C1922.72 125.113 1927.03 114.295 1927.03 100.7C1927.03 87.1052 1922.72 76.3608 1914.1 68.467C1905.47 60.4269 1894.58 56.4069 1881.42 56.4069C1868.27 56.4069 1857.38 60.4269 1848.75 68.467ZM1929.66 54.872C1942.67 66.5666 1949.18 81.8426 1949.18 100.7C1949.18 119.558 1942.67 134.907 1929.66 146.748C1916.65 158.442 1900.57 164.289 1881.42 164.289C1862.27 164.289 1846.19 158.442 1833.18 146.748C1820.17 134.907 1813.67 119.558 1813.67 100.7C1813.67 81.8426 1820.17 66.5666 1833.18 54.872C1846.19 43.0312 1862.27 37.1108 1881.42 37.1108C1900.57 37.1108 1916.65 43.0312 1929.66 54.872Z" fill="white"/>
+          <path d="M1970.05 39.9614H1992.19V131.618L2073.11 39.9614H2095.25V161.22H2073.11V70.0019L1992.41 161.22H1970.05V39.9614ZM2055.13 0.492188L2066.53 12.1137C2056.59 22.785 2044.97 28.1206 2031.66 28.1206C2018.36 28.1206 2006.67 22.785 1996.58 12.1137L2007.98 0.492188C2014.56 7.21657 2022.45 10.5788 2031.66 10.5788C2040.73 10.5788 2048.55 7.21657 2055.13 0.492188Z" fill="white"/>
+          <path d="M934.165 258.389H1028.67V359.474H1043.36V403.986H1024.29L1022.31 379.647H918.816L916.842 403.986H897.766V359.474H913.553L934.165 258.389ZM952.145 277.904L937.016 359.474H1006.31V277.904H952.145Z" fill="white"/>
+          <path d="M1062.32 258.389H1170.86V278.562H1084.69V307.725H1162.31V327.679H1084.69V359.254H1174.15V379.647H1062.32V258.389Z" fill="white"/>
+          <path d="M1195.73 258.389H1217.88V305.313H1260.2L1292.21 258.389H1317.86L1279.27 314.523L1320.93 379.647H1294.62L1260.85 325.486H1217.88V379.647H1195.73V258.389Z" fill="white"/>
+          <path d="M1361.37 286.894C1352.89 294.788 1348.66 305.532 1348.66 319.127C1348.66 332.722 1352.89 343.54 1361.37 351.58C1370 359.474 1380.89 363.421 1394.04 363.421C1407.2 363.421 1418.09 359.474 1426.72 351.58C1435.34 343.54 1439.65 332.722 1439.65 319.127C1439.65 305.532 1435.34 294.788 1426.72 286.894C1418.09 278.854 1407.2 274.834 1394.04 274.834C1380.89 274.834 1370 278.854 1361.37 286.894ZM1442.28 273.299C1455.3 284.994 1461.8 300.27 1461.8 319.127C1461.8 337.985 1455.3 353.334 1442.28 365.175C1429.27 376.869 1413.19 382.717 1394.04 382.717C1374.89 382.717 1358.81 376.869 1345.8 365.175C1332.79 353.334 1326.29 337.985 1326.29 319.127C1326.29 300.27 1332.79 284.994 1345.8 273.299C1358.81 261.458 1374.89 255.538 1394.04 255.538C1413.19 255.538 1429.27 261.458 1442.28 273.299Z" fill="white"/>
+          <path d="M1482.67 258.389H1553.93C1568.11 258.389 1579.88 262.774 1589.24 271.545C1598.59 280.17 1603.27 291.426 1603.27 305.313C1603.27 319.201 1598.59 330.383 1589.24 338.862C1579.88 347.341 1568.11 351.58 1553.93 351.58H1505.03V379.647H1482.67V258.389ZM1505.03 278.781V331.187H1553.06C1561.53 331.187 1568.33 328.922 1573.45 324.39C1578.56 319.712 1581.12 313.353 1581.12 305.313C1581.12 297.127 1578.56 290.695 1573.45 286.017C1568.33 281.193 1561.53 278.781 1553.06 278.781H1505.03Z" fill="white"/>
+          <path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
+          <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
+        </svg>
+      </a>
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="about.html" class="btn-ui">О нас</a>
+        <a href="modules.html" class="btn-ui">Примеры модулей</a>
+        <a href="qr.html" class="btn-ui">QR механики</a>
+        <a href="portfolio.html" class="btn-ui active">Портфолио</a>
+        <a href="b2a.html" class="btn-ui">B2A</a>
+        <a href="trash.html" class="btn-ui">Мусор</a>
+        <a href="contact.html" class="nav-cta">Связаться с нами <span class="cta-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="pf-head">
+      <div class="container">
+        <div class="eyebrow"><span class="eyebrow-dot"></span><span>ПОРТФОЛИО · 8 РЕАЛИЗОВАННЫХ ПРОЕКТОВ</span></div>
+        <h1>Пространства, построенные в цехе и на площадках</h1>
+        <p class="pf-lead">
+          Реальные застройки сцен, световых порталов, выставочных павильонов и фотозон. Нажмите на любой проект, чтобы открыть полную серию кадров и инженерные детали.
+        </p>
+
+        <div class="pf-filters" role="tablist" aria-label="Фильтр проектов">
+          <button type="button" class="pf-tab active" data-filter="all">Все проекты (8)</button>
+          <button type="button" class="pf-tab" data-filter="conf">Конференции и форумы</button>
+          <button type="button" class="pf-tab" data-filter="stand">Выставочные стенды</button>
+          <button type="button" class="pf-tab" data-filter="light">Световые инсталляции</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="pf-section">
+      <div class="container">
+        <div class="pf-grid" id="pfGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Full-Screen Editorial Story Presentation Modal -->
+  <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-label="Презентация проекта">
+    <div class="story-rail">
+      <button type="button" class="rail-btn" id="storyClose" title="Закрыть (Esc)">✕</button>
+      <button type="button" class="rail-btn" id="storyPrevProj" title="Предыдущий проект">↑</button>
+      <button type="button" class="rail-btn" id="storyNextProj" title="Следующий проект">↓</button>
+    </div>
+
+    <div class="story-hero">
+      <img class="story-hero-bg" id="storyHeroImg" src="" alt="">
+      <div class="story-hero-scrim"></div>
+    </div>
+
+    <div class="story-moving">
+      <div class="story-hero-inner">
+        <div class="story-kicker" id="storyKicker"></div>
+        <h2 class="story-title" id="storyTitle"></h2>
+        <p class="story-sub" id="storySub"></p>
+        <div class="story-specs" id="storySpecs"></div>
+      </div>
+
+      <div class="story-sheet">
+        <div class="story-wrap">
+          <div class="story-feed" id="storyFeed"></div>
+          <div class="story-foot-nav">
+            <a href="contact.html" class="btn-primary">Обсудить похожую застройку</a>
+            <button type="button" class="story-next-btn" id="storyNextBottom">Следующий проект <span>↗</span></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Full-Screen Photo Lightbox -->
+  <div class="lb-overlay" id="lbOverlay" role="dialog" aria-modal="true" aria-label="Просмотр фотографии">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Закрыть">✕</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Предыдущий кадр">‹</button>
+    <img class="lb-img" id="lbImg" src="" alt="">
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Следующий кадр">›</button>
+    <div class="lb-cap" id="lbCap"></div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-left">
+          <a href="index.html" class="footer-logo-link" aria-label="Арт Строй Декор — на главную">
+            <svg class="footer-logo-svg" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
+              <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
+              <path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
+              <path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
+              <path d="M1532.88 39.9614H1658.31V60.1346H1606.78V161.22H1584.41V60.1346H1532.88V39.9614Z" fill="white"/>
+              <path d="M1676.47 39.9614H1747.73C1761.91 39.9614 1773.68 44.3469 1783.04 53.1178C1792.39 61.7426 1797.07 72.9986 1797.07 86.8859C1797.07 100.773 1792.39 111.956 1783.04 120.435C1773.68 128.913 1761.91 133.153 1747.73 133.153H1698.84V161.22H1676.47V39.9614ZM1698.84 60.3538V112.76H1746.86C1755.34 112.76 1762.13 110.494 1767.25 105.963C1772.37 101.285 1774.92 94.9259 1774.92 86.8859C1774.92 78.6997 1772.37 72.2677 1767.25 67.5899C1762.13 62.7658 1755.34 60.3538 1746.86 60.3538H1698.84Z" fill="white"/>
+              <path d="M1848.75 68.467C1840.27 76.3608 1836.03 87.1052 1836.03 100.7C1836.03 114.295 1840.27 125.113 1848.75 133.153C1857.38 141.046 1868.27 144.993 1881.42 144.993C1894.58 144.993 1905.47 141.046 1914.1 133.153C1922.72 125.113 1927.03 114.295 1927.03 100.7C1927.03 87.1052 1922.72 76.3608 1914.1 68.467C1905.47 60.4269 1894.58 56.4069 1881.42 56.4069C1868.27 56.4069 1857.38 60.4269 1848.75 68.467ZM1929.66 54.872C1942.67 66.5666 1949.18 81.8426 1949.18 100.7C1949.18 119.558 1942.67 134.907 1929.66 146.748C1916.65 158.442 1900.57 164.289 1881.42 164.289C1862.27 164.289 1846.19 158.442 1833.18 146.748C1820.17 134.907 1813.67 119.558 1813.67 100.7C1813.67 81.8426 1820.17 66.5666 1833.18 54.872C1846.19 43.0312 1862.27 37.1108 1881.42 37.1108C1900.57 37.1108 1916.65 43.0312 1929.66 54.872Z" fill="white"/>
+              <path d="M1970.05 39.9614H1992.19V131.618L2073.11 39.9614H2095.25V161.22H2073.11V70.0019L1992.41 161.22H1970.05V39.9614ZM2055.13 0.492188L2066.53 12.1137C2056.59 22.785 2044.97 28.1206 2031.66 28.1206C2018.36 28.1206 2006.67 22.785 1996.58 12.1137L2007.98 0.492188C2014.56 7.21657 2022.45 10.5788 2031.66 10.5788C2040.73 10.5788 2048.55 7.21657 2055.13 0.492188Z" fill="white"/>
+              <path d="M934.165 258.389H1028.67V359.474H1043.36V403.986H1024.29L1022.31 379.647H918.816L916.842 403.986H897.766V359.474H913.553L934.165 258.389ZM952.145 277.904L937.016 359.474H1006.31V277.904H952.145Z" fill="white"/>
+              <path d="M1062.32 258.389H1170.86V278.562H1084.69V307.725H1162.31V327.679H1084.69V359.254H1174.15V379.647H1062.32V258.389Z" fill="white"/>
+              <path d="M1195.73 258.389H1217.88V305.313H1260.2L1292.21 258.389H1317.86L1279.27 314.523L1320.93 379.647H1294.62L1260.85 325.486H1217.88V379.647H1195.73V258.389Z" fill="white"/>
+              <path d="M1361.37 286.894C1352.89 294.788 1348.66 305.532 1348.66 319.127C1348.66 332.722 1352.89 343.54 1361.37 351.58C1370 359.474 1380.89 363.421 1394.04 363.421C1407.2 363.421 1418.09 359.474 1426.72 351.58C1435.34 343.54 1439.65 332.722 1439.65 319.127C1439.65 305.532 1435.34 294.788 1426.72 286.894C1418.09 278.854 1407.2 274.834 1394.04 274.834C1380.89 274.834 1370 278.854 1361.37 286.894ZM1442.28 273.299C1455.3 284.994 1461.8 300.27 1461.8 319.127C1461.8 337.985 1455.3 353.334 1442.28 365.175C1429.27 376.869 1413.19 382.717 1394.04 382.717C1374.89 382.717 1358.81 376.869 1345.8 365.175C1332.79 353.334 1326.29 337.985 1326.29 319.127C1326.29 300.27 1332.79 284.994 1345.8 273.299C1358.81 261.458 1374.89 255.538 1394.04 255.538C1413.19 255.538 1429.27 261.458 1442.28 273.299Z" fill="white"/>
+              <path d="M1482.67 258.389H1553.93C1568.11 258.389 1579.88 262.774 1589.24 271.545C1598.59 280.17 1603.27 291.426 1603.27 305.313C1603.27 319.201 1598.59 330.383 1589.24 338.862C1579.88 347.341 1568.11 351.58 1553.93 351.58H1505.03V379.647H1482.67V258.389ZM1505.03 278.781V331.187H1553.06C1561.53 331.187 1568.33 328.922 1573.45 324.39C1578.56 319.712 1581.12 313.353 1581.12 305.313C1581.12 297.127 1578.56 290.695 1573.45 286.017C1568.33 281.193 1561.53 278.781 1553.06 278.781H1505.03Z" fill="white"/>
+              <path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
+              <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
+            </svg>
+          </a>
+          <a href="../it-lab/index.html" class="footer-lab-link">IT-лаборатория Андрея Завьялова</a>
+        </div>
+        <div class="footer-contacts-col">
+          <a href="tel:+79197715393">+7 (919) 771-53-93</a>
+          <a href="mailto:contacts@artsdecor.ru">contacts@artsdecor.ru</a>
+          <a href="tel:+74951205393">+7 (495) 120-53-93</a>
+          <a href="https://t.me/maposia" target="_blank" rel="noopener">Telegram @maposia</a>
+        </div>
+        <div class="footer-addr">
+          г.о. Химки, пос. Подсобное хозяйство<br>санатория им. Артёма
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const PROJECTS = [
+      {
+        slug: 'yandex',
+        title: 'YANDEX',
+        cat: 'conf',
+        catLabel: 'IT-конференция',
+        desc: 'Световые кубические демо-стенды Cloud Security Day и Яндекс Браузера в кирпичном лофте со встроенными экранами и скрытой проводкой.',
+        specs: [
+          { k: 'Формат', v: 'Демо-зона в историческом лофте' },
+          { k: 'Технологии', v: 'LED-контуры · Лайтбоксы · ЧПУ' },
+          { k: 'Монтаж', v: 'Ночная сборка без крепления к кирпичу' },
+        ],
+        notes: [
+          { kicker: 'Инженерная задача', text: 'Вписать идеально геометричные светящиеся павильоны с тачскринами в кирпичный лофт так, чтобы вся силовая проводка и блоки питания оставались полностью невидимыми.' },
+          { kicker: 'Детали цеха', text: 'Контурная LED-подсветка по периметру стальных рам собрана на быстросъёмных замках с контрольной предсборкой в цехе 1 800 м².' },
+        ],
+        cover: './assets/portfolio/yandex/cover.webp',
+        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/yandex/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        slug: 'konferenciya-k2teh',
+        title: 'Конференция К2тех',
+        cat: 'light',
+        catLabel: 'Световая архитектура и IT-форум',
+        desc: 'Футуристический неоновый LED-портал на входе, тёмные глянцевые подиумы, сценическая застройка и технологическое зонирование зала.',
+        specs: [
+          { k: 'Формат', v: 'Крупная инженерная конференция' },
+          { k: 'Технологии', v: 'LED-порталы · Металлокаркас · DMX' },
+          { k: 'Фокус', v: 'Вау-входная группа и навигация потоков' },
+        ],
+        notes: [
+          { kicker: 'Архитектура входа', text: 'Ритмичный коридор из разноуровневых геометрий со встроенным изумрудным светом мгновенно переключает гостей в атмосферу технофорума.' },
+          { kicker: 'Чистые стыки', text: 'Вся подсветка утоплена в фрезерованные алюминиевые профили с матовыми рассеивателями — ровный свет без точечных диодов в объективах камер.' },
+        ],
+        cover: './assets/portfolio/konferenciya-k2teh/cover.webp',
+        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/konferenciya-k2teh/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        slug: 'orion-digital-race',
+        title: 'ORION Digital Race',
+        cat: 'conf',
+        catLabel: 'Тематический IT-ивент',
+        desc: 'Вертикальная гоночная фотозона с объёмным 3D-макетом спорткара на световой трассе, неоновый подиум, подвесные полотна и брендинг лофта.',
+        specs: [
+          { k: 'Формат', v: 'Имерсивное корпоративное событие' },
+          { k: 'Технологии', v: 'Силовой подвес · УФ-печать · Неон' },
+          { k: 'Акцент', v: 'Инсталляция высотой более 5 метров' },
+        ],
+        notes: [
+          { kicker: 'Конструктив и нагрузки', text: 'Силовая рама удерживает объёмный 3D-автомобиль в вертикальной плоскости с расчётом центра тяжести и запасом прочности для безопасности гостей.' },
+          { kicker: 'Сцена и свет', text: 'Неоновый контур подиума, дорожные акценты и широкоформатная графика на матовом носителе работают одинаково эффектно вживую и на фото.' },
+        ],
+        cover: './assets/portfolio/orion-digital-race/cover.webp',
+        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/orion-digital-race/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        slug: 'stend-slz',
+        title: 'Стенд СЛЗ',
+        cat: 'stand',
+        catLabel: 'Выставочный павильон',
+        desc: 'Выставочный стенд Серпуховского лифтостроительного завода: монументальные 3D-буквы, глубокий матовый павильон, широкий LED-экран и зелёное зонирование.',
+        specs: [
+          { k: 'Формат', v: 'Промышленный выставочный стенд' },
+          { k: 'Технологии', v: 'ЧПУ · 3D-буквы · LED-интеграция' },
+          { k: 'Зоны', v: 'Экран, переговорная, витрина' },
+        ],
+        notes: [
+          { kicker: 'Монументальный масштаб', text: 'Объёмный брендинг СЛЗ выполнен на собственном ЧПУ и покрашен антибликовой эмалью — стенд доминирует в павильоне с любой точки прохода.' },
+          { kicker: 'Интеграция экрана', text: 'Бесшовный LED-экран утоплен заподлицо в матовую стену павильона, а живые растения мягко отделяют переговорную зону от общего потока.' },
+        ],
+        cover: './assets/portfolio/stend-slz/cover.webp',
+        shots: Array.from({ length: 9 }, (_, i) => `./assets/portfolio/stend-slz/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        slug: 'konferenciya-sliyanie-tehnologii',
+        title: 'Конференция «Слияние технологий»',
+        cat: 'light',
+        catLabel: 'Световая инсталляция',
+        desc: 'Параметрическая световая стена из непрерывных изогнутых LED-линий во всю длину коридора, архитектурная подсветка и оформление залов форума.',
+        specs: [
+          { k: 'Формат', v: 'Технологическая конференция' },
+          { k: 'Технологии', v: 'Параметрический ЧПУ · Гибкий LED · DMX' },
+          { k: 'Эффект', v: 'Единая световая волна по всей стене' },
+        ],
+        notes: [
+          { kicker: 'Точная геометрия', text: 'Каждая световая траектория фрезеровалась по цифровой 3D-модели, чтобы на стыках панелей не было ни единого разрыва линии.' },
+          { kicker: 'Световой сценарий', text: 'Динамические аплайты и холодный синий спектр создают глубину пространства и работают как главный визуальный код конференции.' },
+        ],
+        cover: './assets/portfolio/konferenciya-sliyanie-tehnologii/cover.webp',
+        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/konferenciya-sliyanie-tehnologii/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        slug: 'rostelekom',
+        title: 'Ростелеком / BASIS',
+        cat: 'stand',
+        catLabel: 'Выставочная экспо-зона',
+        desc: 'Радиусная экспо-зона с объёмными светящимися макетами городского квартала, полноцветной напольной картой, деревьями и световым контуром подиума.',
+        specs: [
+          { k: 'Формат', v: 'Тематическая экспо-зона форума' },
+          { k: 'Технологии', v: 'Макетная ЧПУ · УФ-печать · LED-подиум' },
+          { k: 'Смысл', v: 'Наглядная визуализация цифровой среды' },
+        ],
+        notes: [
+          { kicker: 'Детализация макетов', text: 'Миниатюрные здания с тёплой внутренней подсветкой окон собраны в нашем столярно-макетном цехе и синхронизированы с графикой пола.' },
+          { kicker: 'Радиусный подиум', text: 'Изогнутый подиум со встроенной LED-лентой чётко очерчивает границы стенда и приглашает гостей зайти внутрь «цифрового квартала».' },
+        ],
+        cover: './assets/portfolio/rostelekom/cover.webp',
+        shots: Array.from({ length: 10 }, (_, i) => `./assets/portfolio/rostelekom/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        slug: 'tech2b-conf',
+        title: 'Tech2b Conf',
+        cat: 'conf',
+        catLabel: 'Деловая конференция',
+        desc: 'Архитектурные зеркальные колонны с брендингом K2 Cloud и Tech2b Conf, интеграция в лофт с тёплым светом и стильные лаунж-зоны.',
+        specs: [
+          { k: 'Формат', v: 'B2B-конференция в лофте' },
+          { k: 'Технологии', v: 'Зеркальный композит · Плоттер · Свет' },
+          { k: 'Стиль', v: 'Премиальный деловой минимализм' },
+        ],
+        notes: [
+          { kicker: 'Работа со средой', text: 'Зеркальные колонны растворяют конструктив в кирпичной архитектуре зала, одновременно работая как выразительные носители бренда.' },
+          { kicker: 'Комфорт общения', text: 'Зонирование пространства и направленный тёплый свет формируют камерные переговорные островки без визуального шума.' },
+        ],
+        cover: './assets/portfolio/tech2b-conf/cover.webp',
+        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/tech2b-conf/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+      {
+        slug: 'klientskiy-den',
+        title: 'Клиентский день · K2 Cloud',
+        cat: 'light',
+        catLabel: 'Клиентский день и световой декор',
+        desc: 'Световые неоновые вывески и брендированные конструкции на рифлёном поликарбонате, фотозона и оформление площадки клиентского дня.',
+        specs: [
+          { k: 'Формат', v: 'Закрытый клиентский день' },
+          { k: 'Технологии', v: 'Гибкий неон · Поликарбонат · Металл' },
+          { k: 'Фактура', v: 'Светопреломление на рифлёном пластике' },
+        ],
+        notes: [
+          { kicker: 'Свет и фактура', text: 'Рифлёный прозрачный поликарбонат создаёт глубокое оптическое свечение вокруг холодного неона K2 CLOUD без перегруза пространства.' },
+          { kicker: 'Быстрый монтаж', text: 'Лёгкие модульные рамы позволяют развернуть все брендированные точки площадки за считанные часы.' },
+        ],
+        cover: './assets/portfolio/klientskiy-den/cover.webp',
+        shots: Array.from({ length: 8 }, (_, i) => `./assets/portfolio/klientskiy-den/${String(i + 1).padStart(2, '0')}.webp`),
+      },
+    ];
+
+    const grid = document.getElementById('pfGrid');
+    const modal = document.getElementById('storyModal');
+    const heroImg = document.getElementById('storyHeroImg');
+    const storyKicker = document.getElementById('storyKicker');
+    const storyTitle = document.getElementById('storyTitle');
+    const storySub = document.getElementById('storySub');
+    const storySpecs = document.getElementById('storySpecs');
+    const storyFeed = document.getElementById('storyFeed');
+    const storyNextBottom = document.getElementById('storyNextBottom');
+
+    const lbOverlay = document.getElementById('lbOverlay');
+    const lbImg = document.getElementById('lbImg');
+    const lbCap = document.getElementById('lbCap');
+
+    let activeProjIdx = -1;
+    let lbPhotos = [];
+    let lbIdx = 0;
+
+    function renderGrid() {
+      grid.innerHTML = PROJECTS.map((p, idx) => {
+        const previewShots = p.shots.slice(0, 3);
+        return `
+          <article class="pf-card" data-cat="${p.cat}" data-idx="${idx}">
+            <div class="pf-visual">
+              <div class="pf-cover-wrap">
+                <img class="pf-cover" src="${p.cover}" alt="${p.title}" loading="${idx < 4 ? 'eager' : 'lazy'}">
+                <div class="pf-cover-scrim"></div>
+                <div class="pf-count">${p.shots.length} фото <span>↗</span></div>
+              </div>
+              <div class="pf-strip">
+                ${previewShots.map((s) => `<img src="${s}" alt="${p.title}" loading="lazy">`).join('')}
+              </div>
+            </div>
+            <div class="pf-meta">
+              <div class="pf-cat">${p.catLabel}</div>
+              <div class="pf-title-row">
+                <h2 class="pf-title">${p.title}</h2>
+                <span class="pf-open-hint">Открыть кейс ↗</span>
+              </div>
+              <p class="pf-desc">${p.desc}</p>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      grid.querySelectorAll('.pf-card').forEach((card) => {
+        card.addEventListener('click', () => openStory(Number(card.dataset.idx)));
+      });
+    }
+
+    function openStory(idx) {
+      activeProjIdx = (idx + PROJECTS.length) % PROJECTS.length;
+      const p = PROJECTS[activeProjIdx];
+      heroImg.src = p.cover;
+      heroImg.alt = p.title;
+      storyKicker.textContent = `${p.catLabel} · ${p.shots.length} кадров`;
+      storyTitle.textContent = p.title;
+      storySub.textContent = p.desc;
+      storySpecs.innerHTML = p.specs.map((s) => `<span><strong>${s.k}</strong>${s.v}</span>`).join('');
+
+      // Build 3-column editorial masonry feed interleaving engineering notes
+      const cols = [[], [], []];
+      const allShots = [p.cover, ...p.shots];
+      lbPhotos = allShots;
+
+      let noteUsed = 0;
+      allShots.forEach((src, i) => {
+        const colIdx = i % 3;
+        cols[colIdx].push(`
+          <figure class="story-shot" data-lb="${i}">
+            <img src="${src}" alt="${p.title} — кадр ${i + 1}" loading="${i < 6 ? 'eager' : 'lazy'}">
+          </figure>
+        `);
+        if ((i === 2 || i === 7) && p.notes[noteUsed]) {
+          const n = p.notes[noteUsed++];
+          cols[(colIdx + 1) % 3].push(`
+            <div class="story-note">
+              <div class="story-note-kicker">${n.kicker}</div>
+              <div>${n.text}</div>
+            </div>
+          `);
+        }
+      });
+
+      storyFeed.innerHTML = cols.map((c) => `<div class="story-col">${c.join('')}</div>`).join('');
+      storyFeed.querySelectorAll('.story-shot').forEach((fig) => {
+        fig.addEventListener('click', () => openLightbox(Number(fig.dataset.lb)));
+      });
+
+      const nextP = PROJECTS[(activeProjIdx + 1) % PROJECTS.length];
+      storyNextBottom.innerHTML = `Следующий проект: ${nextP.title} <span>↗</span>`;
+
+      modal.classList.add('open');
+      modal.scrollTop = 0;
+      document.body.classList.add('modal-open');
+      history.replaceState(null, '', '#' + p.slug);
+    }
+
+    function closeStory() {
+      modal.classList.remove('open');
+      document.body.classList.remove('modal-open');
+      activeProjIdx = -1;
+      history.replaceState(null, '', location.pathname);
+    }
+
+    function openLightbox(i) {
+      lbIdx = (i + lbPhotos.length) % lbPhotos.length;
+      const p = PROJECTS[activeProjIdx];
+      lbImg.src = lbPhotos[lbIdx];
+      lbImg.alt = `${p?.title || ''} — кадр ${lbIdx + 1}`;
+      lbCap.textContent = `${p?.title || ''} · ${lbIdx + 1} / ${lbPhotos.length}`;
+      lbOverlay.classList.add('open');
+    }
+
+    function closeLightbox() {
+      lbOverlay.classList.remove('open');
+    }
+
+    // Parallax subtle zoom on story scroll
+    modal.addEventListener('scroll', () => {
+      const s = Math.min(modal.scrollTop / 600, 1);
+      heroImg.style.transform = `scale(${1 + s * 0.06})`;
+    });
+
+    document.getElementById('storyClose').addEventListener('click', closeStory);
+    document.getElementById('storyPrevProj').addEventListener('click', () => openStory(activeProjIdx - 1));
+    document.getElementById('storyNextProj').addEventListener('click', () => openStory(activeProjIdx + 1));
+    storyNextBottom.addEventListener('click', () => openStory(activeProjIdx + 1));
+
+    document.getElementById('lbClose').addEventListener('click', closeLightbox);
+    document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIdx - 1));
+    document.getElementById('lbNext').addEventListener('click', () => openLightbox(lbIdx + 1));
+    lbOverlay.addEventListener('click', (e) => { if (e.target === lbOverlay) closeLightbox(); });
+
+    document.addEventListener('keydown', (e) => {
+      if (lbOverlay.classList.contains('open')) {
+        if (e.key === 'Escape') closeLightbox();
+        else if (e.key === 'ArrowLeft') openLightbox(lbIdx - 1);
+        else if (e.key === 'ArrowRight') openLightbox(lbIdx + 1);
+      } else if (modal.classList.contains('open')) {
+        if (e.key === 'Escape') closeStory();
+      }
+    });
+
+    // Category filter tabs
+    document.querySelectorAll('.pf-tab').forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const f = tab.dataset.filter;
+        document.querySelectorAll('.pf-tab').forEach((t) => t.classList.toggle('active', t === tab));
+        document.querySelectorAll('.pf-card').forEach((c) => {
+          c.classList.toggle('is-hidden', f !== 'all' && c.dataset.cat !== f);
+        });
+      });
+    });
+
+    renderGrid();
+
+    // Open direct hash link (e.g. portfolio.html#yandex)
+    const initHash = location.hash.replace('#', '').trim();
+    if (initHash) {
+      const idx = PROJECTS.findIndex((p) => p.slug === initHash);
+      if (idx >= 0) openStory(idx);
+    }
+  </script>
+  <script src="./assistant.js"></script>
+</body>
+</html>

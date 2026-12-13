@@ -1,0 +1,1531 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Примеры модулей застройки — АртСтройДекор</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <meta name="description" content="Каталог модулей застройки мероприятий АртСтройДекор: сцены, тихие хабы, кофе-зоны, навигация и мерч.">
+  <style>
+    :root {
+      color-scheme: dark;
+      /* 4-Level Surface Scale (DARK_UI_PATTERNS.md) */
+      --surface-1: #181b21;
+      --surface-2: #20242c;
+      --surface-2-hover: color-mix(in srgb, #20242c, #ffffff 4%);
+      --surface-3: #252a34;
+      --surface-3-alt: #222630;
+      --surface-3-hover: #2d3340;
+      --surface-4: #343b48;
+
+      --text-primary: #f1f5f9;
+      --text-secondary: #b6bfcc;
+      --text-muted: #8a94a6;
+      --subtle-hint: #646e80;
+
+      --accent: #3b82f6;
+      --accent-hover: #2563eb;
+      --amber: #f59e0b;
+      --divider: #2e3440;
+      --quote-divider: #383838;
+
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SF Mono', Consolas, monospace;
+
+      --container: 1240px;
+      --radius-btn: 7px;
+      --radius-card: 10px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--surface-1);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+    @media (min-width: 1400px) { html { zoom: 1.2; } }
+    @media (min-width: 1180px) and (max-width: 1399px) { html { zoom: 1.12; } }
+
+    body {
+      background-color: var(--surface-1);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    main {
+      flex: 1;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .container {
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 32px;
+    }
+
+    /* DARK_UI_PATTERNS.md Button System: border: 0, box-shadow: none, radius 7px */
+    .btn-ui {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 28px;
+      padding: 4px 10px 5px 10px;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-2);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .main-nav .btn-ui {
+      background-color: transparent;
+    }
+
+    .main-nav .btn-ui:hover {
+      background-color: var(--surface-3-hover);
+      color: var(--text-primary);
+    }
+
+    .btn-ui:hover {
+      background-color: var(--surface-3-hover);
+      color: var(--text-secondary);
+    }
+
+    .btn-ui:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .btn-ui.is-copied {
+      background-color: #f8fafc;
+      color: #334155;
+    }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 28px;
+      padding: 0 2px;
+      margin-left: 8px;
+      border: 0;
+      border-bottom: 1.4px solid var(--amber);
+      border-radius: 0;
+      background-color: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      text-decoration: none;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .nav-cta:hover {
+      color: var(--amber);
+      border-bottom-color: #fbbf24;
+    }
+
+    .nav-cta .cta-arrow {
+      color: var(--amber);
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 2px;
+      border: 0;
+      border-bottom: 1.5px solid var(--amber);
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      background-color: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-primary::after {
+      content: "↗";
+      color: var(--amber);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .btn-primary:hover {
+      color: var(--amber);
+      border-bottom-color: #fbbf24;
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid #ffffff;
+      outline-offset: 4px;
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 2px;
+      border: 0;
+      border-bottom: 1.4px solid #475569;
+      outline: none;
+      box-shadow: none;
+      border-radius: 0;
+      background-color: transparent;
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      text-decoration: none;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+
+    .btn-secondary::after {
+      content: "↗";
+      color: var(--amber);
+      font-size: 13px;
+      line-height: 1;
+    }
+
+    .btn-secondary:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--amber);
+    }
+
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    /* HEADER */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background-color: rgba(24, 27, 33, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+      gap: 16px;
+    }
+
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo-svg {
+      height: 30px;
+      width: auto;
+      display: block;
+      flex: none;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .brand-title {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--text-primary);
+      line-height: 1.1;
+    }
+
+    .brand-hint {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--subtle-hint);
+      line-height: 16px;
+      height: 16px;
+      white-space: nowrap;
+    }
+
+    .main-nav {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .contact-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mono-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+    }
+
+    .copy-icon {
+      font-size: 11px;
+      opacity: 0.65;
+    }
+
+    .sister-link {
+      background-color: #23262e;
+      color: #cbd5e1;
+    }
+
+    /* HERO SECTION */
+    .hero-banner-strip {
+      position: relative;
+      width: 100%;
+      background: var(--bg-canvas);
+      overflow: hidden;
+    }
+
+    .hero-banner-wrap {
+      position: relative;
+      max-width: 1440px;
+      margin: 0 auto;
+      height: clamp(180px, 21vw, 270px);
+      overflow: hidden;
+    }
+
+    .hero-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      display: block;
+      filter: contrast(1.03) saturate(1.06);
+    }
+
+    .hero-banner-wrap::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, #181b21 0%, rgba(24, 27, 33, 0) 20%, rgba(24, 27, 33, 0) 68%, #181b21 100%),
+        linear-gradient(90deg, #181b21 0%, rgba(24, 27, 33, 0) 14%, rgba(24, 27, 33, 0) 86%, #181b21 100%);
+    }
+
+    .hero {
+      padding-top: 24px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.03em;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--amber);
+    }
+
+    .hero h1 {
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      color: #f8fafc;
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      margin-bottom: 32px;
+      flex-wrap: wrap;
+    }
+
+    .hero-specs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    .spec-box {
+      background-color: var(--surface-3-alt);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .spec-val {
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 3px;
+    }
+
+    .spec-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* HERO ARCHITECTURAL CAD BLUEPRINT */
+    .blueprint-frame {
+      background-color: var(--surface-2);
+      border-radius: var(--radius-card);
+      padding: 16px;
+    }
+
+    .blueprint-topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .blueprint-status {
+      color: #4ade80;
+    }
+
+    .blueprint-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 6px;
+      background-color: #14171c;
+    }
+
+    /* TRUST STRIP (NO MARQUEE — STATIC ARCHITECTURAL BAR) */
+    .trust-strip {
+      background-color: var(--surface-2);
+      border-bottom: 1px solid var(--divider);
+      padding: 18px 0;
+    }
+
+    .trust-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .trust-caption {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .trust-logos {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      flex-wrap: wrap;
+    }
+
+    .client-badge {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+    }
+
+    .client-name {
+      font-size: 15px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      color: #e2e8f0;
+    }
+
+    .client-meta {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* SECTION HEADERS */
+    .section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 28px;
+    }
+
+    .section-kicker {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-secondary);
+      max-width: 46ch;
+    }
+
+    /* INTERACTIVE SCENARIO TABS (modern-web-guidance: tabs + DARK_UI_PATTERNS.md) */
+    .tabs-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 4px;
+      margin-bottom: 20px;
+    }
+
+    .tabs-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .zone-tab {
+      position: relative;
+      flex: none;
+      height: 34px;
+      padding: 6px 14px 8px 14px;
+      border: 0;
+      outline: none;
+      box-shadow: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-2);
+      color: var(--text-secondary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .zone-tab:hover {
+      background-color: var(--surface-3-hover);
+      color: var(--text-secondary);
+    }
+
+    .zone-tab:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    /* Selected tab: shape indicator (border-block-end on ::after) + surface shift, NO dimension/weight change */
+    .zone-tab[aria-selected="true"] {
+      background-color: var(--surface-3-hover);
+      color: #f8fafc;
+    }
+
+    .zone-tab[aria-selected="true"]::after {
+      content: "";
+      position: absolute;
+      inset: auto 10px 0 10px;
+      border-block-end: 2px solid var(--accent);
+    }
+
+    .panels-stack {
+      display: grid;
+    }
+
+    .zone-panel {
+      grid-area: 1 / 1;
+    }
+
+    /* Inner wrapper holds padding/background so hidden="until-found" leaves zero visual strip */
+    .zone-panel-inner {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 28px;
+      background-color: var(--surface-3);
+      border-radius: var(--radius-card);
+      padding: 28px;
+      align-items: center;
+    }
+
+    .zone-diagram-wrap {
+      background-color: #15181d;
+      border-radius: 8px;
+      padding: 16px;
+    }
+
+    .zone-diagram-svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .zone-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      margin-bottom: 8px;
+    }
+
+    .zone-heading {
+      font-size: 22px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-bottom: 10px;
+      line-height: 1.25;
+    }
+
+    .zone-desc {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .spec-table {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .spec-cell {
+      background-color: #25272c;
+      border-radius: 7px;
+      padding: 10px 12px;
+    }
+
+    .spec-cell-k {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .spec-cell-v {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    /* DARK_UI_PATTERNS.md Quote / Help Callout: #282828 + 3px solid #ff5a1f */
+    .eng-callout {
+      background-color: #282828;
+      border-left: 3px solid var(--accent);
+      border-radius: 0 7px 7px 0;
+      padding: 12px 14px;
+      font-size: 13px;
+      color: #d4d8e0;
+      line-height: 1.5;
+    }
+
+    .eng-callout-title {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+
+    /* IT CASE STUDIES */
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .case-card {
+      background-color: var(--surface-3);
+      border-radius: var(--radius-card);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .case-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .case-client {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: var(--amber);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    .case-venue {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .case-title {
+      font-size: 19px;
+      font-weight: 600;
+      color: #f8fafc;
+      margin-top: 6px;
+      margin-bottom: 8px;
+    }
+
+    .case-summary {
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+
+    .case-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      padding-top: 14px;
+      border-top: 1px solid var(--quote-divider);
+    }
+
+    .metric-val {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+
+    .metric-lbl {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* SMART FLOOR-PLAN FORM */
+    .calc-layout {
+      display: grid;
+      grid-template-columns: 0.85fr 1.15fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .calc-card {
+      background-color: var(--surface-2);
+      border-radius: var(--radius-card);
+      padding: 28px;
+    }
+
+    .fieldset-clean {
+      border: 0;
+      margin-bottom: 20px;
+    }
+
+    .fieldset-clean legend {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-bottom: 10px;
+    }
+
+    .format-radios {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+    }
+
+    .radio-pill {
+      position: relative;
+    }
+
+    .radio-pill input {
+      position: absolute;
+      clip-path: inset(50%);
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+    }
+
+    .radio-pill label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-3);
+      color: var(--text-secondary);
+      font-size: 13px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .radio-pill label:hover {
+      background-color: var(--surface-3-hover);
+    }
+
+    .radio-pill input:checked + label {
+      background-color: #3f3f46;
+      color: #f8fafc;
+    }
+
+    .radio-pill input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 16px;
+    }
+
+    .field label {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .field-hint {
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    /* Seamless Surface-3 Input (DARK_UI_PATTERNS.md: border 0, #1f1f1f, scrollbar-width none) */
+    .input-clean,
+    .textarea-clean {
+      width: 100%;
+      border: 0;
+      outline: none;
+      border-radius: var(--radius-btn);
+      background-color: var(--surface-3);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      font-weight: 300;
+      line-height: 1.45;
+      padding: 11px 14px;
+      transition: background-color 0.14s ease;
+    }
+
+    .input-clean:hover,
+    .textarea-clean:hover,
+    .input-clean:focus,
+    .textarea-clean:focus {
+      background-color: var(--surface-3-hover);
+    }
+
+    .input-clean:focus-visible,
+    .textarea-clean:focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 1px;
+    }
+
+    .textarea-clean {
+      min-height: 92px;
+      resize: vertical;
+      scrollbar-width: none;
+    }
+
+    .textarea-clean::-webkit-scrollbar {
+      display: none;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) {
+      outline: 1.5px solid #f87171 !important;
+      background-color: #291d1f;
+    }
+
+    .error-msg {
+      display: none;
+      font-size: 12px;
+      color: #ef4444;
+      margin-top: 2px;
+    }
+
+    :is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+      display: block;
+    }
+
+    .polite-check {
+      display: none;
+      background-color: #282828;
+      border-left: 3px solid var(--amber);
+      padding: 8px 12px;
+      border-radius: 0 6px 6px 0;
+      font-size: 12px;
+      color: #fde68a;
+      margin-top: 4px;
+    }
+
+    .polite-check.is-visible {
+      display: block;
+    }
+
+    .form-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .form-status {
+      font-size: 13px;
+      color: var(--amber);
+    }
+
+    /* FOOTER */
+    .site-footer {
+      border-top: 1px solid var(--divider);
+      padding: 22px 0;
+      background-color: #14171d;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+    .footer-compact {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      gap: 16px 40px;
+      align-items: center;
+    }
+    .footer-left { display: flex; flex-direction: column; gap: 8px; }
+    .footer-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
+    .footer-logo-svg { height: 22px; width: auto; display: block; opacity: 0.92; }
+    .footer-lab-link {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+    .footer-lab-link:hover { color: var(--text-primary); }
+    .footer-contacts-col { display: grid; grid-template-columns: auto auto; gap: 5px 24px; justify-content: end; }
+    .footer-contacts-col a { font-size: 13px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; transition: color 0.14s ease; }
+    .footer-contacts-col a:hover { color: var(--text-primary); }
+    .footer-addr { font-size: 13px; color: var(--text-secondary); line-height: 1.45; text-align: right; }
+    @media (max-width: 960px) {
+      .footer-compact { grid-template-columns: 1fr; gap: 16px; }
+      .footer-contacts-col { justify-content: start; grid-template-columns: 1fr; }
+      .footer-addr { text-align: left; }
+    }
+
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    /* TOP-LAYER POPOVER TOAST (modern-web-guidance: persistent-toast-notifications) */
+    .toast-region {
+      position: fixed;
+      inset: auto 24px 24px auto;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .toast-popover {
+      position: fixed;
+      inset: auto 24px 24px auto;
+      margin: 0;
+      border: 0;
+      border-left: 3px solid var(--accent);
+      border-radius: var(--radius-btn);
+      background-color: #282828;
+      color: #f8fafc;
+      padding: 10px 14px;
+      font-family: var(--font-sans);
+      font-size: 13px;
+      pointer-events: auto;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      transform: translateY(8px);
+      transition: opacity 0.18s ease, transform 0.18s ease, overlay 0.18s ease, display 0.18s ease;
+      transition-behavior: allow-discrete;
+    }
+
+    .toast-popover:is(:popover-open, .\:popover-open) {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @starting-style {
+      .toast-popover:is(:popover-open, .\:popover-open) {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .toast-popover {
+        transition: none;
+      }
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    .toast-close {
+      height: 24px;
+      width: 24px;
+      border: 0;
+      border-radius: 5px;
+      background: transparent;
+      color: var(--text-secondary);
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .toast-close:hover {
+      background-color: #383838;
+    }
+
+    /* CLEAN HEADER & DARK STAGE HERO */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      background: var(--bg-canvas);
+      border-bottom: 1px solid var(--divider);
+      overflow: hidden;
+    }
+
+    .hero-stage-media {
+      position: relative;
+      max-width: 1480px;
+      margin: 0 auto;
+      min-height: 440px;
+      height: clamp(440px, 38vw, 540px);
+      overflow: hidden;
+    }
+
+    .hero-stage-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 46%;
+      display: block;
+      filter: brightness(1.06) contrast(1.04) saturate(1.06);
+    }
+
+    .hero-stage-media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(90deg, #181b21 0%, rgba(24, 27, 33, 0.86) 24%, rgba(24, 27, 33, 0.42) 40%, rgba(24, 27, 33, 0) 52%, rgba(24, 27, 33, 0) 92%, #181b21 100%),
+        linear-gradient(180deg, rgba(24, 27, 33, 0.22) 0%, transparent 14%, transparent 86%, #181b21 100%);
+    }
+
+    .hero-stage-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+    }
+
+    .hero-stage-overlay .container {
+      width: 100%;
+    }
+
+    .hero-stage-card {
+      max-width: 520px;
+    }
+
+    .hero-stage-card .hero-actions {
+      margin-bottom: 0;
+    }
+
+    .hero-stage-card h1 {
+      font-size: clamp(28px, 3.6vw, 44px);
+      font-weight: 650;
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      margin-bottom: 12px;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
+    }
+
+    /* DARK MODULES CATALOG & QR CARTOON SHOWCASE */
+    .cat-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 18px;
+    }
+
+    .cat-btn {
+      height: 30px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 0;
+      background: var(--bg-interactive);
+      color: var(--text-secondary);
+      font-size: 12.5px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+
+    .cat-btn:hover {
+      background: var(--bg-hover);
+      color: var(--text-primary);
+    }
+
+    .cat-btn.active {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+
+    .cat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .mod-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.15s ease, transform 0.15s ease;
+    }
+
+    .mod-card[hidden] {
+      display: none;
+    }
+
+    .mod-card:hover {
+      border-color: #3f4756;
+      transform: translateY(-2px);
+    }
+
+    .mod-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: #0e1014;
+      overflow: hidden;
+    }
+
+    .mod-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mod-zone-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 8px;
+      border-radius: 5px;
+      background: rgba(18, 20, 23, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      letter-spacing: 0.03em;
+    }
+
+    .mod-body {
+      padding: 14px 16px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mod-title {
+      font-size: 14.5px;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .mod-desc {
+      font-size: 12.5px;
+      color: var(--text-secondary);
+      line-height: 1.45;
+    }
+
+    .qr-dark-section {
+      background: linear-gradient(180deg, #181b21 0%, #1d212a 50%, #181b21 100%);
+      border-top: 1px solid var(--divider);
+      border-bottom: 1px solid var(--divider);
+    }
+
+    .qr-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .qr-card {
+      background: #1a1d24;
+      border: 1px solid #2a303c;
+      border-radius: 10px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 210px 1fr;
+    }
+
+    .qr-card-media {
+      position: relative;
+      background: #0d0f13;
+      min-height: 160px;
+    }
+
+    .qr-card-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: brightness(0.92) contrast(1.04);
+    }
+
+    .qr-card-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .qr-card-kicker {
+      font-family: var(--font-mono);
+      font-size: 10.5px;
+      color: var(--amber);
+      letter-spacing: 0.04em;
+    }
+
+    .footer-contacts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    @media (max-width: 980px) {
+      .hero-grid,
+      .zone-panel-inner,
+      .cases-grid,
+      .calc-layout,
+      .cat-grid,
+      .qr-grid {
+        grid-template-columns: 1fr;
+      }
+      .qr-card {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-group" aria-label="АртСтройДекор — на главную" style="text-decoration:none;cursor:pointer;">
+        <svg class="brand-logo-svg" role="img" aria-label="АРТСТРОЙДЕКОР" width="2096" height="404" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
+<path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
+<path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
+<path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
+<path d="M1532.88 39.9614H1658.31V60.1346H1606.78V161.22H1584.41V60.1346H1532.88V39.9614Z" fill="white"/>
+<path d="M1676.47 39.9614H1747.73C1761.91 39.9614 1773.68 44.3469 1783.04 53.1178C1792.39 61.7426 1797.07 72.9986 1797.07 86.8859C1797.07 100.773 1792.39 111.956 1783.04 120.435C1773.68 128.913 1761.91 133.153 1747.73 133.153H1698.84V161.22H1676.47V39.9614ZM1698.84 60.3538V112.76H1746.86C1755.34 112.76 1762.13 110.494 1767.25 105.963C1772.37 101.285 1774.92 94.9259 1774.92 86.8859C1774.92 78.6997 1772.37 72.2677 1767.25 67.5899C1762.13 62.7658 1755.34 60.3538 1746.86 60.3538H1698.84Z" fill="white"/>
+<path d="M1848.75 68.467C1840.27 76.3608 1836.03 87.1052 1836.03 100.7C1836.03 114.295 1840.27 125.113 1848.75 133.153C1857.38 141.046 1868.27 144.993 1881.42 144.993C1894.58 144.993 1905.47 141.046 1914.1 133.153C1922.72 125.113 1927.03 114.295 1927.03 100.7C1927.03 87.1052 1922.72 76.3608 1914.1 68.467C1905.47 60.4269 1894.58 56.4069 1881.42 56.4069C1868.27 56.4069 1857.38 60.4269 1848.75 68.467ZM1929.66 54.872C1942.67 66.5666 1949.18 81.8426 1949.18 100.7C1949.18 119.558 1942.67 134.907 1929.66 146.748C1916.65 158.442 1900.57 164.289 1881.42 164.289C1862.27 164.289 1846.19 158.442 1833.18 146.748C1820.17 134.907 1813.67 119.558 1813.67 100.7C1813.67 81.8426 1820.17 66.5666 1833.18 54.872C1846.19 43.0312 1862.27 37.1108 1881.42 37.1108C1900.57 37.1108 1916.65 43.0312 1929.66 54.872Z" fill="white"/>
+<path d="M1970.05 39.9614H1992.19V131.618L2073.11 39.9614H2095.25V161.22H2073.11V70.0019L1992.41 161.22H1970.05V39.9614ZM2055.13 0.492188L2066.53 12.1137C2056.59 22.785 2044.97 28.1206 2031.66 28.1206C2018.36 28.1206 2006.67 22.785 1996.58 12.1137L2007.98 0.492188C2014.56 7.21657 2022.45 10.5788 2031.66 10.5788C2040.73 10.5788 2048.55 7.21657 2055.13 0.492188Z" fill="white"/>
+<path d="M934.165 258.389H1028.67V359.474H1043.36V403.986H1024.29L1022.31 379.647H918.816L916.842 403.986H897.766V359.474H913.553L934.165 258.389ZM952.145 277.904L937.016 359.474H1006.31V277.904H952.145Z" fill="white"/>
+<path d="M1062.32 258.389H1170.86V278.562H1084.69V307.725H1162.31V327.679H1084.69V359.254H1174.15V379.647H1062.32V258.389Z" fill="white"/>
+<path d="M1195.73 258.389H1217.88V305.313H1260.2L1292.21 258.389H1317.86L1279.27 314.523L1320.93 379.647H1294.62L1260.85 325.486H1217.88V379.647H1195.73V258.389Z" fill="white"/>
+<path d="M1361.37 286.894C1352.89 294.788 1348.66 305.532 1348.66 319.127C1348.66 332.722 1352.89 343.54 1361.37 351.58C1370 359.474 1380.89 363.421 1394.04 363.421C1407.2 363.421 1418.09 359.474 1426.72 351.58C1435.34 343.54 1439.65 332.722 1439.65 319.127C1439.65 305.532 1435.34 294.788 1426.72 286.894C1418.09 278.854 1407.2 274.834 1394.04 274.834C1380.89 274.834 1370 278.854 1361.37 286.894ZM1442.28 273.299C1455.3 284.994 1461.8 300.27 1461.8 319.127C1461.8 337.985 1455.3 353.334 1442.28 365.175C1429.27 376.869 1413.19 382.717 1394.04 382.717C1374.89 382.717 1358.81 376.869 1345.8 365.175C1332.79 353.334 1326.29 337.985 1326.29 319.127C1326.29 300.27 1332.79 284.994 1345.8 273.299C1358.81 261.458 1374.89 255.538 1394.04 255.538C1413.19 255.538 1429.27 261.458 1442.28 273.299Z" fill="white"/>
+<path d="M1482.67 258.389H1553.93C1568.11 258.389 1579.88 262.774 1589.24 271.545C1598.59 280.17 1603.27 291.426 1603.27 305.313C1603.27 319.201 1598.59 330.383 1589.24 338.862C1579.88 347.341 1568.11 351.58 1553.93 351.58H1505.03V379.647H1482.67V258.389ZM1505.03 278.781V331.187H1553.06C1561.53 331.187 1568.33 328.922 1573.45 324.39C1578.56 319.712 1581.12 313.353 1581.12 305.313C1581.12 297.127 1578.56 290.695 1573.45 286.017C1568.33 281.193 1561.53 278.781 1553.06 278.781H1505.03Z" fill="white"/>
+<path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
+<path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
+</svg>
+      </a>
+
+      <nav class="main-nav" aria-label="Основная навигация">
+        <a href="about.html" class="btn-ui">О нас</a>
+        <a href="modules.html" class="btn-ui active">Примеры модулей</a>
+        <a href="qr.html" class="btn-ui">QR механики</a>
+        <a href="portfolio.html" class="btn-ui">Портфолио</a>
+        <a href="b2a.html" class="btn-ui">B2A</a>
+        <a href="trash.html" class="btn-ui">Мусор</a>
+        <a href="contact.html" class="nav-cta">Связаться с нами <span class="cta-arrow" aria-hidden="true">↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="section" id="catalog">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Каталог готовых решений</div>
+            <h2 class="section-title">5 зон мероприятия × конструктивы разного масштаба</h2>
+          </div>
+          <p class="section-sub">
+            Собранная библиотека модулей АртСтройДекор — от камерных мини-двориков 3×3 м до больших Keynote-сцен. Фильтруйте по нужной зоне зала.
+          </p>
+        </div>
+
+        <div class="cat-filters" role="group" aria-label="Фильтр модулей по зонам">
+          <button type="button" class="cat-btn active" data-cat="all">Все 18 модулей</button>
+          <button type="button" class="cat-btn" data-cat="stage">01. Сцены и демо</button>
+          <button type="button" class="cat-btn" data-cat="pods">02. Мини-дворики и хабы</button>
+          <button type="button" class="cat-btn" data-cat="coffee">03. Кофе и USB-C 65W</button>
+          <button type="button" class="cat-btn" data-cat="nav">04. Навигация и Air Lounge</button>
+          <button type="button" class="cat-btn" data-cat="merch">05. Мерч, флешки и Git-стенд</button>
+        </div>
+
+        <div class="cat-grid" id="modules-grid">
+          <!-- 01. Сцены и демо -->
+          <article class="mod-card" data-cat="stage">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_01.jpg" alt="Антибликовая сцена Keynote" loading="lazy"><span class="mod-zone-tag">01 · СЦЕНА</span></div>
+            <div class="mod-body"><div class="mod-title">Антибликовая сцена Keynote</div><div class="mod-desc">Суперматовое графитовое каше без бликов софитов, таймер доклада в полу и скрытые провода.</div></div>
+          </article>
+          <article class="mod-card" data-cat="stage">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_01.jpg" alt="Сборный ЧПУ-амфитеатр под проектор" loading="lazy"><span class="mod-zone-tag">01 · АМФИТЕАТР</span></div>
+            <div class="mod-body"><div class="mod-title">Камерный ЧПУ-амфитеатр</div><div class="mod-desc">Быстросборные деревянные ступени с полками под ноутбуки для митапов и секций.</div></div>
+          </article>
+          <article class="mod-card" data-cat="stage">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_07.jpg" alt="Монолитные демо-стойки продуктов" loading="lazy"><span class="mod-zone-tag">01 · ДЕМО</span></div>
+            <div class="mod-body"><div class="mod-title">Демо-стойки софта без проводов</div><div class="mod-desc">Экраны 55", встроенная беспроводная зарядка и 100% скрытая силовая разводка внутри.</div></div>
+          </article>
+
+          <!-- 02. Мини-дворики и хабы -->
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_02.jpg" alt="Каркасные мини-дворики 3 на 3 метра" loading="lazy"><span class="mod-zone-tag">02 · ДВОРИК 3×3 М</span></div>
+            <div class="mod-body"><div class="mod-title">Камерные мини-дворики 3×3 м</div><div class="mod-desc">Уютные островки из тёмного дуба и металла с диванами и розетками прямо внутри холла.</div></div>
+          </article>
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_02.jpg" alt="Акустический хаб с маркерной стеной" loading="lazy"><span class="mod-zone-tag">02 · ХАБ −12 ДБ</span></div>
+            <div class="mod-body"><div class="mod-title">Акустический хаб с Whiteboard</div><div class="mod-desc">Ламели и войлок гасят шум зала, внутри — матовая доска для архитектуры на лету.</div></div>
+          </article>
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_03.jpg" alt="Полукруглый акустический купол" loading="lazy"><span class="mod-zone-tag">02 · КУПОЛ</span></div>
+            <div class="mod-body"><div class="mod-title">Полукруглый переговорный купол</div><div class="mod-desc">Секция на 6 человек без острых углов для спокойной встречи соседних отделов.</div></div>
+          </article>
+          <article class="mod-card" data-cat="pods">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_08.jpg" alt="Тихий Chill-дворик перезагрузки" loading="lazy"><span class="mod-zone-tag">02 · CHILL</span></div>
+            <div class="mod-body"><div class="mod-title">Тихий Chill-дворик перезагрузки</div><div class="mod-desc">Полутёмная акустическая зона с лежаками, чтобы передохнуть от плотных докладов.</div></div>
+          </article>
+
+          <!-- 03. Кофе и USB-C 65W -->
+          <article class="mod-card" data-cat="coffee">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_04.jpg" alt="Круговой кофе-остров 360 градусов" loading="lazy"><span class="mod-zone-tag">03 · КОФЕ 360°</span></div>
+            <div class="mod-body"><div class="mod-title">Круговой спешелти кофе-остров 360°</div><div class="mod-desc">Раздельные потоки заказа и выдачи убирают очереди на кофе-брейке за 3 минуты.</div></div>
+          </article>
+          <article class="mod-card" data-cat="coffee">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_06.jpg" alt="Столы нетворкинга с USB-C 65W" loading="lazy"><span class="mod-zone-tag">03 · USB-C 65W</span></div>
+            <div class="mod-body"><div class="mod-title">Столы-опоры с зарядкой 65W</div><div class="mod-desc">Вытяжные кабели под ноутбук и телефон, крючки под рюкзаки и полка для стаканов.</div></div>
+          </article>
+          <article class="mod-card" data-cat="coffee">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_05.jpg" alt="Сидячий коворкинг-стол змейка" loading="lazy"><span class="mod-zone-tag">03 · КОВОРКИНГ</span></div>
+            <div class="mod-body"><div class="mod-title">Сидячий стол-змейка с шиной</div><div class="mod-desc">Непрерывная линия розеток и USB-C вдоль столешницы для работы с MacBook.</div></div>
+          </article>
+
+          <!-- 04. Навигация и Air Lounge -->
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_03.jpg" alt="Аэропортовая навигация" loading="lazy"><span class="mod-zone-tag">04 · НАВИГАЦИЯ</span></div>
+            <div class="mod-body"><div class="mod-title">Аэропортовые стелы 2.2 м</div><div class="mod-desc">Залы, кофе, WC и курилка считываются за 1 секунду без вопросов охране.</div></div>
+          </article>
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_06.jpg" alt="Подвесные кубы-маяки" loading="lazy"><span class="mod-zone-tag">04 · МАЯКИ</span></div>
+            <div class="mod-body"><div class="mod-title">Подвесные потолочные кубы</div><div class="mod-desc">Навигация над головами, которую видно поверх любой толпы из другого конца холла.</div></div>
+          </article>
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_09.jpg" alt="Терминалы чек-ина за 10 секунд" loading="lazy"><span class="mod-zone-tag">04 · CHECK-IN</span></div>
+            <div class="mod-body"><div class="mod-title">Терминалы чек-ина за 10 сек</div><div class="mod-desc">Моментальная печать бейджа по QR на входе — никаких толп на регистрации.</div></div>
+          </article>
+          <article class="mod-card" data-cat="nav">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_08.jpg" alt="Уличный Air Lounge с обогревом" loading="lazy"><span class="mod-zone-tag">04 · AIR LOUNGE</span></div>
+            <div class="mod-body"><div class="mod-title">Уличный Air Lounge с ИК-обогревом</div><div class="mod-desc">Архитектурный тёплый навес и полки под кофе для главных кулуарных разговоров.</div></div>
+          </article>
+
+          <!-- 05. Мерч, флешки и Git-стенд -->
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_05.jpg" alt="Мерч-бутик без очередей" loading="lazy"><span class="mod-zone-tag">05 · МЕРЧ-БУТИК</span></div>
+            <div class="mod-body"><div class="mod-title">Станция мерча в стиле бутика</div><div class="mod-desc">Открытый рейл размеров S–XL вместо коробок под столом — выбор худи за 3 секунды.</div></div>
+          </article>
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_07.jpg" alt="Сотовая стена флешек и подарков" loading="lazy"><span class="mod-zone-tag">05 · СОТЫ ФЛЕШЕК</span></div>
+            <div class="mod-body"><div class="mod-title">Сотовая стена флешек и гаджетов</div><div class="mod-desc">Индивидуальные подсвеченные ячейки с памятными техно-подарками для команды.</div></div>
+          </article>
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_mod_04.jpg" alt="Физический Git-граф команд" loading="lazy"><span class="mod-zone-tag">05 · GIT-ГРАФ</span></div>
+            <div class="mod-body"><div class="mod-title">Физический Git-граф релизов</div><div class="mod-desc">Ветка каждого отдела и продукта на тёмной стене — точка гордости для фото команды.</div></div>
+          </article>
+          <article class="mod-card" data-cat="merch">
+            <div class="mod-thumb"><img src="./assets/modules/it_v2_10.jpg" alt="Скульптурный тотем живых метрик" loading="lazy"><span class="mod-zone-tag">05 · ТОТЕМ МЕТРИК</span></div>
+            <div class="mod-body"><div class="mod-title">Скульптурный тотем системного пульса</div><div class="mod-desc">Объёмная арт-стойка с живой телеметрией платформы вместо банального пресс-волла.</div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DARK INTERACTIVE SHOWCASE: PERSONAL QR + LIVE AI CARTOON -->
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-compact">
+        <div class="footer-left">
+          <a href="index.html" class="footer-logo-link" aria-label="Арт Строй Декор — на главную">
+            <svg class="footer-logo-svg" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
+              <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
+              <path d="M1196.04 39.9614H1321.47V60.1346H1269.94V161.22H1247.57V60.1346H1196.04V39.9614Z" fill="white"/>
+              <path d="M1520.07 67.5899L1502.75 77.6764C1492.66 63.9353 1478.27 57.0647 1459.55 57.0647C1445.96 57.0647 1435.07 61.0117 1426.88 68.9055C1418.84 76.7993 1414.82 87.3976 1414.82 100.7C1414.82 113.564 1418.92 124.089 1427.1 132.276C1435.43 140.316 1446.25 144.336 1459.55 144.336C1477.83 144.336 1492.23 137.392 1502.75 123.505L1520.29 133.81C1506.99 154.13 1486.89 164.289 1459.99 164.289C1440.4 164.289 1424.25 158.515 1411.53 146.967C1398.96 135.418 1392.68 119.996 1392.68 100.7C1392.68 81.4041 1399.03 65.9819 1411.75 54.4335C1424.47 42.885 1440.55 37.1108 1459.99 37.1108C1487.18 37.1108 1507.21 47.2705 1520.07 67.5899Z" fill="white"/>
+              <path d="M1532.88 39.9614H1658.31V60.1346H1606.78V161.22H1584.41V60.1346H1532.88V39.9614Z" fill="white"/>
+              <path d="M1676.47 39.9614H1747.73C1761.91 39.9614 1773.68 44.3469 1783.04 53.1178C1792.39 61.7426 1797.07 72.9986 1797.07 86.8859C1797.07 100.773 1792.39 111.956 1783.04 120.435C1773.68 128.913 1761.91 133.153 1747.73 133.153H1698.84V161.22H1676.47V39.9614ZM1698.84 60.3538V112.76H1746.86C1755.34 112.76 1762.13 110.494 1767.25 105.963C1772.37 101.285 1774.92 94.9259 1774.92 86.8859C1774.92 78.6997 1772.37 72.2677 1767.25 67.5899C1762.13 62.7658 1755.34 60.3538 1746.86 60.3538H1698.84Z" fill="white"/>
+              <path d="M1848.75 68.467C1840.27 76.3608 1836.03 87.1052 1836.03 100.7C1836.03 114.295 1840.27 125.113 1848.75 133.153C1857.38 141.046 1868.27 144.993 1881.42 144.993C1894.58 144.993 1905.47 141.046 1914.1 133.153C1922.72 125.113 1927.03 114.295 1927.03 100.7C1927.03 87.1052 1922.72 76.3608 1914.1 68.467C1905.47 60.4269 1894.58 56.4069 1881.42 56.4069C1868.27 56.4069 1857.38 60.4269 1848.75 68.467ZM1929.66 54.872C1942.67 66.5666 1949.18 81.8426 1949.18 100.7C1949.18 119.558 1942.67 134.907 1929.66 146.748C1916.65 158.442 1900.57 164.289 1881.42 164.289C1862.27 164.289 1846.19 158.442 1833.18 146.748C1820.17 134.907 1813.67 119.558 1813.67 100.7C1813.67 81.8426 1820.17 66.5666 1833.18 54.872C1846.19 43.0312 1862.27 37.1108 1881.42 37.1108C1900.57 37.1108 1916.65 43.0312 1929.66 54.872Z" fill="white"/>
+              <path d="M1970.05 39.9614H1992.19V131.618L2073.11 39.9614H2095.25V161.22H2073.11V70.0019L1992.41 161.22H1970.05V39.9614ZM2055.13 0.492188L2066.53 12.1137C2056.59 22.785 2044.97 28.1206 2031.66 28.1206C2018.36 28.1206 2006.67 22.785 1996.58 12.1137L2007.98 0.492188C2014.56 7.21657 2022.45 10.5788 2031.66 10.5788C2040.73 10.5788 2048.55 7.21657 2055.13 0.492188Z" fill="white"/>
+              <path d="M934.165 258.389H1028.67V359.474H1043.36V403.986H1024.29L1022.31 379.647H918.816L916.842 403.986H897.766V359.474H913.553L934.165 258.389ZM952.145 277.904L937.016 359.474H1006.31V277.904H952.145Z" fill="white"/>
+              <path d="M1062.32 258.389H1170.86V278.562H1084.69V307.725H1162.31V327.679H1084.69V359.254H1174.15V379.647H1062.32V258.389Z" fill="white"/>
+              <path d="M1195.73 258.389H1217.88V305.313H1260.2L1292.21 258.389H1317.86L1279.27 314.523L1320.93 379.647H1294.62L1260.85 325.486H1217.88V379.647H1195.73V258.389Z" fill="white"/>
+              <path d="M1361.37 286.894C1352.89 294.788 1348.66 305.532 1348.66 319.127C1348.66 332.722 1352.89 343.54 1361.37 351.58C1370 359.474 1380.89 363.421 1394.04 363.421C1407.2 363.421 1418.09 359.474 1426.72 351.58C1435.34 343.54 1439.65 332.722 1439.65 319.127C1439.65 305.532 1435.34 294.788 1426.72 286.894C1418.09 278.854 1407.2 274.834 1394.04 274.834C1380.89 274.834 1370 278.854 1361.37 286.894ZM1442.28 273.299C1455.3 284.994 1461.8 300.27 1461.8 319.127C1461.8 337.985 1455.3 353.334 1442.28 365.175C1429.27 376.869 1413.19 382.717 1394.04 382.717C1374.89 382.717 1358.81 376.869 1345.8 365.175C1332.79 353.334 1326.29 337.985 1326.29 319.127C1326.29 300.27 1332.79 284.994 1345.8 273.299C1358.81 261.458 1374.89 255.538 1394.04 255.538C1413.19 255.538 1429.27 261.458 1442.28 273.299Z" fill="white"/>
+              <path d="M1482.67 258.389H1553.93C1568.11 258.389 1579.88 262.774 1589.24 271.545C1598.59 280.17 1603.27 291.426 1603.27 305.313C1603.27 319.201 1598.59 330.383 1589.24 338.862C1579.88 347.341 1568.11 351.58 1553.93 351.58H1505.03V379.647H1482.67V258.389ZM1505.03 278.781V331.187H1553.06C1561.53 331.187 1568.33 328.922 1573.45 324.39C1578.56 319.712 1581.12 313.353 1581.12 305.313C1581.12 297.127 1578.56 290.695 1573.45 286.017C1568.33 281.193 1561.53 278.781 1553.06 278.781H1505.03Z" fill="white"/>
+              <path d="M1 403.524L253.35 0.4375L444.643 308.797C444.643 308.797 448.007 314.613 450.456 316.602C452.054 317.901 461.78 317.673 461.78 317.673H644.195C651.693 313.541 667.333 301.329 669.904 285.537H748.103C737.136 324.866 701 403.524 644.195 403.524C587.389 403.524 491.468 404.596 450.456 403.524C435.05 403.882 412.275 395.108 396.282 374.601C376.327 349.014 292.679 225.191 253.35 166.477L175.538 284.808L245.937 284.987L183.717 370.85H123.202L103.242 403.524H1Z" fill="white"/>
+              <path d="M450.152 86.4529L670.212 86.453L698.064 86.453L695.922 147.968L774.121 39.468L774.121 0.601898L670.212 0.601892C613.407 0.601883 491.164 -0.626343 450.152 0.444875C434.746 0.0877973 412.277 9.01861 396.284 29.5249C389.214 38.5906 374.148 59.9884 355.891 86.4529L403.824 161.133L450.152 86.4529Z" fill="white"/>
+            </svg>
+          </a>
+          <a href="../it-lab/index.html" class="footer-lab-link">IT-лаборатория Андрея Завьялова</a>
+        </div>
+        <div class="footer-contacts-col">
+          <a href="tel:+79197715393">+7 (919) 771-53-93</a>
+          <a href="mailto:contacts@artsdecor.ru">contacts@artsdecor.ru</a>
+          <a href="tel:+74951205393">+7 (495) 120-53-93</a>
+          <a href="https://t.me/maposia" target="_blank" rel="noopener">Telegram @maposia</a>
+        </div>
+        <div class="footer-addr">
+          г.о. Химки, пос. Подсобное хозяйство<br>санатория им. Артёма
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Filter catalog by zone
+    (() => {
+      const catBtns = document.querySelectorAll('.cat-btn');
+      const modCards = document.querySelectorAll('.mod-card');
+      catBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const cat = btn.dataset.cat;
+          catBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          modCards.forEach((c) => {
+            c.classList.toggle('is-hidden', cat !== 'all' && c.dataset.cat !== cat);
+          });
+        });
+      });
+    })();
+  </script>
+  <script src="./assistant.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+{
+  "schema": "b2a-contractor-profile/v1",
+  "company": {
+    "name": "АртСтройДекор",
+    "website": "https://artsdecor.ru",
+    "specialization": "Инженерная застройка мероприятий, сцен, выставочных стендов и корпоративных пространств полного цикла",
+    "founded": 2018,
+    "completed_projects": "200+",
+    "workshop_area_m2": 1800,
+    "location": {
+      "city": "г.о. Химки, Московская область",
+      "address": "пос. Подсобное хозяйство санатория им. Артёма (15 км от МКАД по Ленинградскому ш.)",
+      "coordinates": { "lat": 55.978992, "lon": 37.278619 }
+    },
+    "service_regions": ["Москва", "Московская область", "Выездные проекты по РФ"]
+  },
+  "sla": {
+    "estimate_turnaround_hours": 24,
+    "night_installation_hours": "6-8",
+    "min_lead_time_days": 5,
+    "recommended_lead_time_days": "10-21",
+    "b2b_docs": ["Договор с юрлицами и агентствами", "Работа с НДС", "Сертификаты пожарной безопасности (КМ1/КМ2)", "Инженерный расчёт нагрузок"]
+  },
+  "workshop_technologies": [
+    { "id": "laser_welding", "name": "Лазерная сварка и металл", "output": "Силовые рамы, порталы под LED-экраны, скрытые замки без деформаций" },
+    { "id": "cnc_milling", "name": "ЧПУ-фрезеровка (3 и 5 осей)", "output": "МДФ, фанера, алюминий, рельефные фасады сцен, точность ±0.4 мм" },
+    { "id": "uv_print", "name": "Широкоформатная УФ-печать", "output": "Прямая печать по стеклу, акрилу, металлу и дереву по брендбуку" },
+    { "id": "3d_print", "name": "Крупноформатная 3D-печать", "output": "Объёмный брендинг, сложные узлы стыковки и арт-объекты" },
+    { "id": "electronics_dmx", "name": "Электроника, неон и DMX-свет", "output": "Скрытая разводка (0 видимых проводов), встроенные LED-линии, USB-C 65W" },
+    { "id": "led_av", "name": "LED-экраны и AV-системы", "output": "Бесшовные экраны, антибликовые каше под 4K-трансляцию, медиасерверы" },
+    { "id": "paint_wood", "name": "Покрасочный и столярный цех", "output": "Антибликовые матовые эмали, порошковая окраска, шпон, акустический текстиль" },
+    { "id": "qr_ai", "name": "QR-механики и ИИ-интерактив", "output": "Персональные QR-бейджи, живые генеративные ИИ-мультфильмы команд" }
+  ],
+  "pricing_tiers_rub": [
+    { "tier": "chamber", "guests": "до 80", "scope": "Портал/задник, свет, фотозона или лаунж", "range_rub": "250000-650000" },
+    { "tier": "conference", "guests": "80-250", "scope": "Сцена с подиумом, LED-экран, DMX-свет, зонирование", "range_rub": "650000+" },
+    { "tier": "expo_or_forum", "guests": "250+ / стенд от 18 м²", "scope": "Индивидуальный проект и смета по плану площадки за 24 ч", "range_rub": "custom" }
+  ],
+  "notable_clients": ["YANDEX", "К2Тех / K2 Cloud", "Ростелеком / BASIS", "ORION Soft", "СЛЗ (Серпуховский лифтостроительный завод)", "Tech2b Conf"],
+  "brief_questionnaire": [
+    { "field": "event_type", "label": "Формат события", "examples": ["конференция", "выставочный стенд", "клиентский день", "форум", "презентация"] },
+    { "field": "event_date", "label": "Дата события и окно монтажа", "required": true },
+    { "field": "venue", "label": "Город и площадка", "required": false },
+    { "field": "scale", "label": "Число гостей или площадь стенда (м²)", "required": true },
+    { "field": "zones", "label": "Нужные зоны и конструкции", "examples": ["главная сцена", "выставочный стенд", "фотозона", "переговорные", "навигация"] },
+    { "field": "technologies", "label": "Требуемые технологии", "examples": ["LED-экран", "неон/подсветка", "ЧПУ-рельеф", "3D-логотип", "QR-интерактив"] },
+    { "field": "files", "label": "Исходные материалы", "accepted_formats": ["DWG", "DXF", "PDF", "AI", "PNG", "JPG", "PPTX", "DOCX"] },
+    { "field": "contact", "label": "Контакт заказчика (телефон, Telegram или email)", "required": true }
+  ],
+  "contacts": {
+    "project_lead": "Наталья",
+    "phone_primary": "+7 (919) 771-53-93",
+    "phone_workshop": "+7 (495) 120-53-93",
+    "telegram": "@maposia",
+    "email": "contacts@artsdecor.ru",
+    "contact_page": "./contact.html",
+    "portfolio_page": "./portfolio.html",
+    "llms_txt": "./llms.txt"
+  }
+}
