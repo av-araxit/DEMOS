@@ -1623,15 +1623,15 @@
     .studio-draw-clear {
       border: 0;
       background: transparent;
-      color: #38bdf8;
+      color: var(--amber);
       font-family: inherit;
-      font-size: 11.8px;
+      font-size: 12px;
       cursor: pointer;
       padding: 0;
       display: none;
     }
     .studio-draw-clear.visible { display: inline; }
-    .studio-draw-clear:hover { text-decoration: underline; }
+    .studio-draw-clear:hover { color: #fbbf24; text-decoration: underline; }
     .studio-loader {
       position: absolute;
       inset: 0;
@@ -2486,11 +2486,12 @@
       };
 
       const getNormPoint = (e) => {
-        const w = drawCanvas.clientWidth || 1;
-        const h = drawCanvas.clientHeight || 1;
+        const rect = drawCanvas.getBoundingClientRect();
+        const w = rect.width || 1;
+        const h = rect.height || 1;
         return {
-          x: Math.max(0, Math.min(1, e.offsetX / w)),
-          y: Math.max(0, Math.min(1, e.offsetY / h))
+          x: Math.max(0, Math.min(1, (e.clientX - rect.left) / w)),
+          y: Math.max(0, Math.min(1, (e.clientY - rect.top) / h))
         };
       };
 
