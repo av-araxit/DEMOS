@@ -1557,6 +1557,32 @@
       display: none;
     }
     .studio-badge.visible { display: inline-flex; align-items: center; gap: 6px; }
+    .studio-del-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      z-index: 2;
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(20, 23, 29, 0.8);
+      color: #cbd5e1;
+      font-size: 15px;
+      line-height: 1;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      backdrop-filter: blur(6px);
+      transition: background-color 0.14s ease, color 0.14s ease, border-color 0.14s ease;
+    }
+    .studio-del-btn.visible { display: inline-flex; }
+    .studio-del-btn:hover {
+      background: rgba(239, 68, 68, 0.22);
+      border-color: rgba(239, 68, 68, 0.55);
+      color: #fecaca;
+    }
 
     .studio-edit-bar {
       display: none;
@@ -2037,6 +2063,7 @@
                 <div class="studio-empty-sub">Опишите задачу слева или выберите подсказку и нажмите «Сгенерировать». Можно создать несколько вариантов подряд.</div>
               </div>
               <img class="studio-result-img" id="studioResultImg" alt="Сгенерированный концепт площадки АртСтройДекор">
+              <button type="button" class="studio-del-btn" id="studioDelBtn" title="Удалить этот вариант" aria-label="Удалить этот вариант">✕</button>
               <span class="studio-badge" id="studioBadge">Вариант #1</span>
               <div class="studio-loader" id="studioLoader">
                 <div class="studio-spinner"></div>
@@ -2189,6 +2216,7 @@
       const genBtn = document.getElementById('studioGenBtn');
       const emptyEl = document.getElementById('studioEmpty');
       const resultImg = document.getElementById('studioResultImg');
+      const delBtn = document.getElementById('studioDelBtn');
       const badgeEl = document.getElementById('studioBadge');
       const loaderEl = document.getElementById('studioLoader');
       const loaderText = document.getElementById('studioLoaderText');
@@ -2460,15 +2488,34 @@
         });
       };
 
+      const resetStageEmpty = () => {
+        activeIdx = -1;
+        emptyEl.style.display = '';
+        resultImg.removeAttribute('src');
+        resultImg.classList.remove('visible');
+        badgeEl.classList.remove('visible');
+        delBtn.classList.remove('visible');
+        editBar.classList.remove('open');
+        editToggle.classList.remove('active');
+        editToggle.disabled = true;
+        regenBtn.disabled = true;
+        saveBtn.disabled = true;
+        calcBtn.disabled = true;
+        genBtn.textContent = 'Сгенерировать';
+        renderThumbs();
+      };
+
       const selectVariant = (idx) => {
         const v = variants[idx];
-        if (!v) return;
+        if (!v) { resetStageEmpty(); return; }
         activeIdx = idx;
         emptyEl.style.display = 'none';
         resultImg.src = v.dataUrl;
         resultImg.classList.add('visible');
         badgeEl.textContent = `Вариант #${v.id}${v.edits.length ? ` · правок: ${v.edits.length}` : ''}${v.sent ? ' · ✓ в расчёте' : ''}`;
         badgeEl.classList.add('visible');
+        // Крестик удаления доступен ТОЛЬКО пока вариант ещё не отправлен в расчёт
+        delBtn.classList.toggle('visible', !v.sent);
         editToggle.disabled = false;
         regenBtn.disabled = false;
         saveBtn.disabled = false;
@@ -2476,6 +2523,17 @@
         genBtn.textContent = 'Сгенерировать снова';
         renderThumbs();
       };
+
+      delBtn.addEventListener('click', () => {
+        const v = variants[activeIdx];
+        if (!v || v.sent) return;
+        variants.splice(activeIdx, 1);
+        if (variants.length === 0) {
+          resetStageEmpty();
+        } else {
+          selectVariant(Math.min(activeIdx, variants.length - 1));
+        }
+      });
 
       const generateConcept = async (editNote = '') => {
         if (isGenerating) return;
