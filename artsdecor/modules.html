@@ -1603,12 +1603,16 @@
       background: transparent;
       color: var(--amber);
       font-family: inherit;
-      font-size: 12px;
+      font-size: 13px;
+      height: 30px;
+      padding: 0 4px;
       cursor: pointer;
-      padding: 0;
+      white-space: nowrap;
       display: none;
+      align-items: center;
+      margin-left: auto;
     }
-    .studio-draw-clear.visible { display: inline; }
+    .studio-draw-clear.visible { display: inline-flex; }
     .studio-draw-clear:hover { color: #fbbf24; text-decoration: underline; }
     .studio-loader {
       position: absolute;
@@ -1707,13 +1711,14 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 12px 18px;
       flex-wrap: wrap;
+      margin-top: 6px;
     }
     .studio-actions-left {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 20px;
       flex-wrap: wrap;
     }
     .studio-act-btn {
@@ -2034,19 +2039,26 @@
       .studio-toolbar {
         flex-direction: column;
         align-items: stretch;
-        gap: 12px;
+        gap: 14px;
+        margin-top: 8px;
       }
       .studio-actions-left {
         width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
       }
       .studio-act-btn {
-        width: 100%;
+        width: auto;
         height: 36px;
-        padding: 0 8px;
-        font-size: 12.5px;
+        padding: 0 14px;
+        font-size: 13px;
+      }
+      .studio-draw-clear {
+        height: 36px;
+        font-size: 13.5px;
+        margin-left: auto;
       }
       .studio-calc-btn {
         align-self: flex-start;
@@ -2293,14 +2305,13 @@
               </div>
               <div class="studio-edit-hint-row">
                 <span id="studioDrawHint">Можно обвести объект прямо на картинке выше мышкой или пальцем</span>
-                <button type="button" class="studio-draw-clear" id="studioDrawClear">Стереть обводку</button>
               </div>
             </div>
 
             <div class="studio-toolbar">
               <div class="studio-actions-left">
                 <button type="button" class="studio-act-btn" id="studioEditToggle" disabled>Что-то изменить</button>
-                <button type="button" class="studio-act-btn" id="studioRegenBtn" disabled>Сгенерировать снова</button>
+                <button type="button" class="studio-draw-clear" id="studioDrawClear">Стереть обводку</button>
               </div>
               <button type="button" class="studio-calc-btn" id="studioCalcBtn" disabled>Отправить на расчёт</button>
             </div>
@@ -2439,7 +2450,6 @@
       const editInp = document.getElementById('studioEditInp');
       const editApply = document.getElementById('studioEditApply');
       const editToggle = document.getElementById('studioEditToggle');
-      const regenBtn = document.getElementById('studioRegenBtn');
       const calcBtn = document.getElementById('studioCalcBtn');
       const thumbsEl = document.getElementById('studioThumbs');
       const sentSummaryEl = document.getElementById('studioSentSummary');
@@ -2701,7 +2711,6 @@
         if (remaining <= 0) {
           limitExhausted = true;
           genBtn.disabled = true;
-          regenBtn.disabled = true;
           editToggle.disabled = true;
           editApply.disabled = true;
           editBar.classList.remove('open');
@@ -2841,7 +2850,6 @@
           badgeEl.classList.add('visible');
           delBtn.classList.remove('visible');
           editToggle.disabled = limitExhausted;
-          regenBtn.disabled = limitExhausted;
           calcBtn.disabled = false;
           clearDrawOverlay();
           setDrawMode(!limitExhausted);
@@ -2938,7 +2946,6 @@
           badgeEl.classList.add('visible');
           delBtn.classList.remove('visible');
           editToggle.disabled = limitExhausted;
-          regenBtn.disabled = limitExhausted;
           calcBtn.disabled = false;
           clearDrawOverlay();
           setDrawMode(!limitExhausted);
@@ -3103,7 +3110,6 @@
         editBar.classList.remove('open');
         editToggle.classList.remove('active');
         editToggle.disabled = true;
-        regenBtn.disabled = true;
         calcBtn.disabled = true;
         setDrawMode(false);
         renderThumbs();
@@ -3126,7 +3132,6 @@
         // Крестик удаления доступен ТОЛЬКО пока вариант ещё не отправлен в расчёт
         delBtn.classList.toggle('visible', !v.sent);
         editToggle.disabled = limitExhausted;
-        regenBtn.disabled = limitExhausted;
         calcBtn.disabled = false;
         clearDrawOverlay();
         setDrawMode(!limitExhausted);
@@ -3265,7 +3270,6 @@
       };
 
       genBtn.addEventListener('click', () => generateConcept(editInp.value.trim()));
-      regenBtn.addEventListener('click', () => generateConcept(editInp.value.trim()));
 
       editToggle.addEventListener('click', () => {
         const willOpen = !editBar.classList.contains('open');
