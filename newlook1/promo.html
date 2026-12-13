@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Преобразите своё пространство за 15 секунд — NEW LOOK</title>
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
   <style>
     body { min-height: 100vh; display: flex; flex-direction: column; }
     .funnel-head {
@@ -88,6 +88,11 @@
 
           <input type="hidden" id="fSource" value="direct">
 
+          <label class="nl-consent-row">
+            <input type="checkbox" id="fConsent">
+            <span>Я даю согласие на обработку персональных данных в соответствии с <a href="./privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span>
+          </label>
+
           <div style="margin-top:22px;">
             <button type="submit" class="btn" style="width:100%;">Открыть примерку на своё фото →</button>
           </div>
@@ -112,10 +117,22 @@
     function enterFittingStudio() {
       var name = document.getElementById('fName').value.trim();
       var contact = document.getElementById('fContact').value.trim();
+      var consent = document.getElementById('fConsent').checked;
       var st = document.getElementById('funnelStatus');
       if (!name || !contact) {
         st.textContent = 'Укажите имя и удобный контакт, чтобы перейти к загрузке вашего фото.';
         st.classList.add('show');
+        return;
+      }
+      if (!/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\s.'’\-]{1,59}$/.test(name)) {
+        st.textContent = 'Укажите корректное имя — только буквы, без цифр и посторонних символов.';
+        st.classList.add('show');
+        return;
+      }
+      if (!consent) {
+        st.textContent = 'Пожалуйста, подтвердите согласие на обработку персональных данных.';
+        st.classList.add('show');
+        document.getElementById('fConsent').focus();
         return;
       }
       st.textContent = 'Доступ открыт — переходим в студию примерки на ваше фото...';

@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Связаться с нами — NEW LOOK · Креативное декор агентство</title>
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <style>
     .contact-top-grid {
@@ -197,6 +197,11 @@
               <label for="cMsg">Комментарий</label>
               <textarea id="cMsg" rows="7" placeholder="Площадка, ориентировочная дата, пожелания..."></textarea>
 
+              <label class="nl-consent-row">
+                <input type="checkbox" data-field="consent">
+                <span>Я даю согласие на обработку персональных данных в соответствии с <a href="./privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span>
+              </label>
+
               <div style="margin-top:20px;">
                 <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
               </div>
@@ -315,6 +320,6 @@
       } catch (e) {}
     })();
   </script>
-  <script src="./site.js?v=20"></script>
+  <script src="./site.js?v=21"></script>
 </body>
 </html>

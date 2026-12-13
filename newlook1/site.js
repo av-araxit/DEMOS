@@ -151,23 +151,54 @@ function parseStudioContact(raw) {
   };
 }
 
+function validateStudioName(raw) {
+  var text = String(raw || '').replace(/\s+/g, ' ').trim();
+  if (!text) return { ok: false, msg: 'Укажите, пожалуйста, ваше имя.' };
+  if (text.length < 2 || text.length > 60 || !/^[А-Яа-яЁёA-Za-z][А-Яа-яЁёA-Za-z\s.'’\-]*$/.test(text)) {
+    return { ok: false, msg: 'Укажите корректное имя — только буквы, без цифр и посторонних символов.' };
+  }
+  var letters = (text.match(/[А-Яа-яЁёA-Za-z]/g) || []).join('');
+  if (letters.length < 2 || /^([А-Яа-яЁёA-Za-z])\1{2,}$/i.test(letters)) {
+    return { ok: false, msg: 'Похоже, имя заполнено некорректно — укажите настоящее имя.' };
+  }
+  return { ok: true, value: text };
+}
+
 function submitStudioMessage(formId, statusId) {
   var form = document.getElementById(formId);
   var status = document.getElementById(statusId);
   if (!form || !status) return;
   var nameInput = form.querySelector('[data-field="name"]');
   var phoneInput = form.querySelector('[data-field="phone"]');
+  var consentInput = form.querySelector('[data-field="consent"]');
   var nameVal = nameInput ? nameInput.value.trim() : '';
   var phoneVal = phoneInput ? phoneInput.value.trim() : '';
-  if (!nameVal && !phoneVal) {
-    status.textContent = 'Укажите имя и контакт (телефон, email или @telegram), чтобы мы могли ответить вам.';
+  if (nameInput) {
+    var nameCheck = validateStudioName(nameVal);
+    if (!nameCheck.ok) {
+      status.textContent = nameCheck.msg;
+      status.classList.add('show');
+      nameInput.focus();
+      return;
+    }
+  }
+  if (!phoneVal) {
+    status.textContent = 'Укажите, пожалуйста, телефон, email или @telegram, чтобы мы могли ответить вам.';
     status.classList.add('show');
+    if (phoneInput) phoneInput.focus();
     return;
   }
   var parsed = parseStudioContact(phoneVal);
   if (!parsed.ok) {
     status.textContent = parsed.msg || 'Укажите, пожалуйста, корректный телефон, email или @username в Telegram.';
     status.classList.add('show');
+    if (phoneInput) phoneInput.focus();
+    return;
+  }
+  if (consentInput && !consentInput.checked) {
+    status.textContent = 'Пожалуйста, подтвердите согласие на обработку персональных данных.';
+    status.classList.add('show');
+    consentInput.focus();
     return;
   }
   status.textContent = 'Контакт принят — свяжемся с вами в ближайшее время.';

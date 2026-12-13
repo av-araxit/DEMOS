@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ресторанам, бутикам и B2B — NEW LOOK</title>
-  <link rel="stylesheet" href="./styles.css?v=20">
+  <link rel="stylesheet" href="./styles.css?v=21">
   <style>
     .b2b-hero {
       display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 48px; align-items: center;
@@ -265,6 +265,11 @@
             <label for="bText">Задача и ориентиры по срокам</label>
             <textarea id="bText" rows="3" placeholder="Сезонный фасад, партнёрство по банкетам или срочное открытие..."></textarea>
 
+            <label class="nl-consent-row">
+              <input type="checkbox" data-field="consent">
+              <span>Я даю согласие на обработку персональных данных в соответствии с <a href="./privacy.html" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span>
+            </label>
+
             <div style="margin-top:20px;">
               <button type="submit" class="btn" style="width:100%;">Отправить сообщение</button>
             </div>
@@ -345,6 +350,6 @@
       btn.classList.add('active');
     }
   </script>
-  <script src="./site.js?v=20"></script>
+  <script src="./site.js?v=21"></script>
 </body>
 </html>
