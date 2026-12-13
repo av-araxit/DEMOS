@@ -84,44 +84,77 @@
       display: flex; align-items: center;
     }
     .intro-overlay .container { width: 100%; }
-    .intro-text-col { max-width: 580px; }
+    .intro-overlay-grid {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 32px;
+    }
+    .intro-text-col { max-width: 480px; }
     .eyebrow { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; color: #cbd5e1; text-transform: uppercase; margin-bottom: 12px; }
     .eyebrow-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--amber); }
     h1 { font-size: clamp(24px, 2.8vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 10px; color: #f8fafc; }
     .intro-title { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.15; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 12px; color: #f8fafc; }
-    .hero-lead { color: #cbd5e1; font-size: 14.5px; line-height: 1.55; max-width: 500px; }
-    .intro-actions {
+    .hero-lead { color: #cbd5e1; font-size: 14.5px; line-height: 1.55; max-width: 460px; }
+
+    /* Right-side glassmorphic action cards overlaid on banner photo */
+    .intro-cards-col {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px 26px;
-      margin-top: 20px;
+      flex-direction: column;
+      gap: 11px;
+      width: 356px;
+      flex: none;
     }
-    .intro-action-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 2px 5px;
-      border: 0;
-      border-bottom: 1.5px solid var(--amber);
-      background: transparent;
-      color: #f8fafc;
-      font-family: var(--font-sans);
-      font-size: 14px;
-      font-weight: 400;
-      line-height: 1.15;
+    .intro-offer-card {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(24, 27, 33, 0.84);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      text-align: left;
       text-decoration: none;
+      font-family: var(--font-sans);
       cursor: pointer;
-      transition: color 0.14s ease, border-color 0.14s ease;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.38);
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
     }
-    .intro-action-link .arr { color: var(--amber); font-size: 13px; line-height: 1; }
-    .intro-action-link:hover { color: var(--amber); border-bottom-color: #fbbf24; }
-    .intro-action-note {
-      margin-top: 10px;
-      font-size: 12.2px;
-      color: #94a3b8;
-      max-width: 520px;
-      line-height: 1.45;
+    .intro-offer-card:hover {
+      border-color: rgba(245, 158, 11, 0.65);
+      background: rgba(24, 27, 33, 0.94);
+      transform: translateY(-1px);
+    }
+    .intro-offer-kicker {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+    .intro-offer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 500;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+    .intro-offer-head .arr {
+      color: var(--amber);
+      font-size: 14px;
+      line-height: 1;
+      flex: none;
+    }
+    .intro-offer-desc {
+      font-size: 12px;
+      color: #b6bfcc;
+      line-height: 1.4;
     }
     .stats-wrap { padding: 0 0 38px; margin-top: -12px; position: relative; z-index: 3; }
     .stats-row { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
@@ -270,6 +303,12 @@
     .footer-addr { font-size: 13px; color: var(--text-secondary); line-height: 1.45; text-align: right; }
 
     @media (max-width: 980px) {
+      .intro-banner-wrap { aspect-ratio: auto; min-height: 0; max-height: none; }
+      .intro-banner-wrap img { position: absolute; inset: 0; }
+      .intro-overlay { position: relative; padding: 34px 0 36px; }
+      .intro-overlay-grid { flex-direction: column; align-items: flex-start; gap: 20px; }
+      .intro-cards-col { width: 100%; max-width: 460px; }
+      .stats-wrap { margin-top: 0; padding-top: 12px; }
       .intro-grid { grid-template-columns: 1fr; }
       .team-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tech-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -457,22 +496,33 @@
         <img src="./assets/about_hero_build.jpg?v=2" alt="Камерная сборка сцены и пространства АртСтройДекор" loading="lazy">
         <div class="intro-overlay">
           <div class="container">
-            <div class="intro-text-col">
-              <div class="eyebrow"><span class="eyebrow-dot"></span><span>О НАС · АРТСТРОЙДЕКОР</span></div>
-              <h2 class="intro-title">Мы превращаем пустой зал<br>в живую историю</h2>
-              <p class="hero-lead">
-                Объединяем проектирование, собственное производство 1 800 м² и выездной монтаж — строим сцены и пространства для конференций, презентаций и форумов.
-              </p>
-              <div class="intro-actions">
-                <a href="./assets/artsdecor_night_montage_checklist.pdf" download="ArtStroyDecor_Checklist_Night_Montage.pdf" target="_blank" rel="noopener" class="intro-action-link">
-                  Инженерная шпаргалка: ночной монтаж (PDF) <span class="arr" aria-hidden="true">↓</span>
-                </a>
-                <button type="button" class="intro-action-link" id="auditScrollBtn">
-                  Бесплатный аудит ТЗ или сметы за 24 ч <span class="arr" aria-hidden="true">↗</span>
-                </button>
+            <div class="intro-overlay-grid">
+              <div class="intro-text-col">
+                <div class="eyebrow"><span class="eyebrow-dot"></span><span>О НАС · АРТСТРОЙДЕКОР</span></div>
+                <h2 class="intro-title">Мы превращаем пустой зал<br>в живую историю</h2>
+                <p class="hero-lead">
+                  Объединяем проектирование, собственное производство 1 800 м² и выездной монтаж — строим сцены и пространства для конференций, презентаций и форумов.
+                </p>
               </div>
-              <div class="intro-action-note">
-                Чек-лист скачивается сразу без регистрации. Для аудита прикрепите ниже план зала или чужую смету — подскажем, как упростить конструктив и сэкономить без потери вида.
+
+              <div class="intro-cards-col">
+                <a href="./assets/artsdecor_night_montage_checklist.pdf" download="ArtStroyDecor_Checklist_Night_Montage.pdf" target="_blank" rel="noopener" class="intro-offer-card">
+                  <span class="intro-offer-kicker">PDF-шпаргалка · без регистрации</span>
+                  <span class="intro-offer-head">
+                    <span>Ночной монтаж: 7 проверок площадки</span>
+                    <span class="arr" aria-hidden="true">↓</span>
+                  </span>
+                  <span class="intro-offer-desc">Проёмы, лифты, пожарные сертификаты, 380 В и антиблик до заезда</span>
+                </a>
+
+                <button type="button" class="intro-offer-card" id="auditScrollBtn">
+                  <span class="intro-offer-kicker">Бесплатный разбор за 24 часа</span>
+                  <span class="intro-offer-head">
+                    <span>Инженерный аудит ТЗ или чужой сметы</span>
+                    <span class="arr" aria-hidden="true">↗</span>
+                  </span>
+                  <span class="intro-offer-desc">Прикрепите план зала или смету — подскажем, как упростить конструктив и сэкономить</span>
+                </button>
               </div>
             </div>
           </div>
