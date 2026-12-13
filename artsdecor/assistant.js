@@ -45,6 +45,18 @@
     .ad-msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.48; }
     .ad-msg.bot { align-self: flex-start; background: #283145; color: #f1f5f9; border: 1px solid #394663; }
     .ad-msg.usr { align-self: flex-end; background: #3b82f6; color: #ffffff; border: 0; }
+    .ad-msg-preview {
+      margin-top: 8px; border-radius: 7px; overflow: hidden; border: 1px solid #3c4d73; background: #141821;
+    }
+    .ad-msg-preview img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; display: block; }
+    .ad-msg-action {
+      display: inline-flex; align-items: center; gap: 5px; margin-top: 8px; padding: 0 2px 2px;
+      border: 0; border-bottom: 1.4px solid #f59e0b; background: transparent; color: #f8fafc;
+      font-family: inherit; font-size: 12.5px; font-weight: 400; cursor: pointer;
+      transition: color .14s ease, border-color .14s ease;
+    }
+    .ad-msg-action:hover { color: #f59e0b; border-bottom-color: #fbbf24; }
+    .ad-msg-action::after { content: "↗"; color: #f59e0b; font-size: 11.5px; }
     .ad-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 14px 10px; }
     .ad-chip {
       border: 1px solid #3d4d70; background: #252e42; color: #e2e8f0; font-size: 11.5px;
@@ -93,6 +105,7 @@
       <div class="ad-msg bot">Привет! Я Жора, цифровой агент АртСтройДекор. Подскажу по срокам, технологиям цеха, стоимости застройки или передам задачу напрямую руководителю проекта.</div>
     </div>
     <div class="ad-chips" id="adChChips">
+      <button type="button" class="ad-chip">Сгенерировать эскиз</button>
       <button type="button" class="ad-chip">Сроки и ночной монтаж</button>
       <button type="button" class="ad-chip">Цех в Химках</button>
       <button type="button" class="ad-chip">Рассчитать сцену</button>
@@ -110,16 +123,66 @@
   const form = document.getElementById('adChForm');
   const closeBtn = document.getElementById('adChClose');
 
-  const addMsg = (text, who) => {
+  const addMsg = (payload, who) => {
     const d = document.createElement('div');
     d.className = 'ad-msg ' + who;
-    d.textContent = text;
+    if (typeof payload === 'string') {
+      d.textContent = payload;
+    } else {
+      const p = document.createElement('div');
+      p.textContent = payload.text || '';
+      d.appendChild(p);
+      if (payload.previewImg) {
+        const wrap = document.createElement('div');
+        wrap.className = 'ad-msg-preview';
+        const img = document.createElement('img');
+        img.src = payload.previewImg;
+        img.alt = 'Предварительный эскиз концепта';
+        wrap.appendChild(img);
+        d.appendChild(wrap);
+      }
+      if (payload.studioPrompt) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'ad-msg-action';
+        btn.textContent = 'Открыть в редакторе концептов';
+        btn.addEventListener('click', () => {
+          if (window.ArtsDecorStudio && typeof window.ArtsDecorStudio.openWithPrompt === 'function') {
+            box.classList.remove('open');
+            window.ArtsDecorStudio.openWithPrompt(payload.studioPrompt);
+          } else {
+            window.location.href = './modules.html?prompt=' + encodeURIComponent(payload.studioPrompt) + '#design-studio';
+          }
+        });
+        d.appendChild(btn);
+      }
+    }
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
   };
 
+  const pickPreviewImg = (s) => {
+    if (/кофе|бар|заряд|стол|коворк/.test(s)) return './assets/modules/it_v2_04.jpg';
+    if (/дворик|хаб|переговор|купол|чилл|уют/.test(s)) return './assets/modules/it_v2_02.jpg';
+    if (/стенд|выстав|навигац|lounge/.test(s)) return './assets/portfolio/stend-slz/cover.webp';
+    if (/мерч|флеш|git|тотем|фотозон/.test(s)) return './assets/modules/it_mod_05.jpg';
+    return './assets/modules/it_mod_01.jpg';
+  };
+
   const reply = (q) => {
     const s = q.toLowerCase();
+
+    // 0. Запрос на генерацию эскиза / визуализации / концепта -> мини-превью + переход в планшет-редактор
+    if (/сгенерир|нарисуй|эскиз|визуализ|макет|концепт|картинк|покажи\s+как|дизайн\s+(?:сцен|стенд|зал|зон|площад)/.test(s)) {
+      const cleanedPrompt = /^сгенерировать эскиз$/i.test(q.trim())
+        ? 'Камерная сцена на 60 гостей, тёмный графит, тёплое дерево и мягкий свет'
+        : q.trim();
+      return {
+        text: 'Собрал быстрый набросок под ваш запрос! Откройте его в нашем планшете-редакторе — там можно прикрепить фото площадки, что-то изменить, сгенерировать ещё варианты, сохранить картинку или в один клик отправить её на расчёт.',
+        previewImg: pickPreviewImg(s),
+        studioPrompt: cleanedPrompt
+      };
+    }
 
     // 1. Явно деловые запросы (цена, количество гостей, формат события, сроки, цех, технологии, контакты)
     if (/\+?\d[\d\s\-()]{8,}|@[a-z0-9_]{3,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(s)) {

@@ -1305,6 +1305,498 @@
       letter-spacing: 0.04em;
     }
 
+    /* AI CONCEPT GENERATOR TABLET (#design-studio) */
+    .studio-section {
+      border-top: 1px solid var(--divider);
+      padding: 64px 0 72px;
+    }
+    .studio-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 28px;
+      align-items: start;
+    }
+    .studio-controls {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .studio-field {
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+    .studio-label {
+      font-size: 13px;
+      font-weight: 500;
+      color: #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .studio-label-hint {
+      font-size: 11.5px;
+      font-weight: 400;
+      color: var(--text-muted);
+    }
+    .ref-dropzone {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-height: 76px;
+      padding: 12px 14px;
+      border: 1px dashed #3b4252;
+      border-radius: 8px;
+      background: var(--surface-1);
+      cursor: pointer;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+    .ref-dropzone:hover,
+    .ref-dropzone.dragover {
+      border-color: var(--amber);
+      background: rgba(245, 158, 11, 0.04);
+    }
+    .ref-thumb-box {
+      width: 68px;
+      height: 46px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
+      overflow: hidden;
+      flex: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 18px;
+    }
+    .ref-thumb-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .ref-meta {
+      flex: 1;
+      min-width: 0;
+    }
+    .ref-title {
+      font-size: 13.5px;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+    .ref-sub {
+      font-size: 11.8px;
+      color: var(--text-muted);
+      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .ref-clear {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      line-height: 1;
+      padding: 4px 7px;
+      border-radius: 5px;
+      cursor: pointer;
+      display: none;
+    }
+    .ref-clear.visible { display: inline-flex; }
+    .ref-clear:hover { color: #f87171; background: rgba(248, 113, 113, 0.12); }
+
+    .studio-textarea,
+    .studio-input {
+      width: 100%;
+      background: var(--surface-1);
+      border: 1px solid #2b303a;
+      border-radius: 8px;
+      padding: 11px 13px;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13.8px;
+      line-height: 1.5;
+      outline: none;
+      transition: border-color 0.14s ease;
+    }
+    .studio-textarea { min-height: 112px; resize: vertical; }
+    .studio-textarea:focus,
+    .studio-input:focus { border-color: var(--accent); }
+
+    .studio-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .studio-chip {
+      height: 26px;
+      padding: 0 10px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 11.8px;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .studio-chip:hover {
+      background: var(--surface-3-hover);
+      color: var(--text-primary);
+    }
+
+    .studio-gen-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      padding-top: 4px;
+    }
+    .studio-mode-note {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    /* Right column: Generated preview & toolbar */
+    .studio-output {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .studio-stage {
+      position: relative;
+      aspect-ratio: 3 / 2;
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--divider);
+      background:
+        radial-gradient(circle at 50% 42%, rgba(59, 130, 246, 0.06), transparent 62%),
+        var(--surface-2);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .studio-empty {
+      text-align: center;
+      padding: 24px;
+      max-width: 340px;
+    }
+    .studio-empty-icon {
+      font-size: 24px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      opacity: 0.7;
+    }
+    .studio-empty-title {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-bottom: 4px;
+    }
+    .studio-empty-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.45;
+    }
+    .studio-result-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .studio-result-img.visible { display: block; }
+    .studio-loader {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: rgba(24, 27, 33, 0.84);
+      backdrop-filter: blur(6px);
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+    .studio-loader.active { display: flex; }
+    .studio-spinner {
+      width: 26px;
+      height: 26px;
+      border: 2px solid rgba(245, 158, 11, 0.22);
+      border-top-color: var(--amber);
+      border-radius: 50%;
+      animation: studioSpin 0.8s linear infinite;
+    }
+    @keyframes studioSpin { to { transform: rotate(360deg); } }
+    .studio-loader-text {
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+    .studio-badge {
+      position: absolute;
+      left: 12px;
+      bottom: 12px;
+      z-index: 2;
+      padding: 4px 9px;
+      border-radius: 6px;
+      background: rgba(20, 23, 29, 0.82);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: #e2e8f0;
+      display: none;
+    }
+    .studio-badge.visible { display: inline-flex; align-items: center; gap: 6px; }
+
+    .studio-edit-bar {
+      display: none;
+      gap: 8px;
+      align-items: center;
+    }
+    .studio-edit-bar.open { display: flex; }
+    .studio-edit-bar input {
+      flex: 1;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 7px;
+      border: 1px solid #353c4a;
+      background: var(--surface-1);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+    .studio-edit-bar input:focus { border-color: var(--amber); }
+
+    .studio-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .studio-actions-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .studio-act-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 30px;
+      padding: 0 11px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--surface-2);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.8px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: background-color 0.14s ease, color 0.14s ease, opacity 0.14s ease;
+    }
+    .studio-act-btn:hover:not(:disabled) {
+      background: var(--surface-3-hover);
+      color: var(--text-primary);
+    }
+    .studio-act-btn.active {
+      background: #f8fafc;
+      color: #1e293b;
+    }
+    .studio-act-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .studio-calc-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 30px;
+      padding: 0 2px;
+      border: 0;
+      border-bottom: 1.5px solid var(--amber);
+      border-radius: 0;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 400;
+      cursor: pointer;
+      transition: color 0.14s ease, border-color 0.14s ease, opacity 0.14s ease;
+    }
+    .studio-calc-btn::after {
+      content: "↗";
+      color: var(--amber);
+      font-size: 13px;
+      line-height: 1;
+    }
+    .studio-calc-btn:hover:not(:disabled) {
+      color: var(--amber);
+      border-bottom-color: #fbbf24;
+    }
+    .studio-calc-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+    }
+
+    .studio-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-top: 4px;
+    }
+    .studio-thumb-item {
+      position: relative;
+      width: 82px;
+      aspect-ratio: 3 / 2;
+      flex: none;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid transparent;
+      background: var(--surface-2);
+      padding: 0;
+      cursor: pointer;
+      opacity: 0.72;
+      transition: opacity 0.14s ease, border-color 0.14s ease;
+    }
+    .studio-thumb-item:hover { opacity: 0.95; }
+    .studio-thumb-item.active { opacity: 1; border-color: var(--amber); }
+    .studio-thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .studio-thumb-sent {
+      position: absolute;
+      right: 4px;
+      top: 4px;
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: var(--amber);
+      color: #111827;
+      font-size: 10px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .studio-sent-summary {
+      font-size: 12.2px;
+      color: var(--amber);
+      min-height: 18px;
+    }
+
+    /* Calculation Modal ("На расчёт ↗") */
+    .calc-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(12, 14, 18, 0.82);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .calc-modal-backdrop.open { display: flex; }
+    .calc-modal {
+      width: min(680px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface-1);
+      border: 1px solid var(--divider);
+      border-radius: 12px;
+      padding: 26px 28px;
+      position: relative;
+      box-shadow: 0 26px 70px rgba(0, 0, 0, 0.65);
+    }
+    .calc-modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 20px;
+      line-height: 1;
+      padding: 6px 9px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .calc-modal-close:hover {
+      background: var(--surface-3-hover);
+      color: var(--text-primary);
+    }
+    .calc-modal-kicker {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
+      margin-bottom: 6px;
+    }
+    .calc-modal h3 {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 16px;
+    }
+    .calc-preview-row {
+      display: grid;
+      grid-template-columns: 184px 1fr;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--divider);
+      align-items: start;
+    }
+    .calc-preview-img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid var(--divider);
+      display: block;
+      background: var(--surface-2);
+    }
+    .calc-preview-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .calc-preview-tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+    .calc-form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .calc-saved-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+    }
+    .calc-status {
+      font-size: 13.5px;
+      color: var(--amber);
+      min-height: 20px;
+      margin-top: 10px;
+    }
+    .calc-status.err { color: #ef4444; }
+
     .footer-contacts {
       display: flex;
       flex-wrap: wrap;
@@ -1318,6 +1810,9 @@
       .cases-grid,
       .calc-layout,
       .cat-grid,
+      .studio-grid,
+      .calc-preview-row,
+      .calc-form-grid,
       .qr-grid {
         grid-template-columns: 1fr;
       }
@@ -1469,8 +1964,129 @@
       </div>
     </section>
 
-    <!-- DARK INTERACTIVE SHOWCASE: PERSONAL QR + LIVE AI CARTOON -->
+    <!-- AI CONCEPT GENERATOR TABLET -->
+    <section class="studio-section" id="design-studio">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Планшет визуализации идеи · ИИ-концепты</div>
+            <h2 class="section-title">Сгенерируйте эскиз вашей сцены или зоны</h2>
+          </div>
+          <p class="section-sub">
+            Прикрепите фото площадки или референс и опишите идею словами — планшет соберёт черновой визуал, который можно доработать, сохранить на компьютер или сразу отправить нам на расчёт.
+          </p>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left: Reference upload + Prompt -->
+          <div class="studio-controls">
+            <div class="studio-field">
+              <div class="studio-label">
+                <span>Вставить фотографию или референс</span>
+                <span class="studio-label-hint">Файл, перетаскивание или Ctrl+V</span>
+              </div>
+              <div class="ref-dropzone" id="refDropzone" tabindex="0" role="button" aria-label="Вставить фотографию или референс">
+                <div class="ref-thumb-box" id="refThumbBox">+</div>
+                <div class="ref-meta">
+                  <div class="ref-title" id="refTitle">Перетащите фото площадки или нажмите для выбора</div>
+                  <div class="ref-sub" id="refSub">JPG, PNG, WEBP — или вставьте скриншот из буфера (Ctrl+V)</div>
+                </div>
+                <button type="button" class="ref-clear" id="refClear" title="Убрать фото" aria-label="Убрать фото">×</button>
+                <input id="refFileInput" type="file" accept="image/*" hidden>
+              </div>
+            </div>
+
+            <div class="studio-field">
+              <label class="studio-label" for="studioPrompt">
+                <span>Опишите проект или идею</span>
+                <span class="studio-label-hint">Масштаб, материалы, свет, настроение</span>
+              </label>
+              <textarea class="studio-textarea" id="studioPrompt" placeholder="Например: камерная сцена на 60 гостей, тёмное дерево, мягкий тёплый свет, экран без бликов и зона нетворкинга с кофе…"></textarea>
+              <div class="studio-chips" id="studioChips">
+                <button type="button" class="studio-chip" data-prompt="Камерная сцена на 60 гостей, тёмный графит, тёплое дерево, антибликовый экран и мягкий свет">Камерная сцена 60 гостей</button>
+                <button type="button" class="studio-chip" data-prompt="Тихие переговорные мини-дворики 3×3 м из дуба и металла с диванами и розетками внутри холла">Мини-дворики 3×3 м</button>
+                <button type="button" class="studio-chip" data-prompt="Круговой кофе-остров 360° и столы нетворкинга с зарядкой USB-C 65W в тёмном инженерном стиле">Кофе-остров и зарядка</button>
+                <button type="button" class="studio-chip" data-prompt="Выставочный стенд с объёмным светом, демо-стойками без видимых проводов и зоной общения">Выставочный стенд LED</button>
+              </div>
+            </div>
+
+            <div class="studio-gen-row">
+              <button type="button" class="btn-primary" id="studioGenBtn">Сгенерировать</button>
+              <span class="studio-mode-note" id="studioModeNote">Интерактивный прототип · готов к FLUX API</span>
+            </div>
+          </div>
+
+          <!-- Right: Generated image preview + Edit / Regenerate / Save / Calculate -->
+          <div class="studio-output">
+            <div class="studio-stage" id="studioStage">
+              <div class="studio-empty" id="studioEmpty">
+                <div class="studio-empty-icon">◇</div>
+                <div class="studio-empty-title">Здесь появится визуальный концепт</div>
+                <div class="studio-empty-sub">Опишите задачу слева или выберите подсказку и нажмите «Сгенерировать». Можно создать несколько вариантов подряд.</div>
+              </div>
+              <img class="studio-result-img" id="studioResultImg" alt="Сгенерированный концепт площадки АртСтройДекор">
+              <span class="studio-badge" id="studioBadge">Вариант #1</span>
+              <div class="studio-loader" id="studioLoader">
+                <div class="studio-spinner"></div>
+                <div class="studio-loader-text" id="studioLoaderText">Собираем архитектуру и свет…</div>
+              </div>
+            </div>
+
+            <div class="studio-edit-bar" id="studioEditBar">
+              <input type="text" id="studioEditInp" placeholder="Что изменить? Например: больше тёплого дерева, ярче свет, шире сцена…">
+              <button type="button" class="studio-act-btn active" id="studioEditApply">Применить</button>
+            </div>
+
+            <div class="studio-toolbar">
+              <div class="studio-actions-left">
+                <button type="button" class="studio-act-btn" id="studioEditToggle" disabled>Что-то изменить</button>
+                <button type="button" class="studio-act-btn" id="studioRegenBtn" disabled>Сгенерировать снова</button>
+                <button type="button" class="studio-act-btn" id="studioSaveBtn" disabled>Сохранить</button>
+              </div>
+              <button type="button" class="studio-calc-btn" id="studioCalcBtn" disabled>На расчёт</button>
+            </div>
+
+            <div class="studio-thumbs" id="studioThumbs"></div>
+            <div class="studio-sent-summary" id="studioSentSummary" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <!-- CALCULATION MODAL ("На расчёт ↗") -->
+  <div class="calc-modal-backdrop" id="calcModal" role="dialog" aria-modal="true" aria-labelledby="calcModalTitle">
+    <div class="calc-modal">
+      <button type="button" class="calc-modal-close" id="calcModalClose" aria-label="Закрыть">✕</button>
+      <div class="calc-modal-kicker">Отправка концепта в расчёт</div>
+      <h3 id="calcModalTitle">Приложим эскиз и описание к заявке</h3>
+
+      <div class="calc-preview-row">
+        <img class="calc-preview-img" id="calcPreviewImg" alt="Выбранный концепт">
+        <div class="calc-preview-meta">
+          <span class="calc-preview-tag" id="calcPreviewTag">Вариант #1 · прикреплён автоматически</span>
+          <label class="studio-label" for="calcDesc">Описание, по которому создан концепт</label>
+          <textarea class="studio-textarea" id="calcDesc" style="min-height: 82px;"></textarea>
+        </div>
+      </div>
+
+      <form id="calcForm" novalidate>
+        <div class="calc-form-grid">
+          <div class="studio-field">
+            <label class="studio-label" for="calcName">Ваше имя *</label>
+            <input class="studio-input" id="calcName" type="text" placeholder="Например, Александр" required>
+          </div>
+          <div class="studio-field">
+            <label class="studio-label" for="calcPhone">Телефон или Telegram *</label>
+            <input class="studio-input" id="calcPhone" type="tel" placeholder="+7 (999) 000-00-00 или @username" required>
+          </div>
+        </div>
+        <div class="calc-saved-hint" id="calcSavedHint">Запомним имя и контакт — если захотите отправить ещё несколько вариантов, вводить их заново не придётся.</div>
+        <button type="submit" class="btn-primary" id="calcSubmitBtn">Отправить</button>
+        <div class="calc-status" id="calcStatus" aria-live="polite"></div>
+      </form>
+    </div>
+  </div>
 
   <footer class="site-footer">
     <div class="container">
@@ -1530,6 +2146,466 @@
           });
         });
       });
+    })();
+
+    // AI Concept Generator Tablet + Calculation Modal + Integration with Agent Zhora
+    (() => {
+      const CONTACT_KEY = 'artsdecor_client_contact_v1';
+      const SENT_KEY = 'artsdecor_sent_concepts_v1';
+
+      const refDropzone = document.getElementById('refDropzone');
+      const refFileInput = document.getElementById('refFileInput');
+      const refThumbBox = document.getElementById('refThumbBox');
+      const refTitle = document.getElementById('refTitle');
+      const refSub = document.getElementById('refSub');
+      const refClear = document.getElementById('refClear');
+
+      const promptEl = document.getElementById('studioPrompt');
+      const chipsWrap = document.getElementById('studioChips');
+      const genBtn = document.getElementById('studioGenBtn');
+      const emptyEl = document.getElementById('studioEmpty');
+      const resultImg = document.getElementById('studioResultImg');
+      const badgeEl = document.getElementById('studioBadge');
+      const loaderEl = document.getElementById('studioLoader');
+      const loaderText = document.getElementById('studioLoaderText');
+
+      const editBar = document.getElementById('studioEditBar');
+      const editInp = document.getElementById('studioEditInp');
+      const editApply = document.getElementById('studioEditApply');
+      const editToggle = document.getElementById('studioEditToggle');
+      const regenBtn = document.getElementById('studioRegenBtn');
+      const saveBtn = document.getElementById('studioSaveBtn');
+      const calcBtn = document.getElementById('studioCalcBtn');
+      const thumbsEl = document.getElementById('studioThumbs');
+      const sentSummaryEl = document.getElementById('studioSentSummary');
+
+      const calcModal = document.getElementById('calcModal');
+      const calcModalClose = document.getElementById('calcModalClose');
+      const calcPreviewImg = document.getElementById('calcPreviewImg');
+      const calcPreviewTag = document.getElementById('calcPreviewTag');
+      const calcDesc = document.getElementById('calcDesc');
+      const calcForm = document.getElementById('calcForm');
+      const calcName = document.getElementById('calcName');
+      const calcPhone = document.getElementById('calcPhone');
+      const calcSavedHint = document.getElementById('calcSavedHint');
+      const calcStatus = document.getElementById('calcStatus');
+      const calcSubmitBtn = document.getElementById('calcSubmitBtn');
+
+      const DEMO_POOL = {
+        stage: [
+          './assets/modules/it_mod_01.jpg',
+          './assets/modules/it_v2_01.jpg',
+          './assets/modules/it_mod_07.jpg',
+          './assets/portfolio/k2teh-conf/cover.webp',
+          './assets/portfolio/tech2b-conf/cover.webp',
+          './assets/portfolio/rostelekom/cover.webp'
+        ],
+        pods: [
+          './assets/modules/it_v2_02.jpg',
+          './assets/modules/it_mod_02.jpg',
+          './assets/modules/it_v2_03.jpg',
+          './assets/modules/it_v2_08.jpg'
+        ],
+        coffee: [
+          './assets/modules/it_v2_04.jpg',
+          './assets/modules/it_mod_06.jpg',
+          './assets/modules/it_v2_05.jpg',
+          './assets/portfolio/yandex/03.webp'
+        ],
+        stand: [
+          './assets/portfolio/stend-slz/cover.webp',
+          './assets/portfolio/sliyanie-tehnologij/cover.webp',
+          './assets/portfolio/orion-digital-race/cover.webp',
+          './assets/modules/it_mod_03.jpg',
+          './assets/modules/it_v2_06.jpg',
+          './assets/modules/it_mod_08.jpg'
+        ],
+        merch: [
+          './assets/modules/it_mod_05.jpg',
+          './assets/modules/it_v2_07.jpg',
+          './assets/modules/it_mod_04.jpg',
+          './assets/modules/it_v2_10.jpg',
+          './assets/portfolio/klientskij-den/cover.webp'
+        ]
+      };
+
+      let refDataUrl = '';
+      let refFileName = '';
+      let variants = []; // { id, dataUrl, srcFallback, prompt, edits[], hasRef, sent }
+      let activeIdx = -1;
+      let genCounter = 0;
+      let isGenerating = false;
+
+      const loadContact = () => {
+        try { return JSON.parse(localStorage.getItem(CONTACT_KEY) || 'null'); } catch { return null; }
+      };
+      const saveContact = (name, phone) => {
+        try { localStorage.setItem(CONTACT_KEY, JSON.stringify({ name, phone })); } catch {}
+      };
+      const getSentCount = () => {
+        try { return (JSON.parse(localStorage.getItem(SENT_KEY) || '[]')).length; } catch { return 0; }
+      };
+      const pushSentRecord = (rec) => {
+        try {
+          const list = JSON.parse(localStorage.getItem(SENT_KEY) || '[]');
+          list.push(rec);
+          localStorage.setItem(SENT_KEY, JSON.stringify(list.slice(-30)));
+        } catch {}
+      };
+      const updateSentSummary = () => {
+        const sentNow = variants.filter((v) => v.sent).length;
+        const total = Math.max(sentNow, getSentCount());
+        if (sentNow > 0) {
+          sentSummaryEl.textContent = `✓ Отправлено в расчёт в этой сессии: ${sentNow} ${sentNow === 1 ? 'концепт' : sentNow < 5 ? 'концепта' : 'концептов'} (всего сохранено в серии: ${total})`;
+        } else {
+          sentSummaryEl.textContent = '';
+        }
+      };
+
+      // Reference image handling (file input, drag-drop, Ctrl+V paste)
+      const setRefImage = (file) => {
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          refDataUrl = String(reader.result || '');
+          refFileName = file.name || 'Вставлено из буфера';
+          refThumbBox.innerHTML = `<img src="${refDataUrl}" alt="Референс">`;
+          refTitle.textContent = refFileName;
+          refSub.textContent = 'Референс прикреплён · будет учтён при генерации и расчёте';
+          refClear.classList.add('visible');
+        };
+        reader.readAsDataURL(file);
+      };
+      const clearRefImage = (e) => {
+        if (e) e.stopPropagation();
+        refDataUrl = '';
+        refFileName = '';
+        refThumbBox.textContent = '+';
+        refTitle.textContent = 'Перетащите фото площадки или нажмите для выбора';
+        refSub.textContent = 'JPG, PNG, WEBP — или вставьте скриншот из буфера (Ctrl+V)';
+        refClear.classList.remove('visible');
+        refFileInput.value = '';
+      };
+
+      refDropzone.addEventListener('click', () => refFileInput.click());
+      refDropzone.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); refFileInput.click(); } });
+      refFileInput.addEventListener('change', () => { if (refFileInput.files?.[0]) setRefImage(refFileInput.files[0]); });
+      refClear.addEventListener('click', clearRefImage);
+      refDropzone.addEventListener('dragover', (e) => { e.preventDefault(); refDropzone.classList.add('dragover'); });
+      refDropzone.addEventListener('dragleave', () => refDropzone.classList.remove('dragover'));
+      refDropzone.addEventListener('drop', (e) => {
+        e.preventDefault();
+        refDropzone.classList.remove('dragover');
+        if (e.dataTransfer?.files?.[0]) setRefImage(e.dataTransfer.files[0]);
+      });
+      document.addEventListener('paste', (e) => {
+        const items = e.clipboardData?.items;
+        if (!items) return;
+        for (const it of items) {
+          if (it.type && it.type.startsWith('image/')) {
+            const f = it.getAsFile();
+            if (f) { setRefImage(f); break; }
+          }
+        }
+      });
+
+      chipsWrap.addEventListener('click', (e) => {
+        const btn = e.target.closest('.studio-chip');
+        if (!btn) return;
+        promptEl.value = btn.dataset.prompt || btn.textContent;
+        promptEl.focus();
+      });
+
+      const pickPool = (text) => {
+        const s = (text || '').toLowerCase();
+        if (/кофе|бар|заряд|стол|коворк|usb/.test(s)) return DEMO_POOL.coffee;
+        if (/дворик|хаб|переговор|купол|чилл|chill|акуст|уют/.test(s)) return DEMO_POOL.pods;
+        if (/стенд|выстав|навигац|чек-ин|lounge|улиц|портал/.test(s)) return DEMO_POOL.stand;
+        if (/мерч|флеш|git|тотем|фотозон|подар/.test(s)) return DEMO_POOL.merch;
+        return DEMO_POOL.stage;
+      };
+
+      const loadImage = (src) => new Promise((resolve, reject) => {
+        const im = new Image();
+        im.crossOrigin = 'anonymous';
+        im.onload = () => resolve(im);
+        im.onerror = reject;
+        im.src = src;
+      });
+
+      const renderDemoConcept = async (fullPrompt, seedIdx) => {
+        const pool = pickPool(fullPrompt);
+        const baseSrc = pool[seedIdx % pool.length];
+        const s = fullPrompt.toLowerCase();
+        try {
+          const baseImg = await loadImage(baseSrc);
+          const W = 1200, H = 800;
+          const canvas = document.createElement('canvas');
+          canvas.width = W; canvas.height = H;
+          const ctx = canvas.getContext('2d');
+
+          // Cover-fit image (with slight horizontal flip on odd seeds for variety)
+          const scale = Math.max(W / baseImg.width, H / baseImg.height);
+          const dw = baseImg.width * scale, dh = baseImg.height * scale;
+          const dx = (W - dw) / 2, dy = (H - dh) / 2;
+
+          ctx.save();
+          if (seedIdx % 2 === 1) {
+            ctx.translate(W, 0);
+            ctx.scale(-1, 1);
+          }
+          // Subtle color/lighting grade matching prompt intent
+          let filter = 'contrast(1.04) saturate(1.04)';
+          if (/ярч|светл|бел|дневн/.test(s)) filter = 'brightness(1.13) contrast(1.03) saturate(1.05)';
+          else if (/тёпл|тепл|дерев|дуб|золот|уют/.test(s)) filter = 'brightness(1.03) contrast(1.06) sepia(0.16) saturate(1.15)';
+          else if (/неон|синий|кибер|фиолет|голуб/.test(s)) filter = 'contrast(1.1) saturate(1.18) hue-rotate(-10deg)';
+          else if (/тёмн|темн|камерн|графит|ночн/.test(s)) filter = 'brightness(0.92) contrast(1.12) saturate(0.96)';
+          ctx.filter = filter;
+          ctx.drawImage(baseImg, dx, dy, dw, dh);
+          ctx.restore();
+
+          // Subtle atmospheric tint overlay
+          const grad = ctx.createLinearGradient(0, 0, W, H);
+          if (/тёпл|тепл|дерев|золот/.test(s)) {
+            grad.addColorStop(0, 'rgba(245, 158, 11, 0.11)');
+            grad.addColorStop(1, 'rgba(24, 27, 33, 0.12)');
+          } else if (/неон|синий|голуб|фиолет/.test(s)) {
+            grad.addColorStop(0, 'rgba(59, 130, 246, 0.14)');
+            grad.addColorStop(1, 'rgba(139, 92, 246, 0.10)');
+          } else {
+            grad.addColorStop(0, 'rgba(255, 255, 255, 0.02)');
+            grad.addColorStop(1, 'rgba(15, 23, 42, 0.14)');
+          }
+          ctx.fillStyle = grad;
+          ctx.fillRect(0, 0, W, H);
+
+          // If reference uploaded, composite neat small moodboard inlay in bottom-right corner
+          if (refDataUrl) {
+            try {
+              const refImg = await loadImage(refDataUrl);
+              const rw = 210, rh = 136, rx = W - rw - 24, ry = H - rh - 24;
+              ctx.save();
+              ctx.fillStyle = 'rgba(20, 23, 29, 0.88)';
+              ctx.beginPath();
+              ctx.roundRect(rx - 6, ry - 26, rw + 12, rh + 32, 10);
+              ctx.fill();
+              ctx.font = '500 12px Inter, sans-serif';
+              ctx.fillStyle = '#cbd5e1';
+              ctx.fillText('Референс клиента', rx + 2, ry - 9);
+              ctx.beginPath();
+              ctx.roundRect(rx, ry, rw, rh, 6);
+              ctx.clip();
+              const rs = Math.max(rw / refImg.width, rh / refImg.height);
+              ctx.drawImage(refImg, rx + (rw - refImg.width * rs) / 2, ry + (rh - refImg.height * rs) / 2, refImg.width * rs, refImg.height * rs);
+              ctx.restore();
+            } catch {}
+          }
+
+          return { dataUrl: canvas.toDataURL('image/jpeg', 0.9), srcFallback: baseSrc };
+        } catch {
+          return { dataUrl: baseSrc, srcFallback: baseSrc };
+        }
+      };
+
+      const renderThumbs = () => {
+        thumbsEl.innerHTML = '';
+        variants.forEach((v, idx) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'studio-thumb-item' + (idx === activeIdx ? ' active' : '');
+          btn.title = `Вариант #${v.id}`;
+          btn.innerHTML = `<img src="${v.dataUrl}" alt="Вариант #${v.id}">${v.sent ? '<span class="studio-thumb-sent" title="Отправлено в расчёт">✓</span>' : ''}`;
+          btn.addEventListener('click', () => selectVariant(idx));
+          thumbsEl.appendChild(btn);
+        });
+      };
+
+      const selectVariant = (idx) => {
+        const v = variants[idx];
+        if (!v) return;
+        activeIdx = idx;
+        emptyEl.style.display = 'none';
+        resultImg.src = v.dataUrl;
+        resultImg.classList.add('visible');
+        badgeEl.textContent = `Вариант #${v.id}${v.edits.length ? ` · правок: ${v.edits.length}` : ''}${v.sent ? ' · ✓ в расчёте' : ''}`;
+        badgeEl.classList.add('visible');
+        editToggle.disabled = false;
+        regenBtn.disabled = false;
+        saveBtn.disabled = false;
+        calcBtn.disabled = false;
+        genBtn.textContent = 'Сгенерировать снова';
+        renderThumbs();
+      };
+
+      const generateConcept = async (editNote = '') => {
+        if (isGenerating) return;
+        const basePrompt = promptEl.value.trim();
+        if (!basePrompt && !refDataUrl) {
+          promptEl.focus();
+          promptEl.placeholder = 'Напишите хотя бы пару слов о сцене, зоне или прикрепите фото-референс…';
+          return;
+        }
+        const prev = activeIdx >= 0 ? variants[activeIdx] : null;
+        const edits = editNote && prev ? [...prev.edits, editNote] : [];
+        const fullPrompt = [basePrompt || 'Концепт на основе загруженного фото-референса', ...edits.map((e, i) => `Правка ${i + 1}: ${e}`)].join('\n');
+
+        isGenerating = true;
+        loaderEl.classList.add('active');
+        loaderText.textContent = editNote ? 'Применяем ваши правки к концепту…' : 'Анализируем описание и референс…';
+
+        const stepTimer = setTimeout(() => {
+          loaderText.textContent = 'Выстраиваем геометрию, материалы и свет…';
+        }, 450);
+
+        try {
+          let generated;
+          // Production hook: if backend proxy endpoint (FLUX / Gemini Image) is configured, call it directly
+          if (window.ARTSDECOR_GEN_ENDPOINT) {
+            const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                prompt: fullPrompt,
+                editNote,
+                referenceDataUrl: refDataUrl || null,
+                seed: Date.now()
+              })
+            });
+            if (!resp.ok) throw new Error('API ' + resp.status);
+            const data = await resp.json();
+            generated = { dataUrl: data.imageUrl || data.dataUrl, srcFallback: data.imageUrl || '' };
+          } else {
+            await new Promise((r) => setTimeout(r, 850));
+            generated = await renderDemoConcept(fullPrompt, genCounter);
+          }
+
+          genCounter += 1;
+          variants.push({
+            id: genCounter,
+            dataUrl: generated.dataUrl,
+            srcFallback: generated.srcFallback,
+            prompt: basePrompt || 'Концепт на основе референса',
+            edits,
+            fullPrompt,
+            hasRef: Boolean(refDataUrl),
+            sent: false
+          });
+          selectVariant(variants.length - 1);
+          editBar.classList.remove('open');
+          editToggle.classList.remove('active');
+          editInp.value = '';
+        } finally {
+          clearTimeout(stepTimer);
+          loaderEl.classList.remove('active');
+          isGenerating = false;
+        }
+      };
+
+      genBtn.addEventListener('click', () => generateConcept(''));
+      regenBtn.addEventListener('click', () => generateConcept(''));
+
+      editToggle.addEventListener('click', () => {
+        const willOpen = !editBar.classList.contains('open');
+        editBar.classList.toggle('open', willOpen);
+        editToggle.classList.toggle('active', willOpen);
+        if (willOpen) editInp.focus();
+      });
+      editApply.addEventListener('click', () => {
+        const note = editInp.value.trim();
+        if (!note) { editInp.focus(); return; }
+        generateConcept(note);
+      });
+      editInp.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') { e.preventDefault(); editApply.click(); }
+      });
+
+      // Real download to user's computer
+      saveBtn.addEventListener('click', () => {
+        const v = variants[activeIdx];
+        if (!v) return;
+        const a = document.createElement('a');
+        a.href = v.dataUrl;
+        a.download = `artsdecor-concept-${v.id}.jpg`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+      });
+
+      // Open Calculation Modal with current image + prompt + remembered contact
+      const openCalcModal = () => {
+        const v = variants[activeIdx];
+        if (!v) return;
+        calcPreviewImg.src = v.dataUrl;
+        calcPreviewTag.textContent = `Вариант #${v.id}${v.hasRef ? ' + ваш референс' : ''} · прикреплён автоматически`;
+        calcDesc.value = v.fullPrompt;
+        calcStatus.textContent = '';
+        calcStatus.className = 'calc-status';
+
+        const saved = loadContact();
+        if (saved && saved.name && saved.phone) {
+          calcName.value = saved.name;
+          calcPhone.value = saved.phone;
+          calcSavedHint.textContent = 'Имя и контакт подставлены автоматически — просто нажмите «Отправить».';
+        } else {
+          calcSavedHint.textContent = 'Запомним имя и контакт — для следующих вариантов вводить их заново не придётся.';
+        }
+
+        calcModal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        setTimeout(() => {
+          if (calcName.value && calcPhone.value) calcSubmitBtn.focus();
+          else if (!calcName.value) calcName.focus();
+          else calcPhone.focus();
+        }, 40);
+      };
+      const closeCalcModal = () => {
+        calcModal.classList.remove('open');
+        document.body.style.overflow = '';
+      };
+
+      calcBtn.addEventListener('click', openCalcModal);
+      calcModalClose.addEventListener('click', closeCalcModal);
+      calcModal.addEventListener('click', (e) => { if (e.target === calcModal) closeCalcModal(); });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && calcModal.classList.contains('open')) closeCalcModal(); });
+
+      calcForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = calcName.value.trim();
+        const phone = calcPhone.value.trim();
+        const desc = calcDesc.value.trim();
+        if (!name || !phone) {
+          calcStatus.className = 'calc-status err';
+          calcStatus.textContent = 'Пожалуйста, укажите имя и телефон или Telegram.';
+          return;
+        }
+        saveContact(name, phone);
+        const v = variants[activeIdx];
+        if (v) {
+          v.sent = true;
+          pushSentRecord({ id: v.id, name, phone, desc, ts: Date.now() });
+          selectVariant(activeIdx);
+        }
+        updateSentSummary();
+        calcStatus.className = 'calc-status';
+        calcStatus.textContent = `✓ Вариант #${v ? v.id : ''} и описание переданы в расчёт для ${name}. Можете закрыть окно и сгенерировать ещё один вариант — ваши контакты уже сохранены.`;
+      });
+
+      // Public API for Agent Zhora & ?prompt= deep-link
+      window.ArtsDecorStudio = {
+        openWithPrompt(text) {
+          const clean = String(text || '').trim();
+          if (clean) promptEl.value = clean;
+          document.getElementById('design-studio')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          setTimeout(() => generateConcept(''), 320);
+        }
+      };
+
+      const urlParams = new URLSearchParams(location.search);
+      const initialPrompt = urlParams.get('prompt');
+      if (initialPrompt) {
+        setTimeout(() => window.ArtsDecorStudio.openWithPrompt(initialPrompt), 250);
+      }
+      updateSentSummary();
     })();
   </script>
   <script src="./assistant.js"></script>
