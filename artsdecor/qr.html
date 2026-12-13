@@ -453,7 +453,13 @@
 
     #qr-how .qr-section-sub {
       max-width: none;
-      text-wrap: balance;
+      text-wrap: normal;
+      position: relative;
+      top: 4px;
+    }
+
+    .br-desk {
+      display: inline;
     }
 
     /* 3 CORE OUTCOME FORMATS (EDITORIAL ALTERNATING ROWS FOR DEPTH + CLARITY) */
@@ -693,6 +699,17 @@
       text-wrap: pretty;
     }
 
+    .step-card:nth-child(4) .step-desc {
+      text-align: justify;
+    }
+
+    @media (min-width: 1021px) {
+      .step-card:nth-child(1) .step-desc {
+        max-width: 246px;
+        text-align: justify;
+      }
+    }
+
     .story-callout {
       padding: 20px 24px;
       background: var(--surface-2);
@@ -900,6 +917,9 @@
         grid-template-columns: minmax(0, 1fr);
         align-items: start;
       }
+      .br-desk {
+        display: none;
+      }
     }
 
     @media (max-width: 720px) {
@@ -1058,7 +1078,7 @@
             <h2 class="qr-section-title">Механика, которая превращает слушателей в&nbsp;единую команду</h2>
           </div>
           <p class="qr-section-sub">
-            Для&nbsp;компании это прямое попадание в&nbsp;цель ивента: пассивные слушатели за&nbsp;минуты превращаются в&nbsp;сплочённую команду, а&nbsp;смыслы события запоминаются через живые эмоции.
+            Для&nbsp;компании это прямое попадание в&nbsp;цель ивента:<br class="br-desk"> пассивные слушатели за&nbsp;минуты превращаются в&nbsp;сплочённую<br class="br-desk"> команду, а&nbsp;смыслы события запоминаются через живые эмоции.
           </p>
         </div>
 
