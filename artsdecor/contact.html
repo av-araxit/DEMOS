@@ -158,12 +158,16 @@
     .map-addr { font-size: 12.8px; color: var(--text-secondary); margin-top: 2px; }
     .map-ext { font-family: var(--font-mono); font-size: 12px; color: var(--amber); text-decoration: none; white-space: nowrap; }
     .map-ext:hover { text-decoration: underline; }
-    #hubMap { flex: 1; width: 100%; min-height: 390px; background: #111318; z-index: 1; }
+    #hubMap { flex: 1; width: 100%; min-height: 390px; background: #14171c; z-index: 1; }
+    #hubMap .leaflet-tile-pane {
+      filter: invert(92%) hue-rotate(180deg) brightness(0.92) contrast(0.96) saturate(0.25);
+    }
+    .leaflet-control-zoom a { user-select: none; -webkit-user-select: none; outline: none !important; }
     .ad-map-marker { display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; transform: translate(-7px, -50%); }
     .ad-map-pin {
       width: 14px; height: 14px; border-radius: 999px; flex-shrink: 0;
-      background: #3b82f6; border: 2px solid #fff;
-      box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.55); animation: adPulse 2.2s ease-out infinite;
+      background: #f59e0b; border: 2px solid #fff;
+      box-shadow: 0 0 0 0 rgba(245, 158, 11, 0.55); animation: adPulse 2.2s ease-out infinite;
     }
     .ad-map-label {
       font-family: Inter, sans-serif; font-size: 12.5px; font-weight: 600;
@@ -503,21 +507,34 @@
       });
     })();
 
-    // Dark Leaflet Map — Podsobnoye khozyaystvo sanatoriya im. Artyoma (Khimki)
-    if (window.L) {
-      const coords = [55.9797, 37.2792];
-      const map = L.map('hubMap', { scrollWheelZoom: false }).setView(coords, 13);
-      L.tileLayer('https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png', {
-        attribution: '&copy; OpenStreetMap &copy; CARTO',
+    // OpenStreetMap Leaflet Map (как в New Look, без API-ключей) — пос. Подсобное хозяйство санатория им. Артёма (Химки)
+    (function () {
+      var el = document.getElementById('hubMap');
+      if (!el || typeof L === 'undefined') return;
+      var coords = [55.9797, 37.2792];
+      var map = L.map(el, { scrollWheelZoom: false, attributionControl: false, zoomSnap: 0.25 }).setView([55.92, 37.38], 10.5);
+      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 19
       }).addTo(map);
-      const icon = L.divIcon({
-        className: '',
-        html: '<div class="ad-map-marker"><span class="ad-map-pin"></span><span class="ad-map-label">АртСтройДекор · Цех и хаб 1 800 м²</span></div>',
-        iconSize: [0, 0]
+      var icon = L.divIcon({
+        className: 'ad-map-marker',
+        html: '<span class="ad-map-pin"></span><span class="ad-map-label">АртСтройДекор · Цех</span>',
+        iconSize: [160, 24],
+        iconAnchor: [7, 12]
       });
-      L.marker(coords, { icon }).addTo(map);
-    }
+      var marker = L.marker(coords, { icon: icon }).addTo(map);
+      marker.bindPopup(
+        '<div style="font-family:Inter,sans-serif; font-size:13px; line-height:1.5; color:#1c1917;">' +
+          '<strong style="font-weight:600;">АртСтройДекор</strong><br>' +
+          'Химки, пос. Подсобное хозяйство санатория им. Артёма<br>' +
+          '+7 (919) 771-53-93<br>' +
+          '<a href="https://yandex.ru/maps/?pt=37.2792,55.9797&z=15&l=map" target="_blank" rel="noopener" style="color:#b45309; text-decoration:none; display:inline-block; margin-top:4px;">Построить маршрут →</a>' +
+        '</div>'
+      );
+      marker.on('click', function () {
+        map.flyTo(coords, 14, { duration: 0.65 });
+      });
+    })();
   </script>
   <script src="./assistant.js"></script>
 </body>
