@@ -208,21 +208,21 @@
         font-size: 16px !important;
       }
       #ad-chat-fab {
-        right: 14px;
-        bottom: calc(14px + env(safe-area-inset-bottom, 0px));
-        max-width: calc(100vw - 28px);
+        right: 16px;
+        bottom: calc(44px + env(safe-area-inset-bottom, 0px));
+        max-width: calc(100vw - 32px);
       }
       body.ad-chat-open #ad-chat-fab {
         display: none !important;
       }
       #ad-chat-box {
-        left: 8px;
-        right: 8px;
+        left: 12px;
+        right: 12px;
         width: auto;
-        max-width: calc(100vw - 16px);
-        bottom: calc(8px + env(safe-area-inset-bottom, 0px));
-        height: min(76dvh, 540px);
-        max-height: calc(100dvh - 16px);
+        max-width: calc(100vw - 24px);
+        bottom: calc(42px + env(safe-area-inset-bottom, 0px));
+        height: min(70dvh, 520px);
+        max-height: calc(100dvh - 76px - env(safe-area-inset-bottom, 0px));
         border-radius: 14px;
         overscroll-behavior: contain;
       }
