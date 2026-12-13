@@ -1589,6 +1589,49 @@
       display: none;
     }
     .studio-result-img.visible { display: block; }
+    .studio-draw-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 2;
+      pointer-events: none;
+      display: block;
+    }
+    .studio-draw-canvas.drawing-active {
+      pointer-events: auto;
+      cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 21l3.6-0.9L19.8 6.9a1.8 1.8 0 0 0 0-2.5l-0.2-0.2a1.8 1.8 0 0 0-2.5 0L3.9 17.4 3 21z' fill='%2338bdf8' stroke='%230f172a' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M14.8 6.5l2.7 2.7' stroke='%230f172a' stroke-width='1.5'/%3E%3C/svg%3E") 2 22, crosshair;
+      touch-action: none;
+    }
+    .studio-stage.drawing-mode {
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+    .studio-edit-wrap {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .studio-edit-wrap.open { display: flex; }
+    .studio-edit-hint-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.8px;
+      color: var(--text-muted);
+    }
+    .studio-draw-clear {
+      border: 0;
+      background: transparent;
+      color: #38bdf8;
+      font-family: inherit;
+      font-size: 11.8px;
+      cursor: pointer;
+      padding: 0;
+      display: none;
+    }
+    .studio-draw-clear.visible { display: inline; }
+    .studio-draw-clear:hover { text-decoration: underline; }
     .studio-loader {
       position: absolute;
       inset: 0;
@@ -1636,7 +1679,7 @@
       position: absolute;
       top: 10px;
       right: 10px;
-      z-index: 2;
+      z-index: 3;
       width: 28px;
       height: 28px;
       border-radius: 7px;
@@ -1660,11 +1703,10 @@
     }
 
     .studio-edit-bar {
-      display: none;
+      display: flex;
       gap: 8px;
       align-items: center;
     }
-    .studio-edit-bar.open { display: flex; }
     .studio-edit-bar input {
       flex: 1;
       height: 34px;
@@ -2151,6 +2193,7 @@
                 <div class="studio-empty-sub">Опишите задачу слева или выберите подсказку и нажмите «Сгенерировать». Можно создать несколько вариантов подряд.</div>
               </div>
               <img class="studio-result-img" id="studioResultImg" alt="Сгенерированный концепт площадки АртСтройДекор">
+              <canvas class="studio-draw-canvas" id="studioDrawCanvas" aria-hidden="true"></canvas>
               <button type="button" class="studio-del-btn" id="studioDelBtn" title="Удалить этот вариант" aria-label="Удалить этот вариант">✕</button>
               <span class="studio-badge" id="studioBadge">Вариант #1</span>
               <div class="studio-loader" id="studioLoader">
@@ -2159,9 +2202,15 @@
               </div>
             </div>
 
-            <div class="studio-edit-bar" id="studioEditBar">
-              <input type="text" id="studioEditInp" placeholder="Что изменить? Например: больше тёплого дерева, ярче свет, шире сцена…">
-              <button type="button" class="studio-act-btn active" id="studioEditApply">Применить</button>
+            <div class="studio-edit-wrap" id="studioEditBar">
+              <div class="studio-edit-bar">
+                <input type="text" id="studioEditInp" placeholder="Что сделать с фото или обведённым объектом? Например: удалить этот элемент…">
+                <button type="button" class="studio-act-btn active" id="studioEditApply">Применить</button>
+              </div>
+              <div class="studio-edit-hint-row">
+                <span id="studioDrawHint">Можно обвести объект прямо на картинке выше мышкой или пальцем</span>
+                <button type="button" class="studio-draw-clear" id="studioDrawClear">Стереть обводку</button>
+              </div>
             </div>
 
             <div class="studio-toolbar">
@@ -2302,7 +2351,11 @@
       const chipsWrap = document.getElementById('studioChips');
       const genBtn = document.getElementById('studioGenBtn');
       const emptyEl = document.getElementById('studioEmpty');
+      const stageEl = document.getElementById('studioStage');
       const resultImg = document.getElementById('studioResultImg');
+      const drawCanvas = document.getElementById('studioDrawCanvas');
+      const drawClearBtn = document.getElementById('studioDrawClear');
+      const drawHintEl = document.getElementById('studioDrawHint');
       const delBtn = document.getElementById('studioDelBtn');
       const badgeEl = document.getElementById('studioBadge');
       const loaderEl = document.getElementById('studioLoader');
@@ -2375,6 +2428,144 @@
       let genCounter = 0;
       let isGenerating = false;
       let limitExhausted = false;
+      let drawStrokes = []; // array of normalized [{x, y}] paths in [0..1]
+      let currentStroke = null;
+
+      const syncDrawCanvasSize = () => {
+        const w = drawCanvas.clientWidth || 600;
+        const h = drawCanvas.clientHeight || 400;
+        if (drawCanvas.width !== w || drawCanvas.height !== h) {
+          drawCanvas.width = w;
+          drawCanvas.height = h;
+        }
+      };
+
+      const renderDrawOverlay = () => {
+        syncDrawCanvasSize();
+        const ctx = drawCanvas.getContext('2d');
+        const W = drawCanvas.width, H = drawCanvas.height;
+        ctx.clearRect(0, 0, W, H);
+        if (!drawStrokes.length) {
+          drawClearBtn.classList.remove('visible');
+          if (drawHintEl) drawHintEl.textContent = 'Можно обвести объект прямо на картинке выше мышкой или пальцем';
+          return;
+        }
+        drawClearBtn.classList.add('visible');
+        if (drawHintEl) drawHintEl.textContent = 'Область выделена — напишите, что с ней сделать, и нажмите «Применить»';
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
+        drawStrokes.forEach((pts) => {
+          if (pts.length < 2) return;
+          // Dark subtle outer halo for readability on light areas
+          ctx.beginPath();
+          pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x * W, pt.y * H) : ctx.lineTo(pt.x * W, pt.y * H)));
+          ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+          ctx.lineWidth = 7;
+          ctx.stroke();
+          // Crisp cyan marker stroke
+          ctx.beginPath();
+          pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x * W, pt.y * H) : ctx.lineTo(pt.x * W, pt.y * H)));
+          ctx.strokeStyle = '#38bdf8';
+          ctx.lineWidth = 3.6;
+          ctx.stroke();
+        });
+      };
+
+      const clearDrawOverlay = () => {
+        drawStrokes = [];
+        currentStroke = null;
+        renderDrawOverlay();
+      };
+
+      const setDrawMode = (on) => {
+        const allowDraw = Boolean(on && !limitExhausted);
+        drawCanvas.classList.toggle('drawing-active', allowDraw);
+        stageEl.classList.toggle('drawing-mode', allowDraw && drawStrokes.length > 0);
+        if (allowDraw) renderDrawOverlay();
+        else clearDrawOverlay();
+      };
+
+      const getNormPoint = (e) => {
+        const w = drawCanvas.clientWidth || 1;
+        const h = drawCanvas.clientHeight || 1;
+        return {
+          x: Math.max(0, Math.min(1, e.offsetX / w)),
+          y: Math.max(0, Math.min(1, e.offsetY / h))
+        };
+      };
+
+      drawCanvas.addEventListener('pointerdown', (e) => {
+        if (!drawCanvas.classList.contains('drawing-active') || isGenerating || limitExhausted) return;
+        e.preventDefault();
+        drawCanvas.setPointerCapture?.(e.pointerId);
+        currentStroke = [getNormPoint(e)];
+        drawStrokes.push(currentStroke);
+        stageEl.classList.add('drawing-mode');
+        renderDrawOverlay();
+      });
+      drawCanvas.addEventListener('pointermove', (e) => {
+        if (!currentStroke) return;
+        e.preventDefault();
+        currentStroke.push(getNormPoint(e));
+        renderDrawOverlay();
+      });
+      const finishStroke = () => {
+        if (!currentStroke) return;
+        if (currentStroke.length === 1) {
+          currentStroke.push({ x: currentStroke[0].x + 0.004, y: currentStroke[0].y + 0.004 });
+        }
+        currentStroke = null;
+        renderDrawOverlay();
+        // Как только пользователь обвёл область прямо на фото — сразу раскрываем строку правок
+        if (!editBar.classList.contains('open')) {
+          editBar.classList.add('open');
+          editToggle.classList.add('active');
+        }
+        editInp.focus();
+      };
+      drawCanvas.addEventListener('pointerup', finishStroke);
+      drawCanvas.addEventListener('pointercancel', finishStroke);
+      drawClearBtn.addEventListener('click', () => {
+        clearDrawOverlay();
+        stageEl.classList.remove('drawing-mode');
+      });
+      window.addEventListener('resize', renderDrawOverlay);
+
+      const buildMarkedImageDataUrl = async (cleanDataUrl) => {
+        if (!cleanDataUrl || !drawStrokes.length) return null;
+        try {
+          const im = await loadImage(cleanDataUrl);
+          const maxSide = 1280;
+          let w = im.width, h = im.height;
+          if (w > maxSide || h > maxSide) {
+            const r = Math.min(maxSide / w, maxSide / h);
+            w = Math.round(w * r); h = Math.round(h * r);
+          }
+          const c = document.createElement('canvas');
+          c.width = w; c.height = h;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(im, 0, 0, w, h);
+          const lw = Math.max(5, Math.round(w * 0.0055));
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          drawStrokes.forEach((pts) => {
+            if (pts.length < 2) return;
+            ctx.beginPath();
+            pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x * w, pt.y * h) : ctx.lineTo(pt.x * w, pt.y * h)));
+            ctx.strokeStyle = 'rgba(15, 23, 42, 0.55)';
+            ctx.lineWidth = lw + 4;
+            ctx.stroke();
+            ctx.beginPath();
+            pts.forEach((pt, idx) => (idx === 0 ? ctx.moveTo(pt.x * w, pt.y * h) : ctx.lineTo(pt.x * w, pt.y * h)));
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = lw;
+            ctx.stroke();
+          });
+          return c.toDataURL('image/jpeg', 0.9);
+        } catch {
+          return null;
+        }
+      };
 
       const getCurrentItem = () => (activeIdx >= 0 ? variants[activeIdx] : activePreset);
 
@@ -2417,6 +2608,7 @@
           editApply.disabled = true;
           editBar.classList.remove('open');
           editToggle.classList.remove('active');
+          setDrawMode(false);
           if (modeNoteEl) {
             modeNoteEl.className = 'studio-mode-note exhausted';
             modeNoteEl.textContent = 'Лимит генераций исчерпан';
@@ -2557,6 +2749,8 @@
           editToggle.disabled = limitExhausted;
           regenBtn.disabled = limitExhausted;
           calcBtn.disabled = false;
+          clearDrawOverlay();
+          setDrawMode(!limitExhausted);
           renderThumbs();
 
           if (setAsReference) {
@@ -2720,6 +2914,7 @@
         editToggle.disabled = true;
         regenBtn.disabled = true;
         calcBtn.disabled = true;
+        setDrawMode(false);
         renderThumbs();
       };
 
@@ -2739,6 +2934,8 @@
         editToggle.disabled = limitExhausted;
         regenBtn.disabled = limitExhausted;
         calcBtn.disabled = false;
+        clearDrawOverlay();
+        setDrawMode(!limitExhausted);
         renderThumbs();
       };
 
@@ -2761,38 +2958,45 @@
           promptEl.placeholder = 'Напишите хотя бы пару слов о сцене, зоне или прикрепите фото-референс…';
           return;
         }
-        const prev = getCurrentItem();
-        const edits = editNote && prev ? [...(prev.edits || []), editNote] : [];
-        const fullPrompt = [basePrompt || 'Концепт на основе загруженного фото-референса', ...edits.map((e, i) => `Правка ${i + 1}: ${e}`)].join('\n');
+          const prev = getCurrentItem();
+          const hasSelectionDrawing = Boolean(editNote && drawStrokes.length > 0);
+          const edits = editNote && prev ? [...(prev.edits || []), editNote] : [];
+          const fullPrompt = [basePrompt || 'Концепт на основе загруженного фото-референса', ...edits.map((e, i) => `Правка ${i + 1}: ${e}`)].join('\n');
 
-        isGenerating = true;
-        loaderEl.classList.add('active');
-        loaderText.textContent = editNote ? 'Применяем ваши правки к концепту…' : 'Анализируем описание и референс…';
+          isGenerating = true;
+          loaderEl.classList.add('active');
+          loaderText.textContent = hasSelectionDrawing
+            ? 'Обрабатываем выделенную вами область…'
+            : (editNote ? 'Применяем ваши правки к концепту…' : 'Анализируем описание и референс…');
 
-        const stepTimer = setTimeout(() => {
-          loaderText.textContent = 'Нейросеть строит архитектуру, материалы и свет…';
-        }, 1200);
+          const stepTimer = setTimeout(() => {
+            loaderText.textContent = 'Нейросеть строит архитектуру, материалы и свет…';
+          }, 1200);
 
-        try {
-          let generated = null;
-          let usedLive = false;
+          try {
+            let generated = null;
+            let usedLive = false;
 
-          if (window.ARTSDECOR_GEN_ENDPOINT) {
-            try {
-              const prevDataUrl = (editNote && prev && prev.dataUrl)
-                ? await imageUrlToDataUrl(prev.dataUrl)
-                : null;
-              const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  prompt: fullPrompt,
-                  editNote,
-                  referenceDataUrl: refDataUrl || null,
-                  previousImageDataUrl: prevDataUrl,
-                  seed: Date.now()
-                })
-              });
+            if (window.ARTSDECOR_GEN_ENDPOINT) {
+              try {
+                const prevDataUrl = (editNote && prev && prev.dataUrl)
+                  ? await imageUrlToDataUrl(prev.dataUrl)
+                  : null;
+                const markedDataUrl = (hasSelectionDrawing && prevDataUrl)
+                  ? await buildMarkedImageDataUrl(prevDataUrl)
+                  : null;
+                const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
+                  method: 'POST',
+                  headers: { 'Content-Type': 'application/json' },
+                  body: JSON.stringify({
+                    prompt: fullPrompt,
+                    editNote,
+                    referenceDataUrl: refDataUrl || null,
+                    previousImageDataUrl: prevDataUrl,
+                    markedImageDataUrl: markedDataUrl,
+                    seed: Date.now()
+                  })
+                });
               const data = await resp.json().catch(() => ({}));
               if (resp.status === 429) {
                 applyQuotaState(0);
@@ -2844,7 +3048,12 @@
         const willOpen = !editBar.classList.contains('open');
         editBar.classList.toggle('open', willOpen);
         editToggle.classList.toggle('active', willOpen);
-        if (willOpen) editInp.focus();
+        if (!willOpen) {
+          clearDrawOverlay();
+          stageEl.classList.remove('drawing-mode');
+        } else {
+          editInp.focus();
+        }
       });
       editApply.addEventListener('click', () => {
         const note = editInp.value.trim();
