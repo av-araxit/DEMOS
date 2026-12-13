@@ -1163,7 +1163,7 @@
       padding: 0 12px;
       border-radius: 7px;
       border: 0;
-      background: var(--bg-interactive);
+      background: var(--surface-2);
       color: var(--text-secondary);
       font-size: 12.5px;
       font-weight: 500;
@@ -1172,7 +1172,7 @@
     }
 
     .cat-btn:hover {
-      background: var(--bg-hover);
+      background: var(--surface-3-hover);
       color: var(--text-primary);
     }
 
@@ -1188,8 +1188,8 @@
     }
 
     .mod-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
+      background: var(--surface-2);
+      border: 1px solid var(--divider);
       border-radius: 10px;
       overflow: hidden;
       display: flex;
@@ -1197,8 +1197,9 @@
       transition: border-color 0.15s ease, transform 0.15s ease;
     }
 
-    .mod-card[hidden] {
-      display: none;
+    .mod-card[hidden],
+    .mod-card.is-hidden {
+      display: none !important;
     }
 
     .mod-card:hover {
@@ -1517,9 +1518,15 @@
       catBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
           const cat = btn.dataset.cat;
-          catBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          catBtns.forEach((b) => {
+            const isActive = b === btn;
+            b.classList.toggle('active', isActive);
+            b.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+          });
           modCards.forEach((c) => {
-            c.classList.toggle('is-hidden', cat !== 'all' && c.dataset.cat !== cat);
+            const shouldHide = cat !== 'all' && c.dataset.cat !== cat;
+            c.hidden = shouldHide;
+            c.classList.toggle('is-hidden', shouldHide);
           });
         });
       });
