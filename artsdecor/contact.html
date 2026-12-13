@@ -167,6 +167,8 @@
       filter: grayscale(100%) invert(86%) contrast(1.04) brightness(1.06);
     }
     .leaflet-control-zoom a { user-select: none; -webkit-user-select: none; outline: none !important; }
+    #hubMap .leaflet-popup-content { margin: 10px 14px; }
+    #hubMap .leaflet-popup-content-wrapper { border-radius: 8px; }
     .ad-map-marker { display: inline-flex !important; align-items: center; gap: 8px; white-space: nowrap; width: max-content !important; height: auto !important; cursor: pointer; }
     .ad-map-pin {
       width: 14px; height: 14px; border-radius: 999px; flex-shrink: 0;
@@ -523,17 +525,44 @@
       });
       var marker = L.marker(coords, { icon: icon }).addTo(map);
       marker.bindPopup(
-        '<div style="font-family:Inter,sans-serif; font-size:13px; line-height:1.55; color:#374151;">' +
+        '<div style="font-family:Inter,sans-serif; font-size:12.5px; line-height:1.48; color:#374151;">' +
           '<strong style="font-weight:600; color:#1f2937;">АртСтройДекор</strong><br>' +
-          'г.о. Химки, пос. Подсобное хозяйство санатория им. Артёма<br>' +
+          'г.о. Химки, пос. Подсобное хозяйство<br>' +
+          'санатория им. Артёма<br>' +
           '+7 (919) 771-53-93<br>' +
-          '<a href="https://yandex.ru/maps/?pt=37.278619,55.978992&z=16&l=map" target="_blank" rel="noopener" style="color:#374151; text-decoration:none; border-bottom:1px solid #f59e0b; display:inline-block; margin-top:5px;">Построить маршрут →</a>' +
-        '</div>'
+          '<a href="https://yandex.ru/maps/?pt=37.278619,55.978992&z=16&l=map" target="_blank" rel="noopener" style="color:#374151; text-decoration:none; border-bottom:1px solid #f59e0b; display:inline-block; margin-top:4px;">Построить маршрут →</a>' +
+        '</div>',
+        { maxWidth: 245, minWidth: 190 }
       );
+      var isFlyingToMarker = false;
+      var lastZoom = map.getZoom();
+
       marker.on('click', function () {
+        isFlyingToMarker = true;
         map.flyTo(coords, 15.5, { duration: 0.65 });
         marker.openPopup();
       });
+
+      map.on('moveend', function () {
+        isFlyingToMarker = false;
+        lastZoom = map.getZoom();
+      });
+
+      map.on('zoomend', function () {
+        var currentZoom = map.getZoom();
+        if (!isFlyingToMarker && currentZoom < lastZoom) {
+          map.closePopup();
+        }
+        lastZoom = currentZoom;
+      });
+
+      var zoomOutBtn = el.querySelector('.leaflet-control-zoom-out');
+      if (zoomOutBtn) {
+        zoomOutBtn.addEventListener('click', function () {
+          isFlyingToMarker = false;
+          map.closePopup();
+        });
+      }
     })();
   </script>
   <script src="./assistant.js"></script>
