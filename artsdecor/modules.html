@@ -1759,6 +1759,30 @@
       background: #f8fafc;
       color: #1e293b;
     }
+    .studio-apply-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 34px;
+      padding: 0 14px;
+      border: 0;
+      border-radius: 7px;
+      background: var(--amber);
+      color: #1e293b;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.14s ease, opacity 0.14s ease;
+    }
+    .studio-apply-btn:hover:not(:disabled) {
+      background: #fbbf24;
+    }
+    .studio-apply-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
     .studio-act-btn:disabled {
       opacity: 0.4;
       cursor: not-allowed;
@@ -2205,7 +2229,7 @@
             <div class="studio-edit-wrap" id="studioEditBar">
               <div class="studio-edit-bar">
                 <input type="text" id="studioEditInp" placeholder="Что сделать с фото или обведённым объектом? Например: удалить этот элемент…">
-                <button type="button" class="studio-act-btn active" id="studioEditApply">Применить</button>
+                <button type="button" class="studio-apply-btn" id="studioEditApply">Применить</button>
               </div>
               <div class="studio-edit-hint-row">
                 <span id="studioDrawHint">Можно обвести объект прямо на картинке выше мышкой или пальцем</span>
@@ -2338,6 +2362,7 @@
 
       const CONTACT_KEY = 'artsdecor_client_contact_v1';
       const SENT_KEY = 'artsdecor_sent_concepts_v1';
+      const QUOTA_KEY = 'artsdecor_quota_v1';
       const modeNoteEl = document.getElementById('studioModeNote');
 
       const refDropzone = document.getElementById('refDropzone');
@@ -2520,7 +2545,6 @@
         // Как только пользователь обвёл область прямо на фото — сразу раскрываем строку правок
         if (!editBar.classList.contains('open')) {
           editBar.classList.add('open');
-          editToggle.classList.add('active');
         }
         editInp.focus();
       };
@@ -2592,9 +2616,34 @@
         im.src = url;
       });
 
-      const applyQuotaState = (remaining) => {
+      const saveQuotaLocal = (remaining) => {
+        try {
+          if (typeof remaining !== 'number') {
+            localStorage.removeItem(QUOTA_KEY);
+            return;
+          }
+          localStorage.setItem(QUOTA_KEY, JSON.stringify({ remaining, expiresAt: Date.now() + 60 * 60 * 1000 }));
+        } catch {}
+      };
+      const loadQuotaLocal = () => {
+        try {
+          const raw = JSON.parse(localStorage.getItem(QUOTA_KEY) || 'null');
+          if (!raw || typeof raw.remaining !== 'number') return null;
+          if (raw.expiresAt && Date.now() > raw.expiresAt) {
+            localStorage.removeItem(QUOTA_KEY);
+            return null;
+          }
+          return raw.remaining;
+        } catch { return null; }
+      };
+
+      const applyQuotaState = (remaining, persist = true) => {
+        if (persist) saveQuotaLocal(remaining);
         if (typeof remaining !== 'number') {
-          if (modeNoteEl && !limitExhausted) {
+          limitExhausted = false;
+          genBtn.disabled = false;
+          editApply.disabled = false;
+          if (modeNoteEl) {
             modeNoteEl.className = 'studio-mode-note';
             modeNoteEl.textContent = '';
           }
@@ -2607,7 +2656,6 @@
           editToggle.disabled = true;
           editApply.disabled = true;
           editBar.classList.remove('open');
-          editToggle.classList.remove('active');
           setDrawMode(false);
           if (modeNoteEl) {
             modeNoteEl.className = 'studio-mode-note exhausted';
@@ -2615,18 +2663,38 @@
           }
         } else if (remaining === 1) {
           limitExhausted = false;
+          genBtn.disabled = false;
+          editApply.disabled = false;
           if (modeNoteEl) {
             modeNoteEl.className = 'studio-mode-note warn';
             modeNoteEl.textContent = 'Осталась одна генерация';
           }
         } else {
           limitExhausted = false;
+          genBtn.disabled = false;
+          editApply.disabled = false;
           if (modeNoteEl) {
             modeNoteEl.className = 'studio-mode-note';
             modeNoteEl.textContent = '';
           }
         }
       };
+
+      // Восстанавливаем лимит при F5 из localStorage + синхронизируем с реальным состоянием воркера
+      const initialSavedQuota = loadQuotaLocal();
+      if (typeof initialSavedQuota === 'number') {
+        applyQuotaState(initialSavedQuota, false);
+      }
+      if (window.ARTSDECOR_GEN_ENDPOINT) {
+        fetch(window.ARTSDECOR_GEN_ENDPOINT, { method: 'GET' })
+          .then((r) => (r.ok ? r.json() : null))
+          .then((info) => {
+            if (info && typeof info.remaining === 'number') {
+              applyQuotaState(info.remaining, true);
+            }
+          })
+          .catch(() => {});
+      }
 
       const loadContact = () => {
         try { return JSON.parse(localStorage.getItem(CONTACT_KEY) || 'null'); } catch { return null; }
@@ -3067,7 +3135,6 @@
       editToggle.addEventListener('click', () => {
         const willOpen = !editBar.classList.contains('open');
         editBar.classList.toggle('open', willOpen);
-        editToggle.classList.toggle('active', willOpen);
         if (!willOpen) {
           clearDrawOverlay();
           stageEl.classList.remove('drawing-mode');

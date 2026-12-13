@@ -191,10 +191,18 @@ export default {
     }
 
     if (request.method === 'GET') {
+      const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
+      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 50;
+      const now = Date.now();
+      const windowMs = 60 * 60 * 1000;
+      const used = (ipHits.get(ip) || []).filter((ts) => now - ts < windowMs).length;
+      const remaining = maxPerHour > 0 ? Math.max(0, maxPerHour - used) : null;
       return new Response(JSON.stringify({
         ok: true,
         service: 'artsdecor-studio',
         keyConfigured: Boolean(env.GEMINI_API_KEY),
+        maxPerHour,
+        remaining,
         chatModels: ['gemini-3.5-flash-lite', 'gemini-3-flash-preview'],
         imageModels: ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview']
       }), {
