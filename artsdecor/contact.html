@@ -9,17 +9,17 @@
   <style>
     :root {
       color-scheme: dark;
-      --surface-1: #121417;
-      --surface-2: #181a1f;
-      --surface-3: #1f1f1f;
-      --surface-3-hover: #282828;
+      --surface-1: #181b21;
+      --surface-2: #20242c;
+      --surface-3: #252a34;
+      --surface-3-hover: #2d3340;
       --text-primary: #f1f5f9;
-      --text-secondary: #aaaaaa;
-      --text-muted: #78808c;
+      --text-secondary: #b6bfcc;
+      --text-muted: #8a94a6;
       --accent: #3b82f6;
       --accent-hover: #2563eb;
       --amber: #f59e0b;
-      --divider: #262a32;
+      --divider: #2e3440;
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
       --container: 1240px;
@@ -35,7 +35,7 @@
     .container { max-width: var(--container); margin-inline: auto; padding-inline: 32px; }
 
     /* Header — 1-to-1 unified across all pages */
-    .site-header { position: sticky; top: 0; z-index: 40; background-color: rgba(24, 26, 31, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--divider); }
+    .site-header { position: sticky; top: 0; z-index: 40; background-color: rgba(24, 27, 33, 0.94); backdrop-filter: blur(10px); border-bottom: 1px solid var(--divider); }
     .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
     .brand-link { display: inline-flex; align-items: center; text-decoration: none; cursor: pointer; }
     .brand-svg { height: 30px; width: auto; display: block; flex: none; }
@@ -83,7 +83,7 @@
       padding: 16px 20px; text-decoration: none; color: inherit;
       transition: border-color 0.16s ease, background 0.16s ease;
     }
-    .channel-row:hover { background: #1e2128; border-color: #3a404c; }
+    .channel-row:hover { background: #262b35; border-color: #414959; }
     .channel-title { font-size: 17px; font-weight: 600; color: var(--text-primary); line-height: 1.25; }
     .channel-sub { font-size: 13px; color: var(--text-secondary); margin-top: 3px; }
     .channel-go { font-family: var(--font-mono); font-size: 12px; color: var(--amber); white-space: nowrap; }
@@ -111,7 +111,7 @@
     .field { display: flex; flex-direction: column; gap: 5px; }
     .field label { font-size: 12.8px; font-weight: 500; color: #cbd5e1; }
     .field input[type="text"], .field input[type="tel"], .field textarea {
-      width: 100%; background: #121417; border: 1px solid var(--divider); border-radius: 8px;
+      width: 100%; background: var(--surface-1); border: 1px solid var(--divider); border-radius: 8px;
       padding: 10px 12px; color: var(--text-primary); font-family: inherit; font-size: 13.8px;
       outline: none; transition: border-color 0.14s ease;
     }
@@ -119,7 +119,7 @@
     .field textarea { min-height: 86px; resize: vertical; }
 
     .dropzone {
-      border: 1px dashed #3b4252; border-radius: 8px; background: #121417;
+      border: 1px dashed #3e4656; border-radius: 8px; background: var(--surface-1);
       padding: 14px 14px; text-align: center; cursor: pointer;
       transition: border-color 0.14s ease, background 0.14s ease;
     }
@@ -158,11 +158,11 @@
     .map-addr { font-size: 12.8px; color: var(--text-secondary); margin-top: 2px; }
     .map-ext { font-family: var(--font-mono); font-size: 12px; color: var(--amber); text-decoration: none; white-space: nowrap; }
     .map-ext:hover { text-decoration: underline; }
-    #hubMap { flex: 1; width: 100%; min-height: 390px; background: #14171c; z-index: 1; }
+    #hubMap { flex: 1; width: 100%; min-height: 390px; background: #1c2028; z-index: 1; }
     @media (min-width: 1400px) { #hubMap { zoom: 0.833333; } }
     @media (min-width: 1180px) and (max-width: 1399px) { #hubMap { zoom: 0.892857; } }
     #hubMap .leaflet-tile-pane {
-      filter: grayscale(100%) invert(92%) contrast(1.06) brightness(0.92);
+      filter: grayscale(100%) invert(86%) contrast(1.04) brightness(1.06);
     }
     .leaflet-control-zoom a { user-select: none; -webkit-user-select: none; outline: none !important; }
     .ad-map-marker { display: inline-flex !important; align-items: center; gap: 8px; white-space: nowrap; width: max-content !important; height: auto !important; cursor: pointer; }
@@ -183,7 +183,7 @@
     }
 
     /* Compact 2-Column Footer */
-    .site-footer { border-top: 1px solid var(--divider); background: #0e1013; padding: 24px 0 20px; }
+    .site-footer { border-top: 1px solid var(--divider); background: #14171d; padding: 24px 0 20px; }
     .footer-compact {
       display: grid; grid-template-columns: 1fr auto; gap: 16px 40px; align-items: start;
       padding-bottom: 16px; border-bottom: 1px solid var(--divider);
