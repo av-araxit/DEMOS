@@ -23,7 +23,7 @@
       --font-mono: 'JetBrains Mono', 'Cascadia Mono', Consolas, monospace;
       --container: 1240px;
       --radius-btn: 7px;
-      --radius-card: 8px;
+      --radius-card: 10px;
     }
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; background: var(--surface-1); color: var(--text-primary); font-family: var(--font-sans); font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
@@ -104,7 +104,7 @@
     }
     .pf-card {
       cursor: pointer; display: flex; flex-direction: column;
-      background: var(--surface-2); border: 1px solid var(--divider); border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
       overflow: hidden;
       transition: border-color 0.16s ease, transform 0.16s ease;
     }
@@ -112,7 +112,7 @@
     .pf-card.is-hidden { display: none; }
 
     .pf-visual { position: relative; background: #12151a; }
-    .pf-cover-wrap { position: relative; aspect-ratio: 16 / 10; overflow: hidden; }
+    .pf-cover-wrap { position: relative; aspect-ratio: 3 / 2; overflow: hidden; }
     .pf-cover {
       width: 100%; height: 100%; object-fit: cover; display: block;
       transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
@@ -121,7 +121,7 @@
     .pf-cover-scrim {
       position: absolute; inset: 0; pointer-events: none;
       background: linear-gradient(180deg, transparent 58%, rgba(16, 19, 24, 0.72) 100%);
-      opacity: 0.55; transition: opacity 0.25s ease;
+      opacity: 0.5; transition: opacity 0.25s ease;
     }
     .pf-card:hover .pf-cover-scrim { opacity: 0.85; }
     .pf-count {
@@ -147,7 +147,7 @@
     .pf-card:hover .pf-open-hint { color: var(--amber); border-bottom-color: #fbbf24; }
 
     /* ============================================================
-       FULL-SCREEN EDITORIAL STORY MODAL (Dark Architectural Style)
+       FULL-VIEWPORT PROJECT CASE POPUP (No Hero Banner, 3-Col 3:2 Grid)
        ============================================================ */
     .story-modal {
       display: none; position: fixed; inset: 0; z-index: 70;
@@ -155,80 +155,60 @@
     }
     .story-modal.open { display: block; }
 
-    .story-rail {
-      position: fixed; right: 24px; top: 20px; z-index: 80;
-      display: flex; flex-direction: column; gap: 10px;
-    }
-    .rail-btn {
+    /* Single Close X button in top-right (no up/down arrows) */
+    .case-close {
+      position: fixed; right: 26px; top: 20px; z-index: 80;
       width: 40px; height: 40px; border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(20, 23, 29, 0.78); backdrop-filter: blur(8px);
-      color: #f8fafc; font-size: 18px; line-height: 1;
+      border: 1px solid var(--divider);
+      background: rgba(32, 36, 44, 0.92); backdrop-filter: blur(8px);
+      color: var(--text-primary); font-size: 18px; line-height: 1;
       display: flex; align-items: center; justify-content: center;
-      cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      cursor: pointer; transition: border-color 0.15s ease, color 0.15s ease;
     }
-    .rail-btn:hover { border-color: var(--amber); color: var(--amber); transform: scale(1.06); }
+    .case-close:hover { border-color: var(--amber); color: var(--amber); }
 
-    .story-hero {
-      position: sticky; top: 0; height: 74vh; min-height: 440px; z-index: 1;
-      overflow: hidden; background: #101318;
-    }
-    .story-hero-bg {
-      position: absolute; inset: 0; width: 100%; height: 100%;
-      object-fit: cover; object-position: center;
-      transition: transform 0.15s ease-out;
-    }
-    .story-hero-scrim {
-      position: absolute; inset: 0; z-index: 1;
-      background: linear-gradient(180deg, rgba(18, 21, 27, 0.22) 0%, rgba(18, 21, 27, 0.48) 52%, rgba(24, 27, 33, 0.96) 100%);
-    }
+    .case-wrap { max-width: var(--container); margin: 0 auto; padding: 48px 32px 72px; }
+    .case-header { padding-bottom: 28px; border-bottom: 1px solid var(--divider); margin-bottom: 30px; padding-right: 54px; }
+    .case-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
+    .case-title { font-size: clamp(26px, 3.4vw, 40px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.12; margin-bottom: 12px; color: var(--text-primary); }
+    .case-sub { font-size: 15.2px; color: var(--text-secondary); max-width: 780px; line-height: 1.6; }
 
-    .story-moving { position: relative; z-index: 3; margin-top: -230px; }
-    .story-hero-inner {
-      max-width: var(--container); margin: 0 auto; padding: 0 32px 34px;
-      color: #ffffff;
+    /* Parametric Project Facts Row */
+    .case-params {
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px;
+      margin-top: 24px; padding-top: 20px; border-top: 1px solid var(--divider);
     }
-    .story-kicker { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber); margin-bottom: 10px; }
-    .story-title { font-size: clamp(30px, 4.4vw, 52px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.08; margin-bottom: 12px; }
-    .story-sub { font-size: 16px; color: #e2e8f0; max-width: 680px; line-height: 1.55; }
-    .story-specs {
-      display: flex; gap: 28px; flex-wrap: wrap; margin-top: 22px; padding-top: 16px;
-      border-top: 1px solid rgba(255, 255, 255, 0.16);
-      font-size: 13px; color: #cbd5e1;
+    .case-param-label { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--amber); margin-bottom: 4px; }
+    .case-param-val { font-size: 14px; color: var(--text-primary); font-weight: 500; line-height: 1.35; }
+
+    /* Uniform 3-Column 3:2 Photo Cards Grid (identical rhythm to modules.html) */
+    .case-grid {
+      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
     }
-    .story-specs span strong { display: block; font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); font-weight: 400; margin-bottom: 2px; }
-
-    .story-sheet { position: relative; z-index: 3; background: var(--surface-1); padding: 28px 0 72px; }
-    .story-wrap { max-width: var(--container); margin: 0 auto; padding-inline: 32px; }
-
-    /* 3-Column Editorial Masonry Feed */
-    .story-feed { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; align-items: start; }
-    .story-col { display: flex; flex-direction: column; gap: 10px; }
-    .story-shot {
-      position: relative; overflow: hidden; border-radius: 5px;
-      background: #12151a; cursor: zoom-in;
+    .shot-card {
+      background: var(--surface-2); border: 1px solid var(--divider); border-radius: var(--radius-card);
+      overflow: hidden; display: flex; flex-direction: column; cursor: zoom-in;
+      transition: border-color 0.16s ease, transform 0.16s ease;
     }
-    .story-shot img { width: 100%; height: auto; display: block; transition: transform 0.35s ease; }
-    .story-shot:hover img { transform: scale(1.03); }
+    .shot-card:hover { border-color: #464f61; transform: translateY(-2px); }
+    .shot-thumb { aspect-ratio: 3 / 2; background: #12151a; overflow: hidden; }
+    .shot-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.4s ease; }
+    .shot-card:hover .shot-thumb img { transform: scale(1.03); }
+    .shot-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 5px; }
+    .shot-title { font-size: 14.5px; font-weight: 600; color: var(--text-primary); line-height: 1.32; }
+    .shot-desc { font-size: 12.5px; color: var(--text-secondary); line-height: 1.46; }
 
-    .story-note {
-      padding: 26px 22px; border-radius: 5px;
-      background: var(--surface-2); border-left: 2px solid var(--amber);
-      color: var(--text-primary); font-size: 14.5px; line-height: 1.55;
-    }
-    .story-note-kicker { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--amber); margin-bottom: 8px; }
-
-    .story-foot-nav {
-      margin-top: 44px; padding-top: 24px; border-top: 1px solid var(--divider);
+    .case-foot {
+      margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--divider);
       display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap;
     }
-    .story-next-btn {
+    .case-back-btn {
       background: transparent; border: 0; border-bottom: 1.4px solid #475569; padding: 0 2px 6px;
-      color: var(--text-secondary); font-family: var(--font-sans); font-size: 14.5px; font-weight: 400;
+      color: var(--text-secondary); font-family: var(--font-sans); font-size: 14px; font-weight: 400;
       cursor: pointer; transition: color 0.14s ease, border-color 0.14s ease;
     }
-    .story-next-btn:hover { color: var(--text-primary); border-bottom-color: var(--amber); }
-    .story-next-btn span { color: var(--amber); margin-left: 5px; }
+    .case-back-btn:hover { color: var(--text-primary); border-bottom-color: var(--amber); }
 
     /* Fullscreen Lightbox Carousel */
     .lb-overlay {
@@ -237,7 +217,7 @@
       align-items: center; justify-content: center;
     }
     .lb-overlay.open { display: flex; }
-    .lb-img { max-width: 88vw; max-height: 84vh; object-fit: contain; display: block; border-radius: 4px; }
+    .lb-img { max-width: 88vw; max-height: 82vh; object-fit: contain; display: block; border-radius: 4px; }
     .lb-btn {
       position: fixed; top: 50%; transform: translateY(-50%);
       width: 44px; height: 44px; border-radius: 999px;
@@ -254,8 +234,8 @@
     .lb-close:hover { color: var(--amber); }
     .lb-cap {
       position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
-      font-family: var(--font-mono); font-size: 12px; color: #cbd5e1;
-      background: rgba(20, 23, 29, 0.88); padding: 6px 14px; border-radius: 999px;
+      font-size: 13px; color: #e2e8f0; max-width: 86vw; text-align: center;
+      background: rgba(20, 23, 29, 0.9); padding: 8px 18px; border-radius: 999px;
       border: 1px solid var(--divider);
     }
 
@@ -273,16 +253,16 @@
     .footer-addr { font-size: 13px; color: var(--text-secondary); line-height: 1.45; text-align: right; }
 
     @media (max-width: 960px) {
-      .pf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pf-grid, .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .case-params { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-compact { grid-template-columns: 1fr; gap: 16px; }
-      .story-feed { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .footer-contacts-col { justify-content: start; grid-template-columns: 1fr; }
       .footer-addr { text-align: left; }
     }
     @media (max-width: 640px) {
-      .container, .story-hero-inner, .story-wrap { padding-inline: 18px; }
-      .pf-grid, .story-feed { grid-template-columns: 1fr; }
-      .story-rail { right: 12px; top: 12px; }
+      .container, .case-wrap { padding-inline: 18px; }
+      .pf-grid, .case-grid, .case-params { grid-template-columns: 1fr; }
+      .case-close { right: 14px; top: 14px; }
     }
   </style>
 </head>
@@ -325,7 +305,7 @@
         <div class="eyebrow"><span class="eyebrow-dot"></span><span>ПОРТФОЛИО · 8 РЕАЛИЗОВАННЫХ ПРОЕКТОВ</span></div>
         <h1>Пространства, построенные в цехе и на площадках</h1>
         <p class="pf-lead">
-          Реальные застройки сцен, световых порталов, выставочных павильонов и фотозон. Нажмите на любой проект, чтобы открыть полную серию кадров и инженерные детали.
+          Реальные застройки сцен, световых порталов, выставочных павильонов и фотозон. Нажмите на любой проект, чтобы открыть подробный разбор узлов и все кадры события.
         </p>
 
         <div class="pf-filters" role="tablist" aria-label="Фильтр проектов">
@@ -344,35 +324,23 @@
     </section>
   </main>
 
-  <!-- Full-Screen Editorial Story Presentation Modal -->
-  <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-label="Презентация проекта">
-    <div class="story-rail">
-      <button type="button" class="rail-btn" id="storyClose" title="Закрыть (Esc)">✕</button>
-      <button type="button" class="rail-btn" id="storyPrevProj" title="Предыдущий проект">↑</button>
-      <button type="button" class="rail-btn" id="storyNextProj" title="Следующий проект">↓</button>
-    </div>
+  <!-- Full-Viewport Project Case Popup (No Hero Photo, Single Close X, 3-Col 3:2 Cards) -->
+  <div class="story-modal" id="storyModal" role="dialog" aria-modal="true" aria-label="Детальный разбор проекта">
+    <button type="button" class="case-close" id="storyClose" title="Закрыть (Esc)" aria-label="Закрыть">✕</button>
 
-    <div class="story-hero">
-      <img class="story-hero-bg" id="storyHeroImg" src="" alt="">
-      <div class="story-hero-scrim"></div>
-    </div>
-
-    <div class="story-moving">
-      <div class="story-hero-inner">
-        <div class="story-kicker" id="storyKicker"></div>
-        <h2 class="story-title" id="storyTitle"></h2>
-        <p class="story-sub" id="storySub"></p>
-        <div class="story-specs" id="storySpecs"></div>
+    <div class="case-wrap">
+      <div class="case-header">
+        <div class="case-kicker" id="caseKicker"></div>
+        <h2 class="case-title" id="caseTitle"></h2>
+        <p class="case-sub" id="caseSub"></p>
+        <div class="case-params" id="caseParams"></div>
       </div>
 
-      <div class="story-sheet">
-        <div class="story-wrap">
-          <div class="story-feed" id="storyFeed"></div>
-          <div class="story-foot-nav">
-            <a href="contact.html" class="btn-primary">Обсудить похожую застройку</a>
-            <button type="button" class="story-next-btn" id="storyNextBottom">Следующий проект <span>↗</span></button>
-          </div>
-        </div>
+      <div class="case-grid" id="caseGrid"></div>
+
+      <div class="case-foot">
+        <a href="contact.html" class="btn-primary">Обсудить похожую застройку</a>
+        <button type="button" class="case-back-btn" id="caseBackBtn">← Закрыть и вернуться к списку</button>
       </div>
     </div>
   </div>
@@ -428,188 +396,283 @@
     const PROJECTS = [
       {
         slug: 'yandex',
-        title: 'YANDEX',
+        title: 'YANDEX · Cloud Security Day',
         cat: 'conf',
         catLabel: 'IT-конференция',
-        desc: 'Световые кубические демо-стенды Cloud Security Day и Яндекс Браузера в кирпичном лофте со встроенными экранами и скрытой проводкой.',
-        specs: [
-          { k: 'Формат', v: 'Демо-зона в историческом лофте' },
-          { k: 'Технологии', v: 'LED-контуры · Лайтбоксы · ЧПУ' },
-          { k: 'Монтаж', v: 'Ночная сборка без крепления к кирпичу' },
-        ],
-        notes: [
-          { kicker: 'Инженерная задача', text: 'Вписать идеально геометричные светящиеся павильоны с тачскринами в кирпичный лофт так, чтобы вся силовая проводка и блоки питания оставались полностью невидимыми.' },
-          { kicker: 'Детали цеха', text: 'Контурная LED-подсветка по периметру стальных рам собрана на быстросъёмных замках с контрольной предсборкой в цехе 1 800 м².' },
+        desc: 'Световые кубические демо-стенды Cloud Security Day и Яндекс Браузера в кирпичном лофте со встроенными экранами, лайтбоксами и скрытой проводкой.',
+        params: [
+          { k: 'Гостей', v: '500+ инженеров ИБ' },
+          { k: 'Объектов', v: '16 модулей и стендов' },
+          { k: 'Ночной монтаж', v: '7 часов без сверления стен' },
+          { k: 'Площадка', v: 'Исторический кирпичный лофт' },
+          { k: 'Технологии', v: 'LED-контуры · ЧПУ · Лайтбоксы' },
         ],
         cover: './assets/portfolio/yandex/cover.webp',
-        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/yandex/${String(i + 1).padStart(2, '0')}.webp`),
+        items: [
+          { src: './assets/portfolio/yandex/cover.webp', title: 'Парные световые демо-кубы', desc: 'Каркасы с непрерывной контурной LED-подсветкой, встроенными тачскринами и лайтбоксами для Yandex Cloud и Яндекс Браузера.' },
+          { src: './assets/portfolio/yandex/01.jpg', title: 'Входная зона и навигация «Лаунж»', desc: 'Навигационная стела на входе в кирпичный зал, согласованная по свету с люстрами и тёплой архитектурой лофта.' },
+          { src: './assets/portfolio/yandex/02.webp', title: 'Главный зал и брендинг пространства', desc: 'Чистая геометрия стендов на контрасте с кирпичной кладкой — без лишних баннеров и визуального шума.' },
+          { src: './assets/portfolio/yandex/03.jpg', title: 'Зона кейтеринга и подвесные полотна', desc: 'Подвесные вертикальные полотна Cloud Security Day в сводчатом зале с равномерным общим освещением.' },
+          { src: './assets/portfolio/yandex/04.webp', title: 'Интерактивные демо-стойки', desc: 'Стойки со скрытой разводкой питания и патч-линий для живых демонстраций сервисов безопасности.' },
+          { src: './assets/portfolio/yandex/05.jpg', title: 'Навигация на лестничных пролётах', desc: 'Указатели «Зал для воркшопов» на стыках этажей, разводящие потоки гостей без очередей.' },
+          { src: './assets/portfolio/yandex/06.jpg', title: 'Многоуровневая система указателей', desc: 'Контрастные стелы «Главный зал / Кейтеринг / 2 этаж» — считываются с 15 метров даже в плотном потоке.' },
+          { src: './assets/portfolio/yandex/07.webp', title: 'Рабочие зоны партнёров и экспертов', desc: 'Эргономичные подиумы с подсветкой основания и антибликовыми поверхностями под фото- и видеосъёмку.' },
+          { src: './assets/portfolio/yandex/08.webp', title: 'Брендированная стойка регистрации', desc: 'Широкая стойка чек-ина со встроенной фронтальной подсветкой и аккуратным зонированием очереди.' },
+          { src: './assets/portfolio/yandex/09.webp', title: 'Экспо-линия продуктовых команд', desc: 'Серия модульных стендов, собранных на быстросъёмных замках после контрольной предсборки в цехе.' },
+          { src: './assets/portfolio/yandex/10.jpg', title: 'Световой портал Yandex Cloud', desc: 'Архитектурный стеклянный вход с ламповой обводкой и фирменной оптической графикой.' },
+          { src: './assets/portfolio/yandex/11.jpg', title: 'Стела-монолит на переходе этажей', desc: 'Высокая световая навигация на лестничной площадке между основным залом и воркшопами.' },
+          { src: './assets/portfolio/yandex/12.webp', title: 'Камерная зона общения и лаунж', desc: 'Спокойный уголок для приватных обсуждений за пределами шумной выставочной зоны.' },
+          { src: './assets/portfolio/yandex/13.jpg', title: 'Стек кубов Cloud Security Day', desc: 'Объёмная пирамида из брендированных кубов у выходного портала — работает как навигация и фототочка.' },
+          { src: './assets/portfolio/yandex/14.jpg', title: 'Центральная галерея лофта', desc: 'Симметричная ось коридора со световыми кубами, неоновой вывеской и выходом к главным залам.' },
+        ],
       },
       {
         slug: 'konferenciya-k2teh',
         title: 'Конференция К2тех',
         cat: 'light',
         catLabel: 'Световая архитектура и IT-форум',
-        desc: 'Футуристический неоновый LED-портал на входе, тёмные глянцевые подиумы, сценическая застройка и технологическое зонирование зала.',
-        specs: [
-          { k: 'Формат', v: 'Крупная инженерная конференция' },
-          { k: 'Технологии', v: 'LED-порталы · Металлокаркас · DMX' },
-          { k: 'Фокус', v: 'Вау-входная группа и навигация потоков' },
+        desc: 'Футуристический неоновый LED-портал на входе, тёмные глянцевые подиумы, сценическая застройка, интерактивные стены и технологическое зонирование зала.',
+        params: [
+          { k: 'Гостей', v: '650+ руководителей IT' },
+          { k: 'Объектов', v: '18 конструкций и зон' },
+          { k: 'Ночной монтаж', v: '8 часов в два потока' },
+          { k: 'Площадка', v: 'Индустриальный лофт · Москва' },
+          { k: 'Технологии', v: 'LED-порталы · ЧПУ · DMX-свет' },
         ],
-        notes: [
-          { kicker: 'Архитектура входа', text: 'Ритмичный коридор из разноуровневых геометрий со встроенным изумрудным светом мгновенно переключает гостей в атмосферу технофорума.' },
-          { kicker: 'Чистые стыки', text: 'Вся подсветка утоплена в фрезерованные алюминиевые профили с матовыми рассеивателями — ровный свет без точечных диодов в объективах камер.' },
+        cover: './assets/portfolio/konferenciya-k2teh/cover.jpg',
+        items: [
+          { src: './assets/portfolio/konferenciya-k2teh/cover.jpg', title: 'Входной LED-портал с робопсом', desc: 'Разноуровневый геометрический тоннель со встроенным изумрудным светом и глянцевым подиумом.' },
+          { src: './assets/portfolio/konferenciya-k2teh/01.jpg', title: 'Зона «Карта ИТ-рынка»', desc: 'Световая книжная ниша с фирменным лаунжем и креслами для спокойного изучения аналитики.' },
+          { src: './assets/portfolio/konferenciya-k2teh/02.webp', title: 'Главная сцена и экранный портал', desc: 'Антибликовое матовое обрамление экрана и чистая геометрия сцены под 4K-трансляцию.' },
+          { src: './assets/portfolio/konferenciya-k2teh/03.webp', title: 'Демо-зона технологических решений', desc: 'Модульные стойки с интегрированным светом и скрытым питанием оборудования.' },
+          { src: './assets/portfolio/konferenciya-k2teh/04.webp', title: 'Пространство нетворкинга', desc: 'Грамотное распределение потоков между стендами, кофе-точкой и зрительным залом.' },
+          { src: './assets/portfolio/konferenciya-k2teh/05.jpg', title: 'Подвесные LED-кубы под потолком', desc: 'Лёгкие каркасные световые кубы на тросовых подвесах формируют верхний ритм зала.' },
+          { src: './assets/portfolio/konferenciya-k2teh/06.jpg', title: 'Интерактивная нитяная стена', desc: 'Физический опрос гостей («Западные / Российские / Китайские решения») — вовлекает с первой минуты.' },
+          { src: './assets/portfolio/konferenciya-k2teh/07.webp', title: 'Арт-объекты и брендинг зала', desc: 'Единая световая палитра, объединяющая все локации конференции в цельную среду.' },
+          { src: './assets/portfolio/konferenciya-k2teh/08.jpg', title: 'Стена-филворд «ИТ-инфраструктура»', desc: 'Крупноформатная интерактивная графика с поиском профессиональных терминов.' },
+          { src: './assets/portfolio/konferenciya-k2teh/09.webp', title: 'Переговорные модули и свет', desc: 'Локальная подсветка рабочих столов без слепящих бликов в глаза собеседников.' },
+          { src: './assets/portfolio/konferenciya-k2teh/10.webp', title: 'Панорама выставочного зала', desc: 'Все стенды выстроены в одну ось, сохраняя открытый обзор и воздух в помещении.' },
+          { src: './assets/portfolio/konferenciya-k2teh/11.jpg', title: 'Общий вид застройки до прихода гостей', desc: 'Контрольная проверка геометрии кубов, стендов и ровного свечения LED-профилей.' },
+          { src: './assets/portfolio/konferenciya-k2teh/12.jpg', title: 'Световой переход в зал докладов', desc: 'Скошенный зелёный LED-портал с точными ЧПУ-стыками панелей без видимых щелей.' },
+          { src: './assets/portfolio/konferenciya-k2teh/13.jpg', title: 'Зрительный зал и программа дня', desc: 'Сцена в каркасе световых кубов и боковой вертикальный экран расписания секций.' },
+          { src: './assets/portfolio/konferenciya-k2teh/14.jpg', title: 'Зона «60 слов об ИТ-инфраструктуре»', desc: 'Интеграция брендированной стены и светового прохода вдоль зрительных рядов.' },
         ],
-        cover: './assets/portfolio/konferenciya-k2teh/cover.webp',
-        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/konferenciya-k2teh/${String(i + 1).padStart(2, '0')}.webp`),
       },
       {
         slug: 'orion-digital-race',
         title: 'ORION Digital Race',
         cat: 'conf',
         catLabel: 'Тематический IT-ивент',
-        desc: 'Вертикальная гоночная фотозона с объёмным 3D-макетом спорткара на световой трассе, неоновый подиум, подвесные полотна и брендинг лофта.',
-        specs: [
-          { k: 'Формат', v: 'Имерсивное корпоративное событие' },
-          { k: 'Технологии', v: 'Силовой подвес · УФ-печать · Неон' },
-          { k: 'Акцент', v: 'Инсталляция высотой более 5 метров' },
-        ],
-        notes: [
-          { kicker: 'Конструктив и нагрузки', text: 'Силовая рама удерживает объёмный 3D-автомобиль в вертикальной плоскости с расчётом центра тяжести и запасом прочности для безопасности гостей.' },
-          { kicker: 'Сцена и свет', text: 'Неоновый контур подиума, дорожные акценты и широкоформатная графика на матовом носителе работают одинаково эффектно вживую и на фото.' },
+        desc: 'Вертикальная гоночная фотозона с объёмным 3D-макетом спорткара на световой трассе, неоновый подиум, пит-стоп боксы и полное брендирование лофта.',
+        params: [
+          { k: 'Гостей', v: '400+ участников' },
+          { k: 'Объектов', v: '12 тематических зон' },
+          { k: 'Высота фотозоны', v: '5,2 метра · силовой каркас' },
+          { k: 'Ночной монтаж', v: '8 часов с предсборкой' },
+          { k: 'Технологии', v: 'Силовой металл · УФ · Неон' },
         ],
         cover: './assets/portfolio/orion-digital-race/cover.webp',
-        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/orion-digital-race/${String(i + 1).padStart(2, '0')}.webp`),
+        items: [
+          { src: './assets/portfolio/orion-digital-race/cover.webp', title: 'Главная 5-метровая фотозона с болидом', desc: 'Объёмный макет спорткара закреплён вертикально на силовой раме с расчётом центра тяжести и неоновым подиумом.' },
+          { src: './assets/portfolio/orion-digital-race/01.jpg', title: 'Демо-бокс Nova Starvault', desc: 'Бетонная фактура, циановая LED-линия, объёмная световая вывеска и тематический щит с инструментами.' },
+          { src: './assets/portfolio/orion-digital-race/02.webp', title: 'Пит-стоп архитектура лофта', desc: 'Серия гоночных боксов, переосмысленных под технические стенды продуктов ORION.' },
+          { src: './assets/portfolio/orion-digital-race/03.webp', title: 'Световая вывеска и брендинг зала', desc: 'Яркие неоновые акценты и подвесные флаги под сводами индустриального пространства.' },
+          { src: './assets/portfolio/orion-digital-race/04.webp', title: 'Стойка сим-рейсинга и активации', desc: 'Интеграция игровых симуляторов в брендированный подиум со скрытыми кабель-каналами.' },
+          { src: './assets/portfolio/orion-digital-race/05.webp', title: 'Арт-бочки и уличная графика', desc: 'Индивидуальная художественная роспись и дорожные маркеры, поддерживающие гоночный драйв.' },
+          { src: './assets/portfolio/orion-digital-race/06.webp', title: 'Панорама центральной трассы зала', desc: 'Зонирование пространства на активные пит-боксы и свободный променад для гостей.' },
+          { src: './assets/portfolio/orion-digital-race/07.jpg', title: 'Коридор гоночных боксов', desc: 'Единая линия металлокаркасных павильонов со стеллажами колёс и отражениями на паркете.' },
+          { src: './assets/portfolio/orion-digital-race/08.webp', title: 'Сценический портал и свет', desc: 'Динамическая DMX-подсветка, синхронизированная с выходом спикеров и награждением.' },
+          { src: './assets/portfolio/orion-digital-race/09.webp', title: 'Навигационные дорожные знаки', desc: 'Ироничные кастомные знаки и указатели направлений, собранные в нашем столярном цехе.' },
+          { src: './assets/portfolio/orion-digital-race/10.webp', title: 'Зона бара и отдыха команд', desc: 'Контрастное неоновое освещение и аккуратная интеграция в существующую мебель лофта.' },
+          { src: './assets/portfolio/orion-digital-race/11.webp', title: 'Интерактивный стенд аналитики', desc: 'Световой заголовок и встроенный экран под демонстрацию инфраструктуры в реальном времени.' },
+          { src: './assets/portfolio/orion-digital-race/12.webp', title: 'Детали металлокаркаса и креплений', desc: 'Чистые сварные узлы и порошковая покраска в глубокий чёрный мат.' },
+          { src: './assets/portfolio/orion-digital-race/13.webp', title: 'Фотозона в вечернем свете', desc: 'Насыщенные цвета УФ-печати без бликов при работе фотовспышек.' },
+          { src: './assets/portfolio/orion-digital-race/14.webp', title: 'Общая атмосфера ORION Digital Race', desc: 'Полная трансформация исторического лофта в технологичный автодром за одну ночь.' },
+        ],
       },
       {
         slug: 'stend-slz',
         title: 'Стенд СЛЗ',
         cat: 'stand',
         catLabel: 'Выставочный павильон',
-        desc: 'Выставочный стенд Серпуховского лифтостроительного завода: монументальные 3D-буквы, глубокий матовый павильон, широкий LED-экран и зелёное зонирование.',
-        specs: [
-          { k: 'Формат', v: 'Промышленный выставочный стенд' },
-          { k: 'Технологии', v: 'ЧПУ · 3D-буквы · LED-интеграция' },
-          { k: 'Зоны', v: 'Экран, переговорная, витрина' },
-        ],
-        notes: [
-          { kicker: 'Монументальный масштаб', text: 'Объёмный брендинг СЛЗ выполнен на собственном ЧПУ и покрашен антибликовой эмалью — стенд доминирует в павильоне с любой точки прохода.' },
-          { kicker: 'Интеграция экрана', text: 'Бесшовный LED-экран утоплен заподлицо в матовую стену павильона, а живые растения мягко отделяют переговорную зону от общего потока.' },
+        desc: 'Выставочный павильон Серпуховского лифтостроительного завода: монументальные 3D-буквы, глубокий матовый фасад, широкий LED-экран и переговорная за живой зеленью.',
+        params: [
+          { k: 'Площадь стенда', v: '72 м² · открытый периметр' },
+          { k: 'Объектов', v: '9 крупных архитектурных узлов' },
+          { k: 'Монтаж', v: 'Застройка за 1 смену' },
+          { k: 'Площадка', v: 'Выставочный павильон · Москва' },
+          { k: 'Технологии', v: 'ЧПУ · 3D-буквы · LED-экран' },
         ],
         cover: './assets/portfolio/stend-slz/cover.webp',
-        shots: Array.from({ length: 9 }, (_, i) => `./assets/portfolio/stend-slz/${String(i + 1).padStart(2, '0')}.webp`),
+        items: [
+          { src: './assets/portfolio/stend-slz/cover.webp', title: 'Главный фасад и 3D-буквы СЛЗ', desc: 'Монументальный объёмный логотип на передней линии и встроенный заподлицо широкоформатный LED-экран.' },
+          { src: './assets/portfolio/stend-slz/01.jpg', title: 'Угловая перспектива и подвесной баннер', desc: 'Высотная доминанта павильона на силовых фермах, заметная с противоположного конца экспо-зала.' },
+          { src: './assets/portfolio/stend-slz/02.jpg', title: 'Пилон-башня и зелёный лаунж', desc: 'Вертикальная стела «Серпуховский лифтостроительный» и мягкая переговорная за кашпо с живыми растениями.' },
+          { src: './assets/portfolio/stend-slz/03.jpg', title: 'Внутренний периметр и QR-киоск', desc: 'Диагональная архитектура стен, интегрированный тач-киоск и фирменный логотип на матовом фоне.' },
+          { src: './assets/portfolio/stend-slz/04.webp', title: 'Зона презентации оборудования', desc: 'Широкий экран высокого разрешения, утопленный в антибликовую стену без выступающих рамок.' },
+          { src: './assets/portfolio/stend-slz/05.jpg', title: 'Переговорная зона с дисплеем лифтов', desc: 'Три комфортных переговорных стола напротив вертикального медиа-пилона с видеообзорами кабин.' },
+          { src: './assets/portfolio/stend-slz/06.jpg', title: 'Контрастные световые линии стенда', desc: 'Вертикальные LED-врезки в глубоком чёрном мате подчёркивают инженерную строгость бренда.' },
+          { src: './assets/portfolio/stend-slz/07.jpg', title: 'Ресепшен и 3D-геометрия логотипа', desc: 'Стойка встречи гостей со встроенной подсветкой и объёмным восьмигранным знаком СЛЗ.' },
+          { src: './assets/portfolio/stend-slz/08.jpg', title: 'Панорама павильона со стороны прохода', desc: 'Сбалансированные пропорции открытого стенда с двумя входами и чётким зонированием.' },
+          { src: './assets/portfolio/stend-slz/09.webp', title: 'Детали отделки и стыков', desc: 'Идеально ровная окраска панелей, чистые углы ЧПУ и аккуратная укладка выставочного подиума.' },
+        ],
       },
       {
         slug: 'konferenciya-sliyanie-tehnologii',
         title: 'Конференция «Слияние технологий»',
         cat: 'light',
         catLabel: 'Световая инсталляция',
-        desc: 'Параметрическая световая стена из непрерывных изогнутых LED-линий во всю длину коридора, архитектурная подсветка и оформление залов форума.',
-        specs: [
-          { k: 'Формат', v: 'Технологическая конференция' },
-          { k: 'Технологии', v: 'Параметрический ЧПУ · Гибкий LED · DMX' },
-          { k: 'Эффект', v: 'Единая световая волна по всей стене' },
+        desc: 'Параметрическая световая стена из непрерывных изогнутых LED-линий во всю длину коридора, световые кубы, брендированный бар и оформление залов форума.',
+        params: [
+          { k: 'Гостей', v: '550+ участников' },
+          { k: 'Длина LED-стены', v: '18 метров бесшовной волны' },
+          { k: 'Объектов', v: '14 световых и лаунж-зон' },
+          { k: 'Ночной монтаж', v: '7 часов' },
+          { k: 'Технологии', v: 'Параметрический ЧПУ · LED · DMX' },
         ],
-        notes: [
-          { kicker: 'Точная геометрия', text: 'Каждая световая траектория фрезеровалась по цифровой 3D-модели, чтобы на стыках панелей не было ни единого разрыва линии.' },
-          { kicker: 'Световой сценарий', text: 'Динамические аплайты и холодный синий спектр создают глубину пространства и работают как главный визуальный код конференции.' },
+        cover: './assets/portfolio/konferenciya-sliyanie-tehnologii/cover.jpg',
+        items: [
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/cover.jpg', title: 'Параметрическая световая LED-волна', desc: '18-метровая стена с фрезерованными каналами гибкого LED — ни одного разрыва световых линий на стыках панелей.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/01.jpg', title: 'Лаунж «Будущее в облаках»', desc: 'Неоновая вывеска, глубокие синие диваны и мягкий архитектурный свет для неформального общения.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/02.webp', title: 'Световая ось входной галереи', desc: 'Напольные DMX-аплайты усиливают глубину синего спектра и задают ритм движения гостей.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/03.webp', title: 'Главный зал и сценическое оформление', desc: 'Единая цветовая драматургия сцены и холла без перегруза декоративными элементами.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/04.jpg', title: 'Инсталляция из LED-кубов K2 Cloud', desc: 'Светящиеся каркасные кубы с гравировкой на прозрачном акриле — точка притяжения в лаунже.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/05.webp', title: 'Демо-зона технологических партнёров', desc: 'Чистые брендированные стойки с интегрированным светом и тач-панелями.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/06.webp', title: 'Фотозона в фирменной палитре', desc: 'Сбалансированный фронтальный свет, чтобы лица гостей на фото оставались естественными на фоне неона.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/07.webp', title: 'Навигация и брендинг переходов', desc: 'Лаконичные световые указатели между основным залом, лаунжем и баром.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/08.jpg', title: 'Cloudlink Bar · ORION Soft', desc: 'Подсвеченная барная стойка со стеклянными перегородками и соседним интерактивным киоском.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/09.webp', title: 'Зона дискуссий и воркшопов', desc: 'Камерная рассадка и локальные акценты света для комфортной работы в группах.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/10.webp', title: 'Крупный план световых траекторий', desc: 'Точность ЧПУ-фрезеровки ±0.4 мм обеспечивает идеальную параллельность каждого светового ручья.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/11.webp', title: 'Общая перспектива форума', desc: 'Сочетание перфорированных верхних панелей и гладкого тёмного основания стены.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/12.webp', title: 'Свет в зоне отдыха', desc: 'Точечная подсветка столиков и мягкий цветной контровой свет по периметру.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/13.jpg', title: 'Текстильные акценты K2 Кибербезопасность', desc: 'Кастомный брендированный текстиль и мягкие кресла в тёмной лаунж-зоне.' },
+          { src: './assets/portfolio/konferenciya-sliyanie-tehnologii/14.jpg', title: 'Зелёная неоновая зона «Облако нас связало»', desc: 'Контрастный изумрудный акцент с неоновой типографикой и мягкими пуфами.' },
         ],
-        cover: './assets/portfolio/konferenciya-sliyanie-tehnologii/cover.webp',
-        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/konferenciya-sliyanie-tehnologii/${String(i + 1).padStart(2, '0')}.webp`),
       },
       {
         slug: 'rostelekom',
         title: 'Ростелеком / BASIS',
         cat: 'stand',
         catLabel: 'Выставочная экспо-зона',
-        desc: 'Радиусная экспо-зона с объёмными светящимися макетами городского квартала, полноцветной напольной картой, деревьями и световым контуром подиума.',
-        specs: [
-          { k: 'Формат', v: 'Тематическая экспо-зона форума' },
-          { k: 'Технологии', v: 'Макетная ЧПУ · УФ-печать · LED-подиум' },
-          { k: 'Смысл', v: 'Наглядная визуализация цифровой среды' },
-        ],
-        notes: [
-          { kicker: 'Детализация макетов', text: 'Миниатюрные здания с тёплой внутренней подсветкой окон собраны в нашем столярно-макетном цехе и синхронизированы с графикой пола.' },
-          { kicker: 'Радиусный подиум', text: 'Изогнутый подиум со встроенной LED-лентой чётко очерчивает границы стенда и приглашает гостей зайти внутрь «цифрового квартала».' },
+        desc: 'Радиусная экспо-зона с объёмными светящимися макетами городского квартала, напольной картой, живыми деревьями, радиоуправляемой трассой и световым подиумом.',
+        params: [
+          { k: 'Площадь зоны', v: '56 м² · радиусный подиум' },
+          { k: 'Объектов', v: '11 макетов и интерактивов' },
+          { k: 'Монтаж', v: 'Сборка за 1 ночь' },
+          { k: 'Площадка', v: 'Выставочный атриум · Москва' },
+          { k: 'Технологии', v: 'Макетный ЧПУ · УФ-печать · LED' },
         ],
         cover: './assets/portfolio/rostelekom/cover.webp',
-        shots: Array.from({ length: 10 }, (_, i) => `./assets/portfolio/rostelekom/${String(i + 1).padStart(2, '0')}.webp`),
+        items: [
+          { src: './assets/portfolio/rostelekom/cover.webp', title: 'Радиусный «цифровой квартал» BASIS', desc: 'Изогнутый подиум с LED-кантом, напольной графикой улиц, деревьями и светящимися домами.' },
+          { src: './assets/portfolio/rostelekom/01.webp', title: 'Макет кирпичного жилого квартала', desc: 'Архитектурный макет со встроенной тёплой подсветкой окон, собранный в нашем столярном цехе.' },
+          { src: './assets/portfolio/rostelekom/02.webp', title: 'Объёмный фон и ночной силуэт города', desc: 'Широкоформатный бесшовный задник с УФ-печатью и насыщенной синей контровой подсветкой.' },
+          { src: './assets/portfolio/rostelekom/03.webp', title: 'Интерактивный ландшафт стенда', desc: 'Сочетание искусственной зелени, мягких пуфов и миниатюрной городской архитектуры.' },
+          { src: './assets/portfolio/rostelekom/04.webp', title: 'Панорама экспо-зоны в атриуме', desc: 'Открытый полукруглый периметр приглашает посетителей свободно заходить внутрь стенда.' },
+          { src: './assets/portfolio/rostelekom/05.jpg', title: 'Стол радиоуправляемых гонок «Трасса»', desc: 'Брендированный игровой трек BASIS с полноцветным покрытием и защитными бортами.' },
+          { src: './assets/portfolio/rostelekom/06.jpg', title: 'Фронтальный вид «Ростелеком-Сити»', desc: 'Слаженная композиция макетов, гоночной трассы и главной стены с логотипом.' },
+          { src: './assets/portfolio/rostelekom/07.jpg', title: 'Игровые детали и призовые акценты', desc: 'Живая эмоциональная точка притяжения гостей рядом с макетом и гоночной зоной.' },
+          { src: './assets/portfolio/rostelekom/08.webp', title: 'Световая обводка радиусного подиума', desc: 'Гибкий светодиодный профиль точно повторяет кривую линию подиума без заломов.' },
+          { src: './assets/portfolio/rostelekom/09.jpg', title: 'Гигантская брендированная Дженга', desc: 'Крупноформатная настольная башня из фрезерованных окрашенных блоков на газонной подложке.' },
+          { src: './assets/portfolio/rostelekom/10.webp', title: 'Напольная карта и переходы зон', desc: 'Износостойкая ламинация напольной УФ-печати выдерживает тысячи посетителей без потёртостей.' },
+        ],
       },
       {
         slug: 'tech2b-conf',
         title: 'Tech2b Conf',
         cat: 'conf',
         catLabel: 'Деловая конференция',
-        desc: 'Архитектурные зеркальные колонны с брендингом K2 Cloud и Tech2b Conf, интеграция в лофт с тёплым светом и стильные лаунж-зоны.',
-        specs: [
-          { k: 'Формат', v: 'B2B-конференция в лофте' },
-          { k: 'Технологии', v: 'Зеркальный композит · Плоттер · Свет' },
-          { k: 'Стиль', v: 'Премиальный деловой минимализм' },
-        ],
-        notes: [
-          { kicker: 'Работа со средой', text: 'Зеркальные колонны растворяют конструктив в кирпичной архитектуре зала, одновременно работая как выразительные носители бренда.' },
-          { kicker: 'Комфорт общения', text: 'Зонирование пространства и направленный тёплый свет формируют камерные переговорные островки без визуального шума.' },
+        desc: 'Архитектурные зеркальные колонны с брендингом K2 Cloud и Tech2b Conf, уличная стела на входе, выставочный коридор и премиальные лаунж-зоны в кирпичном лофте.',
+        params: [
+          { k: 'Гостей', v: '450+ B2B-экспертов' },
+          { k: 'Объектов', v: '15 зеркальных и LED-узлов' },
+          { k: 'Ночной монтаж', v: '6–7 часов' },
+          { k: 'Площадка', v: 'Кирпичный лофт · Москва' },
+          { k: 'Технологии', v: 'Зеркальный композит · LED · ЧПУ' },
         ],
         cover: './assets/portfolio/tech2b-conf/cover.webp',
-        shots: Array.from({ length: 14 }, (_, i) => `./assets/portfolio/tech2b-conf/${String(i + 1).padStart(2, '0')}.webp`),
+        items: [
+          { src: './assets/portfolio/tech2b-conf/cover.webp', title: 'Зеркальные брендированные колонны', desc: 'Отражающий композит растворяет конструктив в архитектуре лофта и мягко подсвечивает логотипы.' },
+          { src: './assets/portfolio/tech2b-conf/01.webp', title: 'Деловой лаунж в кирпичных арках', desc: 'Кожаная мебель, коктейльные столики и тёплый точечный свет для приватных встреч.' },
+          { src: './assets/portfolio/tech2b-conf/02.webp', title: 'Главная сцена конференции', desc: 'Лаконичное тёмное обрамление экрана, чистый задник и комфортный свет для спикеров.' },
+          { src: './assets/portfolio/tech2b-conf/03.webp', title: 'Стойка регистрации и велком-зона', desc: 'Быстрый проход гостей без заторов на входе благодаря выверенной длине стойки.' },
+          { src: './assets/portfolio/tech2b-conf/04.jpg', title: 'Уличная входная стела Tech2b Conf', desc: 'Всепогодный брендированный тотем перед входом в лофт с объёмной графикой «Путь реалиста».' },
+          { src: './assets/portfolio/tech2b-conf/05.jpg', title: 'Выставочный коридор с неоном', desc: 'Световые стенды партнёров вдоль паркетной галереи с отражениями на полу.' },
+          { src: './assets/portfolio/tech2b-conf/06.webp', title: 'Интерактивные демо-точки', desc: 'Оборудованные экранами модули с аккуратным скрытым подключением техники.' },
+          { src: './assets/portfolio/tech2b-conf/07.webp', title: 'Зона кофе-брейка и общения', desc: 'Удобная расстановка высоких столов, не перекрывающая основные проходы зала.' },
+          { src: './assets/portfolio/tech2b-conf/08.webp', title: 'Брендинг колонн и навигация', desc: 'Единая типографика на всех вертикальных поверхностях площадки.' },
+          { src: './assets/portfolio/tech2b-conf/09.webp', title: 'Секция панельных дискуссий', desc: 'Камерная посадка и антибликовый фон для качественной видеозаписи выступлений.' },
+          { src: './assets/portfolio/tech2b-conf/10.webp', title: 'Детали зеркальной отделки', desc: 'Безупречная стыковка отражающих панелей без искажений и видимого крепежа.' },
+          { src: './assets/portfolio/tech2b-conf/11.webp', title: 'Атмосфера вечернего нетворкинга', desc: 'Тёплые промышленные светильники в связке с направленной подсветкой стендов.' },
+          { src: './assets/portfolio/tech2b-conf/12.webp', title: 'Партнёрские переговорные островки', desc: 'Локальное зонирование без глухих стен — сохраняется масштаб и воздух зала.' },
+          { src: './assets/portfolio/tech2b-conf/13.jpg', title: 'Изумрудный LED-портал «Зал К2»', desc: 'Концентрическая световая арка выделяет вход в главный лекторий конференции.' },
+          { src: './assets/portfolio/tech2b-conf/14.webp', title: 'Финальный вид пространства', desc: 'Цельный деловой минимализм, в котором декор работает на статус и содержание события.' },
+        ],
       },
       {
         slug: 'klientskiy-den',
         title: 'Клиентский день · K2 Cloud',
         cat: 'light',
         catLabel: 'Клиентский день и световой декор',
-        desc: 'Световые неоновые вывески и брендированные конструкции на рифлёном поликарбонате, фотозона и оформление площадки клиентского дня.',
-        specs: [
-          { k: 'Формат', v: 'Закрытый клиентский день' },
-          { k: 'Технологии', v: 'Гибкий неон · Поликарбонат · Металл' },
-          { k: 'Фактура', v: 'Светопреломление на рифлёном пластике' },
-        ],
-        notes: [
-          { kicker: 'Свет и фактура', text: 'Рифлёный прозрачный поликарбонат создаёт глубокое оптическое свечение вокруг холодного неона K2 CLOUD без перегруза пространства.' },
-          { kicker: 'Быстрый монтаж', text: 'Лёгкие модульные рамы позволяют развернуть все брендированные точки площадки за считанные часы.' },
+        desc: 'Световые неоновые вывески на рифлёном поликарбонате, подвесные облака зеркальных сфер, брендированный ресепшен и камерная фотозона.',
+        params: [
+          { k: 'Гостей', v: '180+ ключевых клиентов' },
+          { k: 'Объектов', v: '8 световых инсталляций' },
+          { k: 'Ночной монтаж', v: '5 часов' },
+          { k: 'Площадка', v: 'Камерный зал · Москва' },
+          { k: 'Технологии', v: 'Гибкий неон · Поликарбонат · LED' },
         ],
         cover: './assets/portfolio/klientskiy-den/cover.webp',
-        shots: Array.from({ length: 8 }, (_, i) => `./assets/portfolio/klientskiy-den/${String(i + 1).padStart(2, '0')}.webp`),
+        items: [
+          { src: './assets/portfolio/klientskiy-den/cover.webp', title: 'Неон K2 CLOUD на поликарбонате', desc: 'Рифлёный прозрачный пластик создаёт глубокое оптическое преломление холодного неона.' },
+          { src: './assets/portfolio/klientskiy-den/01.jpg', title: 'Лабораторные колбы интерактива', desc: 'Стеклянные цилиндры с цветным гидрогелем — тактильная визуализация облачных сервисов.' },
+          { src: './assets/portfolio/klientskiy-den/02.jpg', title: 'Сцена Cloud Community Day', desc: 'Экран с подвесным облаком хромированных сфер и световыми рамами по бокам зала.' },
+          { src: './assets/portfolio/klientskiy-den/03.jpg', title: 'Симметрия зала и зеркальные сферы', desc: 'Подвесная инсталляция на тонких невидимых нитях отражает мягкий свет проекции.' },
+          { src: './assets/portfolio/klientskiy-den/04.webp', title: 'Общее освещение и посадка гостей', desc: 'Камерный уют без визуального шума — весь фокус на экране и спикерах.' },
+          { src: './assets/portfolio/klientskiy-den/05.jpg', title: 'Стойка с неоновой вывеской в холле', desc: 'Точная сборка прозрачной панели со скрытыми креплениями и аккуратным выводом питания.' },
+          { src: './assets/portfolio/klientskiy-den/06.jpg', title: 'Светлая фотозона со сферами', desc: 'Подвесные баннеры K2 CLOUD, вертикальные LED-трубки и зеркальные «облака» на полу.' },
+          { src: './assets/portfolio/klientskiy-den/07.jpg', title: 'Фотозона в кобальтовом свете', desc: 'Переключение DMX-сценария превращает дневную фотозону в выразительную вечернюю локацию.' },
+          { src: './assets/portfolio/klientskiy-den/08.jpg', title: 'Ресепшен и навигация на входе', desc: 'Светящаяся стойка регистрации и вертикальная реечная перегородка в вестибюле площадки.' },
+        ],
       },
     ];
 
     const grid = document.getElementById('pfGrid');
     const modal = document.getElementById('storyModal');
-    const heroImg = document.getElementById('storyHeroImg');
-    const storyKicker = document.getElementById('storyKicker');
-    const storyTitle = document.getElementById('storyTitle');
-    const storySub = document.getElementById('storySub');
-    const storySpecs = document.getElementById('storySpecs');
-    const storyFeed = document.getElementById('storyFeed');
-    const storyNextBottom = document.getElementById('storyNextBottom');
+    const caseKicker = document.getElementById('caseKicker');
+    const caseTitle = document.getElementById('caseTitle');
+    const caseSub = document.getElementById('caseSub');
+    const caseParams = document.getElementById('caseParams');
+    const caseGrid = document.getElementById('caseGrid');
 
     const lbOverlay = document.getElementById('lbOverlay');
     const lbImg = document.getElementById('lbImg');
     const lbCap = document.getElementById('lbCap');
 
     let activeProjIdx = -1;
-    let lbPhotos = [];
+    let lbItems = [];
     let lbIdx = 0;
 
     function renderGrid() {
       grid.innerHTML = PROJECTS.map((p, idx) => `
-          <article class="pf-card" data-cat="${p.cat}" data-idx="${idx}">
-            <div class="pf-visual">
-              <div class="pf-cover-wrap">
-                <img class="pf-cover" src="${p.cover}" alt="${p.title}" loading="${idx < 6 ? 'eager' : 'lazy'}">
-                <div class="pf-cover-scrim"></div>
-                <div class="pf-count">${p.shots.length} фото <span>↗</span></div>
-              </div>
+        <article class="pf-card" data-cat="${p.cat}" data-idx="${idx}">
+          <div class="pf-visual">
+            <div class="pf-cover-wrap">
+              <img class="pf-cover" src="${p.cover}" alt="${p.title}" loading="${idx < 6 ? 'eager' : 'lazy'}">
+              <div class="pf-cover-scrim"></div>
+              <div class="pf-count">${p.items.length} фото <span>↗</span></div>
             </div>
-            <div class="pf-meta">
-              <div class="pf-cat">${p.catLabel}</div>
-              <h2 class="pf-title">${p.title}</h2>
-              <p class="pf-desc">${p.desc}</p>
-              <div class="pf-card-foot">
-                <span class="pf-open-hint">Открыть кейс <span>↗</span></span>
-              </div>
+          </div>
+          <div class="pf-meta">
+            <div class="pf-cat">${p.catLabel}</div>
+            <h2 class="pf-title">${p.title}</h2>
+            <p class="pf-desc">${p.desc}</p>
+            <div class="pf-card-foot">
+              <span class="pf-open-hint">Открыть кейс <span>↗</span></span>
             </div>
-          </article>
-        `).join('');
+          </div>
+        </article>
+      `).join('');
 
       grid.querySelectorAll('.pf-card').forEach((card) => {
         card.addEventListener('click', () => openStory(Number(card.dataset.idx)));
@@ -619,44 +682,32 @@
     function openStory(idx) {
       activeProjIdx = (idx + PROJECTS.length) % PROJECTS.length;
       const p = PROJECTS[activeProjIdx];
-      heroImg.src = p.cover;
-      heroImg.alt = p.title;
-      storyKicker.textContent = `${p.catLabel} · ${p.shots.length} кадров`;
-      storyTitle.textContent = p.title;
-      storySub.textContent = p.desc;
-      storySpecs.innerHTML = p.specs.map((s) => `<span><strong>${s.k}</strong>${s.v}</span>`).join('');
+      caseKicker.textContent = `${p.catLabel} · ${p.items.length} кадров`;
+      caseTitle.textContent = p.title;
+      caseSub.textContent = p.desc;
+      caseParams.innerHTML = p.params.map((pr) => `
+        <div>
+          <div class="case-param-label">${pr.k}</div>
+          <div class="case-param-val">${pr.v}</div>
+        </div>
+      `).join('');
 
-      // Build 3-column editorial masonry feed interleaving engineering notes
-      const cols = [[], [], []];
-      const allShots = [p.cover, ...p.shots];
-      lbPhotos = allShots;
+      lbItems = p.items;
+      caseGrid.innerHTML = p.items.map((it, i) => `
+        <article class="shot-card" data-lb="${i}">
+          <div class="shot-thumb">
+            <img src="${it.src}" alt="${it.title}" loading="${i < 6 ? 'eager' : 'lazy'}">
+          </div>
+          <div class="shot-body">
+            <h3 class="shot-title">${it.title}</h3>
+            <p class="shot-desc">${it.desc}</p>
+          </div>
+        </article>
+      `).join('');
 
-      let noteUsed = 0;
-      allShots.forEach((src, i) => {
-        const colIdx = i % 3;
-        cols[colIdx].push(`
-          <figure class="story-shot" data-lb="${i}">
-            <img src="${src}" alt="${p.title} — кадр ${i + 1}" loading="${i < 6 ? 'eager' : 'lazy'}">
-          </figure>
-        `);
-        if ((i === 2 || i === 7) && p.notes[noteUsed]) {
-          const n = p.notes[noteUsed++];
-          cols[(colIdx + 1) % 3].push(`
-            <div class="story-note">
-              <div class="story-note-kicker">${n.kicker}</div>
-              <div>${n.text}</div>
-            </div>
-          `);
-        }
+      caseGrid.querySelectorAll('.shot-card').forEach((card) => {
+        card.addEventListener('click', () => openLightbox(Number(card.dataset.lb)));
       });
-
-      storyFeed.innerHTML = cols.map((c) => `<div class="story-col">${c.join('')}</div>`).join('');
-      storyFeed.querySelectorAll('.story-shot').forEach((fig) => {
-        fig.addEventListener('click', () => openLightbox(Number(fig.dataset.lb)));
-      });
-
-      const nextP = PROJECTS[(activeProjIdx + 1) % PROJECTS.length];
-      storyNextBottom.innerHTML = `Следующий проект: ${nextP.title} <span>↗</span>`;
 
       modal.classList.add('open');
       modal.scrollTop = 0;
@@ -672,11 +723,11 @@
     }
 
     function openLightbox(i) {
-      lbIdx = (i + lbPhotos.length) % lbPhotos.length;
-      const p = PROJECTS[activeProjIdx];
-      lbImg.src = lbPhotos[lbIdx];
-      lbImg.alt = `${p?.title || ''} — кадр ${lbIdx + 1}`;
-      lbCap.textContent = `${p?.title || ''} · ${lbIdx + 1} / ${lbPhotos.length}`;
+      lbIdx = (i + lbItems.length) % lbItems.length;
+      const it = lbItems[lbIdx];
+      lbImg.src = it.src;
+      lbImg.alt = it.title;
+      lbCap.textContent = `${it.title} — ${it.desc} (${lbIdx + 1} / ${lbItems.length})`;
       lbOverlay.classList.add('open');
     }
 
@@ -684,16 +735,8 @@
       lbOverlay.classList.remove('open');
     }
 
-    // Parallax subtle zoom on story scroll
-    modal.addEventListener('scroll', () => {
-      const s = Math.min(modal.scrollTop / 600, 1);
-      heroImg.style.transform = `scale(${1 + s * 0.06})`;
-    });
-
     document.getElementById('storyClose').addEventListener('click', closeStory);
-    document.getElementById('storyPrevProj').addEventListener('click', () => openStory(activeProjIdx - 1));
-    document.getElementById('storyNextProj').addEventListener('click', () => openStory(activeProjIdx + 1));
-    storyNextBottom.addEventListener('click', () => openStory(activeProjIdx + 1));
+    document.getElementById('caseBackBtn').addEventListener('click', closeStory);
 
     document.getElementById('lbClose').addEventListener('click', closeLightbox);
     document.getElementById('lbPrev').addEventListener('click', () => openLightbox(lbIdx - 1));
@@ -723,7 +766,6 @@
 
     renderGrid();
 
-    // Open direct hash link (e.g. portfolio.html#yandex)
     const initHash = location.hash.replace('#', '').trim();
     if (initHash) {
       const idx = PROJECTS.findIndex((p) => p.slug === initHash);
