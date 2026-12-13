@@ -3,35 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>QR механики — Арт Строй Декор · Интерактив и ИИ-мультфильм в реальном времени</title>
+  <title>QR механики — Арт Строй Декор · Живое вовлечение и интерактив событий</title>
   <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
-  <meta name="description" content="Персональные QR-коды на бейджах и живой корпоративный ИИ-мультфильм команд на большом экране зала.">
+  <meta name="description" content="Персональные и групповые QR-механики для конференций, корпоративов, свадеб и ивент-агентств: живой ИИ-мультфильм, стратегический пульс команды, совместный трек и памятные артефакты.">
   <style>
     :root {
       color-scheme: dark;
-      /* 4-Level Surface Scale (DARK_UI_PATTERNS.md) */
       --surface-1: #181b21;
       --surface-2: #20242c;
-      --surface-2-hover: color-mix(in srgb, #20242c, #ffffff 4%);
       --surface-3: #252a34;
-      --surface-3-alt: #222630;
       --surface-3-hover: #2d3340;
-      --surface-4: #343b48;
-
       --text-primary: #f1f5f9;
       --text-secondary: #b6bfcc;
       --text-muted: #8a94a6;
-      --subtle-hint: #646e80;
-
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
       --amber: #f59e0b;
+      --accent: #3b82f6;
       --divider: #2e3440;
-      --quote-divider: #383838;
-
       --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       --font-mono: 'JetBrains Mono', 'Cascadia Mono', 'SF Mono', Consolas, monospace;
-
       --container: 1240px;
       --radius-btn: 7px;
       --radius-card: 10px;
@@ -58,7 +47,7 @@
     body {
       background-color: var(--surface-1);
       min-height: 100vh;
-      overflow-x: hidden;
+      overflow-x: clip;
       display: flex;
       flex-direction: column;
     }
@@ -67,25 +56,13 @@
       flex: 1;
     }
 
-    .visually-hidden:where(:not(:focus-within, :active)) {
-      position: absolute !important;
-      clip-path: inset(50%) !important;
-      overflow: hidden !important;
-      width: 1px !important;
-      height: 1px !important;
-      margin: -1px !important;
-      padding: 0 !important;
-      border: 0 !important;
-      white-space: nowrap !important;
-    }
-
     .container {
       max-width: var(--container);
       margin-inline: auto;
       padding-inline: 32px;
     }
 
-    /* DARK_UI_PATTERNS.md Button System: border: 0, box-shadow: none, radius 7px */
+    /* HEADER & NAV */
     .btn-ui {
       display: inline-flex;
       align-items: center;
@@ -97,8 +74,8 @@
       outline: none;
       box-shadow: none;
       border-radius: var(--radius-btn);
-      background-color: var(--surface-2);
-      color: var(--text-secondary);
+      background-color: transparent;
+      color: #94a3b8;
       font-family: var(--font-sans);
       font-size: 14.5px;
       font-weight: 400;
@@ -109,11 +86,6 @@
       transition: background-color 0.14s ease, color 0.14s ease;
     }
 
-    .main-nav .btn-ui {
-      background-color: transparent;
-      color: #94a3b8;
-    }
-
     .main-nav .btn-ui:hover {
       background-color: var(--surface-3-hover);
       color: #ffffff;
@@ -121,21 +93,6 @@
 
     .main-nav .btn-ui.active {
       color: #ffffff;
-    }
-
-    .btn-ui:hover {
-      background-color: var(--surface-3-hover);
-      color: var(--text-secondary);
-    }
-
-    .btn-ui:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .btn-ui.is-copied {
-      background-color: #f8fafc;
-      color: #334155;
     }
 
     .nav-cta {
@@ -172,89 +129,6 @@
       line-height: 1;
     }
 
-    .btn-primary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 2px;
-      border: 0;
-      border-bottom: 1.5px solid var(--amber);
-      outline: none;
-      box-shadow: none;
-      border-radius: 0;
-      background-color: transparent;
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 14.5px;
-      font-weight: 400;
-      line-height: 1;
-      white-space: nowrap;
-      cursor: pointer;
-      text-decoration: none;
-      transition: color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .btn-primary::after {
-      content: "↗";
-      color: var(--amber);
-      font-size: 13px;
-      line-height: 1;
-    }
-
-    .btn-primary:hover {
-      color: var(--amber);
-      border-bottom-color: #fbbf24;
-    }
-
-    .btn-primary:focus-visible {
-      outline: 2px solid #ffffff;
-      outline-offset: 4px;
-    }
-
-    .btn-secondary {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      height: 36px;
-      padding: 0 2px;
-      border: 0;
-      border-bottom: 1.4px solid #475569;
-      outline: none;
-      box-shadow: none;
-      border-radius: 0;
-      background-color: transparent;
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 14.5px;
-      font-weight: 400;
-      line-height: 1;
-      white-space: nowrap;
-      cursor: pointer;
-      text-decoration: none;
-      transition: color 0.14s ease, border-color 0.14s ease;
-    }
-
-    .btn-secondary::after {
-      content: "↗";
-      color: var(--amber);
-      font-size: 13px;
-      line-height: 1;
-    }
-
-    .btn-secondary:hover {
-      color: var(--text-primary);
-      border-bottom-color: var(--amber);
-    }
-
-    .btn-secondary:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 4px;
-    }
-
-    /* HEADER */
     .site-header {
       position: sticky;
       top: 0;
@@ -276,6 +150,8 @@
       display: flex;
       align-items: center;
       gap: 12px;
+      text-decoration: none;
+      cursor: pointer;
     }
 
     .brand-logo-svg {
@@ -285,692 +161,383 @@
       flex: none;
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .brand-title {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      color: var(--text-primary);
-      line-height: 1.1;
-    }
-
-    .brand-hint {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--subtle-hint);
-      line-height: 16px;
-      height: 16px;
-      white-space: nowrap;
-    }
-
     .main-nav {
       display: flex;
       align-items: center;
       gap: 6px;
     }
 
-    .contact-bar {
-      display: flex;
+    /* EDITORIAL LINKS */
+    .qr-link {
+      display: inline-flex;
       align-items: center;
       gap: 6px;
+      height: 32px;
+      padding: 0 2px;
+      border: 0;
+      border-bottom: 1.5px solid var(--amber);
+      background: transparent;
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14.5px;
+      font-weight: 400;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: color 0.14s ease, border-color 0.14s ease;
+    }
+    .qr-link span {
+      color: var(--amber);
+      font-size: 13px;
+      line-height: 1;
+    }
+    .qr-link:hover {
+      color: var(--amber);
+      border-bottom-color: #fbbf24;
     }
 
-    .mono-tag {
-      font-family: var(--font-mono);
-      font-size: 12px;
+    .qr-link-subtle {
+      border-bottom-color: #475569;
+      color: var(--text-secondary);
+    }
+    .qr-link-subtle:hover {
+      color: var(--text-primary);
+      border-bottom-color: var(--amber);
     }
 
-    .copy-icon {
-      font-size: 11px;
-      opacity: 0.65;
-    }
-
-    .sister-link {
-      background-color: #23262e;
-      color: #cbd5e1;
-    }
-
-    /* HERO SECTION */
-    .hero-banner-strip {
-      position: relative;
-      width: 100%;
-      background: var(--bg-canvas);
-      overflow: hidden;
-    }
-
-    .hero-banner-wrap {
-      position: relative;
-      max-width: 1440px;
-      margin: 0 auto;
-      height: clamp(180px, 21vw, 270px);
-      overflow: hidden;
-    }
-
-    .hero-banner-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 46%;
-      display: block;
-      filter: contrast(1.03) saturate(1.06);
-    }
-
-    .hero-banner-wrap::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(180deg, #181b21 0%, rgba(24, 27, 33, 0) 20%, rgba(24, 27, 33, 0) 68%, #181b21 100%),
-        linear-gradient(90deg, #181b21 0%, rgba(24, 27, 33, 0) 14%, rgba(24, 27, 33, 0) 86%, #181b21 100%);
-    }
-
-    .hero {
-      padding-top: 24px;
-      padding-bottom: 40px;
+    /* SECTION 1: HERO */
+    .qr-hero {
+      padding: 52px 0 56px;
       border-bottom: 1px solid var(--divider);
     }
 
-    .hero-grid {
+    .qr-hero-grid {
       display: grid;
-      grid-template-columns: 1.08fr 0.92fr;
-      gap: 40px;
+      grid-template-columns: minmax(0, 1.06fr) minmax(0, 0.94fr);
+      gap: 48px;
       align-items: center;
     }
 
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+    .qr-kicker {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
       color: var(--amber);
-      letter-spacing: 0.03em;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
 
-    .eyebrow-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--amber);
-    }
-
-    .hero h1 {
-      font-size: 38px;
-      font-weight: 600;
-      line-height: 1.16;
+    .qr-hero h1 {
+      font-size: clamp(28px, 3.1vw, 41px);
+      font-weight: 700;
+      line-height: 1.14;
       letter-spacing: -0.025em;
       color: #f8fafc;
       margin-bottom: 18px;
     }
 
-    .hero-lead {
-      font-size: 16px;
+    .qr-hero-lead {
+      font-size: 15.2px;
+      line-height: 1.62;
+      color: #cbd5e1;
+      max-width: 58ch;
+      margin-bottom: 12px;
+    }
+
+    .qr-hero-sub {
+      font-size: 14.2px;
       line-height: 1.6;
       color: var(--text-secondary);
       max-width: 58ch;
-      margin-bottom: 28px;
+      margin-bottom: 26px;
     }
 
-    .hero-actions {
+    .qr-hero-actions {
       display: flex;
-      align-items: center;
-      gap: 26px;
-      margin-bottom: 32px;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 26px;
     }
 
-    .hero-specs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    .spec-box {
-      background-color: var(--surface-3-alt);
-      border-radius: 8px;
-      padding: 12px 14px;
-    }
-
-    .spec-val {
-      font-family: var(--font-mono);
-      font-size: 15px;
-      font-weight: 600;
-      color: var(--text-primary);
-      margin-bottom: 3px;
-    }
-
-    .spec-lbl {
-      font-size: 12px;
-      color: var(--text-muted);
-      line-height: 1.35;
-    }
-
-    /* HERO ARCHITECTURAL CAD BLUEPRINT */
-    .blueprint-frame {
-      background-color: var(--surface-2);
+    .qr-hero-media {
+      position: relative;
+      aspect-ratio: 3 / 2;
       border-radius: var(--radius-card);
-      padding: 16px;
+      overflow: hidden;
+      background: #101318;
+      min-width: 0;
     }
 
-    .blueprint-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 10px;
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    .blueprint-status {
-      color: #4ade80;
-    }
-
-    .blueprint-svg {
+    .qr-hero-media img {
       width: 100%;
-      height: auto;
+      height: 100%;
+      object-fit: cover;
       display: block;
-      border-radius: 6px;
-      background-color: #14171c;
     }
 
-    /* TRUST STRIP (NO MARQUEE — STATIC ARCHITECTURAL BAR) */
-    .trust-strip {
-      background-color: var(--surface-2);
-      border-bottom: 1px solid var(--divider);
-      padding: 18px 0;
-    }
-
-    .trust-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-      flex-wrap: wrap;
-    }
-
-    .trust-caption {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-    }
-
-    .trust-logos {
-      display: flex;
-      align-items: center;
-      gap: 28px;
-      flex-wrap: wrap;
-    }
-
-    .client-badge {
-      display: flex;
-      align-items: baseline;
-      gap: 8px;
-    }
-
-    .client-name {
-      font-size: 15px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      color: #e2e8f0;
-    }
-
-    .client-meta {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* SECTION HEADERS */
-    .section {
-      padding: 64px 0;
+    /* SHARED SECTION STRUCTURE */
+    .qr-section {
+      padding: 56px 0;
       border-bottom: 1px solid var(--divider);
     }
 
-    .section-head {
+    .qr-section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 24px;
-      margin-bottom: 28px;
+      gap: 24px 40px;
+      margin-bottom: 32px;
     }
 
-    .section-kicker {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--amber);
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      margin-bottom: 8px;
+    .qr-section-head > div {
+      min-width: 0;
     }
 
-    .section-title {
-      font-size: 28px;
-      font-weight: 600;
+    .qr-section-title {
+      font-size: clamp(22px, 2.3vw, 30px);
+      font-weight: 700;
+      line-height: 1.18;
       letter-spacing: -0.02em;
       color: #f8fafc;
     }
 
-    .section-sub {
-      font-size: 14px;
+    .qr-section-sub {
+      font-size: 14.2px;
+      line-height: 1.56;
       color: var(--text-secondary);
-      max-width: 46ch;
+      max-width: 48ch;
+      min-width: 0;
     }
 
-    /* INTERACTIVE SCENARIO TABS (modern-web-guidance: tabs + DARK_UI_PATTERNS.md) */
-    .tabs-bar {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-bottom: 4px;
-      margin-bottom: 20px;
-    }
-
-    .tabs-bar::-webkit-scrollbar {
-      display: none;
-    }
-
-    .zone-tab {
-      position: relative;
-      flex: none;
-      height: 34px;
-      padding: 6px 14px 8px 14px;
-      border: 0;
-      outline: none;
-      box-shadow: none;
-      border-radius: var(--radius-btn);
-      background-color: var(--surface-2);
-      color: var(--text-secondary);
-      font-family: var(--font-sans);
-      font-size: 14.5px;
-      font-weight: 400;
-      line-height: 1;
-      white-space: nowrap;
-      cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-
-    .zone-tab:hover {
-      background-color: var(--surface-3-hover);
-      color: var(--text-secondary);
-    }
-
-    .zone-tab:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    /* Selected tab: shape indicator (border-block-end on ::after) + surface shift, NO dimension/weight change */
-    .zone-tab[aria-selected="true"] {
-      background-color: var(--surface-3-hover);
-      color: #f8fafc;
-    }
-
-    .zone-tab[aria-selected="true"]::after {
-      content: "";
-      position: absolute;
-      inset: auto 10px 0 10px;
-      border-block-end: 2px solid var(--accent);
-    }
-
-    .panels-stack {
+    /* SECTION 2: ENTRY MODES (PERSONAL vs GROUP) */
+    .modes-grid {
       display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px 40px;
     }
 
-    .zone-panel {
-      grid-area: 1 / 1;
-    }
-
-    /* Inner wrapper holds padding/background so hidden="until-found" leaves zero visual strip */
-    .zone-panel-inner {
-      display: grid;
-      grid-template-columns: 1.05fr 0.95fr;
-      gap: 28px;
-      background-color: var(--surface-3);
-      border-radius: var(--radius-card);
-      padding: 28px;
-      align-items: center;
-    }
-
-    .zone-diagram-wrap {
-      background-color: #15181d;
-      border-radius: 8px;
-      padding: 16px;
-    }
-
-    .zone-diagram-svg {
-      width: 100%;
-      height: auto;
-      display: block;
-    }
-
-    .zone-code {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      color: var(--amber);
-      margin-bottom: 8px;
-    }
-
-    .zone-heading {
-      font-size: 22px;
-      font-weight: 600;
-      color: #f8fafc;
-      margin-bottom: 10px;
-      line-height: 1.25;
-    }
-
-    .zone-desc {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.6;
-      margin-bottom: 18px;
-    }
-
-    .spec-table {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-
-    .spec-cell {
-      background-color: #25272c;
-      border-radius: 7px;
-      padding: 10px 12px;
-    }
-
-    .spec-cell-k {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-    }
-
-    .spec-cell-v {
-      font-size: 13px;
-      color: var(--text-primary);
-    }
-
-    /* DARK_UI_PATTERNS.md Quote / Help Callout: #282828 + 3px solid #ff5a1f */
-    .eng-callout {
-      background-color: #282828;
-      border-left: 3px solid var(--accent);
-      border-radius: 0 7px 7px 0;
-      padding: 12px 14px;
-      font-size: 13px;
-      color: #d4d8e0;
-      line-height: 1.5;
-    }
-
-    .eng-callout-title {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-secondary);
-      text-transform: uppercase;
-      margin-bottom: 4px;
-    }
-
-    /* IT CASE STUDIES */
-    .cases-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .case-card {
-      background-color: var(--surface-3);
-      border-radius: var(--radius-card);
-      padding: 24px;
+    .mode-col {
+      min-width: 0;
+      padding-top: 22px;
+      border-top: 1px solid var(--divider);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
+      gap: 14px;
     }
 
-    .case-top {
+    .mode-col.is-accent {
+      border-top-color: rgba(245, 158, 11, 0.55);
+    }
+
+    .mode-meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--amber);
     }
 
-    .case-client {
+    .mode-scale {
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+      text-transform: none;
+    }
+
+    .mode-title {
+      font-size: 21px;
+      font-weight: 600;
+      color: #f8fafc;
+      line-height: 1.25;
+      letter-spacing: -0.015em;
+    }
+
+    .mode-lead {
+      font-size: 14.4px;
+      line-height: 1.58;
+      color: #cbd5e1;
+    }
+
+    .mode-points {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px 22px;
+      padding-top: 12px;
+      border-top: 1px solid rgba(46, 52, 64, 0.65);
+    }
+
+    .mode-point-h {
+      font-size: 13.2px;
+      font-weight: 600;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+    }
+
+    .mode-point-p {
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--text-muted);
+    }
+
+    /* SECTION 3: 6 OUTCOME FORMATS */
+    .outcomes-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    .outcome-item {
+      min-width: 0;
+      background: var(--surface-2);
+      border-radius: var(--radius-card);
+      padding: 22px 22px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 2px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .outcome-item:hover {
+      background: #232833;
+      border-top-color: var(--amber);
+    }
+
+    .outcome-num {
       font-family: var(--font-mono);
-      font-size: 12px;
+      font-size: 11px;
+      letter-spacing: 0.08em;
       color: var(--amber);
-      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
-    .case-venue {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
+    .outcome-title {
+      font-size: 16.5px;
+      font-weight: 600;
+      line-height: 1.3;
+      color: #f8fafc;
     }
 
-    .case-title {
+    .outcome-desc {
+      font-size: 13.6px;
+      line-height: 1.56;
+      color: var(--text-secondary);
+    }
+
+    /* SECTION 4: UNIVERSAL ENGINE (BUSINESS vs PRIVATE & AGENCIES) */
+    .audience-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px 48px;
+    }
+
+    .audience-col {
+      min-width: 0;
+      padding-top: 20px;
+      border-top: 1px solid var(--divider);
+    }
+
+    .audience-title {
       font-size: 19px;
       font-weight: 600;
       color: #f8fafc;
-      margin-top: 6px;
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .audience-text {
+      font-size: 14.2px;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      margin-bottom: 14px;
+    }
+
+    .audience-tags {
+      font-family: var(--font-mono);
+      font-size: 11.5px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* SECTION 5: LIVE SCANNABLE QR VIDEO DEMO */
+    .qr-demo-section {
+      padding: 52px 0 64px;
+    }
+
+    .qr-demo-strip {
+      padding: 28px 32px;
+      border-radius: 12px;
+      border: 1px solid var(--divider);
+      background: var(--surface-2);
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: 28px 36px;
+      align-items: center;
+    }
+
+    .qr-demo-kicker {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--amber);
       margin-bottom: 8px;
     }
 
-    .case-summary {
-      font-size: 13.5px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-    }
-
-    .case-metrics {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
-      padding-top: 14px;
-      border-top: 1px solid var(--quote-divider);
-    }
-
-    .metric-val {
-      font-family: var(--font-mono);
-      font-size: 13px;
-      font-weight: 600;
-      color: #f1f5f9;
-    }
-
-    .metric-lbl {
-      font-size: 11px;
-      color: var(--text-muted);
-    }
-
-    /* SMART FLOOR-PLAN FORM */
-    .calc-layout {
-      display: grid;
-      grid-template-columns: 0.85fr 1.15fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .calc-card {
-      background-color: var(--surface-2);
-      border-radius: var(--radius-card);
-      padding: 28px;
-    }
-
-    .fieldset-clean {
-      border: 0;
-      margin-bottom: 20px;
-    }
-
-    .fieldset-clean legend {
-      font-size: 13px;
-      color: var(--text-secondary);
+    .qr-demo-title {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      color: var(--text-primary);
       margin-bottom: 10px;
     }
 
-    .format-radios {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
+    .qr-demo-desc {
+      font-size: 14.2px;
+      color: var(--text-secondary);
+      line-height: 1.58;
+      max-width: 58ch;
+      margin-bottom: 20px;
+    }
+
+    .qr-demo-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px 26px;
+    }
+
+    .qr-code-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       gap: 8px;
     }
 
-    .radio-pill {
-      position: relative;
+    .qr-code-frame {
+      width: 164px;
+      height: 164px;
+      padding: 10px;
+      border-radius: 10px;
+      background: #ffffff;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      display: block;
     }
 
-    .radio-pill input {
-      position: absolute;
-      clip-path: inset(50%);
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-    }
-
-    .radio-pill label {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      height: 34px;
-      padding: 0 12px;
-      border-radius: var(--radius-btn);
-      background-color: var(--surface-3);
-      color: var(--text-secondary);
-      font-size: 13px;
-      font-weight: 400;
-      cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-
-    .radio-pill label:hover {
-      background-color: var(--surface-3-hover);
-    }
-
-    .radio-pill input:checked + label {
-      background-color: #3f3f46;
-      color: #f8fafc;
-    }
-
-    .radio-pill input:focus-visible + label {
-      outline: 2px solid var(--accent);
-      outline-offset: 2px;
-    }
-
-    .form-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 14px;
-      margin-bottom: 16px;
-    }
-
-    .field {
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      margin-bottom: 16px;
-    }
-
-    .field label {
-      font-size: 13px;
-      color: var(--text-primary);
-    }
-
-    .field-hint {
-      font-size: 11.5px;
-      color: var(--text-muted);
-    }
-
-    /* Seamless Surface-3 Input (DARK_UI_PATTERNS.md: border 0, #1f1f1f, scrollbar-width none) */
-    .input-clean,
-    .textarea-clean {
+    .qr-code-frame img {
       width: 100%;
-      border: 0;
-      outline: none;
-      border-radius: var(--radius-btn);
-      background-color: var(--surface-3);
-      color: var(--text-primary);
-      font-family: var(--font-sans);
-      font-size: 16px;
-      font-weight: 300;
-      line-height: 1.45;
-      padding: 11px 14px;
-      transition: background-color 0.14s ease;
-    }
-
-    .input-clean:hover,
-    .textarea-clean:hover,
-    .input-clean:focus,
-    .textarea-clean:focus {
-      background-color: var(--surface-3-hover);
-    }
-
-    .input-clean:focus-visible,
-    .textarea-clean:focus-visible {
-      outline: 2px solid var(--accent);
-      outline-offset: 1px;
-    }
-
-    .textarea-clean {
-      min-height: 92px;
-      resize: vertical;
-      scrollbar-width: none;
-    }
-
-    .textarea-clean::-webkit-scrollbar {
-      display: none;
-    }
-
-    :is(:user-invalid, .user-invalid-fallback) {
-      outline: 1.5px solid #f87171 !important;
-      background-color: #291d1f;
-    }
-
-    .error-msg {
-      display: none;
-      font-size: 12px;
-      color: #ef4444;
-      margin-top: 2px;
-    }
-
-    :is(:user-invalid, .user-invalid-fallback) ~ .error-msg {
+      height: 100%;
       display: block;
     }
 
-    .polite-check {
-      display: none;
-      background-color: #282828;
-      border-left: 3px solid var(--amber);
-      padding: 8px 12px;
-      border-radius: 0 6px 6px 0;
-      font-size: 12px;
-      color: #fde68a;
-      margin-top: 4px;
-    }
-
-    .polite-check.is-visible {
-      display: block;
-    }
-
-    .form-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .form-status {
-      font-size: 13px;
-      color: var(--amber);
+    .qr-code-cap {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      text-align: center;
     }
 
     /* FOOTER */
@@ -990,7 +557,6 @@
     .footer-left { display: flex; flex-direction: column; gap: 8px; }
     .footer-logo-link { display: inline-flex; align-items: center; text-decoration: none; }
     .footer-logo-svg { height: 22px; width: auto; display: block; opacity: 0.92; }
-    .footer-meta-links { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; }
     .footer-lab-link {
       font-size: 12.5px;
       color: var(--text-muted);
@@ -998,421 +564,54 @@
       transition: color 0.14s ease;
     }
     .footer-lab-link:hover { color: var(--text-primary); }
-    .footer-dot { color: var(--text-muted); opacity: 0.5; font-size: 12px; }
-    .footer-contacts-col { display: grid; grid-template-columns: auto auto; gap: 5px 24px; justify-content: end; }
-    .footer-contacts-col a { font-size: 13px; color: var(--text-secondary); text-decoration: none; white-space: nowrap; transition: color 0.14s ease; }
-    .footer-contacts-col a:hover { color: var(--text-primary); }
-    .footer-addr { font-size: 13px; color: var(--text-secondary); line-height: 1.45; text-align: right; }
-    @media (max-width: 960px) {
-      .footer-compact { grid-template-columns: 1fr; gap: 16px; }
-      .footer-contacts-col { justify-content: start; grid-template-columns: 1fr; }
-      .footer-addr { text-align: left; }
-    }
 
-    .footer-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    /* TOP-LAYER POPOVER TOAST (modern-web-guidance: persistent-toast-notifications) */
-    .toast-region {
-      position: fixed;
-      inset: auto 24px 24px auto;
-      z-index: 100;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      pointer-events: none;
-    }
-
-    .toast-popover {
-      position: fixed;
-      inset: auto 24px 24px auto;
-      margin: 0;
-      border: 0;
-      border-left: 3px solid var(--accent);
-      border-radius: var(--radius-btn);
-      background-color: #282828;
-      color: #f8fafc;
-      padding: 10px 14px;
-      font-family: var(--font-sans);
-      font-size: 13px;
-      pointer-events: auto;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45);
-      opacity: 0;
-      transform: translateY(8px);
-      transition: opacity 0.18s ease, transform 0.18s ease, overlay 0.18s ease, display 0.18s ease;
-      transition-behavior: allow-discrete;
-    }
-
-    .toast-popover:is(:popover-open, .\:popover-open) {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @starting-style {
-      .toast-popover:is(:popover-open, .\:popover-open) {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .toast-popover {
-        transition: none;
-      }
-    }
-
-    @supports not selector(:popover-open) {
-      [popover]:not(.\:popover-open) {
-        display: none;
-      }
-    }
-
-    .toast-close {
-      height: 24px;
-      width: 24px;
-      border: 0;
-      border-radius: 5px;
-      background: transparent;
-      color: var(--text-secondary);
-      cursor: pointer;
-      font-size: 13px;
-    }
-
-    .toast-close:hover {
-      background-color: #383838;
-    }
-
-    /* CLEAN HEADER & DARK STAGE HERO */
-    .hero-stage {
-      position: relative;
-      width: 100%;
-      background: var(--bg-canvas);
-      border-bottom: 1px solid var(--divider);
-      overflow: hidden;
-    }
-
-    .hero-stage-media {
-      position: relative;
-      max-width: 1480px;
-      margin: 0 auto;
-      min-height: 440px;
-      height: clamp(440px, 38vw, 540px);
-      overflow: hidden;
-    }
-
-    .hero-stage-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 46%;
-      display: block;
-      filter: brightness(1.06) contrast(1.04) saturate(1.06);
-    }
-
-    .hero-stage-media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      pointer-events: none;
-      background:
-        linear-gradient(90deg, #181b21 0%, rgba(24, 27, 33, 0.86) 24%, rgba(24, 27, 33, 0.42) 40%, rgba(24, 27, 33, 0) 52%, rgba(24, 27, 33, 0) 92%, #181b21 100%),
-        linear-gradient(180deg, rgba(24, 27, 33, 0.22) 0%, transparent 14%, transparent 86%, #181b21 100%);
-    }
-
-    .hero-stage-overlay {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      display: flex;
-      align-items: center;
-    }
-
-    .hero-stage-overlay .container {
-      width: 100%;
-    }
-
-    .hero-stage-card {
-      max-width: 520px;
-    }
-
-    .hero-stage-card .hero-actions {
-      margin-bottom: 0;
-    }
-
-    .hero-stage-card h1 {
-      font-size: clamp(28px, 3.6vw, 44px);
-      font-weight: 650;
-      line-height: 1.12;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
-      margin-bottom: 12px;
-      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.75);
-    }
-
-    /* DARK MODULES CATALOG & QR CARTOON SHOWCASE */
-    .cat-filters {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-bottom: 18px;
-    }
-
-    .cat-btn {
-      height: 30px;
-      padding: 0 12px;
-      border-radius: 7px;
-      border: 0;
-      background: var(--bg-interactive);
-      color: var(--text-secondary);
-      font-size: 12.5px;
-      font-weight: 500;
-      cursor: pointer;
-      transition: background-color 0.14s ease, color 0.14s ease;
-    }
-
-    .cat-btn:hover {
-      background: var(--bg-hover);
-      color: var(--text-primary);
-    }
-
-    .cat-btn.active {
-      background: #f8fafc;
-      color: #1e293b;
-    }
-
-    .cat-grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-    }
-
-    .mod-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: 10px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: border-color 0.15s ease, transform 0.15s ease;
-    }
-
-    .mod-card[hidden] {
-      display: none;
-    }
-
-    .mod-card:hover {
-      border-color: #3f4756;
-      transform: translateY(-2px);
-    }
-
-    .mod-thumb {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      background: #0e1014;
-      overflow: hidden;
-    }
-
-    .mod-thumb img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .mod-zone-tag {
-      position: absolute;
-      top: 10px;
-      left: 10px;
-      padding: 3px 8px;
-      border-radius: 5px;
-      background: rgba(18, 20, 23, 0.84);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: #e2e8f0;
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      letter-spacing: 0.03em;
-    }
-
-    .mod-body {
-      padding: 14px 16px 16px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-    }
-
-    .mod-title {
-      font-size: 14.5px;
-      font-weight: 600;
-      color: var(--text-primary);
-      line-height: 1.3;
-    }
-
-    .mod-desc {
-      font-size: 12.5px;
-      color: var(--text-secondary);
-      line-height: 1.45;
-    }
-
-    .qr-dark-section {
-      background: linear-gradient(180deg, #181b21 0%, #1d212a 50%, #181b21 100%);
-      border-top: 1px solid var(--divider);
-      border-bottom: 1px solid var(--divider);
-    }
-
-    .qr-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px;
-    }
-
-    .qr-card {
-      background: #1a1d24;
-      border: 1px solid #2a303c;
-      border-radius: 10px;
-      overflow: hidden;
-      display: grid;
-      grid-template-columns: 210px 1fr;
-    }
-
-    .qr-card-media {
-      position: relative;
-      background: #0d0f13;
-      min-height: 160px;
-    }
-
-    .qr-card-media img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-      filter: brightness(0.92) contrast(1.04);
-    }
-
-    .qr-card-body {
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 6px;
-    }
-
-    .qr-card-kicker {
-      font-family: var(--font-mono);
-      font-size: 10.5px;
-      color: var(--amber);
-      letter-spacing: 0.04em;
-    }
-
-    .qr-demo-strip {
-      margin-top: 28px;
-      padding: 26px 28px;
-      border-radius: 12px;
-      border: 1px solid var(--divider);
-      background: var(--surface-2);
-      display: grid;
-      grid-template-columns: 1fr auto;
-      gap: 28px;
-      align-items: center;
-    }
-    .qr-demo-kicker {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--amber);
-      margin-bottom: 8px;
-    }
-    .qr-demo-title {
-      font-size: 20px;
-      font-weight: 700;
-      letter-spacing: -0.015em;
-      color: var(--text-primary);
-      margin-bottom: 8px;
-    }
-    .qr-demo-desc {
-      font-size: 14px;
-      color: var(--text-secondary);
-      line-height: 1.55;
-      max-width: 560px;
-      margin-bottom: 18px;
-    }
-    .qr-demo-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px 26px;
-    }
-    .qr-demo-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 0 2px 5px;
-      border: 0;
-      border-bottom: 1.5px solid var(--amber);
-      color: var(--text-primary);
-      font-size: 14px;
-      font-weight: 400;
-      text-decoration: none;
-      transition: color 0.14s ease, border-color 0.14s ease;
-    }
-    .qr-demo-link span { color: var(--amber); font-size: 13px; }
-    .qr-demo-link:hover { color: var(--amber); border-bottom-color: #fbbf24; }
-    .qr-code-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-    .qr-code-frame {
-      width: 164px;
-      height: 164px;
-      padding: 10px;
-      border-radius: 10px;
-      background: #ffffff;
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
-    }
-    .qr-code-frame img {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-    .qr-code-cap {
-      font-family: var(--font-mono);
-      font-size: 11px;
-      color: var(--text-muted);
-      text-align: center;
-    }
-    @media (max-width: 720px) {
-      .qr-demo-strip { grid-template-columns: 1fr; text-align: left; }
-      .qr-code-box { align-items: flex-start; }
-    }
-
-    .footer-contacts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      align-items: center;
-    }
-
+    /* RESPONSIVE */
     @media (max-width: 980px) {
-      .hero-grid,
-      .zone-panel-inner,
-      .cases-grid,
-      .calc-layout,
-      .cat-grid,
-      .qr-grid {
-        grid-template-columns: 1fr;
+      .qr-hero-grid,
+      .modes-grid,
+      .audience-grid {
+        grid-template-columns: minmax(0, 1fr);
       }
-      .qr-card {
-        grid-template-columns: 1fr;
+      .qr-hero-grid {
+        gap: 28px;
+      }
+      .qr-section-head {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+      }
+      .outcomes-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .container {
+        padding-inline: 14px;
+      }
+      .qr-hero {
+        padding: 28px 0 36px;
+      }
+      .qr-hero-media {
+        order: -1;
+      }
+      .qr-section {
+        padding: 40px 0;
+      }
+      .mode-points,
+      .outcomes-grid,
+      .qr-demo-strip {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .qr-demo-strip {
+        padding: 22px 18px;
+        gap: 22px;
+      }
+      .qr-code-box {
+        align-items: flex-start;
+      }
+      .qr-demo-section {
+        padding: 36px 0 48px;
       }
     }
   </style>
@@ -1420,7 +619,7 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a href="index.html" class="brand-group" aria-label="Арт Строй Декор — на главную" style="text-decoration:none;cursor:pointer;">
+      <a href="index.html" class="brand-group" aria-label="Арт Строй Декор — на главную">
         <svg class="brand-logo-svg" role="img" aria-label="АРТ СТРОЙ ДЕКОР" width="2096" height="404" viewBox="0 0 2096 404" fill="none" xmlns="http://www.w3.org/2000/svg">
 <path d="M964.428 59.9153L938.334 122.408H1003.68L978.242 59.9153H964.428ZM950.833 39.9614H992.933L1044.46 161.22H1021L1012.67 142.143H930.002L921.67 161.22H897.769L950.833 39.9614Z" fill="white"/>
 <path d="M1063.4 39.9614H1134.66C1148.84 39.9614 1160.61 44.3469 1169.96 53.1178C1179.32 61.7426 1184 72.9986 1184 86.8859C1184 100.773 1179.32 111.956 1169.96 120.435C1160.61 128.913 1148.84 133.153 1134.66 133.153H1085.76V161.22H1063.4V39.9614ZM1085.76 60.3538V112.76H1133.78C1142.26 112.76 1149.06 110.494 1154.18 105.963C1159.29 101.285 1161.85 94.9259 1161.85 86.8859C1161.85 78.6997 1159.29 72.2677 1154.18 67.5899C1149.06 62.7658 1142.26 60.3538 1133.78 60.3538H1085.76Z" fill="white"/>
@@ -1452,84 +651,221 @@
   </header>
 
   <main>
-    <section class="section qr-dark-section" id="qr-interactive">
+    <!-- HERO -->
+    <section class="qr-hero" aria-label="Суть QR-механик">
       <div class="container">
-        <div class="section-head">
+        <div class="qr-hero-grid">
           <div>
-            <div class="section-kicker">Механика реального времени для корпоративных IT-событий</div>
-            <h2 class="section-title">Персональные QR-коды и живой ИИ-мультфильм команд</h2>
+            <div class="qr-kicker">QR механики · Живое вовлечение</div>
+            <h1>Один QR-код — и каждый гость становится соавтором события</h1>
+            <p class="qr-hero-lead">
+              Участники сканируют QR-код с бейджа, настольного флажка или стойки в зале и без установки приложений попадают на специальную веб-страницу именно этого события.
+            </p>
+            <p class="qr-hero-sub">
+              Внутри запускается продуманная механика, которая мягко вовлекает гостей проявить смекалку, юмор и креативность. На выходе рождается не абстрактная активность, а живой результат — ИИ-мультфильм с аватарами на большом экране, командный музыкальный трек, стратегическое решение или памятный цифровой артефакт.
+            </p>
+            <div class="qr-hero-actions">
+              <a href="#qr-outcomes" class="qr-link">Что рождается в финале <span aria-hidden="true">↓</span></a>
+              <a href="#qr-video-demo" class="qr-link qr-link-subtle">Посмотреть видеопример <span aria-hidden="true">↓</span></a>
+            </div>
           </div>
-          <p class="section-sub">
-            Никаких столов и приложений: персональный QR на бейдже открывает веб-страницу именно этого ивента, где участник или отдел оживляет своего героя в реальном времени.
+
+          <div class="qr-hero-media">
+            <img src="./assets/qr/qr_hero_stand.jpg" alt="Гости мероприятия сканируют QR-код у стойки в зале" loading="eager">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TWO ENTRY MECHANICS -->
+    <section class="qr-section" id="entry-modes">
+      <div class="container">
+        <div class="qr-section-head">
+          <div>
+            <div class="qr-kicker">01 · Форматы входа и масштаб</div>
+            <h2 class="qr-section-title">Персональная и групповая механика</h2>
+          </div>
+          <p class="qr-section-sub">
+            Даже общая QR-стойка в зале после короткой регистрации становится персональной для каждого гостя — поэтому на практике сценарии делятся на индивидуальный и командный.
           </p>
         </div>
 
-        <div class="qr-grid">
-          <article class="qr-card">
-            <div class="qr-card-media"><img src="./assets/modules/mode_vip_qr_coaster.jpg" alt="Скан персонального QR с бейджа участника" loading="lazy"></div>
-            <div class="qr-card-body">
-              <div class="qr-card-kicker">01 · QR НА БЕЙДЖЕ → ВЕБ-СТРАНИЦА</div>
-              <h3 style="font-size: 15px; font-weight: 600;">Вход по QR с бейджа без установки приложений</h3>
-              <p style="font-size: 13px; color: var(--text-secondary);">Участник получает именной QR-код на бейдже при чек-ине (или на экране зала) и за 2 секунды попадает на специальную веб-страницу этого мероприятия.</p>
+        <div class="modes-grid">
+          <article class="mode-col is-accent">
+            <div class="mode-meta">
+              <span>Персональная механика</span>
+              <span class="mode-scale">До 150 гостей · Индивидуальный вклад</span>
+            </div>
+            <h3 class="mode-title">Каждый гость играет и создаёт от своего имени</h3>
+            <p class="mode-lead">
+              Участник сканирует именной QR на бейдже, деревянном флажке на столе или на общей стойке у входа с быстрой авторизацией — и сразу получает личную карточку, героя или набор вопросов.
+            </p>
+            <div class="mode-points">
+              <div>
+                <div class="mode-point-h">Без барьера входа</div>
+                <div class="mode-point-p">Работает прямо в браузере телефона за две секунды — никаких скачиваний и сложных паролей.</div>
+              </div>
+              <div>
+                <div class="mode-point-h">Адресный сценарий</div>
+                <div class="mode-point-p">Вопросы и роли могут отличаться от гостя к гостю, чтобы каждый почувствовал личное участие.</div>
+              </div>
             </div>
           </article>
 
-          <article class="qr-card">
-            <div class="qr-card-media"><img src="./assets/modules/sc_04_smart_icebreaker.jpg" alt="Выбор персонажа и ввод реплик в телефоне" loading="lazy"></div>
-            <div class="qr-card-body">
-              <div class="qr-card-kicker">02 · ТВОЙ ПЕРСОНАЖ В РЕАЛЬНОМ ВРЕМЕНИ</div>
-              <h3 style="font-size: 15px; font-weight: 600;">Видишь героя и управляешь его действиями</h3>
-              <p style="font-size: 13px; color: var(--text-secondary);">Гость заходит в своего мультяшного персонажа, видит его на экране телефона и вживую задаёт, что герой сейчас делает и какие слова произносит.</p>
+          <article class="mode-col">
+            <div class="mode-meta">
+              <span>Групповая механика</span>
+              <span class="mode-scale">150–500+ гостей · Отделы и столы</span>
             </div>
-          </article>
-
-          <article class="qr-card">
-            <div class="qr-card-media"><img src="./assets/modules/sc_01_ai_cartoon_stage.jpg" alt="Общий живой ИИ-мультфильм на главном экране" loading="lazy"></div>
-            <div class="qr-card-body">
-              <div class="qr-card-kicker">03 · СМЕШИВАНИЕ НА БОЛЬШОМ ЭКРАНЕ</div>
-              <h3 style="font-size: 15px; font-weight: 600;">Живой корпоративный мультфильм в реальном времени</h3>
-              <p style="font-size: 13px; color: var(--text-secondary);">Реплики и действия участников смешиваются в единой анимационной сцене на главном экране зала — герои общаются, шутят и реагируют на событие.</p>
-            </div>
-          </article>
-
-          <article class="qr-card">
-            <div class="qr-card-media"><img src="./assets/modules/sc_09_oscar_ai_posters.jpg" alt="Командный режим: один персонаж представляет целый отдел" loading="lazy"></div>
-            <div class="qr-card-body">
-              <div class="qr-card-kicker">04 · МАСШТАБ НА 500+ ЧЕЛОВЕК</div>
-              <h3 style="font-size: 15px; font-weight: 600;">Командный режим: 1 герой от целого отдела</h3>
-              <p style="font-size: 13px; color: var(--text-secondary);">Если в зале много людей и команд, один представитель ведёт персонажа от имени всего отдела (Backend, ML, QA, DevOps) — 4–6 ярких героев без хаоса на экране.</p>
+            <h3 class="mode-title">Один голос от отдела или команды — без хаоса на экране</h3>
+            <p class="mode-lead">
+              На больших форумах и корпоративах зал делится на отделы или столы по 10–25 человек: решения отправляет выбранный капитан либо команда голосует внутри группы за лучшую идею.
+            </p>
+            <div class="mode-points">
+              <div>
+                <div class="mode-point-h">Живой тимбилдинг</div>
+                <div class="mode-point-p">Люди обсуждают реплики и ответы за столом — механика естественно знакомит и сплачивает отдел.</div>
+              </div>
+              <div>
+                <div class="mode-point-h">Чистая динамика экрана</div>
+                <div class="mode-point-p">На главной сцене действуют 5–8 ярких командных героев вместо сотни разрозненных сообщений.</div>
+              </div>
             </div>
           </article>
         </div>
+      </div>
+    </section>
 
-        <!-- QR Code + Video Demo Download Block -->
-        <div class="qr-demo-strip" id="qr-video-demo">
+    <!-- 6 FINAL OUTCOMES -->
+    <section class="qr-section" id="qr-outcomes">
+      <div class="container">
+        <div class="qr-section-head">
           <div>
-            <div class="qr-demo-kicker">Пример для показа коллегам и на согласовании</div>
-            <h3 class="qr-demo-title">Скачайте короткий видеопример по QR-коду</h3>
+            <div class="qr-kicker">02 · Осязаемый результат</div>
+            <h2 class="qr-section-title">Шесть форматов живого медиаконтента и решений</h2>
+          </div>
+          <p class="qr-section-sub">
+            Сценарий всегда заканчивается готовым продуктом — на большом экране зала и в телефоне каждого участника.
+          </p>
+        </div>
+
+        <div class="outcomes-grid">
+          <article class="outcome-item">
+            <div class="outcome-num">01 · ИИ-анимация</div>
+            <h3 class="outcome-title">Живой ИИ-мультфильм с аватарами участников</h3>
+            <p class="outcome-desc">
+              Сюжетная канва и ситуации прописаны заранее, чтобы история держала темп, а герои общались осмысленно. Гости вживую придумывают точные реплики, шутки и действия своих персонажей — и смотрят общий мультфильм на экране, забирая ролик себе.
+            </p>
+          </article>
+
+          <article class="outcome-item">
+            <div class="outcome-num">02 · Аналитика и стратегия</div>
+            <h3 class="outcome-title">Интерактивный стратегический опрос</h3>
+            <p class="outcome-desc">
+              Живой пульс команды с точечными вопросами для разных ролей и отделов. Ответы собираются и визуализируются в реальном времени, превращаясь в реальную опору для управленческих решений и стратегии компании.
+            </p>
+          </article>
+
+          <article class="outcome-item">
+            <div class="outcome-num">03 · Аудиоартефакт</div>
+            <h3 class="outcome-title">Совместный гимн или музыкальный трек события</h3>
+            <p class="outcome-desc">
+              Участники отправляют через QR ключевые слова, внутренние мемы команды, пожелания и настроение вечера. Система собирает цельный текст и прямо на мероприятии создаёт готовую песню про компанию, проект или виновников торжества.
+            </p>
+          </article>
+
+          <article class="outcome-item">
+            <div class="outcome-num">04 · Командный азарт</div>
+            <h3 class="outcome-title">Интеллектуальная викторина и кейс-баттл</h3>
+            <p class="outcome-desc">
+              Быстрый интерактивный турнир, где вопросы могут быть общими для зала или индивидуальными для каждого участника. Живой рейтинг, разбор нестандартных ходов и награждение проходят прямо на главном экране.
+            </p>
+          </article>
+
+          <article class="outcome-item">
+            <div class="outcome-num">05 · Памятный архив</div>
+            <h3 class="outcome-title">Цифровая книга воспоминаний, тостов и предсказаний</h3>
+            <p class="outcome-desc">
+              Каждый гость делится короткой историей, тёплым пожеланием, снимком или прогнозом на будущее. К финалу вечера все записи автоматически собираются в цельную памятную страницу, которую можно сохранить в один клик.
+            </p>
+          </article>
+
+          <article class="outcome-item">
+            <div class="outcome-num">06 · Персональная графика</div>
+            <h3 class="outcome-title">Галерея именных арт-постеров «Премия вечера»</h3>
+            <p class="outcome-desc">
+              Гости номинируют коллег или друзей в авторских категориях и добавляют короткую подпись. Движок мгновенно оформляет серию стильных именных постеров для показа на сцене и сохранения в галерею смартфона.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- UNIVERSAL ENGINE: BUSINESS + PRIVATE & AGENCIES -->
+    <section class="qr-section" id="qr-universal">
+      <div class="container">
+        <div class="qr-section-head">
+          <div>
+            <div class="qr-kicker">03 · Универсальный движок</div>
+            <h2 class="qr-section-title">Работает и в деловой среде, и на частных торжествах</h2>
+          </div>
+          <p class="qr-section-sub">
+            Один технологический контур легко меняет тональность, визуальный стиль и сценарий под аудиторию конкретного события.
+          </p>
+        </div>
+
+        <div class="audience-grid">
+          <article class="audience-col">
+            <h3 class="audience-title">Корпоративы, конференции и технофорумы</h3>
+            <p class="audience-text">
+              Вовлекает даже сдержанную инженерную и управленческую аудиторию без неловких конкурсов. Помогает собрать живую обратную связь для руководства, перезнакомить отделы и создать собственный медиаконтент прямо во время форума.
+            </p>
+            <div class="audience-tags">IT-конференции · Стратсессии · Клиентские дни · Юбилеи компаний</div>
+          </article>
+
+          <article class="audience-col">
+            <h3 class="audience-title">Свадьбы, юбилеи и сервис под ключ для ивент-агентств</h3>
+            <p class="audience-text">
+              На частных праздниках QR-механика превращает гостей в авторов живого мультфильма про пару, совместной песни или книги тостов. Для ивент-агентств мы подключаем решение под ключ — с брендингом заказчика, сценарием и полным сопровождением на площадке.
+            </p>
+            <div class="audience-tags">Свадьбы · Дни рождения · Частные приёмы · White-label для агентств</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE SCANNABLE QR VIDEO DEMO -->
+    <section class="qr-demo-section" id="qr-video-demo">
+      <div class="container">
+        <div class="qr-demo-strip">
+          <div>
+            <div class="qr-demo-kicker">Живой тест для показа коллегам и заказчику</div>
+            <h2 class="qr-demo-title">Скачайте короткий видеопример по QR-коду</h2>
             <p class="qr-demo-desc">
-              Наведите камеру смартфона на QR-код справа — откроется страница с видеопримером QR-механики, который можно сразу посмотреть на телефоне или скачать в галерею, чтобы переслать команде и заказчику.
+              Наведите камеру смартфона на QR-код справа — откроется страница с видеопримером QR-механики, который можно сразу посмотреть на телефоне или скачать в галерею, чтобы показать команде и обсудить формат под ваше событие.
             </p>
             <div class="qr-demo-actions">
-              <a href="./assets/qr_cartoon_demo.mp4" download="ArtStroyDecor_QR_Cartoon_Demo.mp4" class="qr-demo-link">
+              <a href="./assets/qr_cartoon_demo.mp4" download="ArtStroyDecor_QR_Cartoon_Demo.mp4" class="qr-link">
                 Скачать пример видео (MP4) <span aria-hidden="true">↓</span>
               </a>
-              <a href="./qr-demo.html" target="_blank" rel="noopener" class="qr-demo-link">
+              <a href="./qr-demo.html" target="_blank" rel="noopener" class="qr-link qr-link-subtle">
                 Открыть видео в браузере <span aria-hidden="true">↗</span>
+              </a>
+              <a href="contact.html" class="qr-link qr-link-subtle">
+                Обсудить механику под событие <span aria-hidden="true">↗</span>
               </a>
             </div>
           </div>
+
           <div class="qr-code-box">
             <a href="./qr-demo.html" target="_blank" rel="noopener" class="qr-code-frame" title="Открыть страницу с примером видео">
-              <img src="./assets/qr_demo_video.svg" alt="QR-код для скачивания примера видео QR-механики Арт Строй Декор">
+              <img src="./assets/qr_demo_video.svg" alt="QR-код для скачивания примера видео QR-механики Арт Строй Декор" loading="lazy">
             </a>
             <div class="qr-code-cap">Наведите камеру телефона</div>
           </div>
         </div>
       </div>
     </section>
-
-    <!-- INTERACTIVE 6-ZONE SCENARIO SWITCHER -->
   </main>
 
   <footer class="site-footer">
