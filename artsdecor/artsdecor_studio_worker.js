@@ -139,6 +139,47 @@ try {
 return { ok: false, error: lastErr || 'Не удалось получить ответ модели' };
 }
 
+async function describeReferencePhoto(apiKey, refImg) {
+  const visionModels = ['gemini-3.5-flash-lite', 'gemini-3-flash-preview'];
+  const promptText =
+    'Ты — архитектор-дизайнер event-пространств в компании АртСтройДекор. ' +
+    'Посмотри на прикреплённое фото (это может быть пустой зал/площадка, готовая сцена, стенд, мебель или референс дизайна) и напиши краткое, точное и понятное описание на русском языке (2–3 предложения) для поля «Описание проекта».\n' +
+    'ПРАВИЛА:\n' +
+    '- НЕ начинай со слов «На этой фотографии изображено...» или «Здесь мы видим...» — сразу называй суть пространства или конструкции (например: «Камерный переговорный дворик в выставочном холле...» или «Светлый зал с высокими потолками и панорамными окнами...»).\n' +
+    '- Укажи тип пространства или объекта, конструктив, основные материалы, цвета, мебель и характер освещения.\n' +
+    '- Пиши без воды, списков и markdown — единым аккуратным абзацем, который клиент сможет легко поправить и отправить в генерацию.';
+
+  let lastErr = '';
+  for (const model of visionModels) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(apiKey)}`;
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{
+          role: 'user',
+          parts: [
+            { text: promptText },
+            { inline_data: { mime_type: refImg.mimeType, data: refImg.base64 } }
+          ]
+        }],
+        generationConfig: {
+          temperature: 0.35,
+          maxOutputTokens: 260
+        }
+      })
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      lastErr = data?.error?.message || `HTTP ${res.status}`;
+      continue;
+    }
+    const text = (data?.candidates?.[0]?.content?.parts?.[0]?.text || '').trim();
+    if (text) return { ok: true, model, description: text };
+  }
+  return { ok: false, error: lastErr || 'Не удалось описать изображение' };
+}
+
 async function generateWithNanoBanana(apiKey, parts) {
   const imageModels = ['gemini-2.5-flash-image', 'gemini-3.1-flash-image-preview'];
   let lastErr = '';
@@ -238,6 +279,28 @@ export default {
           });
         }
         return new Response(JSON.stringify(chatRes), {
+          status: 200,
+          headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+        });
+      }
+
+      // 1.5. Автоописание загруженного пользователем фото-референса (лимит картинок не тратит)
+      if (body.mode === 'describe') {
+        const refImg = parseDataUrl(body.referenceDataUrl);
+        if (!refImg) {
+          return new Response(JSON.stringify({ error: 'Изображение для описания не передано.' }), {
+            status: 400,
+            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+          });
+        }
+        const descRes = await describeReferencePhoto(env.GEMINI_API_KEY, refImg);
+        if (!descRes.ok) {
+          return new Response(JSON.stringify({ error: descRes.error }), {
+            status: 502,
+            headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
+          });
+        }
+        return new Response(JSON.stringify(descRes), {
           status: 200,
           headers: { ...CORS_HEADERS, 'Content-Type': 'application/json' }
         });

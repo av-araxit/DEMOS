@@ -2739,21 +2739,88 @@
         img.onerror = () => resolve(rawUrl);
         img.src = rawUrl;
       });
+      const describeUploadedPhoto = async (dataUrl) => {
+        if (!window.ARTSDECOR_GEN_ENDPOINT || !dataUrl) return '';
+        try {
+          const resp = await fetch(window.ARTSDECOR_GEN_ENDPOINT, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ mode: 'describe', referenceDataUrl: dataUrl })
+          });
+          if (!resp.ok) return '';
+          const data = await resp.json().catch(() => ({}));
+          return String(data.description || '').trim();
+        } catch {
+          return '';
+        }
+      };
+
+      let refUploadSeq = 0;
       const setRefImage = (file) => {
         if (!file || !file.type.startsWith('image/')) return;
         const reader = new FileReader();
         reader.onload = async () => {
+          const mySeq = ++refUploadSeq;
           refDataUrl = await downscaleDataUrl(String(reader.result || ''));
-          refFileName = file.name || 'Вставлено из буфера';
+          refFileName = file.name || 'Ваше фото';
           refThumbBox.innerHTML = `<img src="${refDataUrl}" alt="Референс">`;
           refTitle.textContent = refFileName;
-          refSub.textContent = 'Референс прикреплён · будет учтён при генерации и расчёте';
+          refSub.textContent = 'Анализируем фото и составляем описание проекта…';
           refClear.classList.add('visible');
+
+          // Сразу показываем загруженный референс на большом экране редактора
+          activeIdx = -1;
+          chipsWrap.querySelectorAll('.studio-chip').forEach((b) => b.classList.remove('active'));
+          activePreset = {
+            id: 'ref',
+            label: refFileName,
+            dataUrl: refDataUrl,
+            srcFallback: refDataUrl,
+            prompt: '',
+            displayPrompt: '',
+            fullPrompt: '',
+            edits: [],
+            hasRef: true,
+            isPreset: true,
+            isUserRef: true,
+            sent: false
+          };
+          emptyEl.style.display = 'none';
+          resultImg.src = refDataUrl;
+          resultImg.classList.add('visible');
+          badgeEl.textContent = 'Референс · ваше фото';
+          badgeEl.classList.add('visible');
+          delBtn.classList.remove('visible');
+          editToggle.disabled = limitExhausted;
+          regenBtn.disabled = limitExhausted;
+          calcBtn.disabled = false;
+          clearDrawOverlay();
+          setDrawMode(!limitExhausted);
+          renderThumbs();
+
+          // Автоматически генерируем описание загруженного фото и вставляем в «Опишите проект или идею»
+          promptEl.value = '';
+          promptEl.placeholder = 'Анализируем загруженное фото и составляем описание…';
+          const autoDesc = await describeUploadedPhoto(refDataUrl);
+          if (mySeq !== refUploadSeq) return;
+          promptEl.placeholder = 'Например: камерная сцена на 60 гостей, тёмное дерево, мягкий тёплый свет, экран без бликов и зона нетворкинга с кофе…';
+          if (autoDesc) {
+            promptEl.value = autoDesc;
+            if (activePreset && activePreset.isUserRef) {
+              activePreset.prompt = autoDesc;
+              activePreset.displayPrompt = autoDesc;
+              activePreset.fullPrompt = autoDesc;
+            }
+            refSub.textContent = 'Описание готово — можете поправить текст или обвести объект на фото';
+          } else {
+            refSub.textContent = 'Референс на экране — опишите, что нужно изменить или построить';
+          }
         };
         reader.readAsDataURL(file);
       };
       const clearRefImage = (e) => {
         if (e) e.stopPropagation();
+        refUploadSeq += 1;
         refDataUrl = '';
         refFileName = '';
         refThumbBox.textContent = '+';
@@ -2761,6 +2828,10 @@
         refSub.textContent = 'JPG, PNG, WEBP — или вставьте скриншот из буфера (Ctrl+V)';
         refClear.classList.remove('visible');
         refFileInput.value = '';
+        if (activePreset && activePreset.isUserRef) {
+          if (variants.length > 0) selectVariant(variants.length - 1);
+          else resetStageEmpty();
+        }
       };
 
       refDropzone.addEventListener('click', () => refFileInput.click());
@@ -2995,6 +3066,8 @@
         emptyEl.style.display = 'none';
         resultImg.src = v.dataUrl;
         resultImg.classList.add('visible');
+        // Синхронизируем поле описания с конкретной выбранной генерацией и её правками
+        promptEl.value = v.displayPrompt || v.fullPrompt || v.prompt || '';
         badgeEl.textContent = `Вариант #${v.id}${v.edits.length ? ` · правок: ${v.edits.length}` : ''}${v.sent ? ' · ✓ в расчёте' : ''}`;
         badgeEl.classList.add('visible');
         // Крестик удаления доступен ТОЛЬКО пока вариант ещё не отправлен в расчёт
@@ -3034,7 +3107,16 @@
           return;
         }
         const edits = editNote && prev ? [...(prev.edits || []), editNote] : [];
-        const fullPrompt = [basePrompt || 'Концепт на основе загруженного фото-референса', ...edits.map((e, i) => `Правка ${i + 1}: ${e}`)].join('\n');
+        // Формируем чистое описание для этой генерации: исходный текст + новая строка «Изменить: ...»
+        let displayPrompt = basePrompt || 'Концепт на основе загруженного фото-референса';
+        if (typedEdit) {
+          const lines = displayPrompt.split('\n').map((l) => l.trim());
+          const editLine = `Изменить: ${typedEdit}`;
+          if (lines[lines.length - 1] !== editLine) {
+            displayPrompt = displayPrompt ? `${displayPrompt}\n${editLine}` : editLine;
+          }
+        }
+        const fullPrompt = displayPrompt;
 
         isGenerating = true;
         loaderEl.classList.add('active');
@@ -3107,6 +3189,7 @@
             dataUrl: generated.dataUrl,
             srcFallback: generated.srcFallback,
             prompt: basePrompt || 'Концепт на основе референса',
+            displayPrompt,
             edits,
             fullPrompt,
             hasRef: Boolean(refDataUrl),
@@ -3115,7 +3198,6 @@
           });
           selectVariant(variants.length - 1);
           editBar.classList.remove('open');
-          editToggle.classList.remove('active');
           editInp.value = '';
         } catch (err) {
           if (modeNoteEl && !limitExhausted) {
