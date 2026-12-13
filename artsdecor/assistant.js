@@ -1,9 +1,33 @@
-// Интерактивный чат-ассистент АртСтройДекор (тёмный стиль, работает на всех страницах)
+// Интерактивный чат-ассистент АртСтройДекор («Агент Жора», подключён к Gemini через Cloudflare Worker)
 (function () {
   if (document.getElementById('ad-chat-fab')) return;
 
+  window.ARTSDECOR_CHAT_ENDPOINT = window.ARTSDECOR_CHAT_ENDPOINT || 'https://artsdecor-studio.av-araxit.workers.dev';
+
   const ASSISTANT_NAME = 'Агент Жора';
   const DOT_SVG = '<span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:#f59e0b;flex:none;" aria-hidden="true"></span>';
+
+  const PREVIEW_MAP = {
+    stage: './assets/modules/it_mod_01.jpg',
+    amphitheater: './assets/modules/it_v2_01.jpg',
+    demo: './assets/modules/it_mod_07.jpg',
+    pod: './assets/modules/it_v2_02.jpg',
+    hub: './assets/modules/it_mod_02.jpg',
+    dome: './assets/modules/it_v2_03.jpg',
+    chill: './assets/modules/it_v2_08.jpg',
+    coffee: './assets/modules/it_v2_04.jpg',
+    table65w: './assets/modules/it_mod_06.jpg',
+    snake: './assets/modules/it_v2_05.jpg',
+    nav: './assets/modules/it_mod_03.jpg',
+    cubes: './assets/modules/it_v2_06.jpg',
+    checkin: './assets/modules/it_v2_09.jpg',
+    lounge: './assets/modules/it_mod_08.jpg',
+    merch: './assets/modules/it_mod_05.jpg',
+    usb: './assets/modules/it_v2_07.jpg',
+    git: './assets/modules/it_mod_04.jpg',
+    totem: './assets/modules/it_v2_10.jpg'
+  };
+
   const css = `
     #ad-chat-fab {
       position: fixed; right: 22px; bottom: 20px; z-index: 90;
@@ -36,14 +60,14 @@
       padding: 13px 16px; background: #26314a; border-bottom: 1px solid #3c4d73;
     }
     .ad-ch-head-left { display: flex; align-items: center; gap: 9px; }
-    .ad-ch-head-left svg { color: #93c5fd; flex: none; }
     .ad-ch-title { font-size: 14px; font-weight: 600; color: #ffffff; }
     .ad-ch-sub { font-size: 11.5px; color: #cbd5e1; }
     .ad-ch-close { border: 0; background: transparent; color: #cbd5e1; font-size: 18px; cursor: pointer; padding: 2px 6px; border-radius: 5px; }
     .ad-ch-close:hover { background: #344466; color: #fff; }
     .ad-ch-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .ad-msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.48; }
+    .ad-msg { max-width: 86%; padding: 9px 12px; border-radius: 10px; font-size: 13px; line-height: 1.48; white-space: pre-wrap; }
     .ad-msg.bot { align-self: flex-start; background: #283145; color: #f1f5f9; border: 1px solid #394663; }
+    .ad-msg.bot.typing { color: #94a3b8; font-style: italic; }
     .ad-msg.usr { align-self: flex-end; background: #3b82f6; color: #ffffff; border: 0; }
     .ad-msg-preview {
       margin-top: 8px; border-radius: 7px; overflow: hidden; border: 1px solid #3c4d73; background: #141821;
@@ -102,7 +126,7 @@
       <button type="button" class="ad-ch-close" id="adChClose" aria-label="Закрыть">✕</button>
     </div>
     <div class="ad-ch-log" id="adChLog">
-      <div class="ad-msg bot">Привет! Я Жора, цифровой агент АртСтройДекор. Подскажу по срокам, технологиям цеха, стоимости застройки или передам задачу напрямую руководителю проекта.</div>
+      <div class="ad-msg bot">Привет! Я Жора, цифровой агент АртСтройДекор. Подскажу по срокам, модулям, ценам или помогу собрать визуальный эскиз под вашу задачу.</div>
     </div>
     <div class="ad-chips" id="adChChips">
       <button type="button" class="ad-chip">Сгенерировать эскиз</button>
@@ -112,7 +136,7 @@
       <button type="button" class="ad-chip">Связаться с Натальей</button>
     </div>
     <form class="ad-ch-form" id="adChForm">
-      <input id="adChInp" type="text" placeholder="Напишите вопрос или контакт…" autocomplete="off">
+      <input id="adChInp" type="text" placeholder="Напишите вопрос или опишите идею…" autocomplete="off">
       <button type="submit">→</button>
     </form>
   `;
@@ -122,6 +146,32 @@
   const inp = document.getElementById('adChInp');
   const form = document.getElementById('adChForm');
   const closeBtn = document.getElementById('adChClose');
+
+  const chatHistory = [];
+  let lastDesignContext = '';
+  let isWaiting = false;
+
+  const pickPreviewByText = (text) => {
+    const s = String(text || '').toLowerCase();
+    if (/ноут|заряд|розетк|питан|usb|65w|коворк/.test(s) && /сид|змейк|спокойн|бесед|стол/.test(s)) return PREVIEW_MAP.snake;
+    if (/ноут|заряд|розетк|питан|usb|65w|стол/.test(s)) return PREVIEW_MAP.table65w;
+    if (/кофе|бар|барист/.test(s)) return PREVIEW_MAP.coffee;
+    if (/дворик|камерн.*зон|побесед|переговор|уют|диван/.test(s)) return PREVIEW_MAP.pod;
+    if (/доск|маркер|whiteboard|хаб/.test(s)) return PREVIEW_MAP.hub;
+    if (/купол/.test(s)) return PREVIEW_MAP.dome;
+    if (/чилл|chill|лежак|отдых/.test(s)) return PREVIEW_MAP.chill;
+    if (/амфитеатр|ступен/.test(s)) return PREVIEW_MAP.amphitheater;
+    if (/демо|стойк.*софт|экран 55/.test(s)) return PREVIEW_MAP.demo;
+    if (/навигац|стел/.test(s)) return PREVIEW_MAP.nav;
+    if (/куб|маяк/.test(s)) return PREVIEW_MAP.cubes;
+    if (/чек-ин|регистрац|бейдж/.test(s)) return PREVIEW_MAP.checkin;
+    if (/улиц|lounge|обогрев|курил/.test(s)) return PREVIEW_MAP.lounge;
+    if (/мерч|худи|рейл/.test(s)) return PREVIEW_MAP.merch;
+    if (/флеш|сот|подар/.test(s)) return PREVIEW_MAP.usb;
+    if (/git|гит|граф/.test(s)) return PREVIEW_MAP.git;
+    if (/тотем|метрик/.test(s)) return PREVIEW_MAP.totem;
+    return PREVIEW_MAP.stage;
+  };
 
   const addMsg = (payload, who) => {
     const d = document.createElement('div');
@@ -137,7 +187,7 @@
         wrap.className = 'ad-msg-preview';
         const img = document.createElement('img');
         img.src = payload.previewImg;
-        img.alt = 'Предварительный эскиз концепта';
+        img.alt = 'Ориентир под ваш запрос';
         wrap.appendChild(img);
         d.appendChild(wrap);
       }
@@ -145,7 +195,7 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'ad-msg-action';
-        btn.textContent = 'Открыть в редакторе концептов';
+        btn.textContent = 'Сгенерировать эскиз в планшете';
         btn.addEventListener('click', () => {
           if (window.ArtsDecorStudio && typeof window.ArtsDecorStudio.openWithPrompt === 'function') {
             box.classList.remove('open');
@@ -159,90 +209,121 @@
     }
     log.appendChild(d);
     log.scrollTop = log.scrollHeight;
+    return d;
   };
 
-  const pickPreviewImg = (s) => {
-    if (/кофе|бар|заряд|стол|коворк/.test(s)) return './assets/modules/it_v2_04.jpg';
-    if (/дворик|хаб|переговор|купол|чилл|уют/.test(s)) return './assets/modules/it_v2_02.jpg';
-    if (/стенд|выстав|навигац|lounge/.test(s)) return './assets/portfolio/stend-slz/cover.webp';
-    if (/мерч|флеш|git|тотем|фотозон/.test(s)) return './assets/modules/it_mod_05.jpg';
-    return './assets/modules/it_mod_01.jpg';
-  };
-
-  const reply = (q) => {
+  // Запасной умный локальный ответ (если воркер ещё не обновлён или недоступен без VPN)
+  const localFallbackReply = (q) => {
     const s = q.toLowerCase();
 
-    // 0. Запрос на генерацию эскиза / визуализации / концепта -> мини-превью + переход в планшет-редактор
-    if (/сгенерир|нарисуй|эскиз|визуализ|макет|концепт|картинк|покажи\s+как|дизайн\s+(?:сцен|стенд|зал|зон|площад)/.test(s)) {
-      const cleanedPrompt = /^сгенерировать эскиз$/i.test(q.trim())
-        ? 'Камерная сцена на 60 гостей, тёмный графит, тёплое дерево и мягкий свет'
-        : q.trim();
+    if (/придур|идиот|дебил|туп|глуп|дурак|тормоз/.test(s)) {
       return {
-        text: 'Собрал быстрый набросок под ваш запрос! Откройте его в нашем планшете-редакторе — там можно прикрепить фото площадки, что-то изменить, сгенерировать ещё варианты или в один клик отправить их на расчёт.',
-        previewImg: pickPreviewImg(s),
-        studioPrompt: cleanedPrompt
+        text: 'Справедливо, затупил — беру на себя! Напишите одним предложением, что именно вам построить или нарисовать, и я отработаю по делу без лишних слов.'
       };
     }
 
-    // 1. Явно деловые запросы (цена, количество гостей, формат события, сроки, цех, технологии, контакты)
+    if (/сгенерир|нарисуй|эскиз|визуализ|макет|концепт|картинк|покажи\s+как/.test(s)) {
+      const isGenericChip = /^сгенерировать эскиз$/i.test(q.trim());
+      const promptToUse = isGenericChip ? lastDesignContext : q.trim();
+      if (!promptToUse) {
+        return {
+          text: 'С радостью! Напишите пару слов, что именно нужно нарисовать — например, стол с зарядкой для ноутбуков, камерный мини-дворик, кофе-остров или сцену — и я сразу открою генерацию под ваш запрос.'
+        };
+      }
+      return {
+        text: `Понял задачу: «${promptToUse}». Подобрал ближайший ориентир — нажмите кнопку ниже, чтобы сгенерировать эскиз точно по этому описанию в планшете.`,
+        previewImg: pickPreviewByText(promptToUse),
+        studioPrompt: promptToUse
+      };
+    }
+
     if (/\+?\d[\d\s\-()]{8,}|@[a-z0-9_]{3,}|[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(s)) {
-      return 'Принял ваш контакт! Передал запрос руководителю проекта Наталье — свяжемся с вами в ближайшее рабочее время.';
+      return { text: 'Принял контакт! Передал запрос руководителю проекта Наталье — свяжемся с вами в ближайшее рабочее время.' };
     }
     if (/сроки|монтаж|ночн|быстр|когда|успеет|дней|недел/.test(s)) {
-      return 'Основную сборку и тестирование узлов мы делаем заранее в цехе 1 800 м², поэтому ночной монтаж на площадке занимает 6–8 часов. Обращаться лучше за 1–3 недели до события (камерные проекты делаем от 5 дней).';
+      return { text: 'Основную сборку и тестирование узлов мы делаем заранее в цехе 1 800 м², поэтому ночной монтаж на площадке занимает 6–8 часов. Обращаться лучше за 1–3 недели (камерные проекты делаем от 5 дней).' };
     }
     if (/химк|цех|адрес|приехать|склад|хаб|где вы|находит/.test(s)) {
-      return 'Наш производственный цех и Московский хаб (1 800 м²) находятся в г.о. Химки, пос. Подсобное хозяйство санатория им. Артёма (15 км от МКАД по Ленинградскому ш.). Можем согласовать визит и показать образцы материалов.';
+      return { text: 'Наш производственный цех 1 800 м² находится в г.о. Химки, пос. Подсобное хозяйство санатория им. Артёма (15 км от МКАД по Ленинградскому ш.). Можем согласовать визит и показать образцы.' };
     }
-    if (/ндс|договор|оплат|безнал|юрлиц|документ|пожар|сертификат/.test(s)) {
-      return 'Работаем по договору с юрлицами и агентствами, предоставляем закрывающие документы, сертификаты пожарной безопасности на материалы и инженерные расчёты нагрузок для площадки.';
-    }
-    if (/чпу|сварк|лазер|уф|печат|3d|экран|led|dmx|qr|мульт|оборудован|технолог/.test(s)) {
-      return 'У нас собственный станочный парк в цехе 1 800 м²: лазерная сварка, ЧПУ-фрезеровка, широкоформатная УФ-печать, 3D-печать, LED-экраны, DMX-свет и интерактивные QR-платформы с ИИ-мультфильмом. Расскажите, что нужно под ваше событие?';
-    }
-    const guestsMatch = s.match(/(\d+)\s*(?:чел|гост|участн|сотрудн|персон)/);
-    if (/стои|цен|прайс|бюджет|смет|расч[её]т|денег|рубл|поч[её]м|сколько\s+(?:будет|стоит|выйдет|нужно)|акци|мероприят|ивент|событ|презентац|выставк|стенд|подиум|фотозон|переговор|дворик|застрой|оформл|декор|сцен|зал|форум|конференц|корпоратив/.test(s)) {
-      if (guestsMatch) {
-        const n = Number(guestsMatch[1]);
-        const tier = n <= 80
-          ? `Камерный формат на ${n} человек — один из наших любимых! Застройка (стильный портал/задник, свет, фотозона или лаунж) обычно укладывается в 250–650 тыс. ₽ в зависимости от LED-экрана и материалов.`
-          : n <= 250
-          ? `Формат на ${n} человек — наш профильный масштаб: полноценная сцена с подиумом, экраном, DMX-светом и зонированием обычно стартует от 650 тыс. ₽.`
-          : `Масштаб на ${n} человек требует детальной схемы зонирования, силовой сцены и переговорных зон — подготовим точную смету по плану площадки.`;
-        return `${tier} Оставьте ваш телефон или Telegram — инженерный отдел пришлёт расчёт и схему за 24 часа.`;
-      }
-      return 'Стоимость зависит от масштаба сцены, материалов, экрана и света. Подскажите дату, ориентировочное число гостей и ваш телефон или Telegram — подготовим точную смету и схему зонирования за 24 часа.';
+    if (/ноут|заряд|розетк|питан|usb|стол|побесед|переговор|дворик|кофе|камерн/.test(s)) {
+      lastDesignContext = q.trim();
+      return {
+        text: 'Отличная задача! У нас есть готовые модули под это — столы с встроенной зарядкой USB-C 65W / 220В, стол-змейка и камерные акустические мини-дворики для спокойной беседы. Хотите сразу сгенерировать эскиз по вашему описанию?',
+        previewImg: pickPreviewByText(q),
+        studioPrompt: q.trim()
+      };
     }
     if (/натал|контакт|телефон|позвон|связ|wa|tg|телег|почт|email/.test(s)) {
-      return 'Прямой телефон руководителя: +7 (919) 771-53-93, производство: +7 (495) 120-53-93, Telegram: @maposia, почта: contacts@artsdecor.ru. Или оставьте ваш номер здесь — перезвоним в течение рабочего дня.';
-    }
-
-    // 2. Уместные шутки ТОЛЬКО на явно непрофильные вопросы (с возвратом в тему АртСтройДекор)
-    if (/сайт|верст|код|програм|приложен|разработ/.test(s)) {
-      return 'Я бы с радостью сверстал вам сайт прямо сейчас, но Наталья строго запретила мне подрабатывать на стороне — мои нейроны приписаны к АртСтройДекор! А вот сделать интерактивный QR-сайт к вашей сцене — это ко мне. Оставьте телефон, обсудим ваше событие?';
+      return { text: 'Прямой телефон руководителя: +7 (919) 771-53-93, производство: +7 (495) 120-53-93, Telegram: @maposia, почта: contacts@artsdecor.ru.' };
     }
     if (/кошк|котик|кот[её]н|собак|ног|лап/.test(s)) {
-      return 'Давай считать: зависит от того, где начнём и где закончим — так можно и 25 ног насчитать! Но лучше давайте проверим это прямо на сцене, которую мы построим для вашего события. Оставьте ваш телефон — обсудим проект?';
+      return { text: 'Давай считать: зависит от того, где начнём и где закончим — так можно и 25 ног насчитать! Но лучше давайте построим крутую зону для вашего мероприятия. Расскажите, что планируете?' };
     }
-    if (/погод|рецепт|борщ|анекдот|шутк|смысл жизни|любов|футбол|политик|крипт|биткоин/.test(s)) {
-      return 'По этой части я силён только в теории — мои алгоритмы заточены под сцены, свет и 1 800 м² производства. Зато превратить пустой зал в живую историю мы умеем на 100%! Оставьте телефон или расскажите о вашем мероприятии?';
+    if (/сайт|верст|код|програм|приложен|разработ/.test(s)) {
+      return { text: 'Я бы сверстал вам сайт, но Наталья строго запретила мне подрабатывать на стороне! А вот сделать интерактивную QR-платформу к вашей застройке — это к нам. Расскажите о мероприятии?' };
     }
-    if (/кто ты|робот|живой|настоящ|жора|привет|здравств|добр/.test(s)) {
-      return 'Привет! Я Жора — цифровой агент АртСтройДекор. Подскажу по стоимости застройки, срокам ночного монтажа, цеху в Химках или передам задачу Наталье. Какое событие планируете?';
+    if (/стои|цен|прайс|бюджет|смет|расч[её]т|сцен|зал|стенд|форум|конференц|мероприят/.test(s)) {
+      lastDesignContext = q.trim();
+      return { text: 'Камерный формат до 80 человек обычно укладывается в 250–650 тыс. ₽, масштабные сцены — от 650 тыс. ₽. Оставьте телефон или Telegram — инженерный отдел подготовит точную смету за 24 часа.' };
     }
 
-    // 3. Нейтральный деловой ответ по умолчанию (без неуместных шуток)
-    return 'Уточните, пожалуйста, пару деталей по вашей задаче: формат мероприятия, дату и примерное число гостей — или оставьте телефон / Telegram, и мы подготовим расчёт и предложение.';
+    return { text: 'Расскажите чуть подробнее, какая зона или конструкция вам нужна (или оставьте телефон / Telegram) — помогу подобрать решение или сгенерировать эскиз.' };
   };
 
-  const send = (txt) => {
+  const askWorker = async (userText) => {
+    const resp = await fetch(window.ARTSDECOR_CHAT_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        mode: 'chat',
+        message: userText,
+        history: chatHistory.slice(-14)
+      })
+    });
+    if (!resp.ok) throw new Error('HTTP ' + resp.status);
+    const data = await resp.json();
+    if (!data || !data.reply) throw new Error('Invalid chat response');
+    const out = { text: data.reply };
+    if (data.shouldGenerate && data.studioPrompt) {
+      out.studioPrompt = data.studioPrompt;
+      out.previewImg = PREVIEW_MAP[data.previewKey] || pickPreviewByText(data.studioPrompt);
+    }
+    return out;
+  };
+
+  const send = async (txt) => {
     const v = String(txt || '').trim();
-    if (!v) return;
+    if (!v || isWaiting) return;
+
+    // Сохраняем содержательное описание клиента для контекста эскизов
+    if (!/^сгенерировать эскиз$/i.test(v) && v.length > 14 && !/придур|идиот|дебил|туп/.test(v.toLowerCase())) {
+      lastDesignContext = v;
+    }
+
     addMsg(v, 'usr');
-    setTimeout(() => addMsg(reply(v), 'bot'), 280);
+    isWaiting = true;
+    const typingEl = addMsg('Жора думает…', 'bot typing');
+
+    let botPayload;
+    try {
+      botPayload = await askWorker(v);
+    } catch {
+      botPayload = localFallbackReply(v);
+    } finally {
+      typingEl.remove();
+      isWaiting = false;
+    }
+
+    chatHistory.push({ role: 'user', text: v });
+    chatHistory.push({ role: 'model', text: botPayload.text });
+    addMsg(botPayload, 'bot');
   };
 
-  fab.addEventListener('click', () => { box.classList.toggle('open'); if (box.classList.contains('open')) inp.focus(); });
+  fab.addEventListener('click', () => {
+    box.classList.toggle('open');
+    if (box.classList.contains('open')) inp.focus();
+  });
   closeBtn.addEventListener('click', () => box.classList.remove('open'));
   document.getElementById('adChChips').addEventListener('click', (e) => {
     const b = e.target.closest('.ad-chip');
