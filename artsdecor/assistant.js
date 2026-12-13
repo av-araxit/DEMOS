@@ -105,10 +105,125 @@
       padding: 0 15px; border-radius: 7px; cursor: pointer; transition: background .14s ease;
     }
     .ad-ch-form button:hover { background: #2563eb; }
+
+    /* Mobile Hamburger Menu (all pages <= 860px) */
+    .ad-nav-toggle {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      margin-right: 6px;
+      border: 0;
+      border-radius: 8px;
+      background: transparent;
+      color: #f1f5f9;
+      cursor: pointer;
+      flex: none;
+      transition: background-color 0.14s ease, color 0.14s ease;
+    }
+    .ad-nav-toggle:hover,
+    .ad-nav-toggle:active {
+      background: #2d3340;
+      color: #ffffff;
+    }
+    .ad-nav-toggle svg { display: block; }
+    @media (max-width: 860px) {
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 60;
+      }
+      .site-header .header-inner {
+        height: 60px !important;
+        flex-wrap: nowrap !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 12px !important;
+      }
+      .site-header .brand-svg,
+      .site-header .brand-logo-svg {
+        height: 26px !important;
+        width: auto !important;
+      }
+      .ad-nav-toggle {
+        display: inline-flex;
+      }
+      .site-header .main-nav {
+        display: none !important;
+        position: fixed;
+        top: 60px;
+        left: 0;
+        right: 0;
+        z-index: 59;
+        background: rgba(24, 27, 33, 0.98);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-bottom: 1px solid #2e3440;
+        padding: 14px 20px 22px;
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.6);
+      }
+      .site-header.nav-open .main-nav {
+        display: flex !important;
+      }
+      .site-header.nav-open .main-nav .btn-ui {
+        width: 100%;
+        height: 40px;
+        justify-content: flex-start;
+        padding: 0 10px;
+        font-size: 16px;
+      }
+      .site-header.nav-open .main-nav .nav-cta {
+        margin: 10px 0 0 10px;
+        height: 36px;
+        font-size: 16px;
+      }
+    }
   `;
   const styleEl = document.createElement('style');
   styleEl.textContent = css;
   document.head.appendChild(styleEl);
+
+  // Mobile Hamburger Menu (3 horizontal bars aligned with brand logo, offset from right edge)
+  (() => {
+    const header = document.querySelector('.site-header');
+    const headerInner = header?.querySelector('.header-inner');
+    const nav = header?.querySelector('.main-nav');
+    if (!header || !headerInner || !nav || header.querySelector('.ad-nav-toggle')) return;
+
+    const BURGER_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6.5" x2="21" y2="6.5"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17.5" x2="21" y2="17.5"/></svg>';
+    const CLOSE_SVG = '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>';
+
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'ad-nav-toggle';
+    btn.setAttribute('aria-label', 'Открыть меню');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.innerHTML = BURGER_SVG;
+    headerInner.insertBefore(btn, nav);
+
+    const setOpen = (open) => {
+      header.classList.toggle('nav-open', open);
+      btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+      btn.setAttribute('aria-label', open ? 'Закрыть меню' : 'Открыть меню');
+      btn.innerHTML = open ? CLOSE_SVG : BURGER_SVG;
+    };
+
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setOpen(!header.classList.contains('nav-open'));
+    });
+    nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.addEventListener('click', (e) => {
+      if (header.classList.contains('nav-open') && !header.contains(e.target)) setOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && header.classList.contains('nav-open')) setOpen(false);
+    });
+  })();
 
   const fab = document.createElement('button');
   fab.id = 'ad-chat-fab';
