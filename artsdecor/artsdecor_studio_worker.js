@@ -236,9 +236,9 @@ export default {
       }
 
       // 2. Генерация и редактирование картинок (Nano Banana)
-      // На этапе обкатки лимит отключён по умолчанию. Перед боевым запуском задать в Cloudflare переменную MAX_PER_HOUR = 10
+      // Временный тестовый лимит 2 картинки для проверки UI-состояний (перед боевым запуском выставить 10)
       const ip = request.headers.get('CF-Connecting-IP') || 'unknown';
-      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 0;
+      const maxPerHour = Number(env.MAX_PER_HOUR) > 0 ? Number(env.MAX_PER_HOUR) : 2;
       const rate = maxPerHour > 0 ? checkRateLimit(ip, maxPerHour) : { allowed: true, remaining: null };
       if (!rate.allowed) {
         return new Response(JSON.stringify({
