@@ -24,6 +24,10 @@
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
       background: var(--bg);
@@ -178,6 +182,7 @@
       box-shadow: var(--shadow);
       padding: 26px;
       margin-bottom: 26px;
+      scroll-margin-top: var(--header-offset, 96px);
     }
     .module-head {
       display: flex;
@@ -844,6 +849,16 @@
   </footer>
 
   <script>
+    // Keep anchor scroll offset strictly below sticky header on any viewport width
+    function syncHeaderOffset() {
+      const hdr = document.querySelector('header');
+      if (hdr) {
+        document.documentElement.style.setProperty('--header-offset', (hdr.offsetHeight + 18) + 'px');
+      }
+    }
+    syncHeaderOffset();
+    window.addEventListener('resize', syncHeaderOffset);
+
     // Sync styled range progress variables (including Safari/older browser fallback)
     function updateRangeFill(el) {
       const min = Number(el.min || 0);
