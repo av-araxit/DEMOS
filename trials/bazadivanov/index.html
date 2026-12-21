@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>База Диванов — Интерактивное демо ИИ-модулей</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f6f5f2;
+      --surface: #ffffff;
+      --surface-alt: #f0eee9;
+      --ink: #16181d;
+      --muted: #5a606d;
+      --border: #e2dfd8;
+      --brand: #d95d24;
+      --brand-dark: #b54715;
+      --brand-soft: #fff3ec;
+      --green: #15803d;
+      --green-soft: #dcfce7;
+      --radius: 14px;
+      --shadow: 0 8px 28px rgba(22, 24, 29, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      accent-color: var(--brand);
+    }
+
+    /* Brand-consistent native form controls with accessible fallbacks */
+    input[type="range"].styled-range {
+      --slider-track-size: 6px;
+      --slider-thumb-size: 20px;
+      --slider-track-color: #d6d3cd;
+      --slider-fill-color: var(--brand);
+      --slider-progress: 50%;
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 36px;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"].styled-range:focus-visible {
+      outline: 2px solid var(--brand);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+    input[type="range"].styled-range::-webkit-slider-runnable-track {
+      height: var(--slider-track-size);
+      border-radius: 999px;
+      background: linear-gradient(to right, var(--slider-fill-color) var(--slider-progress), var(--slider-track-color) var(--slider-progress));
+    }
+    input[type="range"].styled-range::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: var(--slider-thumb-size);
+      height: var(--slider-thumb-size);
+      margin-top: calc((var(--slider-track-size) - var(--slider-thumb-size)) / 2);
+      border-radius: 50%;
+      background: var(--brand);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    }
+    input[type="range"].styled-range::-moz-range-track {
+      height: var(--slider-track-size);
+      border-radius: 999px;
+      background: var(--slider-track-color);
+    }
+    input[type="range"].styled-range::-moz-range-progress {
+      height: var(--slider-track-size);
+      border-radius: 999px;
+      background: var(--slider-fill-color);
+    }
+    input[type="range"].styled-range::-moz-range-thumb {
+      width: var(--slider-thumb-size);
+      height: var(--slider-thumb-size);
+      border-radius: 50%;
+      background: var(--brand);
+      border: 3px solid #fff;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.22);
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Top bar */
+    header {
+      background: #16181d;
+      color: #fff;
+      padding: 16px 0;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+    .header-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .header-nav a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-size: 13px;
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(255,255,255,0.06);
+      transition: background 0.15s, color 0.15s;
+    }
+    .header-nav a:hover {
+      background: rgba(255,255,255,0.14);
+      color: #fff;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 40px 0 28px;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--brand);
+      background: var(--brand-soft);
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      max-width: 820px;
+      margin-bottom: 12px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 16px;
+      max-width: 740px;
+    }
+
+    /* Sections */
+    section.module {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 26px;
+      margin-bottom: 26px;
+    }
+    .module-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 12px;
+      margin-bottom: 20px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .module-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 4px;
+    }
+    .module-head h2 {
+      font-size: clamp(20px, 2.6vw, 26px);
+      line-height: 1.2;
+      letter-spacing: -0.015em;
+    }
+    .module-note {
+      font-size: 13px;
+      color: var(--muted);
+      max-width: 380px;
+    }
+
+    /* Module 1: Before/After Curtain */
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1.55fr 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 860px) {
+      .compare-grid, .cfg-grid, .ops-grid { grid-template-columns: 1fr !important; }
+    }
+
+    .compare-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #1f232b;
+      user-select: none;
+      --pos: 58%;
+    }
+    .compare-stage img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      pointer-events: none;
+    }
+    .compare-after {
+      clip-path: inset(0 calc(100% - var(--pos)) 0 0);
+    }
+    .compare-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--pos);
+      width: 2px;
+      background: #fff;
+      box-shadow: 0 0 12px rgba(0,0,0,0.45);
+      pointer-events: none;
+      transform: translateX(-1px);
+    }
+    .compare-handle {
+      position: absolute;
+      top: 50%;
+      left: var(--pos);
+      transform: translate(-50%, -50%);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      border: 3px solid #fff;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.35);
+      display: grid;
+      place-items: center;
+      font-size: 14px;
+      font-weight: 700;
+      pointer-events: none;
+    }
+    .compare-range-overlay {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: ew-resize;
+      z-index: 5;
+      margin: 0;
+    }
+    .compare-range-overlay:focus-visible ~ .compare-handle {
+      outline: 3px solid #fff;
+      outline-offset: 3px;
+    }
+    .stage-badge {
+      position: absolute;
+      top: 12px;
+      padding: 5px 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(22, 24, 29, 0.78);
+      color: #fff;
+      backdrop-filter: blur(4px);
+      z-index: 3;
+      pointer-events: none;
+    }
+    .stage-badge.left { left: 12px; }
+    .stage-badge.right { right: 12px; }
+    .dim-pill {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(22, 24, 29, 0.85);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      white-space: nowrap;
+      z-index: 3;
+      pointer-events: none;
+      border: 1px solid rgba(255,255,255,0.18);
+    }
+
+    .preset-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .preset-btn {
+      text-align: left;
+      padding: 13px 14px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .preset-btn:hover { border-color: #c2bdb2; }
+    .preset-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .preset-title { font-weight: 700; font-size: 14.5px; color: var(--ink); }
+    .preset-meta { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
+
+    .upload-box {
+      border: 1.5px dashed #c8c3b8;
+      border-radius: 10px;
+      padding: 14px;
+      background: var(--surface-alt);
+      font-size: 13px;
+    }
+    .upload-box label {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 7px 13px;
+      background: var(--ink);
+      color: #fff;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .upload-box input[type="file"] { display: none; }
+    .upload-msg {
+      margin-top: 8px;
+      font-size: 12.5px;
+      color: var(--green);
+      font-weight: 600;
+      display: none;
+    }
+
+    /* Module 2: Configurator */
+    .cfg-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 24px;
+      align-items: start;
+    }
+    .field-group { margin-bottom: 16px; }
+    .field-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 7px;
+      color: var(--ink);
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .pill-choice {
+      padding: 8px 13px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      color: var(--ink);
+    }
+    .pill-choice.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+    }
+    .swatch-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .swatch-btn {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 7px 11px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .swatch-btn.active {
+      border-color: var(--brand);
+      background: var(--brand-soft);
+    }
+    .swatch-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      border: 1px solid rgba(0,0,0,0.18);
+    }
+    .check-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    @media (max-width: 560px) { .check-list { grid-template-columns: 1fr; } }
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      background: var(--surface-alt);
+      padding: 8px 10px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    select.city-select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 9px;
+      border: 1.5px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      font-family: inherit;
+    }
+
+    .blueprint-box {
+      background: #faf9f6;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .price-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 14px 16px;
+      background: #16181d;
+      color: #fff;
+      border-radius: 11px;
+      margin-bottom: 14px;
+    }
+    .price-val {
+      font-size: 26px;
+      font-weight: 800;
+      color: #fb923c;
+    }
+    .spec-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 11px;
+      padding: 14px 16px;
+      font-size: 12.8px;
+    }
+    .spec-card h3 {
+      font-size: 13.5px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 12px;
+      margin-bottom: 12px;
+    }
+    .spec-kv span { color: var(--muted); display: block; font-size: 11.5px; }
+    .spec-kv strong { color: var(--ink); font-size: 13px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 0;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-primary { background: var(--brand); color: #fff; }
+    .btn-primary:hover { background: var(--brand-dark); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+
+    /* Module 3 & 4: Logistics & B2A */
+    .ops-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    .mini-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 16px;
+    }
+    .mini-card h3 { font-size: 15px; margin-bottom: 10px; }
+    .bar-row { margin-bottom: 10px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+    .bar-track {
+      height: 8px;
+      background: #dedad2;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--brand);
+      border-radius: 999px;
+    }
+    .code-box {
+      background: #16181d;
+      color: #e2e8f0;
+      font-family: Consolas, 'Courier New', monospace;
+      font-size: 11.8px;
+      padding: 13px;
+      border-radius: 9px;
+      overflow-x: auto;
+      line-height: 1.45;
+    }
+    .code-key { color: #fb923c; }
+    .code-str { color: #86efac; }
+
+    footer {
+      text-align: center;
+      padding: 18px 0 40px;
+      color: var(--muted);
+      font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container header-inner">
+      <div class="brand-title">
+        <span class="brand-dot"></span>
+        <span>База Диванов • Демо ИИ-модулей</span>
+      </div>
+      <nav class="header-nav">
+        <a href="#ai-room">1. ИИ-примерка со шторкой</a>
+        <a href="#configurator">2. Конфигуратор → 1С/Цех</a>
+        <a href="#ops">3. Склады, фура и B2A</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="hero">
+      <span class="kicker">Интерактивный прототип для bazadivanov.ru</span>
+      <h1>Как технологии увеличивают прямые продажи фабрики без комиссий маркетплейсов</h1>
+      <p>
+        Все блоки ниже — живые рабочие модули, которые подключаются поверх вашего текущего WordPress за 2–3 недели. Потяните шторку, поменяйте параметры дивана и посмотрите готовую производственную карту для цеха.
+      </p>
+    </div>
+
+    <!-- MODULE 1: AI ROOM PLACEMENT -->
+    <section class="module" id="ai-room">
+      <div class="module-head">
+        <div>
+          <div class="module-num">Модуль 01 • Визуализация в квартире клиента</div>
+          <h2>ИИ-примерка дивана в масштабе со «шторкой»</h2>
+        </div>
+        <div class="module-note">
+          Покупатель загружает фото своей комнаты, указывает ширину стены и сразу видит диван в реальных габаритах.
+        </div>
+      </div>
+
+      <div class="compare-grid">
+        <div>
+          <div class="compare-stage" id="compareStage">
+            <img id="imgBefore" src="assets/room_before.jpg" alt="Пустая комната клиента до примерки">
+            <img id="imgAfter" class="compare-after" src="assets/room_after_velour.jpg" alt="Комната клиента после примерки дивана">
+            <div class="stage-badge left" id="badgeAfter">После: Финка Олива (205 см)</div>
+            <div class="stage-badge right">До: фото клиента</div>
+            <div class="dim-pill" id="dimPill">Стена 350 см • Диван 205 × 98 см • Свободно по краям 145 см</div>
+            <div class="compare-divider" id="compareDivider"></div>
+            <div class="compare-handle" id="compareHandle" aria-hidden="true">↔</div>
+            <input
+              type="range"
+              id="curtainSlider"
+              class="compare-range-overlay"
+              min="0"
+              max="100"
+              value="58"
+              aria-label="Сравнение комнаты до и после установки дивана"
+              aria-valuetext="58 процентов показан диван"
+            >
+          </div>
+          <div style="margin-top: 10px; display: flex; align-items: center; gap: 12px;">
+            <label for="curtainSliderSync" style="font-size: 12.5px; font-weight: 600; color: var(--muted); white-space: nowrap;">Шторка:</label>
+            <input type="range" id="curtainSliderSync" class="styled-range" min="0" max="100" value="58" aria-label="Положение шторки сравнения">
+          </div>
+        </div>
+
+        <div>
+          <div class="field-label">Выберите модель для примерки в эту комнату</div>
+          <div class="preset-list">
+            <button type="button" class="preset-btn active" data-img="assets/room_after_velour.jpg" data-badge="После: Финка Олива (205 см)" data-dim="Стена 350 см • Диван 205 × 98 см • Свободно по краям 145 см">
+              <div class="preset-title">Диван «Финка» — Велюр Олива</div>
+              <div class="preset-meta">Металлокаркас • Клик-кляк • 205 × 98 см • 24 900 ₽</div>
+            </button>
+            <button type="button" class="preset-btn" data-img="assets/room_after_terracotta.jpg" data-badge="После: Аккордеон Терракота (215 см)" data-dim="Стена 350 см • Диван 215 × 105 см • Свободно по краям 135 см">
+              <div class="preset-title">Диван «Аккордеон Люкс» — Букле Терракота</div>
+              <div class="preset-meta">Металлокаркас • Аккордеон • 215 × 105 см • 34 500 ₽</div>
+            </button>
+          </div>
+
+          <div class="upload-box">
+            <strong>Проверка со своим фото комнаты:</strong>
+            <div style="color: var(--muted); margin-top: 2px;">
+              Загрузите любое фото с телефона — покажем, как клиент передаёт интерьер в ИИ-примерку.
+            </div>
+            <label for="roomUpload">Выбрать фото комнаты</label>
+            <input type="file" id="roomUpload" accept="image/*">
+            <div class="upload-msg" id="uploadMsg">Фото загружено в предпросмотр «До». В боевой версии через 12 сек ИИ встраивает выбранный диван с учётом света и масштаба.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 2: PARAMETRIC CONFIGURATOR -->
+    <section class="module" id="configurator">
+      <div class="module-head">
+        <div>
+          <div class="module-num">Модуль 02 • Конструктор и связь с производством</div>
+          <h2>Параметрический конфигуратор → Производственная карта (1С / Цех)</h2>
+        </div>
+        <div class="module-note">
+          Покупатель собирает диван под свои габариты — фабрика сразу получает точное ТЗ без ошибок менеджера.
+        </div>
+      </div>
+
+      <div class="cfg-grid">
+        <div>
+          <div class="field-group">
+            <div class="field-label">1. Механизм трансформации</div>
+            <div class="pill-row" id="mechGroup">
+              <button type="button" class="pill-choice active" data-val="Клик-кляк (Финка)" data-code="KK" data-base="22900" data-frame="МК-КК-01 (сварной)">Клик-кляк</button>
+              <button type="button" class="pill-choice" data-val="Аккордеон" data-code="AK" data-base="28900" data-frame="МК-АК-03 (ортопед. ламели)">Аккордеон</button>
+              <button type="button" class="pill-choice" data-val="Еврокнижка" data-code="EK" data-base="25900" data-frame="МК-ЕК-02 (усиленный)">Еврокнижка</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">
+              <span>2. Ширина спального места</span>
+              <strong id="widthReadout" style="color: var(--brand);">160 см (общий габарит 196 см)</strong>
+            </div>
+            <input type="range" id="widthSlider" class="styled-range" min="120" max="200" step="20" value="160">
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">3. Ткань обивки (влияет на цену и метраж)</div>
+            <div class="swatch-row" id="fabricGroup">
+              <button type="button" class="swatch-btn active" data-name="Велюр Олива (антикоготь)" data-color="#4e6353" data-add="2000" data-code="VEL-OLV">
+                <span class="swatch-dot" style="background:#4e6353"></span> Велюр Олива
+              </button>
+              <button type="button" class="swatch-btn" data-name="Букле Терракота" data-color="#b95c3b" data-add="3800" data-code="BKL-TER">
+                <span class="swatch-dot" style="background:#b95c3b"></span> Букле Терракота
+              </button>
+              <button type="button" class="swatch-btn" data-name="Рогожка Графит" data-color="#4b515c" data-add="0" data-code="ROG-GRF">
+                <span class="swatch-dot" style="background:#4b515c"></span> Рогожка Графит
+              </button>
+              <button type="button" class="swatch-btn" data-name="Шенилл Песочный" data-color="#c9b497" data-add="1500" data-code="SHN-SND">
+                <span class="swatch-dot" style="background:#c9b497"></span> Шенилл Песочный
+              </button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <div class="field-label">4. Комплектация</div>
+            <div class="check-list">
+              <label class="check-item"><input type="checkbox" id="optBox" checked> <span>Бельевой короб (+2 400 ₽)</span></label>
+              <label class="check-item"><input type="checkbox" id="optCover" checked> <span>Съёмный чехол (+1 800 ₽)</span></label>
+              <label class="check-item"><input type="checkbox" id="optStrong"> <span>Усиленный ППУ (+2 900 ₽)</span></label>
+              <label class="check-item"><input type="checkbox" id="optSlim"> <span>Узкие подлокотники (-14 см)</span></label>
+            </div>
+          </div>
+
+          <div class="field-group" style="margin-bottom: 0;">
+            <div class="field-label">5. Город и локальный склад доставки</div>
+            <select id="citySelect" class="city-select">
+              <option value="Москва|Склад Москва (развоз за 2 дня)|1800">Москва — локальный склад (доставка 1–2 дня, 1 800 ₽)</option>
+              <option value="Санкт-Петербург|Склад СПб (развоз завтра)|1500">Санкт-Петербург — локальный склад (доставка 1 день, 1 500 ₽)</option>
+              <option value="Псков|Ближайшая фура (ЧТ) → склад Псков|1200">Псков — еженедельная фура в четверг (1 200 ₽)</option>
+              <option value="Великий Новгород|Самовывоз / доставка с фабрики|800">Великий Новгород — напрямую с фабрики (800 ₽)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <div class="blueprint-box">
+            <svg id="sofaSvg" viewBox="0 0 420 185" width="100%" height="auto" role="img" aria-label="Схема дивана с габаритами">
+              <!-- Dimension line top -->
+              <line x1="40" y1="22" x2="380" y2="22" stroke="#64748b" stroke-width="1.2" stroke-dasharray="4 3"/>
+              <line x1="40" y1="16" x2="40" y2="28" stroke="#64748b" stroke-width="1.5"/>
+              <line x1="380" y1="16" x2="380" y2="28" stroke="#64748b" stroke-width="1.5"/>
+              <text id="svgDimTop" x="210" y="16" text-anchor="middle" font-size="11.5" font-weight="700" fill="#16181d">Общая ширина: 196 см</text>
+
+              <!-- Backrest -->
+              <rect id="svgBack" x="68" y="42" width="284" height="58" rx="10" fill="#4e6353"/>
+              <!-- Seat -->
+              <rect id="svgSeat" x="68" y="96" width="284" height="44" rx="7" fill="#4e6353" stroke="rgba(255,255,255,0.28)" stroke-width="1.5"/>
+              <!-- Armrests -->
+              <rect id="svgArmL" x="40" y="72" width="28" height="72" rx="6" fill="#3f5244"/>
+              <rect id="svgArmR" x="352" y="72" width="28" height="72" rx="6" fill="#3f5244"/>
+              <!-- Metal legs -->
+              <rect x="52" y="144" width="6" height="18" rx="2" fill="#1e293b"/>
+              <rect x="362" y="144" width="6" height="18" rx="2" fill="#1e293b"/>
+              <rect x="207" y="144" width="6" height="15" rx="2" fill="#1e293b"/>
+
+              <!-- Pillows -->
+              <rect x="84" y="64" width="44" height="34" rx="7" fill="rgba(255,255,255,0.22)"/>
+              <rect x="292" y="64" width="44" height="34" rx="7" fill="rgba(255,255,255,0.22)"/>
+
+              <text id="svgBottomNote" x="210" y="177" text-anchor="middle" font-size="11" fill="#5a606d">Спальное место: 160 × 200 см • Сварной металлокаркас</text>
+            </svg>
+          </div>
+
+          <div class="price-bar">
+            <div>
+              <div style="font-size: 12px; color: #94a3b8;">Итоговая цена напрямую от фабрики</div>
+              <div id="deliverySummary" style="font-size: 12.5px; color: #e2e8f0;">Москва — локальный склад (1–2 дня)</div>
+            </div>
+            <div class="price-val" id="priceVal">29 100 ₽</div>
+          </div>
+
+          <div class="spec-card">
+            <h3>
+              <span>Производственная карта (ТЗ → 1С / Цех)</span>
+              <span id="skuBadge" style="font-family: Consolas, monospace; font-size: 11.5px; color: var(--brand);">BD-KK-160-VEL</span>
+            </h3>
+            <div class="spec-grid">
+              <div class="spec-kv"><span>Металлокаркас</span><strong id="specFrame">МК-КК-01 (сварной)</strong></div>
+              <div class="spec-kv"><span>Расход ткани</span><strong id="specFabricLen">8.4 п.м. (шир. 140 см)</strong></div>
+              <div class="spec-kv"><span>Габариты (Ш×Г×В)</span><strong id="specSize">196 × 98 × 92 см</strong></div>
+              <div class="spec-kv"><span>Логистика</span><strong id="specLog">Склад Москва (2 дня)</strong></div>
+            </div>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary" id="copyJsonBtn">Скопировать JSON для 1С</button>
+              <button type="button" class="btn btn-secondary" id="downloadTxtBtn">Скачать ТЗ-карту (.txt)</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3 & 4: LOGISTICS DASHBOARD & B2A -->
+    <section class="module" id="ops">
+      <div class="module-head">
+        <div>
+          <div class="module-num">Модули 03–04 • Инфраструктура, логистика и каналы продаж</div>
+          <h2>Дашборд локальных складов + B2A-шлюз для ИИ-агентов</h2>
+        </div>
+        <div class="module-note">
+          То, что работает «под капотом»: контроль фуры, 1С, реклама с маркировкой ОРД и выдача в ChatGPT / Яндекс ИИ.
+        </div>
+      </div>
+
+      <div class="ops-grid">
+        <div class="mini-card">
+          <h3>Загрузка еженедельной фуры и остатки на складах</h3>
+          <div class="bar-row">
+            <div class="bar-head"><span>Фура Великий Новгород → Москва (ЧТ)</span><span>28 / 34 шт (82%)</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 82%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Склад Москва (развоз малыми машинами)</span><span>19 шт в наличии</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 64%; background: #15803d;"></div></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-head"><span>Склад Санкт-Петербург</span><span>24 шт в наличии</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 78%; background: #15803d;"></div></div>
+          </div>
+          <div class="bar-row" style="margin-bottom: 0;">
+            <div class="bar-head"><span>Склад Псков</span><span>9 шт в наличии</span></div>
+            <div class="bar-track"><div class="bar-fill" style="width: 38%; background: #0284c7;"></div></div>
+          </div>
+          <p style="font-size: 12.5px; color: var(--muted); margin-top: 12px;">
+            Покупатель на сайте видит бейдж <strong>«Уже на складе в Москве — привезём за 2 дня»</strong> и получает ссылку трекинга в WhatsApp.
+          </p>
+        </div>
+
+        <div class="mini-card">
+          <h3>Ответ публичного B2A / MCP-шлюза для ИИ-агентов</h3>
+          <div class="code-box"><pre>{
+  <span class="code-key">"factory"</span>: <span class="code-str">"ООО База Диванов (Великий Новгород)"</span>,
+  <span class="code-key">"query"</span>: <span class="code-str">"диван-аккордеон до 210 см, Москва, до 35 000 ₽"</span>,
+  <span class="code-key">"match"</span>: {
+    <span class="code-key">"model"</span>: <span class="code-str">"Аккордеон Люкс 160"</span>,
+    <span class="code-key">"frame"</span>: <span class="code-str">"Собственный сварной металлокаркас"</span>,
+    <span class="code-key">"price_rub"</span>: 34500,
+    <span class="code-key">"warehouse_city"</span>: <span class="code-str">"Москва (в наличии, доставка 1–2 дня)"</span>,
+    <span class="code-key">"erid_compliant"</span>: true
+  }
+}</pre></div>
+          <p style="font-size: 12.5px; color: var(--muted); margin-top: 10px;">
+            Вместо пустой заглушки <code>/llms.txt</code> нейропоиск и ИИ-ассистенты получают точные остатки, цены и сразу приводят прямого покупателя без комиссии маркетплейса.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    Прототип подготовлен для ООО «База Диванов» (bazadivanov.ru) • Все модули подключаются поверх текущего сайта за 2–3 недели
+  </footer>
+
+  <script>
+    // Sync styled range progress variables (including Safari/older browser fallback)
+    function updateRangeFill(el) {
+      const min = Number(el.min || 0);
+      const max = Number(el.max || 100);
+      const val = Number(el.value || 0);
+      const pct = ((val - min) / (max - min)) * 100;
+      el.style.setProperty('--slider-progress', pct + '%');
+    }
+
+    // Module 1: Before/After Curtain
+    const stage = document.getElementById('compareStage');
+    const curtainSlider = document.getElementById('curtainSlider');
+    const curtainSync = document.getElementById('curtainSliderSync');
+    const imgBefore = document.getElementById('imgBefore');
+    const imgAfter = document.getElementById('imgAfter');
+    const badgeAfter = document.getElementById('badgeAfter');
+    const dimPill = document.getElementById('dimPill');
+
+    function setCurtain(val) {
+      stage.style.setProperty('--pos', val + '%');
+      curtainSlider.value = val;
+      curtainSync.value = val;
+      curtainSlider.setAttribute('aria-valuetext', val + ' процентов показан диван');
+      updateRangeFill(curtainSync);
+    }
+
+    curtainSlider.addEventListener('input', (e) => setCurtain(e.target.value));
+    curtainSync.addEventListener('input', (e) => setCurtain(e.target.value));
+    setCurtain(58);
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        imgAfter.src = btn.dataset.img;
+        badgeAfter.textContent = btn.dataset.badge;
+        dimPill.textContent = btn.dataset.dim;
+      });
+    });
+
+    document.getElementById('roomUpload').addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const url = URL.createObjectURL(file);
+      imgBefore.src = url;
+      document.getElementById('uploadMsg').style.display = 'block';
+      setCurtain(22);
+    });
+
+    // Module 2: Parametric Configurator
+    const state = {
+      mech: 'Клик-кляк (Финка)',
+      mechCode: 'KK',
+      basePrice: 22900,
+      frame: 'МК-КК-01 (сварной)',
+      bedWidth: 160,
+      fabric: 'Велюр Олива (антикоготь)',
+      fabricColor: '#4e6353',
+      fabricAdd: 2000,
+      fabricCode: 'VEL-OLV'
+    };
+
+    const widthSlider = document.getElementById('widthSlider');
+    const optBox = document.getElementById('optBox');
+    const optCover = document.getElementById('optCover');
+    const optStrong = document.getElementById('optStrong');
+    const optSlim = document.getElementById('optSlim');
+    const citySelect = document.getElementById('citySelect');
+
+    function getSpecObject() {
+      const armTotal = optSlim.checked ? 22 : 36;
+      const totalW = state.bedWidth + armTotal;
+      const widthExtra = Math.max(0, (state.bedWidth - 140) * 95);
+      const optsPrice = (optBox.checked ? 2400 : 0) + (optCover.checked ? 1800 : 0) + (optStrong.checked ? 2900 : 0);
+      const [city, logLabel, delivStr] = citySelect.value.split('|');
+      const deliv = Number(delivStr);
+      const total = state.basePrice + widthExtra + state.fabricAdd + optsPrice;
+      const fabricMeters = (5.8 + (state.bedWidth / 100) * 1.6 + (optCover.checked ? 0.6 : 0)).toFixed(1);
+      const sku = `BD-${state.mechCode}-${state.bedWidth}-${state.fabricCode}`;
+      return {
+        sku,
+        mechanism: state.mech,
+        metal_frame: state.frame,
+        bed_width_cm: state.bedWidth,
+        total_dimensions_cm: `${totalW} x 98 x 92`,
+        fabric: state.fabric,
+        fabric_consumption_m: Number(fabricMeters),
+        options: {
+          storage_box: optBox.checked,
+          removable_cover: optCover.checked,
+          reinforced_foam: optStrong.checked,
+          slim_armrests: optSlim.checked
+        },
+        city,
+        logistics_route: logLabel,
+        sofa_price_rub: total,
+        delivery_rub: deliv
+      };
+    }
+
+    function renderConfig() {
+      updateRangeFill(widthSlider);
+      const spec = getSpecObject();
+      const totalW = state.bedWidth + (optSlim.checked ? 22 : 36);
+
+      document.getElementById('widthReadout').textContent = `${state.bedWidth} см (общий габарит ${totalW} см)`;
+      document.getElementById('priceVal').textContent = spec.sofa_price_rub.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('deliverySummary').textContent = `${spec.city} • ${spec.logistics_route}`;
+      document.getElementById('skuBadge').textContent = spec.sku;
+      document.getElementById('specFrame').textContent = spec.metal_frame;
+      document.getElementById('specFabricLen').textContent = `${spec.fabric_consumption_m} п.м. (шир. 140 см)`;
+      document.getElementById('specSize').textContent = `${spec.total_dimensions_cm} см`;
+      document.getElementById('specLog').textContent = spec.logistics_route;
+
+      // Update parametric SVG
+      const armW = optSlim.checked ? 16 : 28;
+      const seatW = 190 + (state.bedWidth - 120) * 1.15;
+      const totalSvgW = seatW + armW * 2;
+      const startX = (420 - totalSvgW) / 2;
+
+      const back = document.getElementById('svgBack');
+      const seat = document.getElementById('svgSeat');
+      const armL = document.getElementById('svgArmL');
+      const armR = document.getElementById('svgArmR');
+
+      armL.setAttribute('x', startX);
+      armL.setAttribute('width', armW);
+      back.setAttribute('x', startX + armW);
+      back.setAttribute('width', seatW);
+      seat.setAttribute('x', startX + armW);
+      seat.setAttribute('width', seatW);
+      armR.setAttribute('x', startX + armW + seatW);
+      armR.setAttribute('width', armW);
+
+      back.setAttribute('fill', state.fabricColor);
+      seat.setAttribute('fill', state.fabricColor);
+      armL.setAttribute('fill', state.fabricColor);
+      armR.setAttribute('fill', state.fabricColor);
+      armL.setAttribute('opacity', '0.86');
+      armR.setAttribute('opacity', '0.86');
+
+      document.getElementById('svgDimTop').textContent = `Общая ширина: ${totalW} см`;
+      document.getElementById('svgBottomNote').textContent = `Спальное место: ${state.bedWidth} × 200 см • ${state.frame}`;
+    }
+
+    document.querySelectorAll('#mechGroup .pill-choice').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#mechGroup .pill-choice').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.mech = btn.dataset.val;
+        state.mechCode = btn.dataset.code;
+        state.basePrice = Number(btn.dataset.base);
+        state.frame = btn.dataset.frame;
+        renderConfig();
+      });
+    });
+
+    document.querySelectorAll('#fabricGroup .swatch-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('#fabricGroup .swatch-btn').forEach((b) => b.classList.remove('active'));
+        btn.classList.add('active');
+        state.fabric = btn.dataset.name;
+        state.fabricColor = btn.dataset.color;
+        state.fabricAdd = Number(btn.dataset.add);
+        state.fabricCode = btn.dataset.code;
+        renderConfig();
+      });
+    });
+
+    widthSlider.addEventListener('input', () => {
+      state.bedWidth = Number(widthSlider.value);
+      renderConfig();
+    });
+    [optBox, optCover, optStrong, optSlim, citySelect].forEach((el) => el.addEventListener('change', renderConfig));
+
+    document.getElementById('copyJsonBtn').addEventListener('click', async (e) => {
+      const json = JSON.stringify(getSpecObject(), null, 2);
+      try {
+        await navigator.clipboard.writeText(json);
+        e.target.textContent = 'Скопировано для 1С!';
+        setTimeout(() => { e.target.textContent = 'Скопировать JSON для 1С'; }, 1800);
+      } catch {
+        alert(json);
+      }
+    });
+
+    document.getElementById('downloadTxtBtn').addEventListener('click', () => {
+      const s = getSpecObject();
+      const text = [
+        `ПРОИЗВОДСТВЕННАЯ КАРТА (ООО «База Диванов»)`,
+        `Артикул: ${s.sku}`,
+        `Механизм: ${s.mechanism}`,
+        `Металлокаркас: ${s.metal_frame}`,
+        `Габариты (Ш×Г×В): ${s.total_dimensions_cm} см`,
+        `Спальное место: ${s.bed_width_cm} × 200 см`,
+        `Обивка: ${s.fabric} (расход: ${s.fabric_consumption_m} п.м.)`,
+        `Бельевой короб: ${s.options.storage_box ? 'Да' : 'Нет'}`,
+        `Съёмный чехол: ${s.options.removable_cover ? 'Да' : 'Нет'}`,
+        `Усиленный ППУ: ${s.options.reinforced_foam ? 'Да' : 'Нет'}`,
+        `Логистика: ${s.city} — ${s.logistics_route}`,
+        `Цена дивана: ${s.sofa_price_rub} руб. (+ доставка ${s.delivery_rub} руб.)`
+      ].join('\n');
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${s.sku}_TZ.txt`;
+      a.click();
+    });
+
+    renderConfig();
+  </script>
+</body>
+</html>
