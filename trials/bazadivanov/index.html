@@ -350,10 +350,16 @@
       background: var(--surface-alt);
       font-size: 13px;
     }
-    .upload-box label {
+    .upload-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+      align-items: center;
+    }
+    .upload-box label.upload-btn {
       display: inline-block;
-      margin-top: 8px;
-      padding: 7px 13px;
+      padding: 8px 13px;
       background: var(--ink);
       color: #fff;
       border-radius: 8px;
@@ -362,13 +368,75 @@
       cursor: pointer;
     }
     .upload-box input[type="file"] { display: none; }
-    .upload-msg {
-      margin-top: 8px;
+    .wall-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
       font-size: 12.5px;
-      color: var(--green);
-      font-weight: 600;
+      color: var(--ink);
+    }
+    .wall-input-row input {
+      width: 84px;
+      padding: 5px 8px;
+      border: 1.5px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      background: #fff;
+    }
+    .ai-status-box {
+      margin-top: 10px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      font-size: 12.4px;
+      color: var(--ink);
       display: none;
     }
+    .ai-status-box.ok { border-color: #86efac; background: #f0fdf4; color: #166534; }
+    .ai-status-box.warn { border-color: #fdba74; background: #fff7ed; color: #9a3412; }
+    .ai-status-box.err { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+
+    /* Interactive zone drawing canvas overlay */
+    .mark-canvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 8;
+      cursor: crosshair;
+      display: none;
+      touch-action: none;
+    }
+    .mark-canvas.active { display: block; }
+    .stage-loader {
+      position: absolute;
+      inset: 0;
+      background: rgba(22, 24, 29, 0.72);
+      color: #fff;
+      z-index: 10;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+      padding: 20px;
+      backdrop-filter: blur(3px);
+    }
+    .stage-loader.active { display: flex; }
+    .spinner {
+      width: 30px;
+      height: 30px;
+      border: 3px solid rgba(255,255,255,0.28);
+      border-top-color: #fb923c;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
 
     /* Module 2: Configurator */
     .cfg-grid {
@@ -617,6 +685,11 @@
             <div class="dim-pill" id="dimPill">Стена 350 см • Диван 205 × 98 см • Свободно по краям 145 см</div>
             <div class="compare-divider" id="compareDivider"></div>
             <div class="compare-handle" id="compareHandle" aria-hidden="true">↔</div>
+            <canvas id="markCanvas" class="mark-canvas"></canvas>
+            <div id="stageLoader" class="stage-loader">
+              <div class="spinner"></div>
+              <div id="stageLoaderText">ИИ анализирует комнату и вписывает диван…</div>
+            </div>
             <input
               type="range"
               id="curtainSlider"
@@ -637,24 +710,43 @@
         <div>
           <div class="field-label">Выберите модель для примерки в эту комнату</div>
           <div class="preset-list">
-            <button type="button" class="preset-btn active" data-img="assets/room_after_velour.jpg" data-badge="После: Финка Олива (205 см)" data-dim="Стена 350 см • Диван 205 × 98 см • Свободно по краям 145 см">
+            <button type="button" class="preset-btn active"
+              data-img="assets/room_after_velour.jpg"
+              data-badge="После: Финка Олива (205 см)"
+              data-dim="Стена 350 см • Диван 205 × 98 см • Свободно по краям 145 см"
+              data-width="205"
+              data-desc="compact modern Scandinavian straight sofa-bed Finka on slim matte black metal legs, deep olive-green soft velour upholstery, clean rectangular cushions, two matching pillows, width 205 cm, depth 98 cm">
               <div class="preset-title">Диван «Финка» — Велюр Олива</div>
               <div class="preset-meta">Металлокаркас • Клик-кляк • 205 × 98 см • 24 900 ₽</div>
             </button>
-            <button type="button" class="preset-btn" data-img="assets/room_after_terracotta.jpg" data-badge="После: Аккордеон Терракота (215 см)" data-dim="Стена 350 см • Диван 215 × 105 см • Свободно по краям 135 см">
+            <button type="button" class="preset-btn"
+              data-img="assets/room_after_terracotta.jpg"
+              data-badge="После: Аккордеон Терракота (215 см)"
+              data-dim="Стена 350 см • Диван 215 × 105 см • Свободно по краям 135 см"
+              data-width="215"
+              data-desc="modern straight accordion sofa-bed in warm terracotta cognac-caramel textured bouclé velour upholstery, subtle vertical quilted stitching on backrest, sleek natural oak armrest trims, two cream-beige pillows, width 215 cm, depth 105 cm">
               <div class="preset-title">Диван «Аккордеон Люкс» — Букле Терракота</div>
               <div class="preset-meta">Металлокаркас • Аккордеон • 215 × 105 см • 34 500 ₽</div>
             </button>
           </div>
 
           <div class="upload-box">
-            <strong>Проверка со своим фото комнаты:</strong>
+            <strong>Живая ИИ-примерка в вашу комнату:</strong>
             <div style="color: var(--muted); margin-top: 2px;">
-              Загрузите любое фото с телефона — покажем, как клиент передаёт интерьер в ИИ-примерку.
+              Загрузите реальное фото комнаты — ИИ сам найдёт старый диван (или предложит очертить место и уберёт мешающий стул).
             </div>
-            <label for="roomUpload">Выбрать фото комнаты</label>
-            <input type="file" id="roomUpload" accept="image/*">
-            <div class="upload-msg" id="uploadMsg">Фото загружено в предпросмотр «До». В боевой версии через 12 сек ИИ встраивает выбранный диван с учётом света и масштаба.</div>
+            <div class="wall-input-row">
+              <label for="wallWidthInput">Ширина стены (для точного масштаба):</label>
+              <input type="number" id="wallWidthInput" min="150" max="900" step="10" value="350">
+              <span>см</span>
+            </div>
+            <div class="upload-actions">
+              <label for="roomUpload" class="upload-btn">1. Загрузить фото комнаты</label>
+              <input type="file" id="roomUpload" accept="image/*">
+              <button type="button" class="btn btn-secondary" id="toggleMarkBtn" style="display:none; font-size:12.5px; padding:8px 11px;">Отметить место рамкой</button>
+              <button type="button" class="btn btn-primary" id="runAiBtn" style="display:none; font-size:12.5px; padding:8px 12px;">2. Примерить диван (ИИ)</button>
+            </div>
+            <div class="ai-status-box" id="aiStatusBox"></div>
           </div>
         </div>
       </div>
@@ -868,7 +960,10 @@
       el.style.setProperty('--slider-progress', pct + '%');
     }
 
-    // Module 1: Before/After Curtain
+    // Module 1: Before/After Curtain + Live Cloudflare Worker AI Try-On
+    const urlParams = new URLSearchParams(window.location.search);
+    const WORKER_URL = urlParams.get('api') || window.BAZADIVANOV_WORKER_URL || 'https://bazadivanov-studio.av-araxit.workers.dev';
+
     const stage = document.getElementById('compareStage');
     const curtainSlider = document.getElementById('curtainSlider');
     const curtainSync = document.getElementById('curtainSliderSync');
@@ -876,6 +971,30 @@
     const imgAfter = document.getElementById('imgAfter');
     const badgeAfter = document.getElementById('badgeAfter');
     const dimPill = document.getElementById('dimPill');
+    const wallWidthInput = document.getElementById('wallWidthInput');
+    const toggleMarkBtn = document.getElementById('toggleMarkBtn');
+    const runAiBtn = document.getElementById('runAiBtn');
+    const aiStatusBox = document.getElementById('aiStatusBox');
+    const markCanvas = document.getElementById('markCanvas');
+    const stageLoader = document.getElementById('stageLoader');
+    const stageLoaderText = document.getElementById('stageLoaderText');
+
+    let userRoomDataUrl = '';
+    let markRect = null; // { x, y, w, h } in normalized 0..1 coords
+    let isDrawing = false;
+    let drawStart = null;
+    let activePresetBtn = document.querySelector('.preset-btn.active');
+
+    function setAiStatus(text, type = '') {
+      aiStatusBox.textContent = text;
+      aiStatusBox.className = 'ai-status-box' + (type ? ' ' + type : '');
+      aiStatusBox.style.display = text ? 'block' : 'none';
+    }
+
+    function setLoader(show, text) {
+      if (text) stageLoaderText.textContent = text;
+      stageLoader.classList.toggle('active', Boolean(show));
+    }
 
     function setCurtain(val) {
       stage.style.setProperty('--pos', val + '%');
@@ -889,23 +1008,212 @@
     curtainSync.addEventListener('input', (e) => setCurtain(e.target.value));
     setCurtain(58);
 
+    function downscaleImage(file, maxSide = 1280) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxSide / Math.max(img.width, img.height));
+            const c = document.createElement('canvas');
+            c.width = Math.round(img.width * scale);
+            c.height = Math.round(img.height * scale);
+            c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+            resolve(c.toDataURL('image/jpeg', 0.88));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function buildMarkedRoomDataUrl() {
+      return new Promise((resolve) => {
+        if (!userRoomDataUrl || !markRect) { resolve(null); return; }
+        const img = new Image();
+        img.onload = () => {
+          const c = document.createElement('canvas');
+          c.width = img.width;
+          c.height = img.height;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0);
+          const rx = markRect.x * c.width;
+          const ry = markRect.y * c.height;
+          const rw = markRect.w * c.width;
+          const rh = markRect.h * c.height;
+          ctx.fillStyle = 'rgba(234, 88, 12, 0.22)';
+          ctx.fillRect(rx, ry, rw, rh);
+          ctx.strokeStyle = '#ea580c';
+          ctx.lineWidth = Math.max(4, Math.round(c.width * 0.005));
+          ctx.setLineDash([14, 8]);
+          ctx.strokeRect(rx, ry, rw, rh);
+          resolve(c.toDataURL('image/jpeg', 0.88));
+        };
+        img.src = userRoomDataUrl;
+      });
+    }
+
+    function redrawMarkCanvas() {
+      const rect = stage.getBoundingClientRect();
+      markCanvas.width = rect.width;
+      markCanvas.height = rect.height;
+      const ctx = markCanvas.getContext('2d');
+      ctx.clearRect(0, 0, markCanvas.width, markCanvas.height);
+      if (markRect) {
+        const rx = markRect.x * markCanvas.width;
+        const ry = markRect.y * markCanvas.height;
+        const rw = markRect.w * markCanvas.width;
+        const rh = markRect.h * markCanvas.height;
+        ctx.fillStyle = 'rgba(217, 93, 36, 0.22)';
+        ctx.fillRect(rx, ry, rw, rh);
+        ctx.strokeStyle = '#ea580c';
+        ctx.lineWidth = 2.5;
+        ctx.setLineDash([8, 5]);
+        ctx.strokeRect(rx, ry, rw, rh);
+      }
+    }
+
+    function enableMarkMode(enable) {
+      markCanvas.classList.toggle('active', enable);
+      toggleMarkBtn.textContent = enable ? 'Готово (зона выбрана)' : 'Отметить место рамкой';
+      if (enable) redrawMarkCanvas();
+    }
+
+    toggleMarkBtn.addEventListener('click', () => {
+      enableMarkMode(!markCanvas.classList.contains('active'));
+    });
+
+    function getCanvasNormPos(e) {
+      const r = markCanvas.getBoundingClientRect();
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      return {
+        x: Math.max(0, Math.min(1, (clientX - r.left) / r.width)),
+        y: Math.max(0, Math.min(1, (clientY - r.top) / r.height)),
+      };
+    }
+
+    markCanvas.addEventListener('pointerdown', (e) => {
+      isDrawing = true;
+      drawStart = getCanvasNormPos(e);
+      markRect = { x: drawStart.x, y: drawStart.y, w: 0, h: 0 };
+      markCanvas.setPointerCapture(e.pointerId);
+    });
+    markCanvas.addEventListener('pointermove', (e) => {
+      if (!isDrawing || !drawStart) return;
+      const cur = getCanvasNormPos(e);
+      markRect = {
+        x: Math.min(drawStart.x, cur.x),
+        y: Math.min(drawStart.y, cur.y),
+        w: Math.abs(cur.x - drawStart.x),
+        h: Math.abs(cur.y - drawStart.y),
+      };
+      redrawMarkCanvas();
+    });
+    markCanvas.addEventListener('pointerup', () => {
+      if (!isDrawing) return;
+      isDrawing = false;
+      if (markRect && (markRect.w < 0.04 || markRect.h < 0.04)) {
+        markRect = null;
+        redrawMarkCanvas();
+      } else if (markRect) {
+        setAiStatus('Зона установки отмечена рамкой. Нажмите «2. Примерить диван (ИИ)» — мешающие предметы в зоне ИИ уберёт сам.', 'ok');
+      }
+    });
+
     document.querySelectorAll('.preset-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.preset-btn').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        imgAfter.src = btn.dataset.img;
-        badgeAfter.textContent = btn.dataset.badge;
-        dimPill.textContent = btn.dataset.dim;
+        activePresetBtn = btn;
+        if (!userRoomDataUrl) {
+          imgAfter.src = btn.dataset.img;
+          badgeAfter.textContent = btn.dataset.badge;
+          dimPill.textContent = btn.dataset.dim;
+        } else {
+          const w = Number(wallWidthInput.value || 350);
+          const sw = Number(btn.dataset.width || 205);
+          dimPill.textContent = `Стена ${w} см • Диван ${sw} см • Нажмите «2. Примерить диван (ИИ)»`;
+        }
       });
     });
 
-    document.getElementById('roomUpload').addEventListener('change', (e) => {
+    document.getElementById('roomUpload').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
       if (!file) return;
-      const url = URL.createObjectURL(file);
-      imgBefore.src = url;
-      document.getElementById('uploadMsg').style.display = 'block';
-      setCurtain(22);
+      markRect = null;
+      enableMarkMode(false);
+      setLoader(true, 'Загружаем и анализируем фото комнаты…');
+      try {
+        userRoomDataUrl = await downscaleImage(file, 1280);
+        imgBefore.src = userRoomDataUrl;
+        imgAfter.src = userRoomDataUrl;
+        setCurtain(0);
+        toggleMarkBtn.style.display = 'inline-block';
+        runAiBtn.style.display = 'inline-block';
+
+        const resp = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'analyze', roomDataUrl: userRoomDataUrl }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (resp.ok && data.ok && data.analysis) {
+          const a = data.analysis;
+          const statusType = a.sofaCount === 1 ? 'ok' : 'warn';
+          setAiStatus(a.hintRu || 'Фото проанализировано. Нажмите «2. Примерить диван (ИИ)».', statusType);
+          if (a.sofaCount !== 1) enableMarkMode(true);
+        } else {
+          setAiStatus('Фото загружено. Можно отметить место рамкой и нажать «2. Примерить диван (ИИ)».', 'warn');
+        }
+      } catch {
+        setAiStatus('Фото загружено локально. Воркер ИИ пока не подключён — разверните bazadivanov-studio на Cloudflare.', 'warn');
+      } finally {
+        setLoader(false);
+      }
+    });
+
+    runAiBtn.addEventListener('click', async () => {
+      if (!userRoomDataUrl) return;
+      enableMarkMode(false);
+      setLoader(true, 'ИИ вписывает диван в масштаб вашей комнаты (~12 сек)…');
+      setAiStatus('');
+      try {
+        const markedDataUrl = await buildMarkedRoomDataUrl();
+        const wallCm = Number(wallWidthInput.value || 350);
+        const sofaW = Number(activePresetBtn?.dataset.width || 205);
+        const sofaDesc = activePresetBtn?.dataset.desc || 'modern straight sofa-bed';
+
+        const resp = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            mode: 'place',
+            roomDataUrl: userRoomDataUrl,
+            markedRoomDataUrl: markedDataUrl,
+            sofaDescription: sofaDesc,
+            sofaWidthCm: sofaW,
+            wallWidthCm: wallCm,
+          }),
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.ok || !data.dataUrl) {
+          setAiStatus(data.error || 'Не удалось сгенерировать примерку. Проверьте, что воркер bazadivanov-studio развёрнут и задан GEMINI_API_KEY.', 'err');
+          return;
+        }
+        imgAfter.src = data.dataUrl;
+        badgeAfter.textContent = activePresetBtn?.dataset.badge || 'После: ИИ-примерка';
+        dimPill.textContent = `Стена ${wallCm} см • Диван ${sofaW} см • Свободно ${Math.max(0, wallCm - sofaW)} см`;
+        setCurtain(62);
+        const remText = typeof data.remaining === 'number' ? ` (осталось ${data.remaining} генераций в этом часе)` : '';
+        setAiStatus('Готово! Потяните шторку, чтобы сравнить «до» и «после»' + remText + '.', 'ok');
+      } catch {
+        setAiStatus('Не удалось связаться с воркером bazadivanov-studio (если вы в РФ без VPN — привяжите свой поддомен к воркеру).', 'err');
+      } finally {
+        setLoader(false);
+      }
     });
 
     // Module 2: Parametric Configurator
